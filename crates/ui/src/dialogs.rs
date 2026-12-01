@@ -1,15 +1,14 @@
 //! Non-blocking native file & folder dialogs wired to [`egui::Context`] via [`craft_dialogs`].
 
 use std::path::Path;
-use std::sync::Arc;
 
-use craft_dialogs::{Dialogs, FileDialog};
+use craft_dialogs::{Dialogs, FileDialog, Wake};
 
 /// Create a [`craft_dialogs::Dialogs`] queue whose wakeup callback repaints `ctx`.
 #[must_use]
 pub fn dialogs_for_egui<T>(ctx: &egui::Context) -> Dialogs<T> {
     let wake_ctx = ctx.clone();
-    Dialogs::new(Arc::new(move || {
+    Dialogs::new(Wake::new(move || {
         wake_ctx.request_repaint();
     }))
 }
