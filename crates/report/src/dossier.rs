@@ -65,6 +65,14 @@ pub fn resolve_artcraft_cli(bin_name: &str) -> Option<PathBuf> {
     None
 }
 
+/// Fixed MIT attribution notice emitted in HTML `<head>` whenever offline Mol* assets
+/// are embedded into a self-contained dossier (independent of upstream bundle headers).
+pub const MOLSTAR_MIT_ATTRIBUTION: &str = concat!(
+    "<!-- Embedded 3D viewer: Mol* (https://molstar.org/) — ",
+    "Copyright (c) 2017-present Mol* contributors, licensed under the MIT License ",
+    "(https://github.com/molstar/molstar/blob/master/LICENSE). -->"
+);
+
 /// Write a single-file interactive 3D HTML biomolecular dossier embedding offline Mol* (if cached)
 /// + pure-JS Canvas3D fallback + Markdown/provenance summary + optional XSS-safe SVG figures.
 pub fn write_biomol_html_dossier(
@@ -75,18 +83,37 @@ pub fn write_biomol_html_dossier(
     prefer_offline_molstar: bool,
     out_path: &Path,
 ) -> Result<HtmlDossierSummary, String> {
-    if let Some(p) = out_path.parent()
-        && !p.as_os_str().is_empty()
-    {
-        std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
-    }
     let offline = if prefer_offline_molstar {
         load_offline_molstar_assets()
     } else {
         None
     };
-    let has_offline = offline.is_some();
-    let (molstar_css, molstar_js) = offline.unwrap_or_default();
+    write_biomol_html_dossier_with_molstar(
+        title,
+        pdb_text,
+        summary_markdown,
+        extra_svgs,
+        offline.as_ref().map(|(c, j)| (c.as_str(), j.as_str())),
+        out_path,
+    )
+}
+
+/// Write a single-file interactive 3D HTML biomolecular dossier with explicit optional Mol* assets.
+pub fn write_biomol_html_dossier_with_molstar(
+    title: &str,
+    pdb_text: &str,
+    summary_markdown: &str,
+    extra_svgs: &[(&str, &str)],
+    offline_molstar: Option<(&str, &str)>,
+    out_path: &Path,
+) -> Result<HtmlDossierSummary, String> {
+    if let Some(p) = out_path.parent()
+        && !p.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
+    }
+    let has_offline = offline_molstar.is_some();
+    let (molstar_css, molstar_js) = offline_molstar.unwrap_or(("", ""));
 
     let payload_json = safe_json_for_script(&json!({
         "title": title,
@@ -107,7 +134,9 @@ pub fn write_biomol_html_dossier(
     let safe_title = escape_markup(title);
     let safe_md = escape_markup(summary_markdown);
     let molstar_head = if has_offline {
-        format!("<style>{molstar_css}</style><script>{molstar_js}</script>")
+        format!(
+            "{MOLSTAR_MIT_ATTRIBUTION}\n<style>{molstar_css}</style><script>{molstar_js}</script>"
+        )
     } else {
         String::new()
     };

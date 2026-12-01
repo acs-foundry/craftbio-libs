@@ -17,9 +17,11 @@ craft-keymap.workspace = true
 craft-settings.workspace = true
 craft-ui.workspace = true
 craft-window.workspace = true
+craftbio-kb.workspace = true
+craftbio-sandbox.workspace = true
 egui.workspace = true
 serde.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 raw-window-handle = "0.6"
-serde_json.workspace = true

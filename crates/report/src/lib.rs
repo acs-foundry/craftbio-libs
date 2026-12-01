@@ -8,8 +8,8 @@ pub mod dossier;
 use std::path::PathBuf;
 
 pub use dossier::{
-    ArtCraftBundleSummary, HtmlDossierSummary, export_artcraft_bundle, resolve_artcraft_cli,
-    write_biomol_html_dossier,
+    ArtCraftBundleSummary, HtmlDossierSummary, MOLSTAR_MIT_ATTRIBUTION, export_artcraft_bundle,
+    resolve_artcraft_cli, write_biomol_html_dossier, write_biomol_html_dossier_with_molstar,
 };
 
 /// Resolve the shared CraftBio local data directory.
@@ -120,6 +120,25 @@ mod tests {
         assert!(std::path::Path::new(&bundle.gridcraft_tsv).is_file());
         assert!(std::path::Path::new(&bundle.wordcraft_md).is_file());
         assert!(std::path::Path::new(&bundle.deckcraft_slides_md).is_file());
+
+        // L1 / F6-03: embedded Mol* always carries a fixed MIT attribution block in <head>,
+        // independent of whether the minified bundle stripped its own banner.
+        let molstar_html = base.join("dossier_molstar.html");
+        let sum_ms = write_biomol_html_dossier_with_molstar(
+            "MolStar Credit Test",
+            "ATOM      1  CA  ALA A   1       0.000   0.000   0.000  1.00 90.00           C\nEND\n",
+            "# Report",
+            &[],
+            Some(("/* stripped */", "window.molstar={};")),
+            &molstar_html,
+        )?;
+        assert!(sum_ms.molstar_inline_offline);
+        let raw_ms = std::fs::read_to_string(&molstar_html)?;
+        let head_end = raw_ms.find("</head>").unwrap_or(0);
+        assert!(
+            raw_ms[..head_end].contains(MOLSTAR_MIT_ATTRIBUTION),
+            "expected fixed Mol* MIT attribution inside <head>"
+        );
         let _ = std::fs::remove_dir_all(&base);
         Ok(())
     }

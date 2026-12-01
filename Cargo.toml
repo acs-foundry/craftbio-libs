@@ -9,10 +9,11 @@ members = [
     "crates/report",
     "crates/fetch",
     "crates/compute",
+    "crates/kb",
 ]
 
 [workspace.package]
-version = "2.0.0"
+version = "2.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -43,6 +44,9 @@ craft-window = { git = "https://github.com/storytold/craft-libs", rev = "52d2560
 craftbio-struct = { path = "crates/struct" }
 craftbio-scene = { path = "crates/scene" }
 craftbio-report = { path = "crates/report" }
+craftbio-compute = { path = "crates/compute" }
+craftbio-kb = { path = "crates/kb" }
+craftbio-sandbox = { path = "crates/sandbox" }
 
 # Standard Rust ecosystem crates (aligned with ArtCraft storytold/egui 0.37 + wgpu 30)
 bytemuck = { version = "1", features = ["derive"] }

@@ -10,7 +10,9 @@ use std::io::{Read, Write};
 use std::os::fd::{AsFd, OwnedFd};
 use std::path::{Component, Path, PathBuf};
 
-use rustix::fs::{Mode, OFlags, ResolveFlags, fstat, mkdirat, openat, openat2};
+use rustix::fs::{
+    AtFlags, FileType, Mode, OFlags, ResolveFlags, fstat, mkdirat, openat, openat2, statat,
+};
 use rustix::io::Errno;
 use thiserror::Error;
 pub use wasm_inspect::{MAX_WASM_BYTES, WasmPluginReport, inspect_wasm_plugin};
@@ -22,6 +24,10 @@ pub const DEFAULT_MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
 pub enum SandboxError {
     #[error("path rejected: {0}")]
     RejectedPath(String),
+    #[error("symbolic links are forbidden inside sandbox: {0}")]
+    SymlinkForbidden(String),
+    #[error("refusing non-regular file (FIFO/device/socket/dir): {0}")]
+    NonRegularFile(String),
     #[error("sandbox root not configured for {0}")]
     RootUnconfigured(&'static str),
     #[error("file exceeds byte cap ({size} > {cap})")]
@@ -117,7 +123,24 @@ impl PathSandbox {
         .map_err(|e| SandboxError::Os(format!("open root '{}': {e}", root.display())))
     }
 
-    pub fn read_bytes(&self, candidate: &Path) -> Result<Vec<u8>, SandboxError> {
+    fn map_open_err(err: Errno, target: &Path, context: &str) -> SandboxError {
+        match err {
+            Errno::LOOP => SandboxError::SymlinkForbidden(target.display().to_string()),
+            Errno::XDEV => SandboxError::RejectedPath(format!(
+                "path '{}' escapes sandbox root",
+                target.display()
+            )),
+            Errno::ISDIR | Errno::NOTDIR | Errno::NXIO => {
+                SandboxError::NonRegularFile(target.display().to_string())
+            }
+            _ => SandboxError::Os(format!("{context} '{}': {err}", target.display())),
+        }
+    }
+
+    /// Atomically open a regular file inside `read_root` via
+    /// `openat2(RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS)` (with `O_NOFOLLOW` dirfd-descent fallback),
+    /// rejecting symlinks at any component, FIFOs, sockets, devices, directories, and path escapes.
+    pub fn open_read(&self, candidate: &Path) -> Result<(PathBuf, File), SandboxError> {
         let root = self
             .read_root
             .as_deref()
@@ -125,7 +148,8 @@ impl PathSandbox {
         let segs = self.relative_segments(root, candidate)?;
         let root_fd = Self::open_root_fd(root)?;
         let rel_joined: PathBuf = segs.iter().collect();
-        let oflags = OFlags::RDONLY | OFlags::CLOEXEC | OFlags::NOFOLLOW;
+        let target = root.join(&rel_joined);
+        let oflags = OFlags::RDONLY | OFlags::CLOEXEC | OFlags::NOFOLLOW | OFlags::NONBLOCK;
 
         let fd = match openat2(
             root_fd.as_fd(),
@@ -136,36 +160,85 @@ impl PathSandbox {
         ) {
             Ok(fd) => fd,
             Err(Errno::NOSYS) => Self::open_read_dirfd_descent(root_fd, &segs)?,
-            Err(e) => return Err(SandboxError::Os(format!("openat2 read blocked: {e}"))),
+            Err(e) => return Err(Self::map_open_err(e, &target, "openat2 read blocked")),
         };
 
         let st = fstat(fd.as_fd()).map_err(|e| SandboxError::Os(format!("fstat failed: {e}")))?;
-        let size = st.st_size.max(0) as u64;
-        if size > self.max_read_bytes {
+        if FileType::from_raw_mode(st.st_mode) != FileType::RegularFile {
+            return Err(SandboxError::NonRegularFile(target.display().to_string()));
+        }
+        Ok((target, File::from(fd)))
+    }
+
+    /// Read a regular file inside `read_root` up to an explicit byte ceiling `max_bytes`,
+    /// returning both its canonicalized sandbox path and its contents.
+    pub fn read_bytes_limited(
+        &self,
+        candidate: &Path,
+        max_bytes: u64,
+    ) -> Result<(PathBuf, Vec<u8>), SandboxError> {
+        let (target, file) = self.open_read(candidate)?;
+        let meta = file.metadata()?;
+        let size = meta.len();
+        if size > max_bytes {
             return Err(SandboxError::SizeLimitExceeded {
                 size,
-                cap: self.max_read_bytes,
+                cap: max_bytes,
             });
         }
-        let file = File::from(fd);
-        let mut buf = Vec::with_capacity(size.min(self.max_read_bytes) as usize);
-        file.take(self.max_read_bytes + 1).read_to_end(&mut buf)?;
-        if buf.len() as u64 > self.max_read_bytes {
+        let mut buf = Vec::with_capacity(size.min(max_bytes) as usize);
+        file.take(max_bytes.saturating_add(1))
+            .read_to_end(&mut buf)?;
+        if buf.len() as u64 > max_bytes {
             return Err(SandboxError::SizeLimitExceeded {
                 size: buf.len() as u64,
-                cap: self.max_read_bytes,
+                cap: max_bytes,
             });
         }
-        Ok(buf)
+        Ok((target, buf))
+    }
+
+    /// Read a UTF-8 regular file inside `read_root` up to an explicit byte ceiling `max_bytes`.
+    pub fn read_string_limited(
+        &self,
+        candidate: &Path,
+        max_bytes: u64,
+    ) -> Result<(PathBuf, String), SandboxError> {
+        let (target, bytes) = self.read_bytes_limited(candidate, max_bytes)?;
+        let text = String::from_utf8(bytes)
+            .map_err(|e| SandboxError::RejectedPath(format!("non-UTF-8 text file: {e}")))?;
+        Ok((target, text))
+    }
+
+    pub fn read_bytes(&self, candidate: &Path) -> Result<Vec<u8>, SandboxError> {
+        let (_target, bytes) = self.read_bytes_limited(candidate, self.max_read_bytes)?;
+        Ok(bytes)
     }
 
     pub fn read_string(&self, candidate: &Path) -> Result<String, SandboxError> {
-        let bytes = self.read_bytes(candidate)?;
-        String::from_utf8(bytes)
-            .map_err(|e| SandboxError::RejectedPath(format!("non-UTF-8 text file: {e}")))
+        let (_target, text) = self.read_string_limited(candidate, self.max_read_bytes)?;
+        Ok(text)
     }
 
-    pub fn write_bytes(&self, candidate: &Path, data: &[u8]) -> Result<PathBuf, SandboxError> {
+    /// Validate a write path lexically under `write_root` without touching the filesystem.
+    pub fn validate_write_path(&self, candidate: &Path) -> Result<PathBuf, SandboxError> {
+        let root = self
+            .write_root
+            .as_deref()
+            .ok_or(SandboxError::RootUnconfigured("write"))?;
+        let segs = self.relative_segments(root, candidate)?;
+        let mut resolved = root.to_path_buf();
+        for s in segs {
+            resolved.push(s);
+        }
+        Ok(resolved)
+    }
+
+    /// Atomically create or open a regular file inside `write_root` via
+    /// `openat2(RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS)` (with `O_NOFOLLOW` dirfd-descent fallback),
+    /// creating missing intermediate directories without following symlinks and truncating only
+    /// after confirming the opened fd is a regular file.
+    pub fn open_write(&self, candidate: &Path) -> Result<(PathBuf, File), SandboxError> {
         let root = self
             .write_root
             .as_deref()
@@ -173,12 +246,18 @@ impl PathSandbox {
         let segs = self.relative_segments(root, candidate)?;
         let root_fd = Self::open_root_fd(root)?;
         let last = segs.len() - 1;
+        let mut resolved = root.to_path_buf();
+        for s in &segs {
+            resolved.push(s);
+        }
 
         let parent_fd = Self::ensure_dir_chain(root_fd, &segs[..last])?;
+        let oflags =
+            OFlags::WRONLY | OFlags::CREATE | OFlags::NOFOLLOW | OFlags::CLOEXEC | OFlags::NONBLOCK;
         let leaf_fd = match openat2(
             parent_fd.as_fd(),
             segs[last],
-            OFlags::WRONLY | OFlags::CREATE | OFlags::TRUNC | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+            oflags,
             Mode::from_raw_mode(0o644),
             ResolveFlags::BENEATH | ResolveFlags::NO_SYMLINKS,
         ) {
@@ -186,25 +265,27 @@ impl PathSandbox {
             Err(Errno::NOSYS) => openat(
                 parent_fd.as_fd(),
                 segs[last],
-                OFlags::WRONLY
-                    | OFlags::CREATE
-                    | OFlags::TRUNC
-                    | OFlags::NOFOLLOW
-                    | OFlags::CLOEXEC,
+                oflags,
                 Mode::from_raw_mode(0o644),
             )
-            .map_err(|e| SandboxError::Os(format!("write openat failed: {e}")))?,
-            Err(e) => return Err(SandboxError::Os(format!("openat2 write blocked: {e}"))),
+            .map_err(|e| Self::map_open_err(e, &resolved, "write openat failed"))?,
+            Err(e) => return Err(Self::map_open_err(e, &resolved, "openat2 write blocked")),
         };
 
-        let mut file = File::from(leaf_fd);
+        let st =
+            fstat(leaf_fd.as_fd()).map_err(|e| SandboxError::Os(format!("fstat failed: {e}")))?;
+        if FileType::from_raw_mode(st.st_mode) != FileType::RegularFile {
+            return Err(SandboxError::NonRegularFile(resolved.display().to_string()));
+        }
+        let file = File::from(leaf_fd);
+        file.set_len(0)?;
+        Ok((resolved, file))
+    }
+
+    pub fn write_bytes(&self, candidate: &Path, data: &[u8]) -> Result<PathBuf, SandboxError> {
+        let (resolved, mut file) = self.open_write(candidate)?;
         file.write_all(data)?;
         file.flush()?;
-
-        let mut resolved = root.to_path_buf();
-        for s in segs {
-            resolved.push(s);
-        }
         Ok(resolved)
     }
 
@@ -224,15 +305,15 @@ impl PathSandbox {
                 OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
                 Mode::empty(),
             )
-            .map_err(|e| SandboxError::Os(format!("dirfd descent failed: {e}")))?;
+            .map_err(|e| Self::map_open_err(e, Path::new(*seg), "dirfd descent failed"))?;
         }
         openat(
             dir_fd.as_fd(),
             segs[last],
-            OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+            OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC | OFlags::NONBLOCK,
             Mode::empty(),
         )
-        .map_err(|e| SandboxError::Os(format!("leaf openat failed: {e}")))
+        .map_err(|e| Self::map_open_err(e, Path::new(segs[last]), "leaf openat failed"))
     }
 
     fn ensure_dir_chain(
@@ -242,15 +323,35 @@ impl PathSandbox {
         for seg in parents {
             match mkdirat(dir_fd.as_fd(), *seg, Mode::from_raw_mode(0o755)) {
                 Ok(()) | Err(Errno::EXIST) => {}
-                Err(e) => return Err(SandboxError::Os(format!("mkdirat failed: {e}"))),
+                Err(e) => return Err(Self::map_open_err(e, Path::new(*seg), "mkdirat failed")),
             }
-            dir_fd = openat(
+            dir_fd = match openat(
                 dir_fd.as_fd(),
                 *seg,
                 OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
                 Mode::empty(),
-            )
-            .map_err(|e| SandboxError::Os(format!("dirfd descend failed: {e}")))?;
+            ) {
+                Ok(fd) => fd,
+                Err(Errno::LOOP | Errno::NOTDIR) => {
+                    if let Ok(st) = statat(dir_fd.as_fd(), *seg, AtFlags::SYMLINK_NOFOLLOW)
+                        && FileType::from_raw_mode(st.st_mode) == FileType::Symlink
+                    {
+                        return Err(SandboxError::SymlinkForbidden(
+                            Path::new(*seg).display().to_string(),
+                        ));
+                    }
+                    return Err(SandboxError::NonRegularFile(
+                        Path::new(*seg).display().to_string(),
+                    ));
+                }
+                Err(e) => {
+                    return Err(Self::map_open_err(
+                        e,
+                        Path::new(*seg),
+                        "dirfd descend failed",
+                    ));
+                }
+            };
         }
         Ok(dir_fd)
     }
@@ -286,6 +387,42 @@ mod tests {
             sbx.write_string(Path::new("../outside/bad.txt"), "x")
                 .is_err()
         );
+        assert!(matches!(
+            sbx.open_read(Path::new("escape.txt")),
+            Err(SandboxError::SymlinkForbidden(_))
+        ));
+
+        // Symlinked subdirectory must be refused on write
+        symlink(&outside, root.join("linked_dir"))?;
+        assert!(matches!(
+            sbx.open_write(Path::new("linked_dir/evil.txt")),
+            Err(SandboxError::SymlinkForbidden(_))
+        ));
+
+        // Streaming open_read / open_write + explicit byte ceiling
+        let (written_path, mut wf) = sbx.open_write(Path::new("nested/stream.txt"))?;
+        wf.write_all(b"hello world")?;
+        drop(wf);
+        assert!(written_path.ends_with("nested/stream.txt"));
+        let (_rp, content) = sbx.read_string_limited(Path::new("nested/stream.txt"), 64)?;
+        assert_eq!(content, "hello world");
+        assert!(matches!(
+            sbx.read_bytes_limited(Path::new("nested/stream.txt"), 4),
+            Err(SandboxError::SizeLimitExceeded { .. })
+        ));
+
+        // FIFO inside root must be rejected immediately without blocking
+        let fifo = root.join("pipe.dat");
+        if std::process::Command::new("mkfifo")
+            .arg(&fifo)
+            .status()
+            .is_ok_and(|s| s.success())
+        {
+            assert!(matches!(
+                sbx.open_read(Path::new("pipe.dat")),
+                Err(SandboxError::NonRegularFile(_))
+            ));
+        }
 
         let _ = std::fs::remove_dir_all(&base);
         Ok(())

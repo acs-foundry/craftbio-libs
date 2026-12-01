@@ -324,7 +324,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-compute"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -333,14 +333,27 @@ dependencies = [
 
 [[package]]
 name = "craftbio-fetch"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "craftbio-report",
 ]
 
 [[package]]
+name = "craftbio-kb"
+version = "2.1.0"
+dependencies = [
+ "craftbio-compute",
+ "craftbio-report",
+ "craftbio-sandbox",
+ "craftbio-scene",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "craftbio-report"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -348,7 +361,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-sandbox"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "rustix",
  "serde",
@@ -357,7 +370,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-scene"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "craft-ipc",
  "crc32fast",
@@ -369,7 +382,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-struct"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "rayon",
  "serde",
@@ -379,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-ui"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "craft-dialogs",
  "craft-i18n",
@@ -387,6 +400,8 @@ dependencies = [
  "craft-settings",
  "craft-ui",
  "craft-window",
+ "craftbio-kb",
+ "craftbio-sandbox",
  "egui",
  "raw-window-handle",
  "serde",
@@ -395,7 +410,7 @@ dependencies = [
 
 [[package]]
 name = "craftbio-viewport"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "bytemuck",
  "craftbio-scene",

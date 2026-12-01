@@ -15,6 +15,7 @@
 pub mod chrome;
 pub mod dialogs;
 pub mod prefs;
+pub mod ribbon;
 pub mod theme;
 pub mod window;
 
@@ -32,6 +33,9 @@ pub use dialogs::{
     save_file,
 };
 pub use prefs::{CommonUiPrefs, open_settings, titlebar_pref};
+pub use ribbon::{
+    SuiteRibbonState, SuiteToolEntry, load_suite_tools_from_dir, render_suite_ribbon,
+};
 pub use theme::{AppAccent, CraftBioTheme, SemanticColors, ThemeMode};
 pub use window::{WindowConfig, build_viewport};
 
@@ -117,6 +121,19 @@ mod tests {
             answers[0].1,
             Answer::Paths(vec![PathBuf::from("molecules.smi")])
         );
+    }
+
+    #[test]
+    fn suite_ribbon_loads_dynamic_registry_manifests_safely() {
+        let dir = std::env::temp_dir().join(format!("craftbio_ui_ribbon_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let _ = std::fs::create_dir_all(&dir);
+        let manifest = r#"{"tool_id":"pathcraft","display_name":"PathCraft","is_private":false}"#;
+        let _ = std::fs::write(dir.join("pathcraft.json"), manifest);
+        let tools = load_suite_tools_from_dir(&dir);
+        assert_eq!(tools.len(), 1);
+        assert_eq!(tools[0].tool_id, "pathcraft");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     mod wgpu_dummy {

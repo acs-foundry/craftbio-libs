@@ -1,0 +1,20 @@
+[package]
+name = "craftbio-kb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Pure-Rust layered phenotype-anchored Knowledge Base contract, BiologicalContext v2 (Human/Mouse/Porcine), pre-analytical guardrails, and CRC-32 verified .kbpack.zip overlay reader for CraftBio"
+
+[lints]
+workspace = true
+
+[dependencies]
+craftbio-compute.workspace = true
+craftbio-report.workspace = true
+craftbio-sandbox.workspace = true
+craftbio-scene.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
