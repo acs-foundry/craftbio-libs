@@ -98,6 +98,81 @@ const fn default_one() -> u32 {
     1
 }
 
+/// Dual retention policy distinguishing public repository re-analyses (compact interpretation
+/// only in Layer 1) from proprietary laboratory experiments (interpretation in Layer 2 plus
+/// an immutable local audit bundle recording every reproducible pipeline step).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum StudyRetentionPolicy {
+    /// Public literature or repository re-analysis (GEO, PRIDE, MetaboLights, Zenodo):
+    /// stores ONLY structured biological interpretation (context, top signatures, pathway/regulon
+    /// summaries, guardrails, accession, and parameters hash) in Layer 1 — never raw matrices.
+    #[default]
+    BiologicalInterpretationOnly,
+    /// Proprietary / own laboratory experiment:
+    /// stores biological interpretation in Layer 2 PLUS an immutable local audit bundle with
+    /// every reproducible pipeline step and SHA-256 chain under
+    /// `$CRAFT_DATA_DIR/knowledge/experiments/<study_id>/`.
+    FullReproduciblePipeline,
+}
+
+/// Compact biological pathway / regulon interpretation stored inside a study's KB summary.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PathwayInterpretationSummary {
+    pub pathway_id: String,
+    pub pathway_name: String,
+    /// Database or statistical module source (e.g. `Reactome`, `KEGG`, `CollecTRI_TF`, `PROGENy`).
+    pub source: String,
+    /// Qualitative direction (`activated`, `inhibited`, `perturbed`).
+    #[serde(default)]
+    pub direction: String,
+    /// Enrichment score, NES, or signed activity z-score.
+    pub score: f64,
+    pub fdr: f64,
+    #[serde(default)]
+    pub leading_genes: Vec<String>,
+}
+
+/// One step artifact inside an immutable Layer 2 reproducible experiment bundle.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReanalysisStepArtifact {
+    pub step_index: u32,
+    pub step_name: String,
+    /// Relative path inside `$CRAFT_DATA_DIR/knowledge/experiments/<study_id>/`.
+    pub relative_path: String,
+    pub sha256: String,
+    pub bytes: u64,
+}
+
+/// Structured provenance and biological interpretation attached to a PathCraft re-analyzed study.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReanalysisProvenance {
+    pub retention_policy: StudyRetentionPolicy,
+    /// Public accession (e.g. `GSE142025`, `PXD012345`, `MTBLS123`, `PMID:...`) or internal capsule ID.
+    #[serde(default)]
+    pub source_accession: Option<String>,
+    pub engine_name: String,
+    pub engine_version: String,
+    pub executed_utc: String,
+    #[serde(default)]
+    pub input_sha256: Option<String>,
+    pub params_sha256: String,
+    #[serde(default)]
+    pub suppressed_modules: Vec<String>,
+    #[serde(default)]
+    pub triggered_guardrails: Vec<String>,
+    #[serde(default)]
+    pub pathway_summaries: Vec<PathwayInterpretationSummary>,
+    /// Populated ONLY when `retention_policy == FullReproduciblePipeline` (Layer 2 own experiments).
+    #[serde(default)]
+    pub artifact_bundle_relpath: Option<String>,
+    /// Cumulative SHA-256 chain linking `input_sha256 -> params_sha256 -> steps[0..N]`.
+    #[serde(default)]
+    pub bundle_chain_sha256: Option<String>,
+    #[serde(default)]
+    pub steps: Vec<ReanalysisStepArtifact>,
+}
+
 /// A deeply phenotyped study/contrast stored in Layer 1 or Layer 2.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct StudyRecord {
@@ -109,6 +184,8 @@ pub struct StudyRecord {
     pub evidence: EvidenceRecord,
     #[serde(default)]
     pub notes: String,
+    #[serde(default)]
+    pub reanalysis: Option<ReanalysisProvenance>,
 }
 
 /// Signed direction of a molecular signature feature.

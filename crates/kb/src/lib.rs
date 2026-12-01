@@ -46,8 +46,11 @@ pub use overlay::{
     TranslationalEntityRow,
 };
 pub use pack::{
-    KbError, MAX_KBPACK_UNCOMPRESSED_BYTES, assert_pack_allowed_for_network,
-    default_kb_overlays_dir, read_kbpack_bytes, read_kbpack_sandboxed, write_kbpack_bytes,
+    KbError, MAX_KBPACK_UNCOMPRESSED_BYTES, ReanalysisBundleVerification,
+    assert_pack_allowed_for_network, build_reanalysis_provenance, compute_reanalysis_bundle_chain,
+    default_kb_experiments_dir, default_kb_overlays_dir, enforce_retention_privacy_invariant,
+    read_kbpack_bytes, read_kbpack_sandboxed, upsert_study_into_kbpack,
+    verify_reanalysis_bundle_on_disk, write_kbpack_bytes,
 };
 pub use rules::{
     AnatomyCanvasTemplate, BackgroundPolicy, ContextAnalysisPolicy, GuardrailSeverity,
@@ -55,8 +58,9 @@ pub use rules::{
 };
 pub use schema::{
     AssayMeasurement, CensoredOp, EffectDirection, EvidenceGrade, EvidenceRecord,
-    KB_SCHEMA_VERSION, KbLayer, KbPack, KbPackManifest, PkClinicalBenchmark, RiskOfBias,
-    SignatureEntry, StudyRecord,
+    KB_SCHEMA_VERSION, KbLayer, KbPack, KbPackManifest, PathwayInterpretationSummary,
+    PkClinicalBenchmark, ReanalysisProvenance, ReanalysisStepArtifact, RiskOfBias, SignatureEntry,
+    StudyRecord, StudyRetentionPolicy,
 };
 pub use suite::{
     AntiTargetRecommendation, ComorbidityPkAlert, KbAdmetCalibrationReport, KbAnalogMatch,
@@ -367,6 +371,7 @@ mod tests {
                     verbatim_quote: None,
                 },
                 notes: String::new(),
+                reanalysis: None,
             }],
             signatures: vec![
                 SignatureEntry {
@@ -443,6 +448,7 @@ mod tests {
                     verbatim_quote: None,
                 },
                 notes: String::new(),
+                reanalysis: None,
             }],
             signatures: vec![
                 SignatureEntry {
@@ -572,6 +578,7 @@ mod tests {
                     verbatim_quote: None,
                 },
                 notes: String::new(),
+                reanalysis: None,
             }],
             signatures: vec![SignatureEntry {
                 study_id: "ST-SUITE-1".to_string(),
@@ -765,6 +772,162 @@ mod tests {
         assert!(html.contains("SHA-256 Chain VERIFIED"));
         assert!(!html.contains("<script>Multi-Modal</script>"));
         assert!(html.contains("&lt;script&gt;Multi-Modal&lt;/script&gt;"));
+        Ok(())
+    }
+
+    #[test]
+    fn dual_retention_policy_enforces_privacy_and_verifies_full_bundle_chain()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let tmp_root = std::env::temp_dir().join(format!(
+            "craftbio_kb_retention_test_{}",
+            std::process::id()
+        ));
+        let bundle_rel = "OWN-MIS1-REANALYSIS";
+        let bundle_dir = tmp_root.join(bundle_rel);
+        std::fs::create_dir_all(&bundle_dir)?;
+        let step1_bytes = br#"{"input":"btbr_liver_lfq","features":420}"#;
+        let step2_bytes = br#"{"pathways":[{"id":"R-HSA-1280215","score":2.4}]}"#;
+        std::fs::write(bundle_dir.join("01_input_snapshot.json"), step1_bytes)?;
+        std::fs::write(bundle_dir.join("02_stats_full.json"), step2_bytes)?;
+
+        let steps = vec![
+            ReanalysisStepArtifact {
+                step_index: 1,
+                step_name: "input_snapshot".to_string(),
+                relative_path: "01_input_snapshot.json".to_string(),
+                sha256: craftbio_compute::sha256::sha256_hex(step1_bytes),
+                bytes: step1_bytes.len() as u64,
+            },
+            ReanalysisStepArtifact {
+                step_index: 2,
+                step_name: "stats_full".to_string(),
+                relative_path: "02_stats_full.json".to_string(),
+                sha256: craftbio_compute::sha256::sha256_hex(step2_bytes),
+                bytes: step2_bytes.len() as u64,
+            },
+        ];
+
+        // 1. Repository mode (Layer 1, interpretation-only): succeeds and strips raw bundle fields.
+        let repo_study = StudyRecord {
+            study_id: "REPO-GSE142025-DKD".to_string(),
+            title: "GSE142025 Human DKD Reanalysis".to_string(),
+            contrast_name: "Advanced_DKD_vs_Ctrl".to_string(),
+            layer: KbLayer::Layer1LiteraturePhenotyped,
+            context: sample_human_viva_plasma_context(),
+            evidence: EvidenceRecord {
+                evidence_id: "EV-REPO-GSE142025".to_string(),
+                layer: KbLayer::Layer1LiteraturePhenotyped,
+                source_ref: "GEO:GSE142025".to_string(),
+                title: "GSE142025".to_string(),
+                evidence_grade: EvidenceGrade::BHumanCohortReplicated,
+                risk_of_bias: RiskOfBias::Low,
+                replication_count: 1,
+                curated_by: "PathCraft".to_string(),
+                curated_utc: "2026-12-01T13:00:00Z".to_string(),
+                data_tier: DataTier::PublicOnly,
+                ip_tier: IpTier::Public,
+                license: "CC-BY-4.0".to_string(),
+                provenance_sha256: String::new(),
+                verbatim_quote: None,
+            },
+            notes: "Interpretation only".to_string(),
+            reanalysis: Some(build_reanalysis_provenance(
+                StudyRetentionPolicy::BiologicalInterpretationOnly,
+                Some("GSE142025".to_string()),
+                "PathCraft".to_string(),
+                "1.3.0".to_string(),
+                "2026-12-01T13:00:00Z".to_string(),
+                Some("in_sha".to_string()),
+                "params_sha".to_string(),
+                vec!["tf_regulons".to_string()],
+                vec!["BIOFLUID_INTRACELLULAR_GUARD".to_string()],
+                vec![PathwayInterpretationSummary {
+                    pathway_id: "R-HSA-1280215".to_string(),
+                    pathway_name: "Cytokine Signaling".to_string(),
+                    source: "Reactome".to_string(),
+                    direction: "activated".to_string(),
+                    score: 2.1,
+                    fdr: 0.002,
+                    leading_genes: vec!["STAT3".to_string(), "CCL2".to_string()],
+                }],
+                Some("should_be_dropped".to_string()),
+                steps.clone(),
+            )),
+        };
+        assert!(enforce_retention_privacy_invariant(&repo_study).is_ok());
+        let repo_re = repo_study.reanalysis.as_ref().ok_or("missing reanalysis")?;
+        assert!(repo_re.artifact_bundle_relpath.is_none());
+        assert!(repo_re.steps.is_empty());
+
+        // 2. FullReproduciblePipeline in Layer 1 MUST be rejected!
+        let mut forbidden = repo_study.clone();
+        forbidden.reanalysis = Some(build_reanalysis_provenance(
+            StudyRetentionPolicy::FullReproduciblePipeline,
+            Some("GSE142025".to_string()),
+            "PathCraft".to_string(),
+            "1.3.0".to_string(),
+            "2026-12-01T13:00:00Z".to_string(),
+            Some("in_sha".to_string()),
+            "params_sha".to_string(),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            Some(bundle_rel.to_string()),
+            steps.clone(),
+        ));
+        assert!(enforce_retention_privacy_invariant(&forbidden).is_err());
+
+        // 3. FullReproduciblePipeline in Layer 2 verifies every file on disk and catches tampering!
+        let own_study = StudyRecord {
+            study_id: "OWN-MIS1-REANALYSIS".to_string(),
+            title: "MiS1 BTBR Liver Own Reanalysis".to_string(),
+            contrast_name: "MiS1_vs_Ob".to_string(),
+            layer: KbLayer::Layer2PrivateOverlay,
+            context: sample_mouse_btbr_liver_context(),
+            evidence: EvidenceRecord {
+                evidence_id: "EV-OWN-MIS1".to_string(),
+                layer: KbLayer::Layer2PrivateOverlay,
+                source_ref: "CAPSULE:Preclin-MiS1".to_string(),
+                title: "MiS1 Own Experiment".to_string(),
+                evidence_grade: EvidenceGrade::DAnimalModel,
+                risk_of_bias: RiskOfBias::Low,
+                replication_count: 1,
+                curated_by: "PathCraft".to_string(),
+                curated_utc: "2026-12-01T13:05:00Z".to_string(),
+                data_tier: DataTier::ClinicalAnon,
+                ip_tier: IpTier::Confidential,
+                license: "PROPRIETARY-LOCAL".to_string(),
+                provenance_sha256: String::new(),
+                verbatim_quote: None,
+            },
+            notes: "Full reproducible pipeline".to_string(),
+            reanalysis: Some(build_reanalysis_provenance(
+                StudyRetentionPolicy::FullReproduciblePipeline,
+                Some("CAPSULE:Preclin-MiS1".to_string()),
+                "PathCraft".to_string(),
+                "1.3.0".to_string(),
+                "2026-12-01T13:05:00Z".to_string(),
+                Some("in_sha".to_string()),
+                "params_sha".to_string(),
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                Some(bundle_rel.to_string()),
+                steps,
+            )),
+        };
+        let verified = verify_reanalysis_bundle_on_disk(&own_study, Some(&tmp_root));
+        assert!(verified.policy_invariant_ok, "issues: {:?}", verified.issues);
+        assert!(verified.chain_verified, "issues: {:?}", verified.issues);
+        assert_eq!(verified.files_checked, 2);
+
+        // Tamper with step2 on disk and verify chain fails!
+        std::fs::write(bundle_dir.join("02_stats_full.json"), b"{\"tampered\":true}")?;
+        let tampered = verify_reanalysis_bundle_on_disk(&own_study, Some(&tmp_root));
+        assert!(!tampered.chain_verified);
+        assert!(!tampered.issues.is_empty());
+
+        let _ = std::fs::remove_dir_all(&tmp_root);
         Ok(())
     }
 }
