@@ -18,3 +18,11 @@ craftbio-scene.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
+
+[[bin]]
+name = "craftbio-kb-inspect"
+path = "src/bin/craftbio_kb_inspect.rs"
+
+[[bin]]
+name = "craftbio-kb-promote"
+path = "src/bin/craftbio_kb_promote.rs"

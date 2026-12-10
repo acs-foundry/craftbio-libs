@@ -400,8 +400,31 @@ pub fn assert_pack_allowed_for_network(manifest: &KbPackManifest) -> Result<(), 
     Ok(())
 }
 
+/// Validate that a `pack_id` matches `^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$` and contains no `..`,
+/// preventing path traversal when `pack_id` is used as a filename stem in staging or store slots.
+pub fn validate_pack_id(pack_id: &str) -> Result<(), KbError> {
+    let bytes = pack_id.as_bytes();
+    if bytes.is_empty() || bytes.len() > 128 {
+        return Err(KbError::Schema(format!(
+            "invalid pack_id '{pack_id}': must be 1..=128 ASCII characters matching ^[A-Za-z0-9][A-Za-z0-9._-]{{0,127}}$"
+        )));
+    }
+    if !bytes[0].is_ascii_alphanumeric()
+        || pack_id.contains("..")
+        || !bytes
+            .iter()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+    {
+        return Err(KbError::Schema(format!(
+            "invalid pack_id '{pack_id}': must match ^[A-Za-z0-9][A-Za-z0-9._-]{{0,127}}$ without '..'"
+        )));
+    }
+    Ok(())
+}
+
 /// Serialize a [`KbPack`] into a CRC-32 verified `.kbpack.zip` byte buffer, updating counts and SHA-256.
 pub fn write_kbpack_bytes(pack: &KbPack) -> Result<Vec<u8>, KbError> {
+    validate_pack_id(&pack.manifest.pack_id)?;
     let studies_bytes = serde_json::to_vec_pretty(&pack.studies)?;
     let mut sig_buf = String::new();
     for entry in &pack.signatures {
@@ -447,6 +470,7 @@ pub fn read_kbpack_bytes(zip_bytes: &[u8]) -> Result<KbPack, KbError> {
         .get("manifest.json")
         .ok_or_else(|| KbError::Schema("missing manifest.json in .kbpack.zip".to_string()))?;
     let manifest: KbPackManifest = serde_json::from_slice(manifest_raw)?;
+    validate_pack_id(&manifest.pack_id)?;
     if manifest.schema_version != KB_SCHEMA_VERSION {
         return Err(KbError::Schema(format!(
             "unsupported KB schema '{}' (expected '{KB_SCHEMA_VERSION}')",

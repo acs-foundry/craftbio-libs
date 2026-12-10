@@ -23,6 +23,7 @@ pub mod overlay;
 pub mod pack;
 pub mod rules;
 pub mod schema;
+pub mod store;
 pub mod suite;
 
 pub use campaign::{
@@ -49,8 +50,16 @@ pub use pack::{
     KbError, MAX_KBPACK_UNCOMPRESSED_BYTES, ReanalysisBundleVerification,
     assert_pack_allowed_for_network, build_reanalysis_provenance, compute_reanalysis_bundle_chain,
     default_kb_experiments_dir, default_kb_overlays_dir, enforce_retention_privacy_invariant,
-    read_kbpack_bytes, read_kbpack_sandboxed, upsert_study_into_kbpack,
+    read_kbpack_bytes, read_kbpack_sandboxed, upsert_study_into_kbpack, validate_pack_id,
     verify_reanalysis_bundle_on_disk, write_kbpack_bytes,
+};
+pub use store::{
+    BackfillManifestResult, OVERLAY_STORE_SCHEMA_VERSION, OverlayHistoryEntry,
+    OverlayStoreListReport, OverlayStoreManifest, OverlayStoreVerifyReport, PromoteOverlayResult,
+    PromotionProvenance, PublicationStatus, StoreFileEntry, StoreSlotVerification,
+    backfill_overlay_manifest, compute_overlay_bundle_hash, default_kb_overlay_store_dir,
+    list_overlay_store, promote_staged_overlay_to_store, read_overlay_history, utc_now_iso8601,
+    validate_store_selector, verify_overlay_store,
 };
 pub use rules::{
     AnatomyCanvasTemplate, BackgroundPolicy, ContextAnalysisPolicy, GuardrailSeverity,
