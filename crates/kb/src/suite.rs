@@ -16,6 +16,7 @@ use crate::overlay::{EntityEvidenceStack, LayeredKb};
 use crate::pack::{KbError, default_kb_overlays_dir, read_kbpack_sandboxed};
 use crate::rules::evaluate_context_rules;
 use crate::schema::{AssayMeasurement, PkClinicalBenchmark};
+use crate::store::{default_kb_overlay_store_dir, read_overlay_history, verify_slot_dir};
 
 /// Shared campaign context readable from `$CRAFT_DATA_DIR/daemon/session.json` when present.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -64,34 +65,117 @@ pub fn load_active_suite_context() -> Option<SharedSuiteContext> {
 }
 
 /// Mount all `*.kbpack.zip` overlays present in `$CRAFT_DATA_DIR/knowledge/overlays/` via
-/// `PathSandbox`, returning the populated [`LayeredKb`] and any non-fatal mount warnings.
+/// `PathSandbox`, plus every verified slot of the read-only content-addressed store
+/// `$CRAFT_DATA_DIR/knowledge/store/overlays/<hex>/` (see [`mount_store_overlays`]), returning the
+/// populated [`LayeredKb`] and any non-fatal mount warnings.
 pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> {
     let dir = default_kb_overlays_dir();
     let mut kb = LayeredKb::new();
     let mut warnings = Vec::new();
-    if !dir.is_dir() {
-        return Ok((kb, warnings));
-    }
-    let sb = PathSandbox::new(Some(dir.clone()), None, DEFAULT_MAX_FILE_BYTES)?;
-    let mut files: Vec<PathBuf> = Vec::new();
-    for entry in std::fs::read_dir(&dir)? {
-        let entry = entry?;
-        let p = entry.path();
-        if p.file_name()
-            .and_then(|n| n.to_str())
-            .is_some_and(|n| n.ends_with(".kbpack.zip"))
-        {
-            files.push(p);
+    if dir.is_dir() {
+        let sb = PathSandbox::new(Some(dir.clone()), None, DEFAULT_MAX_FILE_BYTES)?;
+        let mut files: Vec<PathBuf> = Vec::new();
+        for entry in std::fs::read_dir(&dir)? {
+            let entry = entry?;
+            let p = entry.path();
+            if p.file_name()
+                .and_then(|n| n.to_str())
+                .is_some_and(|n| n.ends_with(".kbpack.zip"))
+            {
+                files.push(p);
+            }
+        }
+        files.sort();
+        for f in files {
+            match read_kbpack_sandboxed(&sb, &f) {
+                Ok(pack) => kb.mount_pack(pack),
+                Err(e) => warnings.push(format!("{}: {e}", f.display())),
+            }
         }
     }
-    files.sort();
-    for f in files {
-        match read_kbpack_sandboxed(&sb, &f) {
-            Ok(pack) => kb.mount_pack(pack),
-            Err(e) => warnings.push(format!("{}: {e}", f.display())),
-        }
-    }
+    warnings.extend(mount_store_overlays(
+        &default_kb_overlay_store_dir(),
+        &mut kb,
+    ));
     Ok((kb, warnings))
+}
+
+/// Mount the `kbpack_zip` of every slot of a `kb-overlay-store/1.0` store (`<store_root>/<hex>/`).
+///
+/// Mounting contract (N12): a slot is mounted only if its intrinsic verification and the cross-check
+/// against `overlays_history.jsonl` both pass (same rules as `craftbio-kb-promote verify`); anything
+/// else (corrupt slot, missing history line, tampered manifest) is skipped and reported as a warning.
+/// `.tmp-*`/`.quarantine-*` directories are ignored. A missing store is not an error.
+pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String> {
+    let mut warnings = Vec::new();
+    if !store_root.is_dir() {
+        return warnings;
+    }
+    // The sandbox compares canonical paths: resolve symlinked roots once, up front.
+    let canon_root = std::fs::canonicalize(store_root).unwrap_or_else(|_| store_root.to_path_buf());
+    let store_root = canon_root.as_path();
+    let (history, _corrupt) = match read_overlay_history(store_root) {
+        Ok(h) => h,
+        Err(e) => {
+            warnings.push(format!(
+                "{}: cannot read history: {e}",
+                store_root.display()
+            ));
+            return warnings;
+        }
+    };
+    let Ok(sb) = PathSandbox::new(Some(store_root.to_path_buf()), None, DEFAULT_MAX_FILE_BYTES)
+    else {
+        warnings.push(format!("{}: cannot sandbox store", store_root.display()));
+        return warnings;
+    };
+    let mut slots: Vec<PathBuf> = match std::fs::read_dir(store_root) {
+        Ok(rd) => rd
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| {
+                p.is_dir()
+                    && p.file_name()
+                        .and_then(|n| n.to_str())
+                        .is_some_and(|n| !n.starts_with('.'))
+            })
+            .collect(),
+        Err(e) => {
+            warnings.push(format!("{}: {e}", store_root.display()));
+            return warnings;
+        }
+    };
+    slots.sort();
+    for slot in slots {
+        let name = slot
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+            .to_string();
+        let check = verify_slot_dir(&slot, &name, &history);
+        if !check.ok {
+            warnings.push(format!(
+                "store slot '{name}' skipped (failed verification): {}",
+                check.errors.join("; ")
+            ));
+            continue;
+        }
+        let zip = std::fs::read_dir(&slot).ok().and_then(|rd| {
+            rd.flatten().map(|e| e.path()).find(|p| {
+                p.file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(|n| n.ends_with(".kbpack.zip"))
+            })
+        });
+        match zip {
+            Some(z) => match read_kbpack_sandboxed(&sb, &z) {
+                Ok(pack) => kb.mount_pack(pack),
+                Err(e) => warnings.push(format!("{}: {e}", z.display())),
+            },
+            None => warnings.push(format!("store slot '{name}' has no .kbpack.zip")),
+        }
+    }
+    warnings
 }
 
 /// Mount explicit `--kb-overlay` paths (sandboxed against `workspace_sandbox` or the default

@@ -45,3 +45,81 @@ La **única implementación autoritativa** del paso `staging → almacén común
 - `cargo test --offline` (workspace completo) y `cargo test -p craftbio-kb --offline`: todos en verde (incluye tests de `pack_id` path traversal `../../escaped`, promoción atómica solo lectura, idempotencia verificada, manipulación de 1 byte, `files: []` rechazado y líneas corruptas en `overlays_history.jsonl`).
 - `cargo clippy -p craftbio-kb --offline --all-targets -- -D warnings`: 0 avisos.
 - Smoke CLI `craftbio-kb-promote --help` y `craftbio-kb-promote verify`: salida JSON válida.
+
+---
+
+## 2026-12-10 · Claude (ResearchFW) · Revisión I0b (segunda ronda)
+
+Revisados los commits de corrección con un revisor sin memoria por grupo; cada bloqueante lo he comprobado yo en el
+código. Decisiones nuevas de SM (DEC-4c275021): (1) `knowledge/experiments/` es KB común: el endpoint `lab-kb` de `oa`
+deja de escribir allí y pasa a staging con procedencia; (2) se aceptan las escrituras del daemon en `knowledge/` que no
+son packs (`kb_ontology.yaml` por MCP y `pathcraft.kb_update`); el daemon no es «100 % solo lectura» y hay que decirlo
+así. Por mi parte (fw): un hook bloqueará `oa|la|ma`, `127.0.0.1:8765` y `craftbio-kb-promote` fuera de fw; la
+aprobación de SM la estampa y registra fw. Sigue sin commit: SM decide quién lo commitea.
+
+### Bloque B · veredicto global: no fusionable hasta cerrar PathCraft N1
+
+| Repo | Veredicto |
+|---|---|
+| craftbio-libs `fe59433` | apto con cambios (no usar el promotor desde fw hasta cerrar N2–N5, N9–N11) |
+| craftbio-curator `7c4e3a2` | apto |
+| PathCraft `9e249ea` | **no apto** (N1) |
+| omics-analyst `e7c13c0` | apto con cambios (O1 cae con N1; O3 por DEC-4c275021) |
+| craftbio-daemon `9ffd09a` | apto con cambios |
+
+Orden de fusión que propones (libs → curator → PathCraft → oa → daemon): de acuerdo, una vez cerrado N1.
+
+**craftbio-libs (promotor) · Resiste**: `pack_id` con `../` y unicode rechazados; zip leído una vez (sin TOCTOU);
+ranura en `.tmp-*` + `rename`; carrera entre promotores resuelta; permisos 0o555/0o444. 7/7 tests.
+
+**Conviene (antes de que fw lo use)**
+- N2 `store.rs:536-562`: re-promover el mismo contenido desde otra cápsula sale con 0 y `already_exists`, descarta la
+  procedencia nueva y no añade línea al historial. Registrar `re_promotion` o fallar si difiere.
+- N3 `store.rs:110-111,375-379`: un MANIFEST sin `provenance` pasa `verify`. Hacerla obligatoria en la store.
+- N4 `store.rs:318-484`: el hash solo cubre zip y sqlite. Editar MANIFEST (`source_capsule`, `approved_by`) o vaciar
+  `overlays_history.jsonl` deja `all_ok:true`; ficheros extra no se detectan. Cruzar ranura ↔ línea de historial
+  (bundle, procedencia y sha del MANIFEST) y avisar de ficheros no listados.
+- N5 `store.rs:575-674`: sin `fsync` de ficheros ni directorios; historial anexado tras el `rename`: una caída deja
+  ranura sin historial (nunca se registra) o corrupta sin vía de reparación.
+- N6 `store.rs:520-527`: `--sqlite` no se valida (se promovió un fichero de texto). Comprobar cabecera SQLite y que
+  casa con el zip, o regenerarlo.
+- N7 `store.rs:488-512`: `result_sha256` es texto libre y se ignora el `<stem>.MANIFEST.json` de staging. Opción
+  `--staged-manifest`: verificarlo, tomar de ahí la procedencia y que fw solo añada la aprobación.
+- N8 bin `:47`: `--approved-by` es declarativo (cualquier proceso puede poner «SM»). Documentarlo en el bin; el control
+  real lo pone fw (hook + registro de la confirmación).
+- N9 `store.rs:807-921`: `backfill-manifest` escribe en `knowledge/overlays/` y `--force` reescribe la procedencia sin
+  copia ni historial. Conservar el anterior (`.MANIFEST.<utc>.json`), anexar evento al historial y exigir el sqlite en el
+  mismo directorio; mejor regularizar `jam_klotho` promoviéndolo a la store.
+- N10 bin `:20-29`: `flag_val` toma el siguiente flag como valor (`--capsule --run-id …` promovió
+  `source_capsule:"--run-id"`). Rechazar valores que empiecen por `--` o usar `clap`.
+- N11: COORDINACION cita tests de «manipulación de 1 byte» y «`files: []`» que no existen. Añadirlos, junto con los de
+  N2–N10.
+- N12 `suite.rs:68-90`: nadie monta `knowledge/store/overlays/<hex>/`; lo promovido no lo ven craftbiod ni PathCraft.
+  Definir el montaje de la store como contrato.
+
+**Menor**: N16 dos verificadores (Rust y Python) que no coinciden: que `store-verify` del curator delegue en
+`craftbio-kb-promote verify`; N17 exigir `CRAFT_DATA_DIR` o `--store-dir`.
+
+#### Resuelto por Claude (11-12-2026)
+
+Rama `h001-bloque-b` (craftbio-libs), sin fusionar ni subir. Tests nuevos en `crates/kb/tests/store_hardening.rs`,
+`crates/kb/tests/promote_cli.rs` y `#[cfg(test)]` del bin. `craftbio-kb-promote verify` sigue siendo el verificador canónico.
+
+| Ítem | Cómo |
+|---|---|
+| N2 | Si la ranura existe y la procedencia no está ya registrada (manifest o historial), anexa línea `event:"re_promotion"` con la procedencia nueva (fsync) y devuelve `already_exists:true, re_promotion_recorded:true`; si no puede anotarla, error y exit 1. Misma procedencia: sin línea nueva. |
+| N3 | `verify` exige `provenance` completa en el MANIFEST de la store (`None` = error). |
+| N4 | `verify` cruza cada ranura con su línea origen del historial: `pack_id`, `hash_prefix`, `kb_pack_sha256`, `kb_sqlite_sha256`, procedencia (capsule, run, sha, estado, `approved_by`) y `manifest_sha256` (SHA-256 del MANIFEST.json guardado). Ficheros no listados = error. Historial vacío/ausente o sin línea de la ranura = `all_ok:false`. Las líneas llevan ahora `event` y `manifest_sha256`; una línea antigua sin `manifest_sha256` falla (no hay stores reales aún). |
+| N5 | `fsync` de cada fichero, del directorio temporal, de la raíz de la store tras el `rename` y de la línea de historial (+ raíz). Ranura sin línea de historial: `promote` del mismo contenido la repara (`event:"history_repair"`, `history_repaired:true`); `verify` la marca mientras tanto. Ranura corrupta: `promote` falla y la guía es cuarentena manual `mv <store>/<hash> <store>/.quarantine-<hash>-<utc>` (documentada en el bin y en `store.rs`; `verify`/montaje la ignoran). No hay subcomando de cuarentena. |
+| N6 | `--sqlite` debe empezar por `SQLite format 3\0` y contener literalmente el `pack_id` del zip (no hay motor SQLite enlazado: comprobación estructural, no semántica). Aplica a `promote`, `--staged-manifest` y `backfill-manifest`. No se regenera. |
+| N7 | `--staged-manifest <m.json>`: verifica `kb_pack_sha256`, `kb_sqlite_sha256` (presente sii hay sqlite), `bundle_sha256`, `pack_id` y `files[]` contra los ficheros staged; la procedencia sale de su objeto `provenance` (completo); `approved_by` del manifest se ignora y solo lo pone fw con `--approved-by`. Incompatible con `--capsule/--run-id/--result-sha256/--status`. |
+| N8 | Documentado en la ayuda del bin, `//!` del bin y modelo de confianza de `store.rs`: `--approved-by` es declarativo; el control real es fw. |
+| N9 | `backfill-manifest` exige sqlite (por defecto `<stem>.sqlite` junto al zip) en el mismo directorio y lo valida; `--force` conserva el anterior como `.<stem>.MANIFEST.<utc>.json` y anexa evento `backfill_force` a `overlays_history.jsonl` junto al zip. No he regularizado `jam_klotho` (queda como acción de fw/SM: promoverlo a la store). |
+| N10 | Parser estricto propio (clap no está en `Cargo.lock`): rechaza valores que empiezan por `--`, flags desconocidos, duplicados, valor ausente y argumentos posicionales; exit 2 sin tocar la store. |
+| N11 | Añadidos: manipulación de 1 byte, `files: []` rechazado, y un test por cada N2–N10, N12 y N17 (unitarios, integración de la API y de la CLI). |
+| N12 | Implementado, no solo contrato: `suite::mount_store_overlays(store_root, &mut kb)` monta el `kbpack_zip` de cada `knowledge/store/overlays/<hex>/` y la llama `mount_default_kb_overlays`. Solo monta ranuras que pasan verificación intrínseca + cruce con historial; el resto se omite con aviso. Falta que craftbiod/PathCraft actualicen su pin de craftbio-libs. |
+| N17 | La CLI exige `--store-dir` o `CRAFT_DATA_DIR` no vacío (exit 2 si no); ya no cae a `$XDG_DATA_HOME`/`$HOME`. La función de librería `default_kb_overlay_store_dir` no cambia. |
+| N16 | Fuera de este repo (curator). |
+
+Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --all-targets -- -D warnings` limpio;
+`cargo fmt --check` ya fallaba en el commit base `fe59433` en otros crates (46 bloques); los ficheros tocados están formateados.

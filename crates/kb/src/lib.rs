@@ -53,14 +53,6 @@ pub use pack::{
     read_kbpack_bytes, read_kbpack_sandboxed, upsert_study_into_kbpack, validate_pack_id,
     verify_reanalysis_bundle_on_disk, write_kbpack_bytes,
 };
-pub use store::{
-    BackfillManifestResult, OVERLAY_STORE_SCHEMA_VERSION, OverlayHistoryEntry,
-    OverlayStoreListReport, OverlayStoreManifest, OverlayStoreVerifyReport, PromoteOverlayResult,
-    PromotionProvenance, PublicationStatus, StoreFileEntry, StoreSlotVerification,
-    backfill_overlay_manifest, compute_overlay_bundle_hash, default_kb_overlay_store_dir,
-    list_overlay_store, promote_staged_overlay_to_store, read_overlay_history, utc_now_iso8601,
-    validate_store_selector, verify_overlay_store,
-};
 pub use rules::{
     AnatomyCanvasTemplate, BackgroundPolicy, ContextAnalysisPolicy, GuardrailSeverity,
     PreanalyticalAlert, evaluate_context_rules,
@@ -71,6 +63,14 @@ pub use schema::{
     PkClinicalBenchmark, ReanalysisProvenance, ReanalysisStepArtifact, RiskOfBias, SignatureEntry,
     StudyRecord, StudyRetentionPolicy,
 };
+pub use store::{
+    BackfillManifestResult, OVERLAY_STORE_SCHEMA_VERSION, OverlayHistoryEntry,
+    OverlayStoreListReport, OverlayStoreManifest, OverlayStoreVerifyReport, PromoteOverlayResult,
+    PromotionProvenance, PublicationStatus, StoreFileEntry, StoreSlotVerification,
+    backfill_overlay_manifest, compute_overlay_bundle_hash, default_kb_overlay_store_dir,
+    list_overlay_store, promote_staged_overlay_to_store, provenance_from_staged_manifest,
+    read_overlay_history, utc_now_iso8601, validate_store_selector, verify_overlay_store,
+};
 pub use suite::{
     AntiTargetRecommendation, ComorbidityPkAlert, KbAdmetCalibrationReport, KbAnalogMatch,
     KbAnalogRadarReport, KbConstructPrecedentBrief, KbDockingBrief, KbSequenceTargetBrief,
@@ -78,7 +78,7 @@ pub use suite::{
     kb_admet_pk_calibration, kb_analog_cliff_radar, kb_construct_precedent_brief,
     kb_docking_selectivity_brief, kb_sequence_target_brief, kb_structure_target_dossier,
     load_active_suite_context, load_context_or_session, mount_default_kb_overlays,
-    mount_kb_overlays_or_default,
+    mount_kb_overlays_or_default, mount_store_overlays,
 };
 
 #[cfg(test)]
@@ -787,10 +787,8 @@ mod tests {
     #[test]
     fn dual_retention_policy_enforces_privacy_and_verifies_full_bundle_chain()
     -> Result<(), Box<dyn std::error::Error>> {
-        let tmp_root = std::env::temp_dir().join(format!(
-            "craftbio_kb_retention_test_{}",
-            std::process::id()
-        ));
+        let tmp_root =
+            std::env::temp_dir().join(format!("craftbio_kb_retention_test_{}", std::process::id()));
         let bundle_rel = "OWN-MIS1-REANALYSIS";
         let bundle_dir = tmp_root.join(bundle_rel);
         std::fs::create_dir_all(&bundle_dir)?;
@@ -926,12 +924,19 @@ mod tests {
             )),
         };
         let verified = verify_reanalysis_bundle_on_disk(&own_study, Some(&tmp_root));
-        assert!(verified.policy_invariant_ok, "issues: {:?}", verified.issues);
+        assert!(
+            verified.policy_invariant_ok,
+            "issues: {:?}",
+            verified.issues
+        );
         assert!(verified.chain_verified, "issues: {:?}", verified.issues);
         assert_eq!(verified.files_checked, 2);
 
         // Tamper with step2 on disk and verify chain fails!
-        std::fs::write(bundle_dir.join("02_stats_full.json"), b"{\"tampered\":true}")?;
+        std::fs::write(
+            bundle_dir.join("02_stats_full.json"),
+            b"{\"tampered\":true}",
+        )?;
         let tampered = verify_reanalysis_bundle_on_disk(&own_study, Some(&tmp_root));
         assert!(!tampered.chain_verified);
         assert!(!tampered.issues.is_empty());

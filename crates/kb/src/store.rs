@@ -9,9 +9,37 @@
 //! - `<pack_id>.sqlite` (optional SQLite mirror)
 //! - `MANIFEST.json` (`OverlayStoreManifest`, schema `kb-overlay-store/1.0`, mandatory complete B3 provenance)
 //! - Append-only audit log at `<store_root>/overlays_history.jsonl`
+//!
+//! # Trust model (read this before wiring it to anything)
+//!
+//! - `--approved-by` / `PromotionProvenance::approved_by` is **declarative**: any process able to run
+//!   this binary can claim `SM`. The real approval control lives in `fw` (hook that blocks the binary
+//!   outside `fw` + registry of SM's interactive confirmation). This crate only records the claim.
+//! - Provenance should come from the staged `<pack_id>.MANIFEST.json` written by the curator
+//!   ([`provenance_from_staged_manifest`], CLI `--staged-manifest`): its hashes are verified against
+//!   the staged files and `fw` only adds the approval.
+//! - `craftbio-kb-promote verify` is the **canonical verifier**. It cross-checks every slot against its
+//!   `overlays_history.jsonl` line (bundle hash, provenance and SHA-256 of the stored `MANIFEST.json`),
+//!   requires provenance, and reports files in the slot that the manifest does not list.
+//! - Durability: files, the temp slot directory and the store root are `fsync`ed before/after the
+//!   atomic `rename`; the history line is appended (and `fsync`ed) after it. A crash in between leaves
+//!   a slot without history line: `verify` reports it (`all_ok=false`) and re-running `promote` of the
+//!   same content repairs it by appending the line (`event: "history_repair"`, `history_repaired=true`).
+//!   Repair trusts the slot's own `MANIFEST.json` after its intrinsic verification.
+//! - Re-promoting identical content with different provenance appends an `event: "re_promotion"` line
+//!   (new provenance) and still reports `already_exists`; the exit code is 0 only if it was recorded.
+//! - Quarantine of a corrupt slot (never delete): with the store idle, move the slot directory to
+//!   `<store_root>/.quarantine-<hash>-<utc>/` (`mv`; needs write permission on the store root only).
+//!   `verify` ignores `.quarantine-*` and `.tmp-*` directories (warning only). Then re-promote from the
+//!   original staged files.
+//! - Mounting contract (N12): readers (`craftbiod`, `PathCraft`) mount `knowledge/store/overlays/<hex>/`
+//!   through [`crate::suite::mount_store_overlays`]: only slots whose intrinsic verification and history
+//!   cross-check pass are mounted; failing slots are skipped with a warning.
+//! - The store location must be explicit: `--store-dir` or `CRAFT_DATA_DIR` (the CLI refuses to fall back
+//!   to `$XDG_DATA_HOME`/`$HOME`).
 
 use std::collections::BTreeMap;
-use std::fs::{self, OpenOptions};
+use std::fs::{self, File, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -66,7 +94,9 @@ impl PromotionProvenance {
     /// Enforce mandatory complete provenance (DEC-2201f47c): capsule, run, 64-hex SHA-256, timestamp, status.
     pub fn validate_complete(&self) -> Result<(), KbError> {
         if self.source_capsule.trim().is_empty() {
-            return Err(KbError::Schema("provenance.source_capsule is required".to_string()));
+            return Err(KbError::Schema(
+                "provenance.source_capsule is required".to_string(),
+            ));
         }
         if self.run_id.trim().is_empty() {
             return Err(KbError::Schema("provenance.run_id is required".to_string()));
@@ -78,7 +108,9 @@ impl PromotionProvenance {
             )));
         }
         if self.promoted_utc.trim().is_empty() {
-            return Err(KbError::Schema("provenance.promoted_utc is required".to_string()));
+            return Err(KbError::Schema(
+                "provenance.promoted_utc is required".to_string(),
+            ));
         }
         Ok(())
     }
@@ -113,6 +145,12 @@ pub struct OverlayStoreManifest {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OverlayHistoryEntry {
+    /// `None`/`"promotion"` = original promotion; `"history_repair"`, `"re_promotion"`, `"backfill_force"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event: Option<String>,
+    /// SHA-256 of the exact bytes of the slot's `MANIFEST.json` at the time of the event.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_sha256: Option<String>,
     pub stored_utc: String,
     pub pack_id: String,
     pub hash_prefix: String,
@@ -142,6 +180,12 @@ pub struct PromoteOverlayResult {
     pub manifest_path: String,
     pub history_path: String,
     pub manifest: OverlayStoreManifest,
+    /// Re-promotion with provenance different from everything already recorded: event appended.
+    #[serde(default)]
+    pub re_promotion_recorded: bool,
+    /// Slot existed without its original history line: line appended (crash repair).
+    #[serde(default)]
+    pub history_repaired: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -294,7 +338,9 @@ fn is_path_readonly(path: &Path) -> bool {
 }
 
 /// Read `overlays_history.jsonl`, returning valid entries plus the exact count of corrupt lines.
-pub fn read_overlay_history(store_root: &Path) -> Result<(Vec<OverlayHistoryEntry>, usize), KbError> {
+pub fn read_overlay_history(
+    store_root: &Path,
+) -> Result<(Vec<OverlayHistoryEntry>, usize), KbError> {
     let history_path = store_root.join("overlays_history.jsonl");
     if !history_path.is_file() {
         return Ok((Vec::new(), 0));
@@ -315,7 +361,181 @@ pub fn read_overlay_history(store_root: &Path) -> Result<(Vec<OverlayHistoryEntr
     Ok((out, corrupt))
 }
 
-fn verify_slot_dir(dir: &Path, dir_name: &str) -> StoreSlotVerification {
+// ---- durability helpers (N5) -------------------------------------------------------------
+
+fn write_synced(path: &Path, bytes: &[u8]) -> Result<(), KbError> {
+    let mut fh = OpenOptions::new().write(true).create_new(true).open(path)?;
+    fh.write_all(bytes)?;
+    fh.sync_all()?;
+    Ok(())
+}
+
+#[cfg(unix)]
+fn sync_file(path: &Path) -> Result<(), KbError> {
+    File::open(path)?.sync_all()?;
+    Ok(())
+}
+
+#[cfg(unix)]
+fn sync_dir(path: &Path) -> Result<(), KbError> {
+    File::open(path)?.sync_all()?;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+fn sync_file(path: &Path) -> Result<(), KbError> {
+    OpenOptions::new().write(true).open(path)?.sync_all()?;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+fn sync_dir(_path: &Path) -> Result<(), KbError> {
+    Ok(())
+}
+
+/// Append one line to `<dir>/overlays_history.jsonl`, `fsync` the file and then the directory.
+fn append_history_line(dir: &Path, entry: &OverlayHistoryEntry) -> Result<(), KbError> {
+    let path = dir.join("overlays_history.jsonl");
+    let mut fh = OpenOptions::new().create(true).append(true).open(&path)?;
+    let mut line = serde_json::to_string(entry)?;
+    line.push('\n');
+    fh.write_all(line.as_bytes())?;
+    fh.sync_all()?;
+    sync_dir(dir)?;
+    Ok(())
+}
+
+// ---- SQLite mirror validation (N6) -------------------------------------------------------
+
+const SQLITE_MAGIC: &[u8; 16] = b"SQLite format 3\0";
+
+/// The mirror must start with the SQLite 3 header and carry the zip's `pack_id` literally in its
+/// content (the curator stores it in the pack metadata table). No SQLite engine is linked, so this is a
+/// structural check, not a semantic one.
+fn validate_sqlite_bytes(bytes: &[u8], pack_id: &str, label: &str) -> Result<(), KbError> {
+    if bytes.len() < SQLITE_MAGIC.len() || &bytes[..SQLITE_MAGIC.len()] != SQLITE_MAGIC {
+        return Err(KbError::Schema(format!(
+            "'{label}' is not a SQLite 3 database (missing 'SQLite format 3' header)"
+        )));
+    }
+    let needle = pack_id.as_bytes();
+    if needle.is_empty() || !bytes.windows(needle.len()).any(|w| w == needle) {
+        return Err(KbError::Schema(format!(
+            "sqlite '{label}' does not reference the zip's pack_id '{pack_id}'"
+        )));
+    }
+    Ok(())
+}
+
+// ---- slot verification -------------------------------------------------------------------
+
+/// Intrinsic (history-independent) result of verifying a slot.
+struct SlotCheck {
+    verification: StoreSlotVerification,
+    manifest: Option<OverlayStoreManifest>,
+    manifest_sha256: String,
+}
+
+fn is_origin_event(event: Option<&str>) -> bool {
+    matches!(event, None | Some("promotion" | "history_repair"))
+}
+
+fn find_origin_entry<'a>(
+    history: &'a [OverlayHistoryEntry],
+    bundle_sha256: &str,
+) -> Option<&'a OverlayHistoryEntry> {
+    history
+        .iter()
+        .find(|h| h.bundle_sha256 == bundle_sha256 && is_origin_event(h.event.as_deref()))
+}
+
+/// Cross-check a verified slot manifest against its origin history line (N4).
+fn crosscheck_history(
+    manifest: &OverlayStoreManifest,
+    manifest_sha256: &str,
+    history: &[OverlayHistoryEntry],
+) -> Vec<String> {
+    let Some(h) = find_origin_entry(history, &manifest.bundle_sha256) else {
+        return vec![format!(
+            "no history line for slot (bundle {}); run 'promote' again with the same content to repair",
+            manifest.bundle_sha256
+        )];
+    };
+    let mut errs = Vec::new();
+    let mut cmp = |name: &str, a: &str, b: &str| {
+        if a != b {
+            errs.push(format!("history '{name}' ('{a}') != manifest ('{b}')"));
+        }
+    };
+    cmp("pack_id", &h.pack_id, &manifest.pack_id);
+    cmp("hash_prefix", &h.hash_prefix, &manifest.hash_prefix);
+    cmp(
+        "kb_pack_sha256",
+        &h.kb_pack_sha256,
+        &manifest.kb_pack_sha256,
+    );
+    cmp(
+        "kb_sqlite_sha256",
+        h.kb_sqlite_sha256.as_deref().unwrap_or(""),
+        manifest.kb_sqlite_sha256.as_deref().unwrap_or(""),
+    );
+    if let Some(p) = manifest.provenance.as_ref() {
+        cmp(
+            "source_capsule",
+            h.source_capsule.as_deref().unwrap_or(""),
+            &p.source_capsule,
+        );
+        cmp("run_id", h.run_id.as_deref().unwrap_or(""), &p.run_id);
+        cmp(
+            "result_sha256",
+            h.result_sha256.as_deref().unwrap_or(""),
+            &p.result_sha256,
+        );
+        cmp(
+            "publication_status",
+            h.publication_status.map_or("", PublicationStatus::as_str),
+            p.publication_status.as_str(),
+        );
+        cmp(
+            "approved_by",
+            h.approved_by.as_deref().unwrap_or(""),
+            p.approved_by.as_deref().unwrap_or(""),
+        );
+    }
+    match h.manifest_sha256.as_deref() {
+        None => errs.push("history line carries no MANIFEST.json sha256".to_string()),
+        Some(recorded) if recorded != manifest_sha256 => errs.push(format!(
+            "MANIFEST.json sha256 ({manifest_sha256}) != the one recorded in history ({recorded})"
+        )),
+        Some(_) => {}
+    }
+    errs
+}
+
+fn fail_check(
+    dir: &Path,
+    dir_name: &str,
+    read_only_ok: bool,
+    errors: Vec<String>,
+    warnings: Vec<String>,
+) -> SlotCheck {
+    SlotCheck {
+        verification: StoreSlotVerification {
+            hash_prefix: dir_name.to_string(),
+            pack_id: String::new(),
+            slot_dir: dir.display().to_string(),
+            ok: false,
+            read_only_ok,
+            files_checked: 0,
+            errors,
+            warnings,
+        },
+        manifest: None,
+        manifest_sha256: String::new(),
+    }
+}
+
+fn verify_slot_intrinsic(dir: &Path, dir_name: &str) -> SlotCheck {
     let mut errors = Vec::new();
     let mut warnings = Vec::new();
     let mut files_checked = 0usize;
@@ -327,39 +547,26 @@ fn verify_slot_dir(dir: &Path, dir_name: &str) -> StoreSlotVerification {
     let manifest_path = dir.join("MANIFEST.json");
     if !manifest_path.is_file() {
         errors.push("missing mandatory MANIFEST.json".to_string());
-        return StoreSlotVerification {
-            hash_prefix: dir_name.to_string(),
-            pack_id: String::new(),
-            slot_dir: dir.display().to_string(),
-            ok: false,
-            read_only_ok,
-            files_checked: 0,
-            errors,
-            warnings,
-        };
+        return fail_check(dir, dir_name, read_only_ok, errors, warnings);
     }
     if !is_path_readonly(&manifest_path) {
         read_only_ok = false;
         warnings.push("MANIFEST.json is writable".to_string());
     }
 
-    let manifest = match fs::read_to_string(&manifest_path)
-        .map_err(|e| e.to_string())
-        .and_then(|raw| serde_json::from_str::<OverlayStoreManifest>(&raw).map_err(|e| e.to_string()))
-    {
+    let manifest_raw = match fs::read(&manifest_path) {
+        Ok(b) => b,
+        Err(e) => {
+            errors.push(format!("unreadable MANIFEST.json: {e}"));
+            return fail_check(dir, dir_name, read_only_ok, errors, warnings);
+        }
+    };
+    let manifest_sha256 = sha256_hex(&manifest_raw);
+    let manifest = match serde_json::from_slice::<OverlayStoreManifest>(&manifest_raw) {
         Ok(m) => m,
         Err(e) => {
             errors.push(format!("invalid MANIFEST.json: {e}"));
-            return StoreSlotVerification {
-                hash_prefix: dir_name.to_string(),
-                pack_id: String::new(),
-                slot_dir: dir.display().to_string(),
-                ok: false,
-                read_only_ok,
-                files_checked: 0,
-                errors,
-                warnings,
-            };
+            return fail_check(dir, dir_name, read_only_ok, errors, warnings);
         }
     };
 
@@ -372,14 +579,32 @@ fn verify_slot_dir(dir: &Path, dir_name: &str) -> StoreSlotVerification {
             manifest.hash_prefix
         ));
     }
-    if let Some(ref prov) = manifest.provenance
-        && let Err(e) = prov.validate_complete()
-    {
-        errors.push(format!("invalid manifest.provenance: {e}"));
+    match manifest.provenance.as_ref() {
+        None => errors.push(
+            "manifest.provenance is mandatory in the store (DEC-2201f47c) but missing".to_string(),
+        ),
+        Some(prov) => {
+            if let Err(e) = prov.validate_complete() {
+                errors.push(format!("invalid manifest.provenance: {e}"));
+            }
+        }
     }
 
     if manifest.files.is_empty() {
         errors.push("manifest.files must not be empty".to_string());
+    }
+
+    // Files present in the slot but not listed in the manifest (N4).
+    match fs::read_dir(dir) {
+        Ok(rd) => {
+            for e in rd.flatten() {
+                let name = e.file_name().to_string_lossy().to_string();
+                if name != "MANIFEST.json" && !manifest.files.iter().any(|f| f.filename == name) {
+                    errors.push(format!("unlisted file '{name}' in slot"));
+                }
+            }
+        }
+        Err(e) => errors.push(format!("cannot list slot directory: {e}")),
     }
 
     let mut actual_zip_sha: Option<String> = None;
@@ -461,7 +686,8 @@ fn verify_slot_dir(dir: &Path, dir_name: &str) -> StoreSlotVerification {
             }
             let (recomputed_bundle, recomputed_prefix) =
                 compute_overlay_bundle_hash(real_zip, actual_sqlite_sha.as_deref());
-            if recomputed_bundle != manifest.bundle_sha256 || recomputed_prefix != manifest.hash_prefix
+            if recomputed_bundle != manifest.bundle_sha256
+                || recomputed_prefix != manifest.hash_prefix
             {
                 errors.push(format!(
                     "real bundle hash ({recomputed_bundle} / {recomputed_prefix}) != manifest ({} / {})",
@@ -471,20 +697,87 @@ fn verify_slot_dir(dir: &Path, dir_name: &str) -> StoreSlotVerification {
         }
     }
 
-    StoreSlotVerification {
-        hash_prefix: dir_name.to_string(),
-        pack_id: manifest.pack_id,
-        slot_dir: dir.display().to_string(),
-        ok: errors.is_empty(),
-        read_only_ok,
-        files_checked,
-        errors,
-        warnings,
+    SlotCheck {
+        verification: StoreSlotVerification {
+            hash_prefix: dir_name.to_string(),
+            pack_id: manifest.pack_id.clone(),
+            slot_dir: dir.display().to_string(),
+            ok: errors.is_empty(),
+            read_only_ok,
+            files_checked,
+            errors,
+            warnings,
+        },
+        manifest: Some(manifest),
+        manifest_sha256,
+    }
+}
+
+/// Full slot verification: intrinsic checks plus the cross-check against the history (N3/N4).
+pub(crate) fn verify_slot_dir(
+    dir: &Path,
+    dir_name: &str,
+    history: &[OverlayHistoryEntry],
+) -> StoreSlotVerification {
+    let mut check = verify_slot_intrinsic(dir, dir_name);
+    if let Some(m) = check.manifest.as_ref() {
+        let extra = crosscheck_history(m, &check.manifest_sha256, history);
+        if !extra.is_empty() {
+            check.verification.errors.extend(extra);
+            check.verification.ok = false;
+        }
+    }
+    check.verification
+}
+
+fn same_provenance(a: &PromotionProvenance, b: &PromotionProvenance) -> bool {
+    a.source_capsule == b.source_capsule
+        && a.run_id == b.run_id
+        && a.result_sha256 == b.result_sha256
+        && a.publication_status == b.publication_status
+        && a.approved_by == b.approved_by
+}
+
+fn history_provenance_matches(h: &OverlayHistoryEntry, p: &PromotionProvenance) -> bool {
+    h.source_capsule.as_deref() == Some(p.source_capsule.as_str())
+        && h.run_id.as_deref() == Some(p.run_id.as_str())
+        && h.result_sha256.as_deref() == Some(p.result_sha256.as_str())
+        && h.publication_status == Some(p.publication_status)
+        && h.approved_by == p.approved_by
+}
+
+fn history_entry_for(
+    event: &str,
+    manifest: &OverlayStoreManifest,
+    manifest_sha256: &str,
+    provenance: &PromotionProvenance,
+    stored_utc: String,
+) -> OverlayHistoryEntry {
+    OverlayHistoryEntry {
+        event: Some(event.to_string()),
+        manifest_sha256: Some(manifest_sha256.to_string()),
+        stored_utc,
+        pack_id: manifest.pack_id.clone(),
+        hash_prefix: manifest.hash_prefix.clone(),
+        bundle_sha256: manifest.bundle_sha256.clone(),
+        kb_pack_sha256: manifest.kb_pack_sha256.clone(),
+        kb_sqlite_sha256: manifest.kb_sqlite_sha256.clone(),
+        layer: manifest.layer.clone(),
+        data_tier: manifest.data_tier.clone(),
+        ip_tier: manifest.ip_tier.clone(),
+        source_capsule: Some(provenance.source_capsule.clone()),
+        run_id: Some(provenance.run_id.clone()),
+        result_sha256: Some(provenance.result_sha256.clone()),
+        publication_status: Some(provenance.publication_status),
+        approved_by: provenance.approved_by.clone(),
     }
 }
 
 /// Atomically promote a staged `.kbpack.zip` (+ optional `.sqlite`) into the read-only content-addressed
 /// store (`<store_root>/<16-hex>/`). Requires complete B3 provenance.
+///
+/// If the slot already exists (verified first): a missing origin history line is repaired, and a
+/// provenance not yet recorded is appended as a `re_promotion` event (see module docs).
 pub fn promote_staged_overlay_to_store(
     kbpack_path: &Path,
     sqlite_path: Option<&Path>,
@@ -520,6 +813,7 @@ pub fn promote_staged_overlay_to_store(
     let sqlite_data = match sqlite_path {
         Some(sq) => {
             let bytes = fs::read(sq)?;
+            validate_sqlite_bytes(&bytes, &pack_id, &sq.display().to_string())?;
             let sha = sha256_hex(&bytes);
             Some((bytes, sha))
         }
@@ -533,18 +827,17 @@ pub fn promote_staged_overlay_to_store(
     let manifest_path = slot_dir.join("MANIFEST.json");
     let history_path = store_root.join("overlays_history.jsonl");
 
-    // Idempotent path: verify the existing slot before returning already_exists
+    // Idempotent path: verify the existing slot (intrinsically) before returning already_exists.
     if slot_dir.exists() {
-        let check = verify_slot_dir(&slot_dir, &hash_prefix);
-        if !check.ok {
+        let check = verify_slot_intrinsic(&slot_dir, &hash_prefix);
+        let Some(existing) = check.manifest.clone().filter(|_| check.verification.ok) else {
             return Err(KbError::Schema(format!(
-                "existing slot '{}' failed integrity verification: {}",
+                "existing slot '{}' failed integrity verification: {}; quarantine it \
+                 (mv to '.quarantine-<hash>-<utc>/') and promote again",
                 slot_dir.display(),
-                check.errors.join("; ")
+                check.verification.errors.join("; ")
             )));
-        }
-        let existing: OverlayStoreManifest =
-            serde_json::from_str(&fs::read_to_string(&manifest_path)?)?;
+        };
         if existing.bundle_sha256 != bundle_sha {
             return Err(KbError::Schema(format!(
                 "hash prefix collision at '{}': existing {} vs new {bundle_sha}",
@@ -552,12 +845,55 @@ pub fn promote_staged_overlay_to_store(
                 existing.bundle_sha256
             )));
         }
+        let (history, _corrupt) = read_overlay_history(store_root)?;
+        let mut history_repaired = false;
+        let mut re_promotion_recorded = false;
+        let existing_prov = existing.provenance.clone().ok_or_else(|| {
+            KbError::Schema("existing slot manifest has no provenance".to_string())
+        })?;
+        if find_origin_entry(&history, &existing.bundle_sha256).is_none() {
+            let entry = history_entry_for(
+                "history_repair",
+                &existing,
+                &check.manifest_sha256,
+                &existing_prov,
+                utc_now_iso8601(),
+            );
+            append_history_line(store_root, &entry)?;
+            history_repaired = true;
+        } else {
+            let mismatches = crosscheck_history(&existing, &check.manifest_sha256, &history);
+            if !mismatches.is_empty() {
+                return Err(KbError::Schema(format!(
+                    "existing slot '{}' disagrees with its history: {}",
+                    slot_dir.display(),
+                    mismatches.join("; ")
+                )));
+            }
+        }
+        let already_recorded = same_provenance(&existing_prov, &provenance)
+            || history.iter().any(|h| {
+                h.bundle_sha256 == bundle_sha && history_provenance_matches(h, &provenance)
+            });
+        if !already_recorded {
+            let entry = history_entry_for(
+                "re_promotion",
+                &existing,
+                &check.manifest_sha256,
+                &provenance,
+                utc_now_iso8601(),
+            );
+            append_history_line(store_root, &entry)?;
+            re_promotion_recorded = true;
+        }
         return Ok(PromoteOverlayResult {
             already_exists: true,
             slot_dir: slot_dir.display().to_string(),
             manifest_path: manifest_path.display().to_string(),
             history_path: history_path.display().to_string(),
             manifest: existing,
+            re_promotion_recorded,
+            history_repaired,
         });
     }
 
@@ -572,7 +908,7 @@ pub fn promote_staged_overlay_to_store(
     let stored_utc = utc_now_iso8601();
     let zip_filename = format!("{pack_id}.kbpack.zip");
     let tmp_zip = tmp_dir.join(&zip_filename);
-    fs::write(&tmp_zip, &zip_bytes)?;
+    write_synced(&tmp_zip, &zip_bytes)?;
     set_readonly_file(&tmp_zip)?;
 
     let mut files = vec![StoreFileEntry {
@@ -584,7 +920,7 @@ pub fn promote_staged_overlay_to_store(
     if let Some((sq_bytes, sq_sha)) = sqlite_data {
         let sq_filename = format!("{pack_id}.sqlite");
         let tmp_sq = tmp_dir.join(&sq_filename);
-        fs::write(&tmp_sq, &sq_bytes)?;
+        write_synced(&tmp_sq, &sq_bytes)?;
         set_readonly_file(&tmp_sq)?;
         files.push(StoreFileEntry {
             role: "kb_sqlite".to_string(),
@@ -611,13 +947,13 @@ pub fn promote_staged_overlay_to_store(
         schema_version: OVERLAY_STORE_SCHEMA_VERSION.to_string(),
         pack_id: pack_id.clone(),
         pack_name: pack.manifest.pack_name.clone(),
-        layer: layer_str.clone(),
-        data_tier: data_tier_str.clone(),
-        ip_tier: ip_tier_str.clone(),
+        layer: layer_str,
+        data_tier: data_tier_str,
+        ip_tier: ip_tier_str,
         hash_prefix: hash_prefix.clone(),
         bundle_sha256: bundle_sha.clone(),
-        kb_pack_sha256: zip_sha.clone(),
-        kb_sqlite_sha256: sqlite_sha.clone(),
+        kb_pack_sha256: zip_sha,
+        kb_sqlite_sha256: sqlite_sha,
         stored_utc: stored_utc.clone(),
         files,
         provenance: Some(provenance.clone()),
@@ -625,53 +961,43 @@ pub fn promote_staged_overlay_to_store(
 
     let tmp_man = tmp_dir.join("MANIFEST.json");
     let manifest_bytes = format!("{}\n", serde_json::to_string_pretty(&manifest)?);
-    fs::write(&tmp_man, manifest_bytes.as_bytes())?;
+    write_synced(&tmp_man, manifest_bytes.as_bytes())?;
     set_readonly_file(&tmp_man)?;
+    sync_dir(&tmp_dir)?;
     set_readonly_dir(&tmp_dir)?;
 
     if let Err(err) = fs::rename(&tmp_dir, &slot_dir) {
         set_writable_dir(&tmp_dir);
         let _ = fs::remove_dir_all(&tmp_dir);
         if slot_dir.exists() {
-            let check = verify_slot_dir(&slot_dir, &hash_prefix);
-            if check.ok {
-                let existing: OverlayStoreManifest =
-                    serde_json::from_str(&fs::read_to_string(&manifest_path)?)?;
-                if existing.bundle_sha256 == bundle_sha {
-                    return Ok(PromoteOverlayResult {
-                        already_exists: true,
-                        slot_dir: slot_dir.display().to_string(),
-                        manifest_path: manifest_path.display().to_string(),
-                        history_path: history_path.display().to_string(),
-                        manifest: existing,
-                    });
-                }
+            let check = verify_slot_intrinsic(&slot_dir, &hash_prefix);
+            if let Some(existing) = check.manifest.filter(|_| check.verification.ok)
+                && existing.bundle_sha256 == bundle_sha
+            {
+                return Ok(PromoteOverlayResult {
+                    already_exists: true,
+                    slot_dir: slot_dir.display().to_string(),
+                    manifest_path: manifest_path.display().to_string(),
+                    history_path: history_path.display().to_string(),
+                    manifest: existing,
+                    re_promotion_recorded: false,
+                    history_repaired: false,
+                });
             }
         }
         return Err(KbError::Io(err));
     }
+    sync_dir(store_root)?;
 
-    let hist_entry = OverlayHistoryEntry {
+    let manifest_sha = sha256_hex(manifest_bytes.as_bytes());
+    let hist_entry = history_entry_for(
+        "promotion",
+        &manifest,
+        &manifest_sha,
+        &provenance,
         stored_utc,
-        pack_id,
-        hash_prefix,
-        bundle_sha256: bundle_sha,
-        kb_pack_sha256: zip_sha,
-        kb_sqlite_sha256: sqlite_sha,
-        layer: layer_str,
-        data_tier: data_tier_str,
-        ip_tier: ip_tier_str,
-        source_capsule: Some(provenance.source_capsule),
-        run_id: Some(provenance.run_id),
-        result_sha256: Some(provenance.result_sha256),
-        publication_status: Some(provenance.publication_status),
-        approved_by: provenance.approved_by,
-    };
-    let mut fh = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(&history_path)?;
-    writeln!(fh, "{}", serde_json::to_string(&hist_entry)?)?;
+    );
+    append_history_line(store_root, &hist_entry)?;
 
     Ok(PromoteOverlayResult {
         already_exists: false,
@@ -679,6 +1005,8 @@ pub fn promote_staged_overlay_to_store(
         manifest_path: manifest_path.display().to_string(),
         history_path: history_path.display().to_string(),
         manifest,
+        re_promotion_recorded: false,
+        history_repaired: false,
     })
 }
 
@@ -716,6 +1044,10 @@ pub fn verify_overlay_store(
                 top_warnings.push(format!("stray incomplete temp slot '{name}' found"));
                 continue;
             }
+            if name.starts_with(".quarantine-") {
+                top_warnings.push(format!("quarantined slot '{name}' ignored"));
+                continue;
+            }
             dirs.push(path);
         }
     }
@@ -735,7 +1067,7 @@ pub fn verify_overlay_store(
         {
             continue;
         }
-        let check = verify_slot_dir(&dir, &dir_name);
+        let check = verify_slot_dir(&dir, &dir_name, &history);
         if !check.ok {
             all_ok = false;
         }
@@ -802,8 +1134,139 @@ pub fn list_overlay_store(store_root: &Path) -> Result<OverlayStoreListReport, K
     })
 }
 
+/// Build the promotion provenance from the curator's staged `<pack_id>.MANIFEST.json` (N7).
+///
+/// The staged manifest is **verified** against the staged files first: `kb_pack_sha256`,
+/// `kb_sqlite_sha256` (present iff a sqlite is staged), `bundle_sha256` (if present), `pack_id` (if
+/// present) and every `files[]` entry of role `kbpack_zip`/`kb_sqlite`. Its `provenance` object must be
+/// complete. `approved_by` inside the staged manifest is ignored on purpose: approval is added only by
+/// the caller (`fw`) through `approved_by`.
+pub fn provenance_from_staged_manifest(
+    manifest_path: &Path,
+    kbpack_path: &Path,
+    sqlite_path: Option<&Path>,
+    approved_by: Option<String>,
+) -> Result<PromotionProvenance, KbError> {
+    let raw = fs::read_to_string(manifest_path)?;
+    let v: serde_json::Value = serde_json::from_str(&raw)?;
+    let get_str = |obj: &serde_json::Value, key: &str| -> Option<String> {
+        obj.get(key)
+            .and_then(serde_json::Value::as_str)
+            .map(str::to_string)
+    };
+    let bad = |msg: String| {
+        KbError::Schema(format!(
+            "staged manifest '{}': {msg}",
+            manifest_path.display()
+        ))
+    };
+
+    let zip_bytes = fs::read(kbpack_path)?;
+    let zip_sha = sha256_hex(&zip_bytes);
+    let pack = read_kbpack_bytes(&zip_bytes)?;
+    let sqlite_sha = match sqlite_path {
+        Some(sq) => {
+            let b = fs::read(sq)?;
+            validate_sqlite_bytes(&b, &pack.manifest.pack_id, &sq.display().to_string())?;
+            Some(sha256_hex(&b))
+        }
+        None => None,
+    };
+
+    match get_str(&v, "kb_pack_sha256") {
+        Some(s) if s.eq_ignore_ascii_case(&zip_sha) => {}
+        Some(s) => {
+            return Err(bad(format!(
+                "kb_pack_sha256 ({s}) != staged zip ({zip_sha})"
+            )));
+        }
+        None => return Err(bad("kb_pack_sha256 is required".to_string())),
+    }
+    let declared_sqlite = get_str(&v, "kb_sqlite_sha256");
+    match (declared_sqlite.as_deref(), sqlite_sha.as_deref()) {
+        (None, None) => {}
+        (Some(d), Some(a)) if d.eq_ignore_ascii_case(a) => {}
+        (Some(d), Some(a)) => {
+            return Err(bad(format!(
+                "kb_sqlite_sha256 ({d}) != staged sqlite ({a})"
+            )));
+        }
+        (Some(_), None) => {
+            return Err(bad(
+                "declares kb_sqlite_sha256 but no --sqlite was staged".to_string()
+            ));
+        }
+        (None, Some(_)) => {
+            return Err(bad(
+                "a sqlite is staged but the manifest declares none".to_string()
+            ));
+        }
+    }
+    if let Some(declared_pack_id) = get_str(&v, "pack_id")
+        && declared_pack_id != pack.manifest.pack_id
+    {
+        return Err(bad(format!(
+            "pack_id ('{declared_pack_id}') != the zip's pack_id ('{}')",
+            pack.manifest.pack_id
+        )));
+    }
+    if let Some(declared_bundle) = get_str(&v, "bundle_sha256") {
+        let (bundle, _) = compute_overlay_bundle_hash(&zip_sha, sqlite_sha.as_deref());
+        if !declared_bundle.eq_ignore_ascii_case(&bundle) {
+            return Err(bad(format!(
+                "bundle_sha256 ({declared_bundle}) != recomputed ({bundle})"
+            )));
+        }
+    }
+    if let Some(files) = v.get("files").and_then(serde_json::Value::as_array) {
+        for f in files {
+            let role = get_str(f, "role").unwrap_or_default();
+            let sha = get_str(f, "sha256").unwrap_or_default();
+            let actual = match role.as_str() {
+                "kbpack_zip" => Some(zip_sha.as_str()),
+                "kb_sqlite" => sqlite_sha.as_deref(),
+                _ => continue,
+            };
+            if actual.is_none_or(|a| !a.eq_ignore_ascii_case(&sha)) {
+                return Err(bad(format!(
+                    "files[] entry of role '{role}' has a sha256 that does not match the staged file"
+                )));
+            }
+        }
+    }
+
+    let p = v
+        .get("provenance")
+        .filter(|p| p.is_object())
+        .ok_or_else(|| bad("provenance is required (DEC-2201f47c)".to_string()))?;
+    let status_raw = get_str(p, "publication_status")
+        .ok_or_else(|| bad("provenance.publication_status is required".to_string()))?;
+    let prov = PromotionProvenance {
+        source_capsule: get_str(p, "source_capsule").unwrap_or_default(),
+        run_id: get_str(p, "run_id").unwrap_or_default(),
+        result_sha256: get_str(p, "result_sha256")
+            .unwrap_or_default()
+            .trim()
+            .to_ascii_lowercase(),
+        promoted_utc: utc_now_iso8601(),
+        publication_status: PublicationStatus::parse_str(&status_raw)?,
+        approved_by: approved_by.filter(|s| !s.trim().is_empty()),
+    };
+    prov.validate_complete()?;
+    Ok(prov)
+}
+
+fn compact_utc(iso: &str) -> String {
+    iso.chars().filter(|c| c.is_ascii_alphanumeric()).collect()
+}
+
 /// Write (or preview with `dry_run`) a companion `<stem>.MANIFEST.json` beside a legacy `.kbpack.zip`.
-/// Refuses to overwrite an existing manifest unless `force == true`.
+///
+/// The SQLite mirror is mandatory and must live in the same directory as the zip (default
+/// `<stem>.sqlite` beside it); it is validated like in `promote` (N6). Refuses to overwrite an existing
+/// manifest unless `force == true`; with `force` the previous manifest is kept as
+/// `.<stem>.MANIFEST.<utc>.json` and a `backfill_force` event is appended to
+/// `overlays_history.jsonl` beside the zip (N9). Prefer `promote` into the store over backfilling.
 pub fn backfill_overlay_manifest(
     kbpack_path: &Path,
     sqlite_path: Option<&Path>,
@@ -839,6 +1302,11 @@ pub fn backfill_overlay_manifest(
         .unwrap_or(&pack.manifest.pack_id)
         .to_string();
     let parent = kbpack_path.parent().unwrap_or_else(|| Path::new("."));
+    let parent = if parent.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        parent
+    };
     let out_path = parent.join(format!("{stem}.MANIFEST.json"));
     if out_path.exists() && !force && !dry_run {
         return Err(KbError::Schema(format!(
@@ -847,39 +1315,51 @@ pub fn backfill_overlay_manifest(
         )));
     }
 
-    let mut files = vec![StoreFileEntry {
-        role: "kbpack_zip".to_string(),
-        filename: zip_name,
-        bytes: zip_bytes.len() as u64,
-        sha256: zip_sha.clone(),
-    }];
-    let sqlite_sha = match sqlite_path {
-        Some(sq) => {
-            if !sq.is_file() {
-                return Err(KbError::Schema(format!(
-                    "sqlite overlay not found: '{}'",
-                    sq.display()
-                )));
-            }
-            let bytes = fs::read(sq)?;
-            let sha = sha256_hex(&bytes);
-            let sq_name = sq
-                .file_name()
-                .and_then(|s| s.to_str())
-                .unwrap_or("overlay.sqlite")
-                .to_string();
-            files.push(StoreFileEntry {
-                role: "kb_sqlite".to_string(),
-                filename: sq_name,
-                bytes: bytes.len() as u64,
-                sha256: sha.clone(),
-            });
-            Some(sha)
-        }
-        None => None,
+    let sq = match sqlite_path {
+        Some(p) => p.to_path_buf(),
+        None => parent.join(format!("{stem}.sqlite")),
     };
+    if !sq.is_file() {
+        return Err(KbError::Schema(format!(
+            "sqlite overlay is required beside the zip and was not found: '{}'",
+            sq.display()
+        )));
+    }
+    let sq_parent = sq
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    if fs::canonicalize(sq_parent)? != fs::canonicalize(parent)? {
+        return Err(KbError::Schema(format!(
+            "sqlite '{}' must be in the same directory as the kbpack '{}'",
+            sq.display(),
+            kbpack_path.display()
+        )));
+    }
+    let sq_bytes = fs::read(&sq)?;
+    validate_sqlite_bytes(&sq_bytes, &pack.manifest.pack_id, &sq.display().to_string())?;
+    let sq_sha = sha256_hex(&sq_bytes);
+    let sq_name = sq
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("overlay.sqlite")
+        .to_string();
+    let files = vec![
+        StoreFileEntry {
+            role: "kbpack_zip".to_string(),
+            filename: zip_name,
+            bytes: zip_bytes.len() as u64,
+            sha256: zip_sha.clone(),
+        },
+        StoreFileEntry {
+            role: "kb_sqlite".to_string(),
+            filename: sq_name,
+            bytes: sq_bytes.len() as u64,
+            sha256: sq_sha.clone(),
+        },
+    ];
 
-    let (bundle_sha, hash_prefix) = compute_overlay_bundle_hash(&zip_sha, sqlite_sha.as_deref());
+    let (bundle_sha, hash_prefix) = compute_overlay_bundle_hash(&zip_sha, Some(&sq_sha));
     let manifest = OverlayStoreManifest {
         schema_version: OVERLAY_STORE_SCHEMA_VERSION.to_string(),
         pack_id: pack.manifest.pack_id.clone(),
@@ -899,17 +1379,41 @@ pub fn backfill_overlay_manifest(
         hash_prefix,
         bundle_sha256: bundle_sha,
         kb_pack_sha256: zip_sha,
-        kb_sqlite_sha256: sqlite_sha,
+        kb_sqlite_sha256: Some(sq_sha),
         stored_utc: utc_now_iso8601(),
         files,
-        provenance: Some(provenance),
+        provenance: Some(provenance.clone()),
     };
 
     if !dry_run {
+        let overwriting = out_path.exists();
+        if overwriting {
+            let stamp = compact_utc(&utc_now_iso8601());
+            let mut kept = parent.join(format!(".{stem}.MANIFEST.{stamp}.json"));
+            let mut n = 1u32;
+            while kept.exists() {
+                kept = parent.join(format!(".{stem}.MANIFEST.{stamp}-{n}.json"));
+                n += 1;
+            }
+            fs::copy(&out_path, &kept)?;
+            sync_file(&kept)?;
+        }
         let tmp = parent.join(format!(".tmp-{stem}-{}.MANIFEST.json", std::process::id()));
         let raw = format!("{}\n", serde_json::to_string_pretty(&manifest)?);
-        fs::write(&tmp, raw.as_bytes())?;
+        let _ = fs::remove_file(&tmp);
+        write_synced(&tmp, raw.as_bytes())?;
         fs::rename(&tmp, &out_path)?;
+        sync_dir(parent)?;
+        if overwriting {
+            let entry = history_entry_for(
+                "backfill_force",
+                &manifest,
+                &sha256_hex(raw.as_bytes()),
+                &provenance,
+                manifest.stored_utc.clone(),
+            );
+            append_history_line(parent, &entry)?;
+        }
     }
 
     Ok(BackfillManifestResult {
@@ -1046,7 +1550,10 @@ mod tests {
                 assert!(!vb.all_ok && vb.corrupt_history_lines == 1 && !vb.warnings.is_empty());
             }
 
-            // Backfill requires --force to overwrite and supports --dry-run
+            // Backfill requires the sqlite beside the zip, --force to overwrite and supports --dry-run
+            let mut sq_bytes = SQLITE_MAGIC.to_vec();
+            sq_bytes.extend_from_slice(b"\0\0ckd_pub_v1");
+            assert!(fs::write(staging.join("ckd_pub_v1.sqlite"), sq_bytes).is_ok());
             let bf_dry = backfill_overlay_manifest(&zip_path, None, valid_prov(), true, false);
             assert!(bf_dry.is_ok());
             let bf1 = backfill_overlay_manifest(&zip_path, None, valid_prov(), false, false);
