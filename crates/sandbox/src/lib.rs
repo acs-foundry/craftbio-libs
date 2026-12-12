@@ -20,6 +20,61 @@ pub use wasm_inspect::{MAX_WASM_BYTES, WasmPluginReport, inspect_wasm_plugin};
 /// Default maximum readable biomolecular structure / trajectory file size (64 MiB).
 pub const DEFAULT_MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
 
+/// Resolve MCP/CLI sandbox read and write roots with uniform CraftBio precedence:
+/// explicit CLI flag > `<ENV_PREFIX>_READ_ROOT` / `<ENV_PREFIX>_WRITE_ROOT` >
+/// `<ENV_PREFIX>_SANDBOX_ROOT`.
+///
+/// Blank or whitespace-only environment variables are treated as unset.
+#[must_use]
+pub fn resolve_sandbox_roots(
+    env_prefix: &str,
+    read_root: Option<PathBuf>,
+    write_root: Option<PathBuf>,
+) -> (Option<PathBuf>, Option<PathBuf>) {
+    let prefix = env_prefix.trim();
+    let env_or_none = |suffix: &str| {
+        if prefix.is_empty() {
+            return None;
+        }
+        let key = format!("{prefix}_{suffix}");
+        std::env::var(key).ok().filter(|v| !v.trim().is_empty())
+    };
+    resolve_sandbox_roots_from(
+        read_root,
+        write_root,
+        env_or_none("SANDBOX_ROOT"),
+        env_or_none("READ_ROOT"),
+        env_or_none("WRITE_ROOT"),
+    )
+}
+
+/// Pure, testable core of [`resolve_sandbox_roots`].
+#[must_use]
+pub fn resolve_sandbox_roots_from(
+    read_root: Option<PathBuf>,
+    write_root: Option<PathBuf>,
+    sandbox_env: Option<String>,
+    read_env: Option<String>,
+    write_env: Option<String>,
+) -> (Option<PathBuf>, Option<PathBuf>) {
+    let generic = sandbox_env
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from);
+    let read_env = read_env
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from);
+    let write_env = write_env
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .map(PathBuf::from);
+    (
+        read_root.or(read_env).or_else(|| generic.clone()),
+        write_root.or(write_env).or(generic),
+    )
+}
+
 #[derive(Debug, Error)]
 pub enum SandboxError {
     #[error("path rejected: {0}")]
@@ -444,6 +499,37 @@ mod tests {
         assert_eq!(rep.exports, vec!["analyze".to_string()]);
         assert!(inspect_wasm_plugin(b"not_wasm_bytes").is_err());
         Ok(())
+    }
+
+    #[test]
+    fn resolve_sandbox_roots_precedence_cli_then_split_env_then_generic() {
+        assert_eq!(
+            resolve_sandbox_roots_from(None, None, None, None, None),
+            (None, None)
+        );
+        assert_eq!(
+            resolve_sandbox_roots_from(
+                None,
+                None,
+                Some("/tmp/shared".to_string()),
+                Some("   ".to_string()),
+                None,
+            ),
+            (
+                Some(PathBuf::from("/tmp/shared")),
+                Some(PathBuf::from("/tmp/shared")),
+            )
+        );
+        assert_eq!(
+            resolve_sandbox_roots_from(
+                Some(PathBuf::from("/cli/r")),
+                None,
+                Some("/env/shared".to_string()),
+                Some("/env/r".to_string()),
+                Some("/env/w".to_string()),
+            ),
+            (Some(PathBuf::from("/cli/r")), Some(PathBuf::from("/env/w")))
+        );
     }
 }
 

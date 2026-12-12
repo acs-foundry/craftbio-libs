@@ -4,6 +4,7 @@
 //! and Portable Reporting Utilities for all CraftBio Applications.
 
 pub mod dossier;
+pub mod mcp;
 
 use std::path::PathBuf;
 
@@ -11,6 +12,7 @@ pub use dossier::{
     ArtCraftBundleSummary, HtmlDossierSummary, MOLSTAR_MIT_ATTRIBUTION, export_artcraft_bundle,
     resolve_artcraft_cli, write_biomol_html_dossier, write_biomol_html_dossier_with_molstar,
 };
+pub use mcp::{McpErrorDetail, ToolProvenance, extract_quoted_field};
 
 /// Resolve the shared CraftBio local data directory.
 ///
