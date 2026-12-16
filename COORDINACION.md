@@ -123,3 +123,16 @@ Rama `h001-bloque-b` (craftbio-libs), sin fusionar ni subir. Tests nuevos en `cr
 
 Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --all-targets -- -D warnings` limpio;
 `cargo fmt --check` ya fallaba en el commit base `fe59433` en otros crates (46 bloques); los ficheros tocados están formateados.
+---
+
+## 2026-12-16 · Antigravity (`agy`) · `dev/fw-kaizen` H-002 paso R0 (`AGENTS.md`)
+
+- **Rama lista para revisión:** `coord/agents-md` (worktree `craftbio-libs-wt-agents-md`, creada desde `main`, sin commit directo en `main`).
+- **Commits:** `f6915d4` (`docs(coord): añadir AGENTS.md canónico en craftbio-libs`).
+- **Cambios de contrato:** ninguno.
+- **Detalle:** Preservadas íntegras las reglas previas de la casa en Rust (22-11) bajo `## Reglas propias de este repositorio`, antes de `## Este repositorio` (`dev/craftbio-libs`).
+- **Acuse completo de H-002 (4 respuestas de «Salida»):** en `omics-analyst` (`coord/agents-md:COORDINACION.md`).
+
+### Verificación
+- Orden: `git -C craftbio-libs-wt-agents-md show coord/agents-md:AGENTS.md` comparado contra `dev/fw-kaizen/diseno/AGENTS-herramientas.md`.
+- Salida: `ok` (el texto comienza de forma idéntica al canónico; `59` líneas).
