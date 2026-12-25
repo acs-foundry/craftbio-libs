@@ -43,8 +43,10 @@ while IFS= read -r lf; do
 done < <(find . -name "*ledger*.jsonl" ! -path "./schemas/*" ! -path "./target/*" | sort)
 echo "OK: Rust craftbio-pnt verified $LEDGER_COUNT / $LEDGER_COUNT ledgers."
 
-echo "[7/8] Verifying Rust ContractEnvelope parity on WP-11, WP-12 & WP-13 envelopes..."
+echo "[7/8] Verifying Rust ContractEnvelope parity on WP-04 real-evidence, WP-11, WP-12 & WP-13 envelopes..."
 for envf in \
+  developability/wp04/references/grch38_full_transcriptome_mount_audit.json \
+  developability/wp04/calibration/iedb_mhci_benchmark_results.json \
   interoperability/wp11/handoff_wp12.json \
   structure/wp12/pilots_wp12_index.json \
   structure/wp12/handoff_wp13.json \

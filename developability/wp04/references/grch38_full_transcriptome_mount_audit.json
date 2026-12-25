@@ -1,0 +1,309 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-EVIDENCE-GRCH38-b51ab8fdd474",
+  "created_at": "2026-12-25T22:45:00Z",
+  "source": {
+    "component": "craftbio_develop.offtarget_index",
+    "version": "1.1.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PCSK9",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "sirna_galnac",
+      "aso_gapmer",
+      "somatic_crispr_cas9",
+      "somatic_base_editing",
+      "somatic_prime_editing"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Ensembl Homo sapiens GRCh38 cDNA transcriptome FASTA (local operator mount outside git)",
+    "url_or_path": "/home/acs/Datos/CraftBio/references/grch38/Homo_sapiens.GRCh38.cdna.all.fa.gz",
+    "version": "GRCh38",
+    "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+    "date": "2026-12-25T22:45:00Z"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-grch38-mount-audit/1.0",
+    "fasta_filename": "Homo_sapiens.GRCh38.cdna.all.fa.gz",
+    "fasta_path": "/home/acs/Datos/CraftBio/references/grch38/Homo_sapiens.GRCh38.cdna.all.fa.gz",
+    "fasta_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+    "index_mode": "compact_buffer_pigeonhole",
+    "records_indexed": 465769,
+    "bases_indexed": 1276790359,
+    "unique_7mers": 0,
+    "index_build_ms": 14054.709,
+    "sample_query_ms": 13621.439,
+    "probe_results": [
+      {
+        "label": "pilot_pnpla3_guide_wp03",
+        "target_symbol": "PNPLA3",
+        "query": "AGGTGATCTTCTGGATCCTG",
+        "query_ms": 13621.439,
+        "total_hits": 116,
+        "on_target_hits_count": 0,
+        "non_target_hits_count": 116,
+        "top_non_target_hits": [
+          {
+            "record_id": "ENST00000317799.10",
+            "gene_symbol": "HADHB",
+            "position_1based": 1093,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000405867.8",
+            "gene_symbol": "HADHB",
+            "position_1based": 915,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000494615.1",
+            "gene_symbol": "HADHB",
+            "position_1based": 1980,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000537713.6",
+            "gene_symbol": "HADHB",
+            "position_1based": 1239,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000545822.2",
+            "gene_symbol": "HADHB",
+            "position_1based": 967,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "label": "pilot_pnpla3_sirna_wp03",
+        "target_symbol": "PNPLA3",
+        "query": "CCAGAAGATCACCTGCTCCA",
+        "query_ms": 16518.405,
+        "total_hits": 8,
+        "on_target_hits_count": 0,
+        "non_target_hits_count": 8,
+        "top_non_target_hits": [
+          {
+            "record_id": "ENST00000252674.9",
+            "gene_symbol": "MLLT1",
+            "position_1based": 334,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000327946.12",
+            "gene_symbol": "GRID1",
+            "position_1based": 574,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000464741.2",
+            "gene_symbol": "GRID1",
+            "position_1based": 272,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000867663.2",
+            "gene_symbol": "MLLT1",
+            "position_1based": 388,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000943587.2",
+            "gene_symbol": "MLLT1",
+            "position_1based": 388,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "label": "positive_offtarget_pcsk9_on_pnpla3",
+        "target_symbol": "PNPLA3",
+        "query": "CAAAAGCAAAACAGGTCTAG",
+        "query_ms": 15361.36,
+        "total_hits": 28,
+        "on_target_hits_count": 0,
+        "non_target_hits_count": 28,
+        "top_non_target_hits": [
+          {
+            "record_id": "ENST00000302118.5",
+            "gene_symbol": "PCSK9",
+            "position_1based": 3531,
+            "strand": "reverse",
+            "mismatches": 0,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000490692.1",
+            "gene_symbol": "PCSK9",
+            "position_1based": 3787,
+            "strand": "reverse",
+            "mismatches": 0,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000673726.2",
+            "gene_symbol": "PCSK9",
+            "position_1based": 3743,
+            "strand": "reverse",
+            "mismatches": 0,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000673903.2",
+            "gene_symbol": "PCSK9",
+            "position_1based": 3143,
+            "strand": "reverse",
+            "mismatches": 0,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000673913.2",
+            "gene_symbol": "PCSK9",
+            "position_1based": 3727,
+            "strand": "reverse",
+            "mismatches": 0,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "label": "ensembl_pnpla3_real_cdna_20mer",
+        "target_symbol": "PNPLA3",
+        "query": "AGCGCGGCTGGAGCTTGTCC",
+        "query_ms": 13773.813,
+        "total_hits": 38,
+        "on_target_hits_count": 27,
+        "non_target_hits_count": 11,
+        "top_non_target_hits": [
+          {
+            "record_id": "ENST00000339882.10",
+            "gene_symbol": "CCNYL1",
+            "position_1based": 16,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000420822.2",
+            "gene_symbol": "CCNYL1",
+            "position_1based": 16,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000930497.1",
+            "gene_symbol": "CCNYL1",
+            "position_1based": 16,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000930498.2",
+            "gene_symbol": "CCNYL1",
+            "position_1based": 16,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000930499.2",
+            "gene_symbol": "CCNYL1",
+            "position_1based": 16,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          }
+        ]
+      }
+    ],
+    "full_grch38_verified": true,
+    "coverage_scope": "full_grch38_transcriptome_mounted",
+    "recommended_upgrade_command": "Full human Ensembl GRCh38 transcriptome verified (full_grch38_verified=True).",
+    "ensembl_checksum_verified": "22380 179589 Homo_sapiens.GRCh38.cdna.all.fa.gz",
+    "source_url": "https://ftp.ensembl.org/pub/current_fasta/homo_sapiens/cdna/Homo_sapiens.GRCh38.cdna.all.fa.gz",
+    "source_license": "Apache-2.0 (Ensembl GRCh38 Human cDNA Release)",
+    "synthetic_pilot": false
+  },
+  "uncertainty": {
+    "level": "low",
+    "summary": "Exact <=2mm 7-mer pigeonhole scan across 465769 mounted human Ensembl GRCh38 cDNA transcripts (1276790359 bp, full_grch38_verified=True). Does not cover intronic/intergenic genomic DNA, RNA/DNA bulges, or cell-type chromatin accessibility (GUIDE-seq/RNA-seq required at G7).",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Exact cDNA transcriptome mismatch screening only; intronic/intergenic DNA off-targets and chromatin accessibility require genomic FASTA and experimental GUIDE-seq/RNA-seq at Gate G7."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "772a2b75dc26f79cc4e8aedc3281029f1b8aae7719188a9870d8c5711dfe0454"
+}

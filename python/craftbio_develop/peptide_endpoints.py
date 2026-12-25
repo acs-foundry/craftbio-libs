@@ -370,6 +370,7 @@ def assess_peptide_candidate(
     *,
     allowlist_path: Any = None,
     try_excluded_model: str | None = None,
+    enable_iedb_mhci_3allele_screen: bool = False,
 ) -> list[EndpointResult]:
     """Run all 7 WP-04 peptide developability & safety endpoints on a WP-01 TherapeuticCandidate."""
     target = str(candidate["human_target"])
@@ -712,29 +713,70 @@ def assess_peptide_candidate(
         )
     )
 
-    # 7. MHC-I HLA-A/B/C: explicitly NOT EVALUATED offline (never invent metrics!)
-    results.append(
-        make_endpoint_result(
-            endpoint_id="pep_mhc1_immunogenicity",
-            modality=modality,
-            indication=indication,
-            human_target=target,
-            value=None,
-            unit="not_evaluated",
-            evidence_type="assumption",
-            uncertainty={
-                "method": "not_evaluated",
-                "summary": "No local MHC-I predictor (NetMHCpan/MHCflurry) installed; zero predictions fabricated; blocks unconditional G4 pass.",
-            },
-            ad_status="unknown",
-            abstain=True,
-            verdict="not_evaluated",
-            reason="MHC-I (HLA-A/B/C) predictor not installed in offline environment; explicitly declared not_evaluated.",
-            tool="none_offline",
-            tool_version="unavailable",
-            calibration_status="not_evaluated",
-            details={"required_connector": "NetMHCpan 4.1 or MHCflurry 2.0"},
+    # 7. MHC-I HLA-A/B/C: default preserves offline not_evaluated unless opt-in 3-allele IEDB baseline is enabled
+    if enable_iedb_mhci_3allele_screen:
+        from craftbio_develop.mhci_iedb import evaluate_peptide_mhci_3allele
+
+        mhc1 = evaluate_peptide_mhci_3allele(aa_seq, is_modified_noncanonical=is_mod)
+        if mhc1["abstain"]:
+            mhc1_verdict = "abstain"
+        elif mhc1["n_high_risk_epitopes"] == 0 and mhc1["ad_status"] == "in_domain":
+            # Conditional only: 3 alleles != pan-HLA-A/B/C coverage
+            mhc1_verdict = "flag"
+        elif mhc1["n_high_risk_epitopes"] <= 1:
+            mhc1_verdict = "flag"
+        else:
+            mhc1_verdict = "fail"
+        results.append(
+            make_endpoint_result(
+                endpoint_id="pep_mhc1_immunogenicity",
+                modality=modality,
+                indication=indication,
+                human_target=target,
+                value=mhc1["low_immunogenicity_prob"] if not mhc1["abstain"] else None,
+                unit="low_immunogenicity_prob_0_1",
+                evidence_type="predicted",
+                uncertainty={
+                    "method": "platt_1999_split_conformal_iedb_real",
+                    "nominal_coverage_pct": 90.0,
+                    "summary": (
+                        "Calibrated on real public NIH IEDB human (NCBITaxon:9606) 9-mer assays (n=199, ROC AUC=0.8865, ECE=0.1145, conformal coverage=93.8%) "
+                        "across 3 alleles ONLY (HLA-A*02:01, A*24:02, B*07:02); capped at flag/conditional_wp02 until pan-HLA NetMHCpan/MHCflurry + G7 PBMC."
+                    ),
+                },
+                ad_status=mhc1["ad_status"],
+                abstain=mhc1["abstain"],
+                verdict=mhc1_verdict,
+                reason=mhc1["reason"],
+                tool="rammensee_1999_syfpeithi_iedb_3allele",
+                tool_version="1.0.0",
+                calibration_status="conditional_wp02",
+                details=mhc1,
+            )
         )
-    )
+    else:
+        results.append(
+            make_endpoint_result(
+                endpoint_id="pep_mhc1_immunogenicity",
+                modality=modality,
+                indication=indication,
+                human_target=target,
+                value=None,
+                unit="not_evaluated",
+                evidence_type="assumption",
+                uncertainty={
+                    "method": "not_evaluated",
+                    "summary": "No local pan-HLA MHC-I predictor (NetMHCpan/MHCflurry) installed; zero predictions fabricated; blocks unconditional G4 pass. Pass enable_iedb_mhci_3allele_screen=True for the calibrated 3-allele NIH IEDB screening baseline.",
+                },
+                ad_status="unknown",
+                abstain=True,
+                verdict="not_evaluated",
+                reason="MHC-I (HLA-A/B/C) predictor not installed in offline environment; explicitly declared not_evaluated.",
+                tool="none_offline",
+                tool_version="unavailable",
+                calibration_status="not_evaluated",
+                details={"required_connector": "NetMHCpan 4.1 or MHCflurry 2.0", "optional_3allele_iedb_baseline": True},
+            )
+        )
 
     return results

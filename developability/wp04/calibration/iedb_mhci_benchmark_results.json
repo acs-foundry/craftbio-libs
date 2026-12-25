@@ -1,0 +1,216 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-EVIDENCE-IEDB-MHCI-e4b62d818f01",
+  "created_at": "2026-12-25T22:45:00Z",
+  "source": {
+    "component": "craftbio_develop.mhci_iedb",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "peptide_linear",
+      "peptide_cyclic",
+      "peptide_lipopeptide"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "NIH/NIAID IEDB public experimental human MHC-I binding assays (NCBITaxon:9606)",
+    "url_or_path": "developability/wp04/datasets/iedb_human_mhci_9mer_v1.jsonl",
+    "version": "1.0.0",
+    "sha256": "51e3b0ff689d73199b9ba90faaba43b162facfd482d60399891071abee2bb32b",
+    "date": "2026-12-25T22:45:00Z"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp04-iedb-mhci-benchmark/1.0",
+    "benchmark_id": "wp04_real_iedb_human_mhci_9mer_v1",
+    "model_engine": "rammensee_1999_syfpeithi_3allele_platt_v1",
+    "model_version": "1.0.0",
+    "real_experimental_data": true,
+    "synthetic_pilot": false,
+    "dataset": {
+      "path": "developability/wp04/datasets/iedb_human_mhci_9mer_v1.jsonl",
+      "sha256": "51e3b0ff689d73199b9ba90faaba43b162facfd482d60399891071abee2bb32b",
+      "source": "NIH/NIAID Immune Epitope Database (IEDB) live query-api.iedb.org/mhc_search",
+      "license": "CC0-1.0 / Public Domain",
+      "organism_filter": "NCBITaxon:9606 (Homo sapiens strictly)",
+      "n_total": 199,
+      "n_positive": 87,
+      "n_negative": 112,
+      "alleles_covered": [
+        "HLA-A*02:01",
+        "HLA-A*24:02",
+        "HLA-B*07:02"
+      ]
+    },
+    "anti_leakage_split": {
+      "strategy": "scaffold_and_kmer_jaccard_cluster",
+      "seed": 20261225,
+      "calibration_fraction": 0.35,
+      "grouping_criteria": "UniProt source antigen accession (scaffold_group) + 3-mer Jaccard >= 0.35 union-find",
+      "leakage_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.2727,
+        "n_calibration": 70,
+        "n_test": 129,
+        "n_clusters_total": 80,
+        "split_sha256": "c2162414d84c29de86c7497cd16da4c033282b16e3416ff5bc2861fd65ffad67"
+      }
+    },
+    "calibration_parameters_fitted_on_cal_only": {
+      "method": "L2-regularized Platt logistic scaling (strictly on calibration split)",
+      "platt_a": 8.639826,
+      "platt_b": -5.333356,
+      "conformal_alpha": 0.1,
+      "conformal_q_hat": 0.681208
+    },
+    "held_out_test_metrics": {
+      "n_calibration": 70,
+      "n_test": 129,
+      "calibration": {
+        "ece": 0.114481,
+        "brier_score": 0.150146,
+        "brier_ci95": [
+          0.121906,
+          0.182446
+        ]
+      },
+      "coverage_and_abstention": {
+        "native_abstention_rate": 0.0,
+        "native_conformal_coverage_pct": null,
+        "selective_precision_non_abstained": 0.648649,
+        "harness_split_conformal": {
+          "alpha": 0.1,
+          "q_hat": 0.681208,
+          "conformal_coverage_pct": 93.8,
+          "conformal_abstention_rate": 0.403101,
+          "conformal_singleton_rate": 0.596899
+        }
+      },
+      "applicability_domain": {
+        "counts": {
+          "InDomain": 129,
+          "Borderline": 0,
+          "OutOfDomain": 0,
+          "Undeclared": 0
+        },
+        "pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        }
+      },
+      "operating_threshold_metrics": {
+        "operating_threshold": 0.5,
+        "tp": 48,
+        "fp": 26,
+        "tn": 49,
+        "fn": 6,
+        "precision": 0.648649,
+        "recall": 0.888889,
+        "specificity": 0.653333,
+        "f1": 0.75,
+        "balanced_accuracy": 0.771111,
+        "f1_ci95": [
+          0.653061,
+          0.827068
+        ]
+      },
+      "ranking_and_enrichment": {
+        "roc_auc": 0.886543,
+        "roc_auc_ci95": [
+          0.832532,
+          0.939933
+        ],
+        "pr_auc": 0.877359,
+        "k": 10,
+        "top_k_hits": 10,
+        "top_k_precision": 1.0,
+        "enrichment_factor_top_k": 2.388889
+      }
+    },
+    "per_allele_held_out_breakdown": {
+      "HLA-A*02:01": {
+        "n_cal": 47,
+        "n_test": 102,
+        "n_test_pos": 41,
+        "n_test_neg": 61,
+        "roc_auc": 0.898041,
+        "pr_auc": 0.889713,
+        "ece": 0.163113,
+        "brier_score": 0.158525,
+        "f1": 0.72381
+      },
+      "HLA-A*24:02": {
+        "n_cal": 10,
+        "n_test": 6,
+        "n_test_pos": 3,
+        "n_test_neg": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "ece": 0.252974,
+        "brier_score": 0.152071,
+        "f1": 0.8
+      },
+      "HLA-B*07:02": {
+        "n_cal": 13,
+        "n_test": 21,
+        "n_test_pos": 10,
+        "n_test_neg": 11,
+        "roc_auc": 0.931818,
+        "pr_auc": 0.958824,
+        "ece": 0.17444,
+        "brier_score": 0.1089,
+        "f1": 0.888889
+      }
+    },
+    "limitations_and_scope": [
+      "Covers ONLY 3 canonical HLA Class I alleles (HLA-A*02:01, HLA-A*24:02, HLA-B*07:02) and canonical L-aa 9-mer windows.",
+      "Does NOT cover full global HLA-A/B/C polymorphism (~10,000 alleles), lengths 8-14, proteasomal cleavage, TAP transport, or TCR immunogenicity.",
+      "Non-canonical peptide chemistries (D-amino acids, N-methylation, macrocycles, lipopeptides) are flagged borderline AD.",
+      "Status is conditional_wp02: cannot authorize unconditional clinical immunogenicity clearance or bypass Gate G7 PBMC/MAPPs validation."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Real NIH IEDB held-out benchmark (n_cal=70, n_test=129, zero leakage): ROC_AUC=0.886543, ECE=0.114481, Brier=0.150146, conformal_cov=93.8%. 3-allele baseline only (HLA-A*02:01, A*24:02, B*07:02); full pan-HLA NetMHCpan/MHCflurry + G7 PBMC still required.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Real public experimental benchmark (NIH IEDB CC0-1.0, Homo sapiens NCBITaxon:9606) for 3-allele HLA-I 9-mer screening only; not a substitute for pan-HLA NetMHCpan/MHCflurry or G7 PBMC/MAPPs assays."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "d7a68524f9bf5d06f15fd4a1f16c8c8e4cedc07eab3758dd1ea2a958f06b40e7"
+}

@@ -162,3 +162,16 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
 - `[6/8]` `craftbio-pnt ledger verify` sobre todos los ledgers → **43/43 ledgers verificados en Rust**.
 - `[7/8]` `craftbio-pnt validate --schema ContractEnvelope` sobre todos los sobres WP-11/WP-12/WP-13 → **OK**.
 - `[8/8]` Auditoría de cachés Python → vacía (`ALL 8 CI STAGES PASSED!`).
+
+---
+
+## 2026-12-25 · Antigravity (`agy`) · H-003 seguimiento: GRCh38 completo (465 769 transcritos) + calibración empírica real NIH IEDB MHC-I (`feat/wp01-wp13-in-silico-pipeline`)
+
+- **Handoff de revisión formal:** `dev/craftbio-libs/handoffs/H-003.md` y acuse de ejecución `H-003.resultado.md`.
+- **Rama lista para revisión escrita de Claude y decisión de fusión/push de SM:** `feat/wp01-wp13-in-silico-pipeline` (`main` intacta en `466d15b`, sin `git push`).
+- **Cambios de contrato:** aditivos y 100% retrocompatibles (`craftbio-contract/1.0` sigue intacto con `6/6` SHA-256 sin cambios; `assess_peptide_candidate` conserva por defecto `not_evaluated` en `pep_mhc1_immunogenicity` y añade `enable_iedb_mhci_3allele_screen=True` opt-in).
+- **Entregables verificados en esta iteración (`tag: wp01-wp13-in-silico-v1.1.0`):**
+  1. **Transcriptoma humano Ensembl GRCh38 completo (`full_grch38_verified=True`):** montado fuera de git en `/home/acs/Datos/CraftBio/references/grch38/Homo_sapiens.GRCh38.cdna.all.fa.gz` (`CHECKSUMS` `22380 179589`, SHA-256 `683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1`). `Grch38OffTargetIndex` ampliado con modo de RAM acotada `compact_buffer_pigeonhole` + parseo Ensembl `gene_symbol:<SYM>` (paridad exacta con `inverted_7mer`). Auditoría sellada en `developability/wp04/references/grch38_full_transcriptome_mount_audit.json` (`465 769` transcritos, `1 276 790 359` pb, verificado Python + Rust).
+  2. **Calibración empírica real NIH IEDB MHC Clase I (`n=199` ensayos humanos `NCBITaxon:9606`, `CC0-1.0`, `synthetic=False`):** `developability/wp04/datasets/iedb_human_mhci_9mer_v1.jsonl` + manifiesto, módulo limpio `python/craftbio_develop/mhci_iedb.py` (Rammensee 1999 + Platt 1999 solo en split cal) y reporte sellado `developability/wp04/calibration/iedb_mhci_benchmark_results.json` (`n_test=129`, `zero_leakage_verified=True`, `ROC AUC=0.8865`, `PR AUC=0.8774`, `ECE=0.1145`, `Brier=0.1501`, cobertura split-conformal `93.80%`, estado honesto `conditional_wp02`).
+  3. **Tests y CI actualizados:** `python/tests/test_grch38_full_and_iedb_mhci_calibration.py` (`5` tests) y ambos sobres `ContractEnvelope` añadidos a Stage 7 de `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
+- **Pendiente reservado a SM / G7:** fusión en `main` + `git push` tras revisión escrita de Claude; validación húmeda G7 (`pending_experimental`); instalación opcional en `craftbiod` (sigue en `--dry-run`); parches a `BiomolCraft`/`DockCraft` fuera de este repo.

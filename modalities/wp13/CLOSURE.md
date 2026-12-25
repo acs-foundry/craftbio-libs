@@ -69,6 +69,23 @@
 - **CI reproducible y verificación offline:** `.github/workflows/craftbio-wp01-wp13-ci.yml` + `scripts/ci_verify_all.sh` (8 etapas: sello de contrato, `rustfmt --edition 2024 --check`, `cargo test` + `clippy -D warnings`, `pytest`, `docs-check`, 43/43 ledgers Rust, `ContractEnvelope` Rust y 0 cachés).
 - **Paridad viva contra binarios reales de apps:** `python/tests/test_live_app_binary_parity.py` (verifica en vivo `biomolcraft-cli`, `genecraft-cli`, `seqcraft-cli`, `admetcraft-cli`, `dockcraft-cli`, `chemcraft-cli`, `pathcraft-cli`).
 - **Preparación de montaje GRCh38 completo:** `scripts/mount_grch38_index.py` (audita FASTA local, latencia y `full_grch38_verified`, exigiendo ≥20 000 transcritos con `--require-full-grch38`).
-- **Gobernanza Git (conforme a `AGENTS.md`):** rama `feat/wp01-wp13-in-silico-pipeline` con commits locales separados, `Co-Authored-By:` y etiquetas locales (`craftbio-contract-v1.0.0`, `wp01-wp13-in-silico-v1.0.0`), sin push directo ni commits directos en `main`.
+- **Gobernanza Git (conforme a `AGENTS.md`):** rama `feat/wp01-wp13-in-silico-pipeline` con commits locales separados, `Co-Authored-By:` y etiquetas locales (`craftbio-contract-v1.0.0`, `wp01-wp13-in-silico-v1.0.0`, `wp01-wp13-in-silico-v1.1.0`), sin push directo ni commits directos en `main`.
+
+---
+
+## 6. Actualización empírica real aplicada (`v1.1.0`, tras orden priorizado)
+
+1. **Transcriptoma humano completo Ensembl GRCh38 verificado (`full_grch38_verified=True`):**
+   - Descargado y verificado fuera de git en `/home/acs/Datos/CraftBio/references/grch38/Homo_sapiens.GRCh38.cdna.all.fa.gz` (`175.3 MB`, licencia Apache-2.0, `CHECKSUMS` Ensembl exacto `22380 179589`, SHA-256 `683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1`).
+   - `Grch38OffTargetIndex` actualizado con modo de memoria acotada `compact_buffer_pigeonhole` + parseo de cabeceras Ensembl `gene_symbol:<SYM>` (paridad bit-a-bit con `inverted_7mer` verificada en tests).
+   - Auditoría real ejecutada y sellada en `developability/wp04/references/grch38_full_transcriptome_mount_audit.json` (`craftbio-contract/1.0`, verificado en Python y Rust): **`465 769` transcritos humanos (`1 276 790 359` pb)**, `build=14.1 s`, `query=13.6–16.5 s`. Hallazgo científico real: las guías piloto sintéticas de PNPLA3 (`AGGTGATCTTCTGGATCCTG`, `CCAGAAGATCACCTGCTCCA`) que tenían `0` hits en el prototipo de 47 genes revelan en el transcriptoma completo **116 hits en `HADHB` (2mm/0 seed mm)** y **8 hits en `MLLT1`/`GRID1`**, confirmando empíricamente el rigor de haber bloqueado `pass` incondicional en WP-04. Un 20-mer auténtico de `PNPLA3` (`AGCGCGGCTGGAGCTTGTCC`) clasifica correctamente **27 isoformas `PNPLA3`** como *on-target*.
+2. **Calibración empírica real de MHC Clase I humano sobre NIH IEDB (`iedb_human_mhci_9mer_v1`):**
+   - Curado desde la API pública de NIH/NIAID IEDB (`CC0-1.0 / Public Domain`, filtro estricto `NCBITaxon:9606` *Homo sapiens*, `real_experimental_data=True`, `synthetic=False`, `0` conflictos): **`n=199` ensayos experimentales únicos de 9-mers** en `HLA-A*02:01` (62+/87−), `HLA-A*24:02` (10+/6−) y `HLA-B*07:02` (15+/19−), guardados en `developability/wp04/datasets/iedb_human_mhci_9mer_v1.jsonl` + manifiesto con SHA-256.
+   - Evaluado con matriz fija publicada Rammensee (1999) / SYFPEITHI + calibración Platt (1999) ajustada exclusivamente en el split de calibración anti-leakage (agrupado por proteína fuente UniProt + Jaccard 3-mer ≥ 0.35; `80` clústeres, `scaffold_overlap=0`, `max_cross_split_kmer_jaccard=0.2727`): en el test independiente (`n_test=129`) obtiene **ROC AUC = `0.8865` (`IC95 [0.8325, 0.9399]`)**, **PR AUC = `0.8774`**, **ECE = `0.1145`**, **Brier = `0.1501` (`IC95 [0.1219, 0.1824]`)**, **cobertura split-conformal = `93.80%`** (`α=0.10`, nominal 90%) y **Top-10 Precision = `1.000` (`EF@10 = 2.39x`)**.
+   - Sellado en `developability/wp04/calibration/iedb_mhci_benchmark_results.json` (`craftbio-contract/1.0`, verificado Python y Rust) y `iedb_mhci_benchmark_report.md`, con bandera opt-in `enable_iedb_mhci_3allele_screen=True` en `assess_peptide_candidate`. Mantiene estado honesto **`conditional_wp02`** (solo 3 alelos HLA-I y 9-mers L-aa; no sustituye a NetMHCpan/MHCflurry pan-alelo ni a PBMC/MAPPs en G7).
+3. **Qué sigue estrictamente pendiente (sin simular):**
+   - Fusión a `main` y `git push` (requieren revisión escrita de Claude sobre `H-003` y autorización expresa de SM).
+   - Validación húmeda experimental Gate G7 (`pending_experimental`) y cohortes experimentales reales para LNP, GalNAc, AAV, circRNA, ADAR/Cas13 y aptámeros (`not_evaluated` / `uncalibrated_pending_wp02`).
+   - Instalación opcional del manifiesto `craftbiod` (mantenido en `--dry-run`) y parches propuestos a `BiomolCraft`/`DockCraft` (sin aplicar fuera de `craftbio-libs`).
 
 Ver hashes exactos de cierre WP-01..WP-13 en [`handoff_cierre.json`](handoff_cierre.json) (verificado Python y Rust `ContractEnvelope`).
