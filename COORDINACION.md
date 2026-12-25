@@ -136,3 +136,29 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
 ### Verificación
 - Orden: `git -C craftbio-libs-wt-agents-md show coord/agents-md:AGENTS.md` comparado contra `dev/fw-kaizen/diseno/AGENTS-herramientas.md`.
 - Salida: `ok` (el texto comienza de forma idéntica al canónico; `59` líneas).
+
+---
+
+## 2026-12-25 · Antigravity (`agy`) · Cierre WP-01..WP-13 + endurecimiento operativo (`feat/wp01-wp13-in-silico-pipeline`)
+
+- **Rama lista para revisión:** `feat/wp01-wp13-in-silico-pipeline` (desde `main` `466d15b`, sin commits directos en `main` ni push).
+- **Commits locales separados:**
+  - `a2ef6a4` (`tag: craftbio-contract-v1.0.0`): esquemas versionados (`v1.0`/`v1.1`/`v1.2` + contrato congelado `craftbio-contract/1.0`), `craftbio-pnt` Rust con paridad SHA-256, 13 paquetes Python (`craftbio_pnt`..`craftbio_modalities`) y tests (incluidos tests de paridad viva contra binarios reales).
+  - `8ac3929`: datasets anti-leakage (públicos y `synthetic_labeled_v1`), panel prototipo GRCh38 de 47 genes y snapshots públicos WP-09.
+  - `521ff06`: artefactos deterministas de pilotos WP-03..WP-13, 43 ledgers SHA-256 Python/Rust, handoffs y `modalities/wp13/CLOSURE.md`.
+  - Commit siguiente (`tag: wp01-wp13-in-silico-v1.0.0`): CI reproducible (`.github/workflows/craftbio-wp01-wp13-ci.yml` + `scripts/ci_verify_all.sh`), `environment_manifest.json`, `scripts/mount_grch38_index.py`, `.gitignore` y esta entrada de coordinación.
+
+### CAMBIO DE CONTRATO (aditivo, sin rotura de APIs previas)
+- Congelación de **`craftbio-contract/1.0`** (`schemas/contract/v1/contract_envelope.schema.json`, sellado en `schemas/contract/v1/CHECKSUMS.sha256` y `FREEZE.md`), junto con los esquemas aditivos `craftbio-pnt/1.0` (8 entidades + allowlist 47 dianas), `craftbio-pnt/1.1` (`ProductionPNT`) y `craftbio-pnt/1.2` (`CampaignState`).
+- Nuevo binario Rust aditivo `craftbio-pnt` (`crates/kb/src/bin/craftbio_pnt.rs`: `validate`, `ledger verify`, `schemas`) y 13 CLIs Python (`craftbio-pnt-py`..`craftbio-modalities`). Ninguna API previa de `craftbio-kb` ni de `craftbio-kb-promote` se modifica de forma incompatible.
+- **Decisión operativa explícita (`craftbiod`):** `orchestration/wp10/craftbiod_registry_manifest.json` se mantiene en `--dry-run` (cero escrituras en `$CRAFT_DATA_DIR/registry.d/`) y cero modificaciones en repositorios de apps externas o `craftbio-daemon`.
+
+### Verificación (`./scripts/ci_verify_all.sh`)
+- `[1/8]` `sha256sum -c schemas/contract/v1/CHECKSUMS.sha256` + `scripts/verify_environment.py --check` → `6/6 OK`, `Cargo.lock` verificado.
+- `[2/8]` `rustfmt --edition 2024 --check` sobre ficheros Rust tocados → `0` diferencias.
+- `[3/8]` `cargo test -p craftbio-kb --offline` (**37 passed, 0 failed**) + `cargo clippy -p craftbio-kb --all-targets --offline -- -D warnings` (**0 warnings**).
+- `[4/8]` `pytest -q python/tests` (**168 passed, 0 failed**, incluidos 7 tests de paridad viva contra binarios instalados y sello de contrato congelado).
+- `[5/8]` `craftbio-interop docs-check` → `docs_check_passed: true`, `dependency_direction_clean: true` (`0` violaciones).
+- `[6/8]` `craftbio-pnt ledger verify` sobre todos los ledgers → **43/43 ledgers verificados en Rust**.
+- `[7/8]` `craftbio-pnt validate --schema ContractEnvelope` sobre todos los sobres WP-11/WP-12/WP-13 → **OK**.
+- `[8/8]` Auditoría de cachés Python → vacía (`ALL 8 CI STAGES PASSED!`).

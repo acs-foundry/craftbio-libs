@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Single-command offline reproducible CI gate for CraftBio WP-01..WP-13.
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$REPO_ROOT/python"
+
+PY_BIN="${CRAFTBIO_PY_BIN:-/home/acs/Projects/dev/data/omics-analyst/repo/.venv/bin/python}"
+if [ ! -x "$PY_BIN" ]; then
+  PY_BIN="$(command -v python3)"
+fi
+PYTEST_BIN="${CRAFTBIO_PYTEST_BIN:-/home/acs/Projects/dev/data/omics-analyst/repo/.venv/bin/pytest}"
+if [ ! -x "$PYTEST_BIN" ]; then
+  PYTEST_BIN="$(command -v pytest)"
+fi
+
+echo "[1/8] Verifying frozen craftbio-contract/1.0 SHA-256 seal..."
+sha256sum -c schemas/contract/v1/CHECKSUMS.sha256
+"$PY_BIN" scripts/verify_environment.py --check
+
+echo "[2/8] Verifying Rust 2024 formatting on WP-01..WP-13 Rust files..."
+rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs
+
+echo "[3/8] Running Rust tests & clippy (-D warnings)..."
+cargo test -p craftbio-kb --offline
+cargo clippy -p craftbio-kb --all-targets --offline -- -D warnings
+cargo build -p craftbio-kb --bin craftbio-pnt --offline
+
+echo "[4/8] Running full WP-01..WP-13 + live binary parity pytest suite..."
+"$PYTEST_BIN" -q -o cache_dir=/tmp/pytest_cache_ci python/tests
+
+echo "[5/8] Running craftbio-interop docs-check & dependency-direction AST/Cargo audit..."
+"$PY_BIN" -m craftbio_interop docs-check
+
+echo "[6/8] Verifying ALL repository SHA-256 ledgers in Rust craftbio-pnt..."
+LEDGER_COUNT=0
+while IFS= read -r lf; do
+  ./target/debug/craftbio-pnt ledger verify "$lf" >/dev/null
+  LEDGER_COUNT=$((LEDGER_COUNT + 1))
+done < <(find . -name "*ledger*.jsonl" ! -path "./schemas/*" ! -path "./target/*" | sort)
+echo "OK: Rust craftbio-pnt verified $LEDGER_COUNT / $LEDGER_COUNT ledgers."
+
+echo "[7/8] Verifying Rust ContractEnvelope parity on WP-11, WP-12 & WP-13 envelopes..."
+for envf in \
+  interoperability/wp11/handoff_wp12.json \
+  structure/wp12/pilots_wp12_index.json \
+  structure/wp12/handoff_wp13.json \
+  modalities/wp13/scope_and_safety_review.json \
+  modalities/wp13/capability_matrix_wp13.json \
+  modalities/wp13/pilots_wp13_index.json \
+  modalities/wp13/handoff_cierre.json \
+  modalities/wp13/benchmarks/wp13_benchmark_results.json \
+  modalities/wp13/design_sheets/*.json; do
+  ./target/debug/craftbio-pnt validate "$envf" --schema ContractEnvelope >/dev/null
+done
+echo "OK: All frozen ContractEnvelopes verified in Rust."
+
+echo "[8/8] Verifying zero Python cache artifacts inside repository..."
+CACHES="$(find . -maxdepth 6 \( -name "__pycache__" -o -name ".pytest_cache" -o -name "*.pyc" \) ! -path "./target/*")"
+if [ -n "$CACHES" ]; then
+  echo "ERROR: Python caches found:"
+  echo "$CACHES"
+  exit 1
+fi
+echo "ALL 8 CI STAGES PASSED!"

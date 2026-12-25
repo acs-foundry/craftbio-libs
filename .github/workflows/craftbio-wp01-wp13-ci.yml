@@ -1,0 +1,74 @@
+name: CraftBio WP-01..WP-13 Reproducible CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify-wp01-to-wp13:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout craftbio-libs
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12+
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python3 -m pip install --upgrade pip pytest jsonschema
+
+      - name: Set up Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Verify Rust formatting on WP-01..WP-13 files
+        run: rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs
+
+      - name: Run craftbio-kb Rust tests & clippy (-D warnings)
+        run: |
+          cargo test -p craftbio-kb
+          cargo clippy -p craftbio-kb --all-targets -- -D warnings
+          cargo build -p craftbio-kb --bin craftbio-pnt
+
+      - name: Verify frozen craftbio-contract/1.0 SHA-256 seal & environment manifest
+        run: |
+          sha256sum -c schemas/contract/v1/CHECKSUMS.sha256
+          python3 scripts/verify_environment.py --check
+
+      - name: Run full WP-01..WP-13 pytest suite
+        run: PYTHONPATH=python pytest -q -o cache_dir=/tmp/pytest_cache_ci python/tests
+
+      - name: Verify docs-check & strict private -> public dependency direction
+        run: PYTHONPATH=python python3 -m craftbio_interop docs-check
+
+      - name: Verify Python/Rust parity across ALL append-only SHA-256 ledgers
+        run: |
+          COUNT=0
+          for lf in $(find . -name "*ledger*.jsonl" ! -path "./schemas/*" ! -path "./target/*" | sort); do
+            ./target/debug/craftbio-pnt ledger verify "$lf"
+            COUNT=$((COUNT + 1))
+          done
+          echo "Verified $COUNT ledgers in Rust"
+          test "$COUNT" -ge 43
+
+      - name: Verify Rust ContractEnvelope parity across WP-11, WP-12 & WP-13 envelopes
+        run: |
+          for envf in \
+            interoperability/wp11/handoff_wp12.json \
+            structure/wp12/pilots_wp12_index.json \
+            structure/wp12/handoff_wp13.json \
+            modalities/wp13/scope_and_safety_review.json \
+            modalities/wp13/capability_matrix_wp13.json \
+            modalities/wp13/pilots_wp13_index.json \
+            modalities/wp13/handoff_cierre.json \
+            modalities/wp13/benchmarks/wp13_benchmark_results.json \
+            modalities/wp13/design_sheets/*.json; do
+            ./target/debug/craftbio-pnt validate "$envf" --schema ContractEnvelope
+          done
