@@ -1,0 +1,95 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "CAND-DIAB-GLP1R-001",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "modality": "peptide_lipopeptide",
+  "sequence_or_structure": "HXEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
+  "sequence_representation": "amino_acid",
+  "modifications_chemistry": {
+    "summary": "Aib8 DPP-4 stabilization with Lys26 gammaGlu-C18 fatty diacid albumin-binding side chain (descriptor only)",
+    "backbone": "L-alpha-peptide with Aib at position 8",
+    "conjugate": "Lys26-AEEA2-gammaGlu-C18_diacid",
+    "termini_or_cap": "Free N-terminus / C-terminal carboxylic acid",
+    "modifications": [
+      "Pos8:Aib (X)",
+      "Pos26:Lys-epsilon-AEEA2-gammaGlu-C18-diacid",
+      "Pos34:Arg"
+    ]
+  },
+  "mechanism": "Selective agonism of human GLP1R stimulating glucose-dependent insulin secretion and glycemic control in type 2 diabetes",
+  "delivery": {
+    "system": "albumin_binding_acylation",
+    "route": "subcutaneous",
+    "target_tissue": "pancreatic_beta_cell_and_metabolic_axis",
+    "formulation_notes": "Aqueous buffered peptide descriptor for weekly subcutaneous exposure profile"
+  },
+  "TPP": {
+    "id": "TPP-DIAB-GLP1R-001",
+    "target_indication": "diabetes",
+    "route_of_administration": "subcutaneous",
+    "dosing_frequency": "once_weekly",
+    "potency_target": "Human GLP1R cAMP EC50 <= 0.5 nM",
+    "selectivity_target": ">= 100-fold over off-target class B GPCRs unless intentional co-agonism",
+    "safety_margin_target": "No hemolysis or cytotoxicity up to 10 uM; favorable GI tolerability index",
+    "cmc_constraints": "SPPS-feasible <= 35 residues with >= 95% purity specification"
+  },
+  "stage": "stage_4",
+  "gate_ref": "GD-DIAB-GLP1R-G4-001",
+  "evidence": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "EV-DIAB-GLP1R-DEV-001",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "type": "predicted",
+      "value": 0.84,
+      "unit": "developability_score_0_1",
+      "source": "synthetic_in_silico_run:GLP1R_triage_001",
+      "tool": "GeneCraft-PeptideDevelopability",
+      "tool_version": "0.4.2",
+      "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "date": "2026-12-25T10:15:00Z",
+      "interpretation": "In silico developability prediction is favorable; requires wet-lab proteolytic stability and cAMP confirmation.",
+      "model_card_ref": "MC-GENECRAFT-PEPDEV-1.0",
+      "gate_ref": "G4",
+      "is_negative_result": false,
+      "synthetic_pilot": true
+    }
+  ],
+  "uncertainty": {
+    "level": "moderate",
+    "applicability_domain_status": "in_domain",
+    "abstention_recommended": false,
+    "summary": "Developability is predicted in-domain, while human receptor bias and immunogenicity remain unmeasured.",
+    "missing_data": [
+      "Experimental human GLP1R cAMP EC50 curve (SOP-SYN-PEP-001)",
+      "Human plasma stability t1/2 measurement",
+      "MHC-II peptide presentation assay"
+    ]
+  },
+  "next_action": {
+    "action": "Submit descriptor SOP-SYN-PEP-001 for human scientific review to approve Phase 0 cellular cAMP validation.",
+    "falsification_criterion": "Discard or redesign if measured human GLP1R cAMP EC50 > 0.5 nM or plasma t1/2 < 24 h.",
+    "target_gate": "G7",
+    "owner": "CraftBio Peptide Lead Reviewer"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_target_confirmed": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "provenance": {
+    "author": "CraftBio WP-01 Examples",
+    "date": "2026-12-25T10:30:00Z",
+    "source": "synthetic_example:wp01_glp1r_candidate",
+    "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "synthetic_pilot": true
+}

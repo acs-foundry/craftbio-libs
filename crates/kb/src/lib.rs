@@ -21,6 +21,7 @@ pub mod campaign;
 pub mod context;
 pub mod overlay;
 pub mod pack;
+pub mod pnt;
 pub mod rules;
 pub mod schema;
 pub mod store;
@@ -52,6 +53,15 @@ pub use pack::{
     default_kb_experiments_dir, default_kb_overlays_dir, enforce_retention_privacy_invariant,
     read_kbpack_bytes, read_kbpack_sandboxed, upsert_study_into_kbpack, validate_pack_id,
     verify_reanalysis_bundle_on_disk, write_kbpack_bytes,
+};
+pub use pnt::{
+    ALLOWED_GATES, ALLOWED_INDICATIONS, AssayResult, CampaignRecord, EvidenceItem,
+    EvidenceLedgerEntry, GateDecision, HumanTargetAllowlist, HumanTargetAllowlistEntry,
+    LEDGER_GENESIS_SHA256, LEDGER_SCHEMA_VERSION, LedgerAppendRequest, LedgerProvenance,
+    LedgerVerifyReport, MAX_PNT_FILE_BYTES, ModelCard, PNT_SCHEMA_SEMVER, PNT_SCHEMA_VERSION,
+    PntEntityKind, PntValidationReport, ProtocolPnt, TherapeuticCandidate, append_ledger_entry,
+    canonical_json_bytes, canonical_sha256_hex, compute_ledger_chain_sha256,
+    compute_ledger_entry_sha256, validate_entity_file, validate_entity_value, verify_ledger_file,
 };
 pub use rules::{
     AnatomyCanvasTemplate, BackgroundPolicy, ContextAnalysisPolicy, GuardrailSeverity,

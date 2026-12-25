@@ -1,0 +1,55 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "AR-MASLD-PNPLA3-NEG-001",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "candidate_id": "CAND-MASLD-PNPLA3-SIRNA-002",
+  "sample": {
+    "sample_id": "SYN-HEP-CTRL-002",
+    "matrix": "primary_human_hepatocyte_lysate",
+    "species": "synthetic_control",
+    "anonymized_local": true,
+    "data_tier": "synthetic"
+  },
+  "protocol_ref": {
+    "protocol_id": "SOP-SYN-NUC-001",
+    "protocol_version": "1.0.0",
+    "protocol_sha256": "7b69cd25bc89c839057d7abff16cfebbecfdd0a33a0cc027bea3c48415b1704f"
+  },
+  "batch": "SYN-BATCH-2026-12-A",
+  "metric": "PNPLA3_mRNA_knockdown_pct_at_10nM",
+  "value": 18.5,
+  "censored_op": "exact",
+  "unit": "%",
+  "replicate": {
+    "replicate_id": "REP-SYN-002",
+    "n_replicates": 3,
+    "replicate_type": "in_silico_seed"
+  },
+  "qc": {
+    "passed": true,
+    "flags": ["synthetic_benchmark_fixture"],
+    "cv_pct": 6.4,
+    "lod_flag": false,
+    "notes": "Assay QC passed; candidate failed efficacy criterion (< 80% knockdown) and is retained as a negative result."
+  },
+  "significance": {
+    "p_value": 0.41,
+    "fdr": 0.58,
+    "effect_size": -0.22,
+    "test_method": "two_sided_welch_t_test_vs_scrambled_control",
+    "ci_low": -0.61,
+    "ci_high": 0.17
+  },
+  "gate_ref": "G7",
+  "provenance": {
+    "author": "CraftBio WP-01 Examples",
+    "date": "2026-12-25T10:25:00Z",
+    "source": "synthetic_example:wp01_negative_assay_result",
+    "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  "is_negative_result": true,
+  "failure_mode": "poor_target_site_accessibility_secondary_structure",
+  "synthetic_pilot": true,
+  "notes": "Synthetic negative result preserved permanently in the append-only ledger to prevent survivorship bias."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "MC-GENECRAFT-PEPDEV-1.0",
+  "engine": "GeneCraft-PeptideDevelopability",
+  "version": "0.4.2",
+  "dataset": {
+    "name": "Synthetic-Public-Incretin-Peptide-Panel",
+    "version": "2026.12",
+    "source": "public_literature_curated_plus_synthetic_controls",
+    "data_tier": "public_only",
+    "split_strategy": "scaffold_and_sequence_identity_cluster_split_70pct",
+    "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+  },
+  "applicability_domain": {
+    "modalities": ["peptide_linear", "peptide_lipopeptide", "peptide_cyclic"],
+    "indications": ["diabetes", "MASLD"],
+    "human_targets": ["GLP1R", "GIPR", "GCGR", "SOCS1"],
+    "description": "Linear and acylated human metabolic therapeutic peptides (12-45 aa) without non-canonical macrocyclic cross-linkers outside lactam/disulfide bonds.",
+    "out_of_domain_policy": "abstain"
+  },
+  "calibration_coverage": {
+    "calibrated": true,
+    "method": "split_conformal_prediction_90pct",
+    "coverage_pct": 89.4,
+    "ece": 0.042,
+    "abstention_rate": 0.14,
+    "benchmark_ref": "WP02-BENCH-PEPTIDE-V1-PENDING"
+  },
+  "limits": [
+    "Does not predict in vivo immunogenicity or anti-drug antibody titers.",
+    "Must abstain on D-amino acid rich (>30%) or bicyclic scaffolds outside training coverage.",
+    "Predicted plasma half-life is a computational estimate and never replaces experimental PK measurement."
+  ],
+  "gate_ref": "G4",
+  "provenance": {
+    "author": "CraftBio Model Registry (synthetic example)",
+    "date": "2026-12-25T10:12:00Z",
+    "source": "synthetic_example:wp01_model_card",
+    "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "synthetic_pilot": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "GD-DIAB-GLP1R-G4-001",
+  "gate": "G4",
+  "decision": "conditional_pass",
+  "criterion": "Developability score >= 0.70, zero blocking ComplianceGate findings, and explicit proteolytic stability validation plan defined.",
+  "evidence_refs": [
+    "EV-DIAB-GLP1R-DEV-001"
+  ],
+  "responsible": "Dr. Lead Reviewer (Human Gate Authority)",
+  "date": "2026-12-25T10:20:00Z",
+  "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "provenance": {
+    "author": "CraftBio WP-01 Examples",
+    "date": "2026-12-25T10:20:00Z",
+    "source": "synthetic_gate_review:G4_glp1r",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "rationale": "Candidate clears in silico developability threshold; advancement past G7 remains strictly contingent on human-approved experimental cAMP potency and plasma stability measurement.",
+  "campaign_id": "CAMP-DIAB-GLP1R-SYN-001",
+  "candidate_id": "CAND-DIAB-GLP1R-001",
+  "compliance_gate_verified": true,
+  "synthetic_pilot": true
+}

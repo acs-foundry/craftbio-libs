@@ -1,0 +1,129 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "SOP-SYN-PEP-001",
+  "title": "Synthetic Pilot PNT: In Silico Design Triage and Cellular cAMP Validation Specification for Acylated GLP1R Incretin Peptide Analogs in Type 2 Diabetes",
+  "version": "1.0.0",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "modality": "peptide_lipopeptide",
+  "status": "borrador",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Scope and Target Verification",
+      "instruction": "Verify indication is diabetes and target symbol GLP1R (HGNC:4324, UniProt P43220) is present in the human target allowlist. Confirm descriptor-only output mode and record ComplianceGate status.",
+      "critical_control_point": true,
+      "expected_output": "Validated scope_flags block and target allowlist receipt."
+    },
+    {
+      "step_number": 2,
+      "name": "In Silico Sequence and Proteolytic Developability Triage",
+      "instruction": "Evaluate DPP-4 cleavage liability at position 2 (Aib substitution), net charge at pH 7.4, hydrophobic moment, aggregation propensity, and predicted MHC-II binding alerts using calibrated CraftBio modules with linked ModelCard.",
+      "critical_control_point": true,
+      "expected_output": "EvidenceItem records tagged type='predicted' with applicability domain status and uncertainty summary."
+    },
+    {
+      "step_number": 3,
+      "name": "SPPS Synthetic Feasibility Descriptor Generation",
+      "instruction": "Emit a non-executable solid-phase peptide synthesis (SPPS) descriptor covering Fmoc coupling sequence, Lys26-gammaGlu-C18 diacid acylation site, and expected analytical RP-HPLC/LC-MS identity specifications.",
+      "critical_control_point": false,
+      "expected_output": "Descriptor-only SPPS specification awaiting human scientific review; zero vendor ordering or synthesis dispatch."
+    },
+    {
+      "step_number": 4,
+      "name": "Pre-Defined Falsifiable Validation Assay Specification (Human GLP1R cAMP)",
+      "instruction": "Define a 10-point concentration-response assay in human GLP1R-expressing cells (0.1 pM to 100 nM, technical triplicates, n=3 independent runs) alongside reference agonist control and vehicle negative control. Record negative and inactive analogs verbatim in the evidence ledger.",
+      "critical_control_point": true,
+      "expected_output": "AssayResult schema template and pre-registered G7 go/no-go decision criteria."
+    }
+  ],
+  "parameters": {
+    "sequence_length_aa": {
+      "value": 31,
+      "unit": "residues",
+      "range": "28-39",
+      "notes": "Synthetic GLP-1(7-37) analog scaffold window"
+    },
+    "dpp4_stabilization_position": {
+      "value": "Aib8",
+      "notes": "Alpha-aminoisobutyric acid substitution to mitigate DPP-4 proteolysis"
+    },
+    "albumin_binding_conjugate": {
+      "value": "Lys26-AEEA2-gammaGlu-C18_diacid",
+      "notes": "Descriptor specification for extended plasma half-life"
+    },
+    "assay_concentration_range_nm": {
+      "value": "0.0001-100",
+      "unit": "nM",
+      "notes": "10-point half-log serial dilution specification"
+    },
+    "minimum_replicates_per_point": {
+      "value": 3,
+      "unit": "technical_replicates"
+    },
+    "assay_temperature_c": {
+      "value": 37.0,
+      "unit": "degC"
+    }
+  },
+  "responsible": "CraftBio Peptide Lead Reviewer (human approval required)",
+  "equipment": [
+    "CraftBio offline workstation (GeneCraft / BiomolCraft / AdmetCraft in silico suite)",
+    "RP-HPLC / ESI-LC-MS analytical verification system (future human-approved validation only)",
+    "Fluorescence/TR-FRET microplate reader for cAMP readout (future human-approved validation only)"
+  ],
+  "success_criteria": [
+    {
+      "metric": "Human GLP1R cAMP EC50",
+      "threshold": "<= 0.5",
+      "unit": "nM",
+      "action_on_failure": "Record negative result in append-only ledger and trigger G4/G7 redesign gate."
+    },
+    {
+      "metric": "Selectivity vs human GCGR and GIPR (unless dual-agonist TPP)",
+      "threshold": ">= 100-fold",
+      "unit": "EC50_ratio",
+      "action_on_failure": "Flag off-target receptor cross-reactivity and hold progression at G7."
+    },
+    {
+      "metric": "Intra-assay coefficient of variation (CV)",
+      "threshold": "<= 15",
+      "unit": "%",
+      "action_on_failure": "Exclude failed plate per pre-registered QC rule and document batch failure in ledger."
+    }
+  ],
+  "gate_ref": "G7",
+  "provenance": {
+    "author": "CraftBio WP-01 Pilot Migration",
+    "date": "2026-12-25T10:00:00Z",
+    "source": "synthetic_pilot:ResearchOS/300_PROTOCOLOS/SOP-plantilla+craftbio-curator/literature/semaglutide_glp1r_ckd_mash_pk",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true,
+  "qc": {
+    "lod": "0.01 nM cAMP equivalent [verify in phase 0]",
+    "loq": "0.05 nM cAMP equivalent [verify in phase 0]",
+    "cv_intra": "<= 15%",
+    "cv_inter": "<= 20%",
+    "exclusion": "Reject plate if Z-prime < 0.5 or positive control EC50 drifts > 3-fold from historical median."
+  },
+  "reporting_guidelines": [
+    "ResearchOS 001 Convenciones SOP v1.0.0",
+    "MIAPE / ARRIVE 2.0 when applicable to subsequent approved studies"
+  ],
+  "references": [
+    "PMID:38785209 (FLOW semaglutide benchmark context)",
+    "ResearchOS/300 PROTOCOLOS/_plantillas/SOP-plantilla.md"
+  ],
+  "notes": "SYNTHETIC PILOT (synthetic_pilot=true): No real peptide therapeutic PNT existed in ResearchOS/300 PROTOCOLOS at WP-01 audit time; authored as a benign descriptor-only pilot for diabetes/GLP1R."
+}

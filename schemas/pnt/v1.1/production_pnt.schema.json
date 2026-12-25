@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://craftbio.acs-foundry.org/schemas/pnt/v1.1/production_pnt.schema.json",
+  "version": "1.1.0",
+  "title": "ProductionPNT",
+  "description": "WP-08 additive v1.1.0 machine-readable CMC Production PNT and non-transactional OrderSpecification descriptor. Strictly in silico: purchasing, shipping, and wet-lab execution flags MUST be false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "candidate_id",
+    "indication",
+    "human_target",
+    "modality",
+    "sequence_or_structure",
+    "modifications_chemistry",
+    "selected_process",
+    "cqas",
+    "cpps",
+    "qc_and_coa",
+    "stability_plan",
+    "annual_api_demand",
+    "supplier_category",
+    "risks",
+    "evidence",
+    "uncertainty",
+    "next_action",
+    "order_specification",
+    "compliance_gate",
+    "scope_flags",
+    "provenance",
+    "gate_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "craftbio-pnt/1.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$"
+    },
+    "indication": {
+      "type": "string",
+      "enum": ["diabetes", "MASLD", "cancer"]
+    },
+    "human_target": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,23}$"
+    },
+    "modality": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence_or_structure": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modifications_chemistry": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "selected_process": {
+      "type": "object",
+      "required": ["route_id", "route_name", "unit_steps", "overall_yield_fraction", "yield_evidence_type", "cost_usd_range_estimate", "cost_evidence_type"],
+      "properties": {
+        "route_id": { "type": "string", "minLength": 1 },
+        "route_name": { "type": "string", "minLength": 1 },
+        "unit_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "overall_yield_fraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "yield_evidence_type": { "type": "string", "enum": ["computed", "assumption", "literature", "measured"] },
+        "cost_usd_range_estimate": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": 0 }
+        },
+        "cost_evidence_type": { "type": "string", "enum": ["assumption", "literature"] },
+        "critical_impurities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "disclaimer": { "type": "string" }
+      }
+    },
+    "cqas": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "cpps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "qc_and_coa": {
+      "type": "object",
+      "required": ["qc_spec_sha256", "coa_template_sha256", "coa_status", "non_binding_disclaimer"],
+      "properties": {
+        "qc_spec_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "coa_template_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "coa_status": { "type": "string", "const": "pending_measurement" },
+        "non_binding_disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "stability_plan": {
+      "type": "object",
+      "required": ["storage_condition", "conditions", "sensitive_cqas"],
+      "properties": {
+        "storage_condition": { "type": "string", "minLength": 1 },
+        "conditions": { "type": "array", "minItems": 1 },
+        "sensitive_cqas": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "annual_api_demand": {
+      "type": "object",
+      "required": ["per_patient_mg_year", "cohort_100_patients_net_g_year", "gross_starting_api_g_year", "evidence_type"],
+      "properties": {
+        "per_patient_mg_year": { "type": "number", "minimum": 0 },
+        "cohort_100_patients_net_g_year": { "type": "number", "minimum": 0 },
+        "gross_starting_api_g_year": { "type": "number", "minimum": 0 },
+        "lipid_total_g_year_cohort_100": { "type": ["number", "null"] },
+        "wp07_handoff_sha256": { "type": ["string", "null"] },
+        "evidence_type": { "type": "string", "enum": ["computed", "assumption"] }
+      }
+    },
+    "supplier_category": {
+      "type": "object",
+      "required": ["category_id", "capability", "transactional_data_absent"],
+      "properties": {
+        "category_id": { "type": "string", "minLength": 1 },
+        "capability": { "type": "string", "minLength": 1 },
+        "transactional_data_absent": { "type": "boolean", "const": true }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["calibration_status", "summary", "missing_data"],
+      "properties": {
+        "calibration_status": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "missing_data": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "next_action": {
+      "type": "object",
+      "required": ["action", "target_gate", "human_approval_required"],
+      "properties": {
+        "action": { "type": "string", "minLength": 1 },
+        "target_gate": { "type": "string", "pattern": "^G([0-9]|10)$" },
+        "human_approval_required": { "type": "boolean", "const": true }
+      }
+    },
+    "order_specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "purchasing_enabled",
+        "shipping_enabled",
+        "wet_execution_enabled",
+        "transactional_fields_absent",
+        "descriptor_only_notice"
+      ],
+      "properties": {
+        "status": { "type": "string", "const": "draft_requires_human_approval" },
+        "purchasing_enabled": { "type": "boolean", "const": false },
+        "shipping_enabled": { "type": "boolean", "const": false },
+        "wet_execution_enabled": { "type": "boolean", "const": false },
+        "transactional_fields_absent": { "type": "boolean", "const": true },
+        "descriptor_only_notice": { "type": "string", "minLength": 1 },
+        "genecraft_lab_advisor_ref": { "type": ["object", "null"] },
+        "seqcraft_vendor_order_note": { "type": ["string", "null"] }
+      }
+    },
+    "compliance_gate": {
+      "type": "object",
+      "required": ["allowed", "policy", "tool", "screened_utc", "findings"],
+      "properties": {
+        "allowed": { "type": "boolean", "const": true },
+        "policy": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "screened_utc": { "type": "string", "minLength": 1 },
+        "findings": { "type": "array" }
+      }
+    },
+    "scope_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "in_silico_only",
+        "descriptor_only",
+        "human_target_confirmed",
+        "human_approval_required",
+        "somatic_only",
+        "privacy_tier",
+        "compliance_gate_status"
+      ],
+      "properties": {
+        "in_silico_only": { "type": "boolean", "const": true },
+        "descriptor_only": { "type": "boolean", "const": true },
+        "human_target_confirmed": { "type": "boolean", "const": true },
+        "human_approval_required": { "type": "boolean", "const": true },
+        "somatic_only": { "type": "boolean" },
+        "privacy_tier": { "type": "string", "enum": ["public_only", "synthetic", "clinical_anon_local"] },
+        "compliance_gate_status": { "type": "string", "const": "allowed" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["author", "date", "source", "sha256", "tool", "tool_version"],
+      "properties": {
+        "author": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "tool": { "type": "string", "minLength": 1 },
+        "tool_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "gate_ref": {
+      "type": "string",
+      "pattern": "^G([0-9]|10)$"
+    },
+    "synthetic_pilot": {
+      "type": "boolean"
+    }
+  }
+}

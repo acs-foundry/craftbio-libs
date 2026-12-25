@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://craftbio.acs-foundry.org/schemas/pnt/v1/ledger_entry.schema.json",
+  "version": "1.0.0",
+  "title": "LedgerEntry",
+  "description": "Single append-only JSONL entry in the hash-chained evidence and gate-decision ledger. Prevents retroactive edits and preserves negative results and gate verdicts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "seq",
+    "entry_id",
+    "entity_type",
+    "entity_id",
+    "event_type",
+    "indication",
+    "human_target",
+    "gate_ref",
+    "is_negative_result",
+    "author",
+    "date",
+    "version",
+    "provenance",
+    "payload",
+    "payload_sha256",
+    "prev_chain_sha256",
+    "entry_sha256",
+    "chain_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "craftbio-pnt-ledger/1.0"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entry_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "ProtocolPNT",
+        "TherapeuticCandidate",
+        "Campaign",
+        "AssayResult",
+        "EvidenceItem",
+        "ModelCard",
+        "GateDecision"
+      ]
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "record",
+        "gate_decision",
+        "negative_result",
+        "supersede",
+        "scope_block"
+      ]
+    },
+    "indication": {
+      "type": "string",
+      "enum": ["diabetes", "MASLD", "cancer"]
+    },
+    "human_target": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{1,23}$"
+    },
+    "gate_ref": {
+      "type": "string",
+      "pattern": "^(G([0-9]|10)|GD-[A-Za-z0-9._-]{1,120})$"
+    },
+    "is_negative_result": {
+      "type": "boolean"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "tool", "tool_version"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "tool_version": { "type": "string", "minLength": 1 },
+        "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prev_chain_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "entry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chain_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "supersedes_entry_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

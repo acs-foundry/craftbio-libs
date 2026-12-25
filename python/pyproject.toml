@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "craftbio-pnt"
+version = "1.0.0"
+description = "WP-01 machine-readable ProtocolPNT, Campaign, and append-only SHA-256 evidence ledger validator for CraftBio."
+requires-python = ">=3.11"
+license = { text = "MIT OR Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+schema = ["jsonschema>=4.20"]
+test = ["pytest>=8.0", "jsonschema>=4.20"]
+
+[project.scripts]
+craftbio-pnt-py = "craftbio_pnt.cli:main"
+craftbio-bench = "craftbio_bench.cli:main"
+craftbio-discover = "craftbio_discover.cli:main"
+craftbio-develop = "craftbio_develop.cli:main"
+craftbio-rna = "craftbio_rna.cli:main"
+craftbio-delivery = "craftbio_delivery.cli:main"
+craftbio-pkpd = "craftbio_pkpd.cli:main"
+craftbio-cmc = "craftbio_cmc.cli:main"
+craftbio-regulatory = "craftbio_regulatory.cli:main"
+craftbio-campaign = "craftbio_orchestrator.cli:main"
+craftbio-interop = "craftbio_interop.cli:main"
+craftbio-struct = "craftbio_struct.cli:main"
+craftbio-modalities = "craftbio_modalities.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["craftbio_pnt*", "craftbio_bench*", "craftbio_discover*", "craftbio_develop*", "craftbio_rna*", "craftbio_delivery*", "craftbio_pkpd*", "craftbio_cmc*", "craftbio_regulatory*", "craftbio_orchestrator*", "craftbio_interop*", "craftbio_struct*", "craftbio_modalities*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

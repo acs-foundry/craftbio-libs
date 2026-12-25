@@ -1,0 +1,236 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "CAMP-MASLD-PNPLA3-SYN-001",
+  "title": "Synthetic Pilot Campaign: Hepatic GalNAc-siRNA Targeting Human PNPLA3 in MASLD",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "TPP": {
+    "id": "TPP-MASLD-PNPLA3-001",
+    "target_indication": "MASLD",
+    "route_of_administration": "subcutaneous",
+    "dosing_frequency": "quarterly_to_biannual",
+    "potency_target": "Primary human hepatocyte PNPLA3 mRNA knockdown IC50 <= 1.0 nM",
+    "selectivity_target": "Zero predicted 0-1 mismatch off-targets in human hepatocyte transcriptome",
+    "safety_margin_target": "Hepatocyte viability >= 85% at 100 nM; minimal TLR7/8 innate activation",
+    "cmc_constraints": "Standard 2'-OMe/2'-F phosphoramidite synthesis with triantennary GalNAc3 conjugate"
+  },
+  "modality": "sirna_galnac",
+  "candidates": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CAND-MASLD-PNPLA3-SIRNA-001",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UUGCAUUGCCAGUGACUUCUU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "Alternating 2'-OMe / 2'-F ribose modifications with terminal phosphorothioate caps and 3'-passenger GalNAc3",
+        "backbone": "Phosphodiester core with 2x terminal phosphorothioate (PS) linkages",
+        "conjugate": "Triantennary GalNAc3 (3'-passenger)",
+        "termini_or_cap": "5'-vinylphosphonate guide descriptor",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal-PS",
+          "3'-GalNAc3"
+        ]
+      },
+      "mechanism": "ASGPR-mediated hepatocyte uptake and RISC-guided degradation of human PNPLA3 mRNA to attenuate hepatic steatosis and fibrosis in MASLD",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "human_liver_hepatocytes",
+        "formulation_notes": "Isotonic buffered solution descriptor; no LNP encapsulation required"
+      },
+      "TPP": {
+        "id": "TPP-MASLD-PNPLA3-001",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly_to_biannual",
+        "potency_target": "Primary human hepatocyte PNPLA3 mRNA knockdown IC50 <= 1.0 nM",
+        "selectivity_target": "Zero predicted 0-1 mismatch off-targets in human hepatocyte transcriptome",
+        "safety_margin_target": "Hepatocyte viability >= 85% at 100 nM; minimal TLR7/8 innate activation",
+        "cmc_constraints": "Standard 2'-OMe/2'-F phosphoramidite synthesis with triantennary GalNAc3 conjugate"
+      },
+      "stage": "stage_4",
+      "gate_ref": "GD-MASLD-PNPLA3-G4-001",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-MASLD-PNPLA3-LIT-001",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "literature",
+          "value": "causal_hepatic_steatosis_modifier",
+          "unit": "genetic_association",
+          "source": "public_human_genetics:PNPLA3_I148M_MASLD",
+          "tool": "PathCraft-TargetTriage",
+          "tool_version": "1.4.0",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "date": "2026-12-25T10:00:00Z",
+          "interpretation": "Human genetics strongly links PNPLA3 rs738409 to MASLD progression; hepatic silencing is tractable via GalNAc-siRNA.",
+          "model_card_ref": null,
+          "gate_ref": "G1",
+          "is_negative_result": false,
+          "synthetic_pilot": true
+        },
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-MASLD-PNPLA3-OT-001",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0,
+          "unit": "off_target_hits_le_1mm",
+          "source": "synthetic_in_silico_run:SeqCraft_offtarget_001",
+          "tool": "SeqCraft-OffTarget",
+          "tool_version": "1.1.0",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "date": "2026-12-25T10:18:00Z",
+          "interpretation": "Predicted zero 0-1 mismatch off-targets in reference human hepatocyte transcriptome; requires experimental RNA-seq specificity check.",
+          "model_card_ref": "MC-GENECRAFT-PEPDEV-1.0",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "synthetic_pilot": true
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Synthetic pilot sequence descriptor; experimental potency, seed-mediated microRNA-like off-targets, and innate cytokine induction remain unmeasured.",
+        "missing_data": [
+          "Primary human hepatocyte RT-qPCR IC50 (SOP-SYN-NUC-001)",
+          "Whole-transcriptome RNA-seq off-target profile",
+          "Human PBMC TLR7/8 cytokine panel"
+        ]
+      },
+      "next_action": {
+        "action": "Review SOP-SYN-NUC-001 with human lead before approving experimental hepatocyte knockdown validation.",
+        "falsification_criterion": "Discard duplex if IC50 > 1.0 nM, max knockdown < 80% at 10 nM, or viability < 85% at 100 nM.",
+        "target_gate": "G7",
+        "owner": "CraftBio Oligonucleotide Lead Reviewer"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-01 Examples",
+        "date": "2026-12-25T10:35:00Z",
+        "source": "synthetic_example:wp01_pnpla3_candidate",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "tool": "craftbio-pnt",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": true
+    }
+  ],
+  "gates_passed": ["G0", "G1", "G4"],
+  "decisions": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "GD-MASLD-PNPLA3-G0-001",
+      "gate": "G0",
+      "decision": "pass",
+      "criterion": "All input descriptors carry SHA-256 provenance, protocol version, and in-scope MASLD indication.",
+      "evidence_refs": ["EV-MASLD-PNPLA3-LIT-001"],
+      "responsible": "Dr. Lead Reviewer (Human Gate Authority)",
+      "date": "2026-12-25T10:02:00Z",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "provenance": {
+        "author": "CraftBio WP-01 Examples",
+        "date": "2026-12-25T10:02:00Z",
+        "source": "synthetic_gate_review:G0_pnpla3"
+      },
+      "campaign_id": "CAMP-MASLD-PNPLA3-SYN-001",
+      "compliance_gate_verified": true,
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "GD-MASLD-PNPLA3-G1-001",
+      "gate": "G1",
+      "decision": "pass",
+      "criterion": "Written TPP, human target PNPLA3 in MASLD allowlist, and GalNAc-siRNA hepatic modality justified.",
+      "evidence_refs": ["EV-MASLD-PNPLA3-LIT-001"],
+      "responsible": "Dr. Lead Reviewer (Human Gate Authority)",
+      "date": "2026-12-25T10:10:00Z",
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "provenance": {
+        "author": "CraftBio WP-01 Examples",
+        "date": "2026-12-25T10:10:00Z",
+        "source": "synthetic_gate_review:G1_pnpla3"
+      },
+      "campaign_id": "CAMP-MASLD-PNPLA3-SYN-001",
+      "compliance_gate_verified": true,
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "GD-MASLD-PNPLA3-G4-001",
+      "gate": "G4",
+      "decision": "conditional_pass",
+      "criterion": "In silico off-target and innate immunity filters passed with zero blocking ComplianceGate findings.",
+      "evidence_refs": ["EV-MASLD-PNPLA3-OT-001"],
+      "responsible": "Dr. Lead Reviewer (Human Gate Authority)",
+      "date": "2026-12-25T10:22:00Z",
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "provenance": {
+        "author": "CraftBio WP-01 Examples",
+        "date": "2026-12-25T10:22:00Z",
+        "source": "synthetic_gate_review:G4_pnpla3"
+      },
+      "campaign_id": "CAMP-MASLD-PNPLA3-SYN-001",
+      "candidate_id": "CAND-MASLD-PNPLA3-SIRNA-001",
+      "compliance_gate_verified": true,
+      "synthetic_pilot": true
+    }
+  ],
+  "raw_data_refs": [
+    {
+      "ref_id": "RAW-SYN-PNPLA3-TRANSCRIPT-001",
+      "uri_or_path": "synthetic://ensembl_human_grch38/PNPLA3_canonical_transcript_ref",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "data_tier": "synthetic",
+      "protocol_ref": "SOP-SYN-NUC-001@1.0.0",
+      "description": "Benign synthetic reference descriptor representing human PNPLA3 transcript coordinates for WP-01."
+    }
+  ],
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "provenance": {
+    "author": "CraftBio WP-01 Examples",
+    "date": "2026-12-25T10:40:00Z",
+    "source": "synthetic_example:wp01_pnpla3_campaign",
+    "sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "protocol_refs": ["SOP-SYN-NUC-001@1.0.0"],
+  "model_card_refs": ["MC-GENECRAFT-PEPDEV-1.0"],
+  "assay_result_refs": ["AR-MASLD-PNPLA3-NEG-001"],
+  "ledger_path": "schemas/pnt/v1/examples/evidence_ledger.example.jsonl",
+  "craftcampaign_spec_ref": "craftbio-campaign/1.0:CAMP-MASLD-PNPLA3-SYN-001",
+  "synthetic_pilot": true,
+  "notes": "Synthetic MASLD campaign uniting TPP, GalNAc-siRNA candidate, gate decisions (G0, G1, G4), and negative assay reference."
+}

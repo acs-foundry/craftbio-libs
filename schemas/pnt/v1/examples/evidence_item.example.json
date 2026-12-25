@@ -1,0 +1,21 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "EV-DIAB-GLP1R-DEV-001",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "type": "predicted",
+  "value": 0.84,
+  "unit": "developability_score_0_1",
+  "source": "synthetic_in_silico_run:GLP1R_triage_001",
+  "tool": "GeneCraft-PeptideDevelopability",
+  "tool_version": "0.4.2",
+  "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "date": "2026-12-25T10:15:00Z",
+  "interpretation": "In silico prediction indicates favorable proteolytic stability after Aib8 substitution; this is a computational prediction requiring experimental plasma stability confirmation.",
+  "model_card_ref": "MC-GENECRAFT-PEPDEV-1.0",
+  "gate_ref": "G4",
+  "is_negative_result": false,
+  "provenance_author": "CraftBio WP-01 Examples",
+  "uncertainty_note": "90% conformal interval [0.71, 0.93]; in-domain for acylated incretin peptides.",
+  "synthetic_pilot": true
+}

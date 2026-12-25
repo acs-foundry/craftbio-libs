@@ -26,3 +26,7 @@ path = "src/bin/craftbio_kb_inspect.rs"
 [[bin]]
 name = "craftbio-kb-promote"
 path = "src/bin/craftbio_kb_promote.rs"
+
+[[bin]]
+name = "craftbio-pnt"
+path = "src/bin/craftbio_pnt.rs"

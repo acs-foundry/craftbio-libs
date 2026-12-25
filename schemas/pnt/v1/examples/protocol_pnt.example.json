@@ -1,0 +1,66 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "PNT-SYN-CAN-001",
+  "title": "Example Descriptor PNT: In Silico Stapled Peptide Binding Triage Against Human KRAS in Oncology",
+  "version": "1.0.0",
+  "indication": "cancer",
+  "human_target": "KRAS",
+  "modality": "peptide_stapled",
+  "status": "borrador",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Target and Oncology Indication Gate Check",
+      "instruction": "Verify indication is cancer and target KRAS (HGNC:6407, UniProt P01116) is allowlisted. Confirm in silico descriptor-only mode.",
+      "critical_control_point": true,
+      "expected_output": "Scope confirmation record."
+    },
+    {
+      "step_number": 2,
+      "name": "Helical Staple Placement and Permeability Triage",
+      "instruction": "Evaluate i,i+4 hydrocarbon staple geometry, predicted helical propensity, proteolytic stability, and cellular uptake alerts with calibrated uncertainty.",
+      "critical_control_point": true,
+      "expected_output": "Ranked descriptor table with EvidenceItem predictions and ModelCard references."
+    }
+  ],
+  "parameters": {
+    "staple_spacing": {
+      "value": "i,i+4",
+      "notes": "All-hydrocarbon olefin metathesis descriptor"
+    },
+    "target_length_aa": {
+      "value": 16,
+      "unit": "residues"
+    }
+  },
+  "responsible": "CraftBio Oncology Peptide Reviewer",
+  "equipment": [
+    "CraftBio offline workstation (GeneCraft / DockCraft / BiomolCraft)"
+  ],
+  "success_criteria": [
+    {
+      "metric": "Predicted helical stability score",
+      "threshold": ">= 0.70",
+      "unit": "probability",
+      "action_on_failure": "Record negative triage outcome in ledger and stop before G5."
+    }
+  ],
+  "gate_ref": "G4",
+  "provenance": {
+    "author": "CraftBio WP-01 Examples",
+    "date": "2026-12-25T10:10:00Z",
+    "source": "synthetic_example:wp01_kras_stapled_peptide",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "SOP-SYN-NUC-001",
+  "title": "Synthetic Pilot PNT: In Silico Design Triage and Hepatic RT-qPCR Knockdown Specification for GalNAc-siRNA Targeting Human PNPLA3 in MASLD",
+  "version": "1.0.0",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "modality": "sirna_galnac",
+  "status": "borrador",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Scope, Human Target Allowlist, and Isoform Check",
+      "instruction": "Confirm indication is MASLD and human target PNPLA3 (HGNC:18590, UniProt Q9NST1) is authorized in the human target allowlist. Map canonical human transcript isoforms and I148M (rs738409) variant position.",
+      "critical_control_point": true,
+      "expected_output": "Allowlist confirmation and annotated human transcript coordinate table."
+    },
+    {
+      "step_number": 2,
+      "name": "In Silico siRNA Design, Seed Off-Target, and Innate Immunity Triage",
+      "instruction": "Screen 21-mer guide/passenger duplexes for thermodynamic 5-prime asymmetry, GC content (35-55%), local human transcriptome seed off-targets, G-quadruplexes, and TLR7/8 immunostimulatory motifs (GU-rich). Attach calibrated ModelCard to every predicted score.",
+      "critical_control_point": true,
+      "expected_output": "Shortlisted descriptor-only duplex candidates with EvidenceItem (type='predicted') and explicit abstention flags."
+    },
+    {
+      "step_number": 3,
+      "name": "Chemical Modification and Triantennary GalNAc Descriptor Specification",
+      "instruction": "Specify alternating 2'-OMe / 2'-F ribose stabilization pattern, terminal phosphorothioate (PS) linkages, and 3-prime passenger triantennary GalNAc conjugate for ASGPR-mediated hepatocyte delivery. Output remains strictly descriptor-only with ComplianceGate check.",
+      "critical_control_point": false,
+      "expected_output": "Non-executable oligonucleotide descriptor and analytical purity specification; zero automated purchasing or synthesis dispatch."
+    },
+    {
+      "step_number": 4,
+      "name": "Pre-Defined Hepatocyte Knockdown and Viability Validation Specification",
+      "instruction": "Define primary human hepatocyte (ASGPR-positive) free-uptake concentration-response assay (0.01 nM to 100 nM, 48 h) with RT-qPCR (MIQE 2.0) quantification of PNPLA3 mRNA normalized to two reference genes, plus scrambled siRNA negative control and viability QC. Record all inactive duplexes as negative results.",
+      "critical_control_point": true,
+      "expected_output": "AssayResult schema records and pre-registered G7 go/no-go decision inputs."
+    }
+  ],
+  "parameters": {
+    "guide_strand_length_nt": {
+      "value": 21,
+      "unit": "nt",
+      "range": "21-23"
+    },
+    "gc_content_window_pct": {
+      "value": "35-55",
+      "unit": "%"
+    },
+    "chemistry_pattern": {
+      "value": "2'-OMe/2'-F full modification + terminal phosphorothioate (2xPS per 5'-end)",
+      "notes": "Standard hepatic RISC stabilization pattern"
+    },
+    "delivery_ligand": {
+      "value": "Triantennary GalNAc (3'-passenger strand)",
+      "notes": "Hepatocyte ASGPR receptor targeting for MASLD"
+    },
+    "assay_readout_hours": {
+      "value": 48,
+      "unit": "h"
+    },
+    "reference_genes_rtqpcr": {
+      "value": "ACTB,GAPDH",
+      "notes": "Dual-reference normalization per MIQE 2.0"
+    }
+  },
+  "responsible": "CraftBio Oligonucleotide Lead Reviewer (human approval required)",
+  "equipment": [
+    "CraftBio offline workstation (SeqCraft / BiomolCraft / PathCraft in silico suite)",
+    "Applied Biosystems QuantStudio 3 real-time PCR system (future human-approved validation only)",
+    "Ion-pair RP-HPLC / ESI-MS oligonucleotide analytical QC system (future human-approved validation only)"
+  ],
+  "success_criteria": [
+    {
+      "metric": "Human PNPLA3 mRNA knockdown IC50 (primary hepatocytes)",
+      "threshold": "<= 1.0",
+      "unit": "nM",
+      "action_on_failure": "Log negative result in append-only ledger and exclude duplex at G7."
+    },
+    {
+      "metric": "Maximum knockdown at 10 nM relative to scrambled control",
+      "threshold": ">= 80",
+      "unit": "%",
+      "action_on_failure": "Retain negative measurement in ledger; advance alternative target site."
+    },
+    {
+      "metric": "Hepatocyte cell viability at 100 nM",
+      "threshold": ">= 85",
+      "unit": "%_vehicle",
+      "action_on_failure": "Flag cytotoxicity liability and block advancement at G4/G7."
+    }
+  ],
+  "gate_ref": "G7",
+  "provenance": {
+    "author": "CraftBio WP-01 Pilot Migration",
+    "date": "2026-12-25T10:05:00Z",
+    "source": "synthetic_pilot:ResearchOS/300_PROTOCOLOS/validacion-dna-rna+craftbio-curator/literature/inclisiran_pcsk9_sirna_galnac",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true,
+  "qc": {
+    "lod": "Cq <= 35 with amplification efficiency 90-110% (MIQE 2.0)",
+    "loq": "Dynamic range 5 orders of magnitude on standard curve",
+    "cv_intra": "<= 10% on technical triplicates (SD Cq <= 0.3)",
+    "cv_inter": "<= 15% across biological runs",
+    "exclusion": "Reject wells with NTC amplification < 38 cycles or reference gene SD Cq > 0.5."
+  },
+  "reporting_guidelines": [
+    "MIQE 2.0 (RT-qPCR)",
+    "ResearchOS 001 Convenciones SOP v1.0.0"
+  ],
+  "references": [
+    "PMID:32187462 (Inclisiran GalNAc-siRNA modality benchmark context)",
+    "ResearchOS/300 PROTOCOLOS/04 Ómicas validación/validacion-dna-rna.md"
+  ],
+  "notes": "SYNTHETIC PILOT (synthetic_pilot=true): No real nucleic acid therapeutic PNT existed in ResearchOS/300 PROTOCOLOS at WP-01 audit time; authored as a benign descriptor-only pilot for MASLD/PNPLA3."
+}

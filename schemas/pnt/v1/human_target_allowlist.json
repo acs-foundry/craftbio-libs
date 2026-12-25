@@ -1,0 +1,389 @@
+{
+  "schema_version": "craftbio-target-allowlist/1.0",
+  "version": "1.0.0",
+  "species": "Homo sapiens",
+  "allowed_indications": [
+    "diabetes",
+    "MASLD",
+    "cancer"
+  ],
+  "policy": "SCOPE-GUARD: Only verified human (Homo sapiens) therapeutic targets associated with diabetes, MASLD, or cancer are permitted in WP-01+ in silico workflows. Targets outside this allowlist are blocked by default and require documented human review.",
+  "targets": [
+    {
+      "symbol": "GLP1R",
+      "hgnc_id": "HGNC:4324",
+      "uniprot": "P43220",
+      "name": "Glucagon-like peptide 1 receptor",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_lipopeptide", "peptide_linear", "peptide_cyclic"]
+    },
+    {
+      "symbol": "GIPR",
+      "hgnc_id": "HGNC:4271",
+      "uniprot": "P48546",
+      "name": "Gastric inhibitory polypeptide receptor",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_lipopeptide", "peptide_linear"]
+    },
+    {
+      "symbol": "GCGR",
+      "hgnc_id": "HGNC:4192",
+      "uniprot": "P47871",
+      "name": "Glucagon receptor",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_lipopeptide", "aso_gapmer", "sirna_galnac"]
+    },
+    {
+      "symbol": "INSR",
+      "hgnc_id": "HGNC:6091",
+      "uniprot": "P06213",
+      "name": "Insulin receptor",
+      "indications": ["diabetes"],
+      "modalities_hint": ["peptide_linear", "peptide_conjugate", "miniprotein"]
+    },
+    {
+      "symbol": "INS",
+      "hgnc_id": "HGNC:6081",
+      "uniprot": "P01308",
+      "name": "Insulin",
+      "indications": ["diabetes"],
+      "modalities_hint": ["peptide_linear", "peptide_conjugate", "mrna_linear"]
+    },
+    {
+      "symbol": "DPP4",
+      "hgnc_id": "HGNC:3009",
+      "uniprot": "P27487",
+      "name": "Dipeptidyl peptidase 4",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_cyclic", "aso_gapmer", "sirna_galnac"]
+    },
+    {
+      "symbol": "SLC5A2",
+      "hgnc_id": "HGNC:11037",
+      "uniprot": "P31639",
+      "name": "Solute carrier family 5 member 2 (SGLT2)",
+      "indications": ["diabetes"],
+      "modalities_hint": ["aso_gapmer", "sirna"]
+    },
+    {
+      "symbol": "GCK",
+      "hgnc_id": "HGNC:4195",
+      "uniprot": "P35557",
+      "name": "Glucokinase",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["mrna_linear", "peptide_stapled"]
+    },
+    {
+      "symbol": "PTPN1",
+      "hgnc_id": "HGNC:9642",
+      "uniprot": "P18031",
+      "name": "Protein tyrosine phosphatase non-receptor type 1 (PTP1B)",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["aso_gapmer", "sirna_galnac", "peptide_cyclic"]
+    },
+    {
+      "symbol": "TXNIP",
+      "hgnc_id": "HGNC:16952",
+      "uniprot": "Q9H3M7",
+      "name": "Thioredoxin interacting protein",
+      "indications": ["diabetes"],
+      "modalities_hint": ["aso_gapmer", "sirna"]
+    },
+    {
+      "symbol": "PDX1",
+      "hgnc_id": "HGNC:6107",
+      "uniprot": "P52945",
+      "name": "Pancreatic and duodenal homeobox 1",
+      "indications": ["diabetes"],
+      "modalities_hint": ["mrna_linear", "circrna"]
+    },
+    {
+      "symbol": "FGF21",
+      "hgnc_id": "HGNC:3678",
+      "uniprot": "Q9NSA1",
+      "name": "Fibroblast growth factor 21",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_conjugate", "miniprotein", "mrna_linear"]
+    },
+    {
+      "symbol": "ADIPOQ",
+      "hgnc_id": "HGNC:13633",
+      "uniprot": "Q15848",
+      "name": "Adiponectin, C1Q and collagen domain containing",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_cyclic", "mrna_linear"]
+    },
+    {
+      "symbol": "SOCS1",
+      "hgnc_id": "HGNC:19383",
+      "uniprot": "O15524",
+      "name": "Suppressor of cytokine signaling 1",
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "modalities_hint": ["peptide_linear", "peptide_cyclic", "peptide_stapled"]
+    },
+    {
+      "symbol": "JAK2",
+      "hgnc_id": "HGNC:6192",
+      "uniprot": "O60674",
+      "name": "Janus kinase 2",
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "modalities_hint": ["peptide_stapled", "peptide_cyclic", "aso_gapmer", "sirna"]
+    },
+    {
+      "symbol": "STAT3",
+      "hgnc_id": "HGNC:11364",
+      "uniprot": "P40763",
+      "name": "Signal transducer and activator of transcription 3",
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "modalities_hint": ["aso_gapmer", "decoy_odn", "peptide_stapled", "sirna"]
+    },
+    {
+      "symbol": "PNPLA3",
+      "hgnc_id": "HGNC:18590",
+      "uniprot": "Q9NST1",
+      "name": "Patatin like phospholipase domain containing 3",
+      "indications": ["MASLD", "cancer"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer", "somatic_base_editing"]
+    },
+    {
+      "symbol": "HSD17B13",
+      "hgnc_id": "HGNC:18694",
+      "uniprot": "Q7Z5P4",
+      "name": "Hydroxysteroid 17-beta dehydrogenase 13",
+      "indications": ["MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer", "somatic_crispr_cas9"]
+    },
+    {
+      "symbol": "TM6SF2",
+      "hgnc_id": "HGNC:11861",
+      "uniprot": "Q9BZW4",
+      "name": "Transmembrane 6 superfamily member 2",
+      "indications": ["MASLD"],
+      "modalities_hint": ["mrna_linear", "somatic_prime_editing"]
+    },
+    {
+      "symbol": "MBOAT7",
+      "hgnc_id": "HGNC:15505",
+      "uniprot": "Q96N66",
+      "name": "Membrane bound O-acyltransferase domain containing 7",
+      "indications": ["MASLD"],
+      "modalities_hint": ["mrna_linear"]
+    },
+    {
+      "symbol": "DGAT2",
+      "hgnc_id": "HGNC:16940",
+      "uniprot": "Q96PD7",
+      "name": "Diacylglycerol O-acyltransferase 2",
+      "indications": ["MASLD"],
+      "modalities_hint": ["aso_gapmer", "sirna_galnac"]
+    },
+    {
+      "symbol": "ACACA",
+      "hgnc_id": "HGNC:84",
+      "uniprot": "Q13085",
+      "name": "Acetyl-CoA carboxylase alpha",
+      "indications": ["MASLD", "cancer"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "FASN",
+      "hgnc_id": "HGNC:3594",
+      "uniprot": "P49327",
+      "name": "Fatty acid synthase",
+      "indications": ["MASLD", "cancer"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "THRB",
+      "hgnc_id": "HGNC:11799",
+      "uniprot": "P10828",
+      "name": "Thyroid hormone receptor beta",
+      "indications": ["MASLD"],
+      "modalities_hint": ["peptide_conjugate", "mrna_linear"]
+    },
+    {
+      "symbol": "NR1H4",
+      "hgnc_id": "HGNC:7967",
+      "uniprot": "Q96RI1",
+      "name": "Nuclear receptor subfamily 1 group H member 4 (FXR)",
+      "indications": ["MASLD"],
+      "modalities_hint": ["peptide_cyclic", "mrna_linear"]
+    },
+    {
+      "symbol": "PPARA",
+      "hgnc_id": "HGNC:9232",
+      "uniprot": "Q07869",
+      "name": "Peroxisome proliferator activated receptor alpha",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["mrna_linear", "peptide_cyclic"]
+    },
+    {
+      "symbol": "PPARG",
+      "hgnc_id": "HGNC:9236",
+      "uniprot": "P37231",
+      "name": "Peroxisome proliferator activated receptor gamma",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["peptide_cyclic", "mrna_linear"]
+    },
+    {
+      "symbol": "PCSK9",
+      "hgnc_id": "HGNC:20001",
+      "uniprot": "Q8NBP7",
+      "name": "Proprotein convertase subtilisin/kexin type 9",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer", "peptide_cyclic", "somatic_base_editing"]
+    },
+    {
+      "symbol": "APOC3",
+      "hgnc_id": "HGNC:608",
+      "uniprot": "P02656",
+      "name": "Apolipoprotein C3",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "ANGPTL3",
+      "hgnc_id": "HGNC:491",
+      "uniprot": "Q9Y5C1",
+      "name": "Angiopoietin like 3",
+      "indications": ["MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer", "somatic_base_editing"]
+    },
+    {
+      "symbol": "PSD3",
+      "hgnc_id": "HGNC:19093",
+      "uniprot": "Q9NYI0",
+      "name": "Pleckstrin and Sec7 domain containing 3",
+      "indications": ["MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "CIDEB",
+      "hgnc_id": "HGNC:24212",
+      "uniprot": "Q9UHD4",
+      "name": "Cell death inducing DFFA like effector b",
+      "indications": ["MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "MTARC1",
+      "hgnc_id": "HGNC:26189",
+      "uniprot": "Q5VT66",
+      "name": "Mitochondrial amidoxime reducing component 1",
+      "indications": ["MASLD"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer"]
+    },
+    {
+      "symbol": "SREBF1",
+      "hgnc_id": "HGNC:11289",
+      "uniprot": "P36956",
+      "name": "Sterol regulatory element binding transcription factor 1",
+      "indications": ["diabetes", "MASLD"],
+      "modalities_hint": ["aso_gapmer", "sirna_galnac", "decoy_odn"]
+    },
+    {
+      "symbol": "TGFB1",
+      "hgnc_id": "HGNC:11766",
+      "uniprot": "P01137",
+      "name": "Transforming growth factor beta 1",
+      "indications": ["MASLD", "cancer"],
+      "modalities_hint": ["aso_gapmer", "sirna", "aptamer", "peptide_cyclic"]
+    },
+    {
+      "symbol": "KRAS",
+      "hgnc_id": "HGNC:6407",
+      "uniprot": "P01116",
+      "name": "KRAS proto-oncogene, GTPase",
+      "indications": ["cancer"],
+      "modalities_hint": ["sirna", "aso_gapmer", "peptide_cyclic", "peptide_stapled", "mrna_linear"]
+    },
+    {
+      "symbol": "TP53",
+      "hgnc_id": "HGNC:11998",
+      "uniprot": "P04637",
+      "name": "Tumor protein p53",
+      "indications": ["cancer"],
+      "modalities_hint": ["mrna_linear", "peptide_stapled", "somatic_prime_editing"]
+    },
+    {
+      "symbol": "EGFR",
+      "hgnc_id": "HGNC:3236",
+      "uniprot": "P00533",
+      "name": "Epidermal growth factor receptor",
+      "indications": ["cancer"],
+      "modalities_hint": ["miniprotein", "aptamer", "sirna", "aso_gapmer"]
+    },
+    {
+      "symbol": "ERBB2",
+      "hgnc_id": "HGNC:3430",
+      "uniprot": "P04626",
+      "name": "Erb-b2 receptor tyrosine kinase 2 (HER2)",
+      "indications": ["cancer"],
+      "modalities_hint": ["miniprotein", "peptide_conjugate", "aptamer", "mrna_linear"]
+    },
+    {
+      "symbol": "BRAF",
+      "hgnc_id": "HGNC:1097",
+      "uniprot": "P15056",
+      "name": "B-Raf proto-oncogene, serine/threonine kinase",
+      "indications": ["cancer"],
+      "modalities_hint": ["sirna", "aso_gapmer", "peptide_cyclic"]
+    },
+    {
+      "symbol": "MYC",
+      "hgnc_id": "HGNC:7553",
+      "uniprot": "P01106",
+      "name": "MYC proto-oncogene, bHLH transcription factor",
+      "indications": ["cancer"],
+      "modalities_hint": ["aso_gapmer", "sirna", "peptide_stapled", "miniprotein"]
+    },
+    {
+      "symbol": "BCL2",
+      "hgnc_id": "HGNC:990",
+      "uniprot": "P10415",
+      "name": "BCL2 apoptosis regulator",
+      "indications": ["cancer"],
+      "modalities_hint": ["aso_gapmer", "peptide_stapled", "sirna"]
+    },
+    {
+      "symbol": "MDM2",
+      "hgnc_id": "HGNC:6973",
+      "uniprot": "Q00987",
+      "name": "MDM2 proto-oncogene",
+      "indications": ["cancer"],
+      "modalities_hint": ["peptide_stapled", "peptide_cyclic", "aso_gapmer"]
+    },
+    {
+      "symbol": "CD274",
+      "hgnc_id": "HGNC:17635",
+      "uniprot": "Q9NZQ7",
+      "name": "CD274 molecule (PD-L1)",
+      "indications": ["cancer"],
+      "modalities_hint": ["peptide_cyclic", "miniprotein", "aptamer", "sirna"]
+    },
+    {
+      "symbol": "VEGFA",
+      "hgnc_id": "HGNC:12680",
+      "uniprot": "P15692",
+      "name": "Vascular endothelial growth factor A",
+      "indications": ["cancer", "diabetes"],
+      "modalities_hint": ["aptamer", "miniprotein", "sirna"]
+    },
+    {
+      "symbol": "GPC3",
+      "hgnc_id": "HGNC:4451",
+      "uniprot": "P51654",
+      "name": "Glypican 3",
+      "indications": ["cancer"],
+      "modalities_hint": ["miniprotein", "peptide_conjugate", "mrna_linear"]
+    },
+    {
+      "symbol": "CTNNB1",
+      "hgnc_id": "HGNC:2514",
+      "uniprot": "P35222",
+      "name": "Catenin beta 1",
+      "indications": ["MASLD", "cancer"],
+      "modalities_hint": ["sirna_galnac", "aso_gapmer", "peptide_stapled"]
+    }
+  ]
+}

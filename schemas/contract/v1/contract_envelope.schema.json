@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://craftbio.acs-foundry.org/schemas/contract/v1/contract_envelope.schema.json",
+  "version": "1.0.0",
+  "title": "ContractEnvelope",
+  "description": "WP-11 unified typed CraftBio evidence & handoff contract envelope (craftbio-contract/1.0) harmonizing scope, provenance, evidence_type, uncertainty, calibration_status, disclaimers, non-transactional guardrails, and canonical content_sha256 across all CraftBio apps and packages without altering WP-01/08/10 schemas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "envelope_id",
+    "created_at",
+    "source",
+    "scope",
+    "provenance",
+    "evidence_type",
+    "payload",
+    "uncertainty",
+    "calibration_status",
+    "disclaimers",
+    "guardrails",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "craftbio-contract/1.0"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "evidence",
+        "handoff",
+        "model_card",
+        "gate_decision",
+        "candidate",
+        "production_pnt",
+        "campaign_state",
+        "protocol_pnt",
+        "assay_result"
+      ]
+    },
+    "envelope_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "version", "layer"],
+      "properties": {
+        "component": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "layer": { "type": "string", "enum": ["app", "package", "daemon_consumer"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["indications", "human_targets", "modalities", "target_allowlist_ref"],
+      "properties": {
+        "indications": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["diabetes", "MASLD", "cancer"] }
+        },
+        "human_targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{1,23}$" }
+        },
+        "modalities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "target_allowlist_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "url_or_path", "version", "sha256", "date"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "url_or_path": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "original_schema_version": { "type": ["string", "null"] },
+        "original_sha256": { "type": ["string", "null"] }
+      }
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["computed", "predicted", "literature", "assumption", "measured"]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "summary", "applicability_domain_status"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "moderate", "high", "unquantified"] },
+        "summary": { "type": "string", "minLength": 1 },
+        "applicability_domain_status": {
+          "type": "string",
+          "enum": ["in_domain", "borderline", "out_of_domain", "unknown", "not_applicable"]
+        }
+      }
+    },
+    "calibration_status": {
+      "type": "string",
+      "enum": [
+        "calibrated_wp02",
+        "conditional_wp02",
+        "uncalibrated_pending_wp02",
+        "not_evaluated",
+        "excluded",
+        "not_applicable"
+      ]
+    },
+    "disclaimers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "in_silico_only",
+        "descriptor_only",
+        "purchasing_enabled",
+        "shipping_enabled",
+        "wet_execution_enabled",
+        "regulatory_submission_enabled",
+        "somatic_only",
+        "compliance_gate_verified"
+      ],
+      "properties": {
+        "in_silico_only": { "const": true },
+        "descriptor_only": { "const": true },
+        "purchasing_enabled": { "const": false },
+        "shipping_enabled": { "const": false },
+        "wet_execution_enabled": { "const": false },
+        "regulatory_submission_enabled": { "const": false },
+        "somatic_only": { "const": true },
+        "compliance_gate_verified": { "const": true }
+      }
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "synthetic_pilot": { "type": "boolean" }
+  }
+}
