@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp05-pilot-summary/1.0",
+  "batch_name": "aptamer_vegfa",
+  "indication": "diabetes",
+  "human_target": "VEGFA",
+  "n_constructs": 6,
+  "g3_campaign_decision": "conditional_pass",
+  "g4_campaign_decision": "conditional_pass",
+  "g4_counts": {
+    "total": 6,
+    "g4_pass": 0,
+    "g4_conditional_pass": 3,
+    "g4_fail": 3
+  },
+  "delivery_criterion": "pending_wp06",
+  "constructs_bundle_sha256": "9f5fcfb2be8e3c7e842d6ffbe033cd8af9efc5f682af331578d1a68ddbd78e0e",
+  "g4_assessment_sha256": "4fd5db41cc479a4178a29f24b421f1d19a68ab59314e7d3e2656e6155e2c9d1b",
+  "ledger": {
+    "path": "wp05_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 27,
+    "negative_results_preserved": 7,
+    "gate_decisions_preserved": 8,
+    "final_chain_sha256": "8593aa5808001ff21ca21f8ccf9e886d0767d1bf38fb69a03cef94eaffe11fae"
+  },
+  "out_dir": "/home/acs/Projects/dev/data/craftbio-libs/design/wp05/pilots/aptamer_vegfa_diabetes"
+}

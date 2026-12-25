@@ -1,0 +1,5 @@
+candidate_id,human_target,indication,modality,region_id,start_1based,end_1based,delta_g_open_kcal_mol,mean_sasa_proxy_0_1,verdict,snp_overlaps_seed_or_pam,splice_site_distance_nt
+RNA-FGF21-MRNA-CAP1-M1PSI,FGF21,MASLD,mrna_linear,5prime_kozak_aug_initiation_window,38,67,13.77,,flagged_occluded_start_codon,False,
+RNA-FGF21-CIRCRNA-PIE-IRES,FGF21,MASLD,circrna,circrna_pie_ires_structured_domain,31,60,24.59,,favorable_proxy,False,
+RNA-FGF21-SARNA-SUBGENOMIC,FGF21,MASLD,sarna,5prime_kozak_aug_initiation_window,1,18,43.59,,flagged_occluded_start_codon,False,
+RNA-FGF21-MRNA-NEG-UNCAPPED,FGF21,MASLD,mrna_linear,5prime_kozak_aug_initiation_window,16,45,18.46,,flagged_occluded_start_codon,False,

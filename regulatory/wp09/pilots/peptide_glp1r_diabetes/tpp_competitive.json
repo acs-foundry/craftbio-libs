@@ -1,0 +1,267 @@
+{
+  "schema_version": "craftbio-wp09-competitive-tpp/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "lead_candidate_id": "PEP-GLP1R-012",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "modality": "peptide_cyclic",
+  "consulted_at": "2026-12-25T16:00:00Z",
+  "tpp_attributes": {
+    "target_population": "Adult diabetes patients targeting human GLP1R",
+    "projected_regimen_wp07": {
+      "route": "sc",
+      "dose_mg": 10.0,
+      "interval_days": 1.0,
+      "annual_api_mg_per_patient": 3650.0,
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "durability_profile": "Repeat dosing per WP-07 PK/PD projection (interval=1.0 d; uncalibrated_pending_wp02)",
+    "standard_of_care_benchmark": "Once-weekly SC semaglutide (Ozempic/Wegovy, SUSTAIN-1 NCT02054897) and dual GIP/GLP-1R tirzepatide (Mounjaro, SURPASS-1 NCT03954834); oral semaglutide (Rybelsus).",
+    "competitive_advantage_and_bar": "Very high commercial bar: QD cyclic peptide (PEP-GLP1R-012) is clinically uncompetitive vs QW semaglutide/tirzepatide; lipopeptide QW candidates (PEP-GLP1R-015/016, 17.9 g/a gross, $178k CMC est.) match QW dosing frequency but require differentiated efficacy/tolerability or dual-agonist/oral profile.",
+    "differentiation_status": "high_risk",
+    "cmc_summary_wp08": {
+      "lead_route_id": "spps_fmoc_peptide",
+      "g8_decision": "conditional_pass",
+      "budget_usd_min_base_high_assumption": [
+        442107.0,
+        680164.0,
+        1122272.0
+      ],
+      "coa_status": "pending_measurement"
+    },
+    "ip_fto_summary_wp09": {
+      "fto_risk_label": "high",
+      "matched_patent_families": [
+        "US8129343B2"
+      ],
+      "requires_patent_counsel": true
+    },
+    "regulatory_pathway_summary_wp09": {
+      "fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+      "fda_application_pathway": "Pre-IND -> IND -> NDA 505(b)(1) (novel peptide NCE)",
+      "ema_pathway": "EMA Scientific Advice -> CTA (CTIS) -> Centralised MAA under EMA/CHMP/CVMP/QWP/367182/2025 (effective 2026-06-01)",
+      "combination_product_note": "Likely drug-device combination product (21 CFR Part 4 / EU MDR Art. 117) if delivered via SC pen/autoinjector."
+    },
+    "wp07_falsification_triggers": [
+      "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (3.492 h).",
+      "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+      "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+    ],
+    "critical_missing_data_for_g7": [
+      "Wet-lab potency (IC50/EC50), primary human hepatocyte/islet functional response, and target engagement.",
+      "Measured human serum/plasma stability, endosomal escape / tissue Kp, and innate cytokine / ADA immunogenicity.",
+      "Non-GMP feasibility synthesis batch replacing CoA pending_measurement and validating yield/impurity assumptions.",
+      "Formal patent attorney FTO clearance (sequence & Markush) and FDA pre-IND / EMA Scientific Advice alignment."
+    ]
+  },
+  "public_clinical_comparators": {
+    "connector_status": "ok",
+    "query_sha256": "440446a379b4653ad88f0a57d55f18b2ed8431496c16db314d844c0f107c18a2",
+    "response_sha256": "f7c0e22d2f8287cbc9562d17134b19979a9755c805a87aa2129899c25d6e477b",
+    "records": [
+      {
+        "record_id": "NCT02054897",
+        "title": "SUSTAIN-1: Efficacy and Safety of Semaglutide Once-Weekly Versus Placebo in Drug-Naive Subjects With Type 2 Diabetes",
+        "applicant": "Novo Nordisk A/S",
+        "dates": {
+          "phase_status": "Phase 3 (Approved SoC: Ozempic/Wegovy/Rybelsus)"
+        },
+        "family": "NCT02054897",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC (0.5-1.0 mg T2D; 2.4 mg obesity) or daily oral (SNAC)",
+        "human_targets": [
+          "GLP1R"
+        ],
+        "indications": [
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT02054897",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT03954834",
+        "title": "SURPASS-1: A Study of Tirzepatide (LY3298176) in Participants With Type 2 Diabetes Not Controlled With Diet and Exercise Alone",
+        "applicant": "Eli Lilly and Company",
+        "dates": {
+          "phase_status": "Phase 3 (Approved SoC: Mounjaro/Zepbound)"
+        },
+        "family": "NCT03954834",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC (5-15 mg dual GIP/GLP-1R agonist)",
+        "human_targets": [
+          "GLP1R",
+          "GIPR"
+        ],
+        "indications": [
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT03954834",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT04822181",
+        "title": "ESSENCE: Research Study on Whether Semaglutide Works in People With Non-alcoholic Steatohepatitis (NASH/MASH)",
+        "applicant": "Novo Nordisk A/S",
+        "dates": {
+          "phase_status": "Phase 3"
+        },
+        "family": "NCT04822181",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC 2.4 mg in MASH F2-F3",
+        "human_targets": [
+          "GLP1R"
+        ],
+        "indications": [
+          "MASLD",
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04822181",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT04166773",
+        "title": "SYNERGY-NASH: A Study of Tirzepatide in Participants With Nonalcoholic Steatohepatitis",
+        "applicant": "Eli Lilly and Company",
+        "dates": {
+          "phase_status": "Phase 2"
+        },
+        "family": "NCT04166773",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC 5-15 mg in MASH F2-F3",
+        "human_targets": [
+          "GLP1R",
+          "GIPR"
+        ],
+        "indications": [
+          "MASLD",
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04166773",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT03622580",
+        "title": "YOSEMITE: Phase 3 Study of Faricimab (Bispecific Anti-VEGF-A/Ang-2) in Diabetic Macular Edema (DME)",
+        "applicant": "Hoffmann-La Roche / Genentech",
+        "dates": {
+          "phase_status": "Phase 3 (Approved SoC: Vabysmo)"
+        },
+        "family": "NCT03622580",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "biologic_comparator",
+        "dosing_summary": "Intravitreal Q8W to Q16W treat-and-extend (high durability DME standard of care)",
+        "human_targets": [
+          "VEGFA"
+        ],
+        "indications": [
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT03622580",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT01331681",
+        "title": "VIVID-DME: Phase 3 Study of Intravitreal Aflibercept (VEGF Trap) in Diabetic Macular Edema",
+        "applicant": "Bayer / Regeneron Pharmaceuticals",
+        "dates": {
+          "phase_status": "Phase 3 (Approved SoC: Eylea / Eylea HD)"
+        },
+        "family": "NCT01331681",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "biologic_comparator",
+        "dosing_summary": "Intravitreal Q4W-Q8W (Eylea HD Q12W-Q16W)",
+        "human_targets": [
+          "VEGFA"
+        ],
+        "indications": [
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT01331681",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      }
+    ]
+  },
+  "public_literature_context": {
+    "connector_status": "ok",
+    "query_sha256": "fa5df6a086a02a2991137efdc91f05947b289dc8b92163c8264657ddcd88d8b1",
+    "response_sha256": "d1be5fda2cce602c5814bc7e7841b5f431fbe3a810139968f5e40f2e3cefa60c",
+    "records": [
+      {
+        "record_id": "EPMC-GLP1R-INCRETIN-2021",
+        "title": "Once-weekly GLP-1 and GIP/GLP-1 receptor agonists in Type 2 Diabetes and metabolic steatohepatitis",
+        "applicant": "Frias JP, Davies MJ, Newsome PN, et al.",
+        "dates": {
+          "year": 2021
+        },
+        "family": "EPMC-GLP1R-INCRETIN-2021",
+        "jurisdiction": [
+          "Global (EuropePMC)"
+        ],
+        "human_targets": [
+          "GLP1R"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD"
+        ],
+        "url": "https://europepmc.org/search?query=semaglutide+tirzepatide+GLP1R+diabetes+NASH",
+        "source_connector": "europepmc",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "EPMC-VEGFA-APTAMER-DME",
+        "title": "Anti-VEGF aptamers (pegaptanib class) versus pan-VEGF/Ang-2 biologics in diabetic macular edema",
+        "applicant": "Cunningham ET, Adamis AP, Wykoff CC, et al.",
+        "dates": {
+          "year": 2022
+        },
+        "family": "EPMC-VEGFA-APTAMER-DME",
+        "jurisdiction": [
+          "Global (EuropePMC)"
+        ],
+        "human_targets": [
+          "VEGFA"
+        ],
+        "indications": [
+          "diabetes"
+        ],
+        "url": "https://europepmc.org/search?query=VEGFA+aptamer+faricimab+aflibercept+diabetic+macular+edema",
+        "source_connector": "europepmc",
+        "evidence_type": "literature"
+      }
+    ]
+  },
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "tpp_sha256": "95c05d5a58c9ece436c4dc0b4de8ed1c840024471b0ed3d10928ea5111e211db"
+}

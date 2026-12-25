@@ -1,0 +1,19 @@
+{
+  "schema_version": "craftbio-wp08-to-wp09-regulatory-handoff/1.0",
+  "descriptor_only": true,
+  "not_legal_or_regulatory_advice": true,
+  "pilots_covered": [
+    "aptamer_vegfa_diabetes",
+    "mrna_fgf21_masld",
+    "nucleic_pnpla3_masld",
+    "peptide_glp1r_diabetes",
+    "somatic_editing_pnpla3_masld"
+  ],
+  "pending_wp09_checklist": [
+    "Confirm FDA/EMA/ICH phase-appropriate release limits currently marked pending_wp09 in qc_spec.json (residual solvents ICH Q3C, LAL <5 EU/kg, sterility USP <71>, dsRNA/pDNA limits, rcAAV absence).",
+    "Perform freedom-to-operate (FTO) & patent landscape search (SureChEMBL/Espacenet/Orange-Purple Book) for ionizable lipids (SM-102/ALC-0315/MC3), GalNAc-L96 linkers, CleanCap AG, PIE circRNA, and CRISPR/BE/PE editors (NOT simulated in WP-08).",
+    "Map regulatory pathway (IND/CTA, pre-IND/Scientific Advice, ICH S6/S9/M3, FDA Gene Therapy / Oligonucleotide / mRNA guidances) and TPP competitiveness.",
+    "Compile non-clinical + CMC eCTD Module 3 gap checklist once G7 experimental feasibility batches and CoA measurements replace pending_measurement."
+  ],
+  "handoff_sha256": "ab544b0fcfe50d4aa7b8a65d40d2de276425a847a64794b385fe1963568e1b25"
+}

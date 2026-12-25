@@ -1,0 +1,34 @@
+{
+  "schema_version": "craftbio-wp08-g8-summary/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "human_targets": [
+    "FGF21"
+  ],
+  "indications": [
+    "MASLD"
+  ],
+  "campaign_g8_decision": "conditional_pass",
+  "counts": {
+    "total": 4,
+    "g8_pass": 0,
+    "g8_conditional_pass": 3,
+    "g8_fail": 1
+  },
+  "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+  "lead_route_id": "ivt_rna_plus_lnp_formulation",
+  "lead_budget_usd_range_estimate": [
+    692773.0,
+    989678.0,
+    1731933.0
+  ],
+  "non_transactional_guards_verified": true,
+  "ledger": {
+    "path": "g8_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 10,
+    "negative_results_preserved": 2,
+    "gate_decisions_preserved": 5,
+    "final_chain_sha256": "da09b6134c4a70d2d1d7994c40dc6bcfe0c5b1645e438ec04b4e11883b72e729"
+  },
+  "summary_sha256": "e43b89d923b32aa32265db4717fb59f7cd6220e8f4a5b78ad5cecbffe97e61d9"
+}

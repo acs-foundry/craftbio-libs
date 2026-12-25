@@ -1,0 +1,10 @@
+candidate_id,modality,upstream_g6,g8_decision,route_id,selected,applicable,overall_yield_pct,net_api_g_year_100pts,gross_input_g_year_100pts,lipid_total_g_year_100pts,cost_min_usd_est,cost_base_usd_est,cost_high_usd_est,cost_evidence_type
+EDIT-PNPLA3-CAS9-FE-01,somatic_crispr_cas9,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-BE-01,somatic_base_editing,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-PE-01,somatic_prime_editing,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-CAS9-FE-02,somatic_crispr_cas9,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-BE-02,somatic_base_editing,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-PE-02,somatic_prime_editing,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER,somatic_crispr_cas9,fail,fail,ivt_rna_plus_lnp_formulation,True,True,32.65,4.263,13.0586,119.1041,265887.0,379839.0,664718.0,assumption
+OLIGO-PNPLA3-SIRNA_GALNAC-01,sirna_galnac,conditional_pass,conditional_pass,phosphoramidite_oligo,True,True,30.44,60.9,200.0618,,131312.0,202019.0,343433.0,assumption
+OLIGO-PNPLA3-ASO_GAPMER-01,aso_gapmer,conditional_pass,conditional_pass,phosphoramidite_oligo,True,True,39.35,521.4,1325.0125,,254639.0,391752.0,665979.0,assumption

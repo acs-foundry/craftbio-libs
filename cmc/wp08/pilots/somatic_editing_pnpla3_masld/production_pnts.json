@@ -1,0 +1,2306 @@
+{
+  "schema_version": "craftbio-wp08-production-pnts-bundle/1.0",
+  "pilot_slug": "somatic_editing_pnpla3_masld",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "n_pnts": 9,
+  "production_pnts": [
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-CAS9-FE-01",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "sequence_or_structure": "CCAGAAGATCACCTGCTCCA",
+      "modifications_chemistry": {
+        "summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "fe_scaffold",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+        "coa_template_sha256": "45fe2df9a3eeacd402bb2d78ea4178b81cf76b37824cd214a7824e23ac1eef56",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "272df9e0bc22a57e5c9251cfc771a9cf8692aa2299b50d80474a0d1e0cb01d66",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "4305d8d68bcebd6baf77c1f9e7e9480ea943b435e78ffd0a2ef0590e2e06dba6",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "272df9e0bc22a57e5c9251cfc771a9cf8692aa2299b50d80474a0d1e0cb01d66",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": {
+          "available": true,
+          "invoked": true,
+          "descriptor_only": true,
+          "no_purchase_or_wet_protocol": true,
+          "tool": "genecraft-cli 0.4.2 (lab plan)",
+          "kind": "protein",
+          "scale": "preparative",
+          "summary_categories": [
+            "available_equipment",
+            "biosafety_level",
+            "case_name",
+            "host",
+            "notes",
+            "purification",
+            "qc_gates",
+            "release_check",
+            "scale",
+            "schema",
+            "steps",
+            "target_kind",
+            "vendor_categories"
+          ],
+          "advisor_sha256": "3d0fc38fe970006b9e4b072795142fadbd4808f5c52ec4d53731e051ff1af4e1"
+        },
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-CAS9-FE-01",
+        "sha256": "4dbc7e9dc0c1c638b1110d21ff8ef588fb25b3b905bfb87131d3866777a3492d",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-BE-01",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-BE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "sequence_or_structure": "CCAGAAGATCACCTGCTCCA",
+      "modifications_chemistry": {
+        "summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "58e805d63c36389201d0832e12ba9f8f5e00611bc08786c49b7e88e3775e289f",
+        "coa_template_sha256": "2ce4b7c0d1777e95efdc82aee07adc9be3de1aeaac3b3f947e450d63d40a6ff6",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "f44dc3334185a0ab35bee599396251b5321a2ebdcfe935005ac9f331ba4ae93e",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "78d8e900c8d8a89dea953fcf8018fcf3050284fbc6a3ed9ba8a52b09d0241dfe",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "58e805d63c36389201d0832e12ba9f8f5e00611bc08786c49b7e88e3775e289f",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "f44dc3334185a0ab35bee599396251b5321a2ebdcfe935005ac9f331ba4ae93e",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-BE-01",
+        "sha256": "3846dda84b9bf825bce249cf7a2a77a832794d6a19dc63c4512151b84c73541a",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-PE-01",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-PE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "sequence_or_structure": "CCAGAAGATCACCTGCTCCAAAGATCACCTGCTATCCTGGAGGAG",
+      "modifications_chemistry": {
+        "summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "tevopreQ1_3prime",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+        "coa_template_sha256": "50b5ce58d5f79a8136e7b1d3409120401644d59a0d49bfac8bfab1fe783c591a",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "99bd71c6ac9c1c78a4714296e5cc1b7601db3b4085346f6dc43139453d46121d",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "5f51809088aa147f21a7b995d2761b6187cf094edbaa42841bad4926274420cf",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "99bd71c6ac9c1c78a4714296e5cc1b7601db3b4085346f6dc43139453d46121d",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-PE-01",
+        "sha256": "7d34c1c7de3fef956ecd41b15557fed84444c146867e5f50406a5badbeb7ee5f",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-CAS9-FE-02",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "sequence_or_structure": "TCCAGAAGATCACCTGCTCC",
+      "modifications_chemistry": {
+        "summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "fe_scaffold",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+        "coa_template_sha256": "da01d9aaab8711b5cacf006b0f227cddefa077fad73e7eda2698f9be5dc03599",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "8feae1134f7a51586f229deafc085c3121a682fdcb0e00937cb97ac980c017d0",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "4305d8d68bcebd6baf77c1f9e7e9480ea943b435e78ffd0a2ef0590e2e06dba6",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "8feae1134f7a51586f229deafc085c3121a682fdcb0e00937cb97ac980c017d0",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-CAS9-FE-02",
+        "sha256": "69137fe2e49c44ba2d98a97e67cfced71e2e1f8ff1eca4d2cd49c45fc2273d60",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-BE-02",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-BE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "sequence_or_structure": "TCCAGAAGATCACCTGCTCC",
+      "modifications_chemistry": {
+        "summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "58e805d63c36389201d0832e12ba9f8f5e00611bc08786c49b7e88e3775e289f",
+        "coa_template_sha256": "d6508b154a62e89a823a300f31a7f79acb1cabb7e8aede0f46c4386f9a1a1a2e",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "ee0588ee5b42b1b549444593b847b1278003af98593a3c9643d5df5bb98a1bf5",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "78d8e900c8d8a89dea953fcf8018fcf3050284fbc6a3ed9ba8a52b09d0241dfe",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "58e805d63c36389201d0832e12ba9f8f5e00611bc08786c49b7e88e3775e289f",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "ee0588ee5b42b1b549444593b847b1278003af98593a3c9643d5df5bb98a1bf5",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-BE-02",
+        "sha256": "ad513ff2cda4e7479004326ecdf49ea2a83943fa943a991be4d0401eaedbcdde",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-PE-02",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-PE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "sequence_or_structure": "TCCAGAAGATCACCTGCTCCGAAGATCACCTGCTCCTGGAGGAGC",
+      "modifications_chemistry": {
+        "summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe_terminal_3nt",
+          "PS_terminal_3nt",
+          "tevopreQ1_3prime",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+        "coa_template_sha256": "f02906cf37c4aefec3b7e9814493bb2829ca9d3b04042c769c74a378c8ee6199",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "8c78479349be044eedd0b0c507cbaa8140df6c345f85458e45adb02f6b6336e5",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "5f51809088aa147f21a7b995d2761b6187cf094edbaa42841bad4926274420cf",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "8c78479349be044eedd0b0c507cbaa8140df6c345f85458e45adb02f6b6336e5",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-PE-02",
+        "sha256": "8c0e613a24d7a5975feabf562a693e237f16deeb7945b693c830d225161b9d0e",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "version": "1.1.0",
+      "candidate_id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "sequence_or_structure": "CAAAAGCAAAACAGGTCTAG",
+      "modifications_chemistry": {
+        "summary": "Negative control: unmodified sgRNA matching PCSK9 cross-target off-target locus (expected G4 fail)",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "unmodified",
+          "somatic_only_guard"
+        ]
+      },
+      "selected_process": {
+        "route_id": "ivt_rna_plus_lnp_formulation",
+        "route_name": "Co-Manufactured IVT Editor mRNA + Solid-Phase sgRNA/pegRNA + Microfluidic Ionizable LNP",
+        "unit_steps": [
+          "GMP linearized plasmid DNA template preparation & QC",
+          "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+          "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+          "Synthetic sgRNA/pegRNA phosphoramidite synthesis (for somatic editing co-cargo)",
+          "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+        ],
+        "overall_yield_fraction": 0.32645,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265887.0,
+          664718.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "Double-stranded RNA (dsRNA) activating MDA5/PKR/OAS",
+          "Abortive / truncated RNA transcripts & incomplete 5'-capping (5'-ppp RIG-I trigger)",
+          "Poly(A) tail length heterogeneity (or linear nicked/precursor RNA in circRNA)",
+          "Residual template pDNA, T7 RNAP, DNase I & endotoxin",
+          "Ionizable lipid oxidation/aldehyde RNA-lipid adducts & residual ethanol (ICH Q3C)",
+          "Unencapsulated free RNA & subvisible LNP aggregates"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+        "coa_template_sha256": "ef9022c41ea8e6b4fb572ad3011b874b050f82a9bd02b58559b3aee040015b3b",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "-80 C or -20 C frozen (Tris-sucrose pH 7.4 cryoprotected; lyophilized option under development)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "-80 C (+/-10 C) or -20 C (+/-5 C)",
+            "timepoints": "0, 1, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) / ICH Q5C frozen biologic principles"
+          },
+          {
+            "study": "accelerated_refrigerated",
+            "condition": "2-8 C (liquid/thawed)",
+            "timepoints": "0, 7, 14, 30 days",
+            "reference": "mRNA-LNP clinical stability literature"
+          },
+          {
+            "study": "stress_freeze_thaw",
+            "condition": "3-5 cycles (-80 C to 25 C)",
+            "timepoints": "Cycle 0, 1, 3, 5",
+            "reference": "LNP colloidal stability stress"
+          },
+          {
+            "study": "stress_agitation_and_in_use",
+            "condition": "Orbital agitation + 25 C infusion-bag hold 6-24 h",
+            "timepoints": "0, 4, 8, 24 h",
+            "reference": "IV in-use hold descriptor"
+          },
+          {
+            "study": "photostability_and_pH",
+            "condition": "ICH Q1B light screen + pH 6.8/7.4/8.0 hydrolysis screen",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RNA full-length integrity (phosphodiester strand scission & lipid-aldehyde adducts)",
+          "LNP Z-average diameter & PDI (freeze-thaw aggregation)",
+          "Encapsulation efficiency (RiboGreen EE% leakage)",
+          "Ionizable lipid hydrolysis / oxidation products"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 42.63,
+        "cohort_100_patients_net_g_year": 4.263,
+        "gross_starting_api_g_year": 13.0586,
+        "lipid_total_g_year_cohort_100": 119.1041,
+        "wp07_handoff_sha256": "b8793e9ce868971adebcedf58cbee95aef0a9adb353cb2f97df44ae30cf08d8c",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "IVT_mRNA_LNP_CDMO",
+        "capability": "GMP pDNA template, T7 IVT (Cap1/m1Psi/circRNA/saRNA), dsRNA HPLC removal, microfluidic LNP formulation & aseptic fill-finish",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "4305d8d68bcebd6baf77c1f9e7e9480ea943b435e78ffd0a2ef0590e2e06dba6",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "b8793e9ce868971adebcedf58cbee95aef0a9adb353cb2f97df44ae30cf08d8c",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+        "sha256": "3b4eaed093b38b7aaf555924a3f79063789dc7041de4ed16d5d1279bba14b465",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "version": "1.1.0",
+      "candidate_id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "AGGAUCCAGAAGAUCACCUUU",
+      "modifications_chemistry": {
+        "summary": "ESC+ positional 2'-OMe/2'-F/terminal_PS/5'-VP guide + 3-sense triantennary GalNAc: 5VP-mA*fG*mGmAmUfCmCmAmGmAmAmGmAfUmCfAmCmCmU*mU*mU",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "terminal_PS",
+          "5'-vinylphosphonate",
+          "triantennary_GalNAc"
+        ]
+      },
+      "selected_process": {
+        "route_id": "phosphoramidite_oligo",
+        "route_name": "Solid-Phase Phosphoramidite Synthesis (2'-OMe/2'-F/PS) + Triantennary GalNAc + Duplex Annealing",
+        "unit_steps": [
+          "Automated solid-phase phosphoramidite cycles (42 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+          "Cleavage from CPG/polymer support & base deprotection",
+          "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+          "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+          "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+        ],
+        "overall_yield_fraction": 0.30441,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          131312.0,
+          343433.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 shortmers & n+1 branching impurities",
+          "P=O (phosphodiester) partial-desulfurization impurities in PS backbones",
+          "PS diastereomer mixture heterogeneity",
+          "Abasic / depurination impurities & cyanoethyl adducts",
+          "Residual acetonitrile / acrylonitrile / amine solvents (ICH Q3C)",
+          "Unconjugated free oligo or free PEG/GalNAc"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "8b47c721b6883e6c43fdc399d1444e2dfd7e4a6afc903281204e7bda7486d0fe",
+        "coa_template_sha256": "d877bc92594ed60e6eb5310131f6f24d56927ce321a0aa288b896d56c43a8de9",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (buffered aqueous SC solution or -20 C lyophilized DS)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (DP) / -20 C (DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH and 40 C / 75% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_freeze_thaw",
+            "condition": "Acidic depurination (pH 5.0), alkaline hydrolysis, 5x freeze-thaw, ICH Q1B light",
+            "timepoints": "0, 7, 14, 28 days",
+            "reference": "Oligonucleotide forced-degradation practice"
+          }
+        ],
+        "sensitive_cqas": [
+          "IP-RP-UPLC FLP purity (depurination, PS -> PO desulfurization)",
+          "Duplex dissociation (Tm) or aptamer G4/PEG integrity",
+          "SC solution viscosity & subvisible particles at >= 100.00 mg/mL"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 609.0,
+        "cohort_100_patients_net_g_year": 60.9,
+        "gross_starting_api_g_year": 200.0618,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "3d71957aa6dcf7d298ff4ef220bcdfc2488595bdaf731c2112980161279b3076",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "Oligo_Phosphoramidite_CDMO",
+        "capability": "GMP solid-phase phosphoramidite synthesis (2'-OMe, 2'-F, 2'-MOE, LNA, PS), GalNAc/PEG conjugation, duplex annealing & TFF",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "e3e8e64ece2f9a31bc85fd3ecc8ec828b5cb490503000ecd51cf1a1b5f53b9e2",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "8b47c721b6883e6c43fdc399d1444e2dfd7e4a6afc903281204e7bda7486d0fe",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "3d71957aa6dcf7d298ff4ef220bcdfc2488595bdaf731c2112980161279b3076",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:OLIGO-PNPLA3-SIRNA_GALNAC-01",
+        "sha256": "e3130c2d9ec295a42c3a91efcb66f8723089dff4051e8b3e99fc17454bb7dff6",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-OLIGO-PNPLA3-ASO_GAPMER-01",
+      "version": "1.1.0",
+      "candidate_id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "sequence_or_structure": "GATCCAGAAGATCACCTGCT",
+      "modifications_chemistry": {
+        "summary": "moe_5_10_5 full phosphorothioate + 5-methylcytosine ASO: moeG*moeA*moeT*moeC*moeC*dA*dG*dA*dA*dG*dA*dT*dC*dA*dC*moeC*moeT*moeG*moeC*moeT",
+        "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+        "modifications": [
+          "2'-MOE_wings",
+          "full phosphorothioate",
+          "5-methylcytosine"
+        ]
+      },
+      "selected_process": {
+        "route_id": "phosphoramidite_oligo",
+        "route_name": "Solid-Phase Phosphoramidite Synthesis (5-10-5 2'-MOE/LNA PS Gapmer) + IEX/TFF",
+        "unit_steps": [
+          "Automated solid-phase phosphoramidite cycles (20 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+          "Cleavage from CPG/polymer support & base deprotection",
+          "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+          "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+          "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39351,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          254639.0,
+          665979.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 shortmers & n+1 branching impurities",
+          "P=O (phosphodiester) partial-desulfurization impurities in PS backbones",
+          "PS diastereomer mixture heterogeneity",
+          "Abasic / depurination impurities & cyanoethyl adducts",
+          "Residual acetonitrile / acrylonitrile / amine solvents (ICH Q3C)",
+          "Unconjugated free oligo or free PEG/GalNAc"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "069f36467050cf7c02170c0b5b3f3bbbd7d365e1571a5ab6baecca332f4471f7",
+        "coa_template_sha256": "765e72253a30bf3398b1153fa13cd4ff27e04c5910f29acdea9e31b3914ddf53",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (buffered aqueous SC solution or -20 C lyophilized DS)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (DP) / -20 C (DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH and 40 C / 75% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_freeze_thaw",
+            "condition": "Acidic depurination (pH 5.0), alkaline hydrolysis, 5x freeze-thaw, ICH Q1B light",
+            "timepoints": "0, 7, 14, 28 days",
+            "reference": "Oligonucleotide forced-degradation practice"
+          }
+        ],
+        "sensitive_cqas": [
+          "IP-RP-UPLC FLP purity (depurination, PS -> PO desulfurization)",
+          "Duplex dissociation (Tm) or aptamer G4/PEG integrity",
+          "SC solution viscosity & subvisible particles at >= 133.33 mg/mL"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 5214.0,
+        "cohort_100_patients_net_g_year": 521.4,
+        "gross_starting_api_g_year": 1325.0125,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "58357a8b8bedc1c6d66d72e2a014852784b0e12bcd683e68b33af94347772a79",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "Oligo_Phosphoramidite_CDMO",
+        "capability": "GMP solid-phase phosphoramidite synthesis (2'-OMe, 2'-F, 2'-MOE, LNA, PS), GalNAc/PEG conjugation, duplex annealing & TFF",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "de4e0c243e35a838ed480e162c2602362ae39797da7f729fa752713b5c8e48e8",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "069f36467050cf7c02170c0b5b3f3bbbd7d365e1571a5ab6baecca332f4471f7",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "58357a8b8bedc1c6d66d72e2a014852784b0e12bcd683e68b33af94347772a79",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:PNPLA3:MASLD:OLIGO-PNPLA3-ASO_GAPMER-01",
+        "sha256": "d29fe01fa021918df71d3e3a9b01b3af3f83ad4e99eff284d4e07c1c4b8a290b",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    }
+  ]
+}

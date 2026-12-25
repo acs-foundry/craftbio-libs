@@ -1,0 +1,314 @@
+{
+  "schema_version": "craftbio-wp09-portfolio-comparison/1.0",
+  "descriptor_only": true,
+  "opaque_single_aggregate_score_used": false,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "n_pilots_compared": 5,
+  "evaluation_criteria_legend": [
+    "clinical_differentiation_vs_soc",
+    "pkpd_and_delivery_readiness",
+    "cmc_manufacturability_and_budget",
+    "fto_ip_encumbrance",
+    "regulatory_pathway_clarity",
+    "experimental_validation_gap_g7"
+  ],
+  "pilots": [
+    {
+      "pilot_slug": "peptide_glp1r_diabetes",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "lead_candidate_id": "PEP-GLP1R-012",
+      "lead_modality": "peptide_cyclic",
+      "campaign_g8_decision": "conditional_pass",
+      "campaign_g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending_count": 0,
+      "cmc_budget_usd_min_base_high_assumption": [
+        442107.0,
+        680164.0,
+        1122272.0
+      ],
+      "criteria": {
+        "clinical_differentiation_vs_soc": {
+          "status": "high_risk",
+          "reason": "Very high commercial bar: QD cyclic peptide (PEP-GLP1R-012) is clinically uncompetitive vs QW semaglutide/tirzepatide; lipopeptide QW candidates (PEP-GLP1R-015/016, 17.9 g/a gross, $178k CMC est.) match QW dosing frequency but require differentiated efficacy/tolerability or dual-agonist/oral profile."
+        },
+        "pkpd_and_delivery_readiness": {
+          "status": "pending_data",
+          "reason": "WP-06 delivery proxies and WP-07 EC50/Kp/ADA remain uncalibrated_pending_wp02 (t1/2 calibrated on n=12-14); bound to WP-07 falsification triggers."
+        },
+        "cmc_manufacturability_and_budget": {
+          "status": "conditional",
+          "reason": "Route=spps_fmoc_peptide, base_est=$680,164 USD (min=$442,107, high=$1,122,272; assumption, NOT quote); CoA=pending_measurement."
+        },
+        "fto_ip_encumbrance": {
+          "status": "high_risk",
+          "reason": "Preliminary FTO risk='high' (1 public patent families matched); formal patent counsel FTO mandatory."
+        },
+        "regulatory_pathway_clarity": {
+          "status": "conditional",
+          "reason": "Applicable guidances=10; pending_wp09 resolved_by_source=4, still_pending=0."
+        },
+        "experimental_validation_gap_g7": {
+          "status": "pending_data",
+          "reason": "Gate G7 wet-lab potency, specificity, PK/PD, and non-GMP feasibility batch not yet executed."
+        }
+      },
+      "sensitivity_scenarios": {
+        "base": {
+          "recommendation": "pivot_lead_from_cyclic_qd_to_lipopeptide_qw_before_g7",
+          "assumptions": "Cyclic QD lead ($680k est.) loses on dosing convenience vs QW semaglutide/tirzepatide; lipopeptide QW ($178k est., 17.9 g/a) is CMC-superior but requires differentiation & US8129343 FTO review."
+        },
+        "optimista": {
+          "recommendation": "advance_lipopeptide_qw_to_g7_targeting_post_2031_or_differentiated_tpp",
+          "assumptions": "Min SPPS cost ($116k lipopeptide), G7 potency/selectivity verified, and clean sequence/linker design-around outside US8129343."
+        },
+        "pesimista": {
+          "recommendation": "deprioritize_monovalent_glp1r_vs_dual_triple_incretin_soc",
+          "assumptions": "Monovalent GLP1R peptide cannot clear Phase 3 bar set by tirzepatide/next-gen multi-agonists; high risk of commercial obsolescence."
+        }
+      },
+      "uncertainty_statement": "All portfolio rankings are qualitative, criterion-by-criterion descriptors subject to high uncertainty until Gate G7 experimental validation, formal patent-attorney FTO, and FDA/EMA pre-IND feedback."
+    },
+    {
+      "pilot_slug": "nucleic_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "NUC-PNPLA3-007",
+      "lead_modality": "somatic_crispr_cas9",
+      "campaign_g8_decision": "conditional_pass",
+      "campaign_g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending_count": 1,
+      "cmc_budget_usd_min_base_high_assumption": [
+        584951.0,
+        835647.0,
+        1462379.0
+      ],
+      "criteria": {
+        "clinical_differentiation_vs_soc": {
+          "status": "conditional",
+          "reason": "Moderate-to-high bar in genetically enriched PNPLA3 I148M homozygous/carrier MASH: GalNAc-siRNA offers quarterly/monthly SC durability and low CMC burden ($404k est.), while LNP somatic editing offers potentially durable single-course intervention but higher IP/safety hurdle."
+        },
+        "pkpd_and_delivery_readiness": {
+          "status": "pending_data",
+          "reason": "WP-06 delivery proxies and WP-07 EC50/Kp/ADA remain uncalibrated_pending_wp02 (t1/2 calibrated on n=12-14); bound to WP-07 falsification triggers."
+        },
+        "cmc_manufacturability_and_budget": {
+          "status": "high_risk",
+          "reason": "Route=ivt_rna_plus_lnp_formulation, base_est=$835,647 USD (min=$584,951, high=$1,462,379; assumption, NOT quote); CoA=pending_measurement."
+        },
+        "fto_ip_encumbrance": {
+          "status": "high_risk",
+          "reason": "Preliminary FTO risk='high' (4 public patent families matched); formal patent counsel FTO mandatory."
+        },
+        "regulatory_pathway_clarity": {
+          "status": "conditional",
+          "reason": "Applicable guidances=8; pending_wp09 resolved_by_source=4, still_pending=1."
+        },
+        "experimental_validation_gap_g7": {
+          "status": "pending_data",
+          "reason": "Gate G7 wet-lab potency, specificity, PK/PD, and non-GMP feasibility batch not yet executed."
+        }
+      },
+      "sensitivity_scenarios": {
+        "base": {
+          "recommendation": "prioritize_galnac_sirna_for_g7_and_attorney_fto",
+          "assumptions": "GalNAc-siRNA track ($404k base CMC est.) avoids LNP+CRISPR stacking; requires attorney FTO on Alnylam US9290760 & PNPLA3 sequence patents."
+        },
+        "optimista": {
+          "recommendation": "advance_galnac_sirna_and_evaluate_editing_backup",
+          "assumptions": "Min CMC budget ($280k-$585k), non-overlapping GalNAc chemistry viable, and G7 primary hepatocyte knockdown >=80% confirmed."
+        },
+        "pesimista": {
+          "recommendation": "hold_pending_galnac_design_around_and_sequence_fto",
+          "assumptions": "Dense PNPLA3 siRNA/ASO sequence claims (AZD2693/ARO-PNPLA3) or high CMC cost ($1.46M LNP) block commercial differentiation without licensing."
+        }
+      },
+      "uncertainty_statement": "All portfolio rankings are qualitative, criterion-by-criterion descriptors subject to high uncertainty until Gate G7 experimental validation, formal patent-attorney FTO, and FDA/EMA pre-IND feedback."
+    },
+    {
+      "pilot_slug": "mrna_fgf21_masld",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "lead_modality": "mrna_linear",
+      "campaign_g8_decision": "conditional_pass",
+      "campaign_g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending_count": 1,
+      "cmc_budget_usd_min_base_high_assumption": [
+        692773.0,
+        989678.0,
+        1731933.0
+      ],
+      "criteria": {
+        "clinical_differentiation_vs_soc": {
+          "status": "high_risk",
+          "reason": "High bar: chronic repeat IV LNP-mRNA/circRNA/saRNA faces steep dosing-convenience, CARPA/anti-PEG tolerability, and CMC cost ($990k-$1.24M est.) hurdles versus QW/Q2W SC Fc-FGF21/glycoPEG-FGF21 proteins unless circRNA achieves multi-week durability at low LNP lipid load."
+        },
+        "pkpd_and_delivery_readiness": {
+          "status": "pending_data",
+          "reason": "WP-06 delivery proxies and WP-07 EC50/Kp/ADA remain uncalibrated_pending_wp02 (t1/2 calibrated on n=12-14); bound to WP-07 falsification triggers."
+        },
+        "cmc_manufacturability_and_budget": {
+          "status": "high_risk",
+          "reason": "Route=ivt_rna_plus_lnp_formulation, base_est=$989,678 USD (min=$692,773, high=$1,731,933; assumption, NOT quote); CoA=pending_measurement."
+        },
+        "fto_ip_encumbrance": {
+          "status": "high_risk",
+          "reason": "Preliminary FTO risk='high' (5 public patent families matched); formal patent counsel FTO mandatory."
+        },
+        "regulatory_pathway_clarity": {
+          "status": "conditional",
+          "reason": "Applicable guidances=9; pending_wp09 resolved_by_source=4, still_pending=1."
+        },
+        "experimental_validation_gap_g7": {
+          "status": "pending_data",
+          "reason": "Gate G7 wet-lab potency, specificity, PK/PD, and non-GMP feasibility batch not yet executed."
+        }
+      },
+      "sensitivity_scenarios": {
+        "base": {
+          "recommendation": "design_around_cleancap_pie_and_test_circrna_durability_in_g7_before_scaleup",
+          "assumptions": "High CMC ($990k-$1.24M est.), chronic IV LNP tolerability risk, and strong protein competitors (pegozafermin/efruxifermin QW SC) create steep TPP bar; enzymatic capping/ligation design-around needed."
+        },
+        "optimista": {
+          "recommendation": "advance_circrna_if_g7_demonstrates_multi_week_expression_at_low_lnp_dose",
+          "assumptions": "circRNA achieves Q2W-Q4W hepatic FGF21 secretion with low dsRNA/CARPA and non-PIE enzymatic circularization clears MIT/Orna WO2019118919."
+        },
+        "pesimista": {
+          "recommendation": "deprioritize_iv_lnp_fgf21_mrna_vs_sc_fgf21_biologics",
+          "assumptions": "Short linear mRNA half-life, high LNP cost ($1.73M high), and repeat IV burden fail to beat SC pegozafermin/efruxifermin."
+        }
+      },
+      "uncertainty_statement": "All portfolio rankings are qualitative, criterion-by-criterion descriptors subject to high uncertainty until Gate G7 experimental validation, formal patent-attorney FTO, and FDA/EMA pre-IND feedback."
+    },
+    {
+      "pilot_slug": "somatic_editing_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "lead_modality": "somatic_crispr_cas9",
+      "campaign_g8_decision": "conditional_pass",
+      "campaign_g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending_count": 1,
+      "cmc_budget_usd_min_base_high_assumption": [
+        584951.0,
+        835647.0,
+        1462379.0
+      ],
+      "criteria": {
+        "clinical_differentiation_vs_soc": {
+          "status": "conditional",
+          "reason": "Potentially transformative single-dose durable hepatic allele silencing/correction for homozygous PNPLA3 I148M MASH, but requires proving superior risk-benefit over reversible GalNAc-siRNA, solving multi-layer LNP+CRISPR/BE/PE IP, and passing FDA Jan 2024 Genome Editing safety/LTFU bar."
+        },
+        "pkpd_and_delivery_readiness": {
+          "status": "pending_data",
+          "reason": "WP-06 delivery proxies and WP-07 EC50/Kp/ADA remain uncalibrated_pending_wp02 (t1/2 calibrated on n=12-14); bound to WP-07 falsification triggers."
+        },
+        "cmc_manufacturability_and_budget": {
+          "status": "high_risk",
+          "reason": "Route=ivt_rna_plus_lnp_formulation, base_est=$835,647 USD (min=$584,951, high=$1,462,379; assumption, NOT quote); CoA=pending_measurement."
+        },
+        "fto_ip_encumbrance": {
+          "status": "high_risk",
+          "reason": "Preliminary FTO risk='high' (4 public patent families matched); formal patent counsel FTO mandatory."
+        },
+        "regulatory_pathway_clarity": {
+          "status": "conditional",
+          "reason": "Applicable guidances=8; pending_wp09 resolved_by_source=4, still_pending=1."
+        },
+        "experimental_validation_gap_g7": {
+          "status": "pending_data",
+          "reason": "Gate G7 wet-lab potency, specificity, PK/PD, and non-GMP feasibility batch not yet executed."
+        }
+      },
+      "sensitivity_scenarios": {
+        "base": {
+          "recommendation": "conditional_g7_specificity_benchmark_after_ip_licensing_assessment",
+          "assumptions": "High multi-layer IP encumbrance (LNP + CRISPR/BE/PE US8697359/US10113163/US11447770) and FDA Jan 2024 Genome Editing off-target/LTFU bar; high upside if durable single-dose."
+        },
+        "optimista": {
+          "recommendation": "advance_base_or_prime_editor_if_g7_shows_clean_genome_wide_specificity",
+          "assumptions": "Licenseable nuclease/LNP path secured, GUIDE-seq/CHANGE-seq confirms zero translocations/off-targets, and durable I148M correction outperforms repeat GalNAc-siRNA."
+        },
+        "pesimista": {
+          "recommendation": "hold_editing_and_reallocate_to_reversible_pnpla3_galnac_sirna",
+          "assumptions": "Stacked royalties (LNP + editor) + $1.46M high CMC + FDA LTFU burden make irreversible editing unfavorable vs reversible GalNAc-siRNA."
+        }
+      },
+      "uncertainty_statement": "All portfolio rankings are qualitative, criterion-by-criterion descriptors subject to high uncertainty until Gate G7 experimental validation, formal patent-attorney FTO, and FDA/EMA pre-IND feedback."
+    },
+    {
+      "pilot_slug": "aptamer_vegfa_diabetes",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "lead_candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "lead_modality": "aptamer",
+      "campaign_g8_decision": "conditional_pass",
+      "campaign_g9_decision": "conditional_pass",
+      "fto_risk_label": "medium",
+      "pending_wp09_still_pending_count": 2,
+      "cmc_budget_usd_min_base_high_assumption": [
+        392456.0,
+        603778.0,
+        1026422.0
+      ],
+      "criteria": {
+        "clinical_differentiation_vs_soc": {
+          "status": "high_risk",
+          "reason": "Very high durability bar in diabetic macular edema (DME): historical pegaptanib (Macugen, VEGF165-only aptamer) was clinically superseded by pan-VEGF/Ang-2 biologics; truncated PEGylated aptamer must demonstrate pan-isoform potency, >=Q12W intravitreal durability, and clear safety/CMC edge."
+        },
+        "pkpd_and_delivery_readiness": {
+          "status": "pending_data",
+          "reason": "WP-06 delivery proxies and WP-07 EC50/Kp/ADA remain uncalibrated_pending_wp02 (t1/2 calibrated on n=12-14); bound to WP-07 falsification triggers."
+        },
+        "cmc_manufacturability_and_budget": {
+          "status": "conditional",
+          "reason": "Route=phosphoramidite_oligo, base_est=$603,778 USD (min=$392,456, high=$1,026,422; assumption, NOT quote); CoA=pending_measurement."
+        },
+        "fto_ip_encumbrance": {
+          "status": "conditional",
+          "reason": "Preliminary FTO risk='medium' (1 public patent families matched); formal patent counsel FTO mandatory."
+        },
+        "regulatory_pathway_clarity": {
+          "status": "high_risk",
+          "reason": "Applicable guidances=10; pending_wp09 resolved_by_source=2, still_pending=2."
+        },
+        "experimental_validation_gap_g7": {
+          "status": "pending_data",
+          "reason": "Gate G7 wet-lab potency, specificity, PK/PD, and non-GMP feasibility batch not yet executed."
+        }
+      },
+      "sensitivity_scenarios": {
+        "base": {
+          "recommendation": "g7_pan_vegf_potency_and_vitreous_durability_gate_before_cmc_investment",
+          "assumptions": "Truncated 24-nt aptamer lowers oligo CMC ($604k base est.) and legacy US6051698 is expired, but DME SoC bar (faricimab/Eylea HD Q12W-Q16W) is very high and intravitreal endotoxin/particulate USP <789> limits are still_pending."
+        },
+        "optimista": {
+          "recommendation": "advance_truncated_peg_aptamer_if_pan_vegf_and_q12w_depot_feasible",
+          "assumptions": "G7 confirms pan-VEGF-A neutralization (not VEGF165-only), clean sequence patentability, and sustained-release intravitreal durability."
+        },
+        "pesimista": {
+          "recommendation": "deprioritize_monovalent_vegfa_aptamer_vs_bispecific_faricimab",
+          "assumptions": "VEGF165-restricted potency or Q4W-Q6W dosing repeats Macugen's clinical disadvantage vs Q12W-Q16W faricimab/aflibercept."
+        }
+      },
+      "uncertainty_statement": "All portfolio rankings are qualitative, criterion-by-criterion descriptors subject to high uncertainty until Gate G7 experimental validation, formal patent-attorney FTO, and FDA/EMA pre-IND feedback."
+    }
+  ],
+  "cross_pilot_strategic_observations": [
+    "PNPLA3/MASLD (GalNAc-siRNA track within nucleic_pnpla3_masld) currently presents the clearest near-term balance of genetic stratification, moderate CMC descriptor burden ($404k base est.), and reversible safety profile—pending formal GalNAc/sequence FTO and G7 validation.",
+    "GLP1R/diabetes should internally re-rank lipopeptide QW candidates (PEP-GLP1R-015/016, $178k est.) ahead of cyclic QD (PEP-GLP1R-012, $680k est.) on dosing TPP and CMC mass, while evaluating dual-agonist differentiation before any wet-lab spend.",
+    "Somatic editing (PNPLA3) and FGF21 mRNA/circRNA carry high platform IP stacking (LNP + CleanCap/PIE/CRISPR) and regulatory complexity (CBER Genome Editing / repeat IV LNP); both require explicit design-around/licensing review prior to G7 scale-up.",
+    "VEGFA/diabetes aptamer benefits from legacy Macugen patent expiration (US6051698A) and truncated oligo yield, but faces the steepest clinical durability hurdle against Q12W-Q16W faricimab/Eylea HD."
+  ],
+  "portfolio_sha256": "c3cc9538bf29fd0d55bc58d25ec040b8571e0ea34e4a8503197ce3ce1c29b195"
+}

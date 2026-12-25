@@ -1,0 +1,871 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-CAS9-FE-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "CCAGAAGATCACCTGCTCCA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "fe_scaffold",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_crispr_cas9 therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-CAS9-FE-01",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#1b020dc7cce11760783dea4b84f7d206faadcb575f7d470682a0423bd5c3eaba",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "1b020dc7cce11760783dea4b84f7d206faadcb575f7d470682a0423bd5c3eaba",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_crispr_cas9 descriptor linked to constructs_wp05.json (construct_sha256=1b020dc7cce1)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=1b020dc7cce11760783dea4b84f7d206faadcb575f7d470682a0423bd5c3eaba; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_crispr_cas9:PNPLA3:MASLD",
+      "sha256": "9f958623d68221f9cdd27361e3b9d6281651ec25fd96f7a1a6fee66d48e7af34",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=1b020dc7cce11760783dea4b84f7d206faadcb575f7d470682a0423bd5c3eaba; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-BE-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_base_editing",
+    "sequence_or_structure": "CCAGAAGATCACCTGCTCCA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_base_editing therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-BE-01",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#64f1b634b0602dfd179dd24879afeb5df213aed3342f86ce35e08ad25cdccb9f",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "64f1b634b0602dfd179dd24879afeb5df213aed3342f86ce35e08ad25cdccb9f",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_base_editing descriptor linked to constructs_wp05.json (construct_sha256=64f1b634b060)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=64f1b634b0602dfd179dd24879afeb5df213aed3342f86ce35e08ad25cdccb9f; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_base_editing:PNPLA3:MASLD",
+      "sha256": "c64ead8513ca93a8c49c72b27afcc03d3684d612dafc5e070a08916a999fa901",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=64f1b634b0602dfd179dd24879afeb5df213aed3342f86ce35e08ad25cdccb9f; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-PE-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_prime_editing",
+    "sequence_or_structure": "CCAGAAGATCACCTGCTCCAAAGATCACCTGCTATCCTGGAGGAG",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "tevopreQ1_3prime",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_prime_editing therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-PE-01",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#9070b4204f1a987e4731511ecccc4089baef63e6228e6c03ff2698f7bc4bb43a",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "9070b4204f1a987e4731511ecccc4089baef63e6228e6c03ff2698f7bc4bb43a",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_prime_editing descriptor linked to constructs_wp05.json (construct_sha256=9070b4204f1a)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=9070b4204f1a987e4731511ecccc4089baef63e6228e6c03ff2698f7bc4bb43a; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_prime_editing:PNPLA3:MASLD",
+      "sha256": "90e20f68f1e90377cdde2eaa34b1b8d36da171d973b4af4de2a9bef7e3427bed",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=9070b4204f1a987e4731511ecccc4089baef63e6228e6c03ff2698f7bc4bb43a; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-CAS9-FE-02",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "TCCAGAAGATCACCTGCTCC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "fe_scaffold",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_crispr_cas9 therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-CAS9-FE-02",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#302a70c7f7a2a9a869df61e9b66df5a8a80be7bfc7ed368e90b45ff1fe4fb9fa",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "302a70c7f7a2a9a869df61e9b66df5a8a80be7bfc7ed368e90b45ff1fe4fb9fa",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_crispr_cas9 descriptor linked to constructs_wp05.json (construct_sha256=302a70c7f7a2)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=302a70c7f7a2a9a869df61e9b66df5a8a80be7bfc7ed368e90b45ff1fe4fb9fa; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_crispr_cas9:PNPLA3:MASLD",
+      "sha256": "7d8b27a88c6e1e522a2c7261ae5d27c0e31b24b6301eb56f4d4d849a7dc59e07",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=302a70c7f7a2a9a869df61e9b66df5a8a80be7bfc7ed368e90b45ff1fe4fb9fa; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-BE-02",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_base_editing",
+    "sequence_or_structure": "TCCAGAAGATCACCTGCTCC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_base_editing therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-BE-02",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#78c02b9e12f42e4cfe66417cebf8fea6ddaa306d40ab4160a769edf30c5c744d",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "78c02b9e12f42e4cfe66417cebf8fea6ddaa306d40ab4160a769edf30c5c744d",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_base_editing descriptor linked to constructs_wp05.json (construct_sha256=78c02b9e12f4)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=78c02b9e12f42e4cfe66417cebf8fea6ddaa306d40ab4160a769edf30c5c744d; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_base_editing:PNPLA3:MASLD",
+      "sha256": "f48fcb4354d3049cb5f632dadc25a5bf35008dd0125a7b6c358eef57c9816fa1",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=78c02b9e12f42e4cfe66417cebf8fea6ddaa306d40ab4160a769edf30c5c744d; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-PE-02",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_prime_editing",
+    "sequence_or_structure": "TCCAGAAGATCACCTGCTCCGAAGATCACCTGCTCCTGGAGGAGC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "tevopreQ1_3prime",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_prime_editing therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-PE-02",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#5d0f65f198329b4c3afa247f2aca147bce1fde95d6a4ab927f8ff4b1fe9f755b",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "5d0f65f198329b4c3afa247f2aca147bce1fde95d6a4ab927f8ff4b1fe9f755b",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 somatic_prime_editing descriptor linked to constructs_wp05.json (construct_sha256=5d0f65f19832)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=5d0f65f198329b4c3afa247f2aca147bce1fde95d6a4ab927f8ff4b1fe9f755b; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_prime_editing:PNPLA3:MASLD",
+      "sha256": "d46a75736c2ca15a9b575045acd21fc3e83d14f5949d256b724ec4f81a38777f",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=5d0f65f198329b4c3afa247f2aca147bce1fde95d6a4ab927f8ff4b1fe9f755b; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "CAAAAGCAAAACAGGTCTAG",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Negative control: unmodified sgRNA matching PCSK9 cross-target off-target locus (expected G4 fail)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "unmodified",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "WP-05 somatic_crispr_cas9 therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "lnp",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "negative_control",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#68dc731c536a1e98da090d5aec87beee475a19b634b31d82d4f49cc555fd7cb7",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "68dc731c536a1e98da090d5aec87beee475a19b634b31d82d4f49cc555fd7cb7",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 negative control retained for G3/G4 falsification (construct_sha256=68dc731c536a)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "WP-05 descriptor linked by construct_sha256=68dc731c536a1e98da090d5aec87beee475a19b634b31d82d4f49cc555fd7cb7; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain as negative/discarded control in WP-01 ledger; do not advance",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:somatic_crispr_cas9:PNPLA3:MASLD",
+      "sha256": "ecf8540ae2c50f76bcedee476161aef789b339978f1dab9f24fd91ce83337fc3",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=68dc731c536a1e98da090d5aec87beee475a19b634b31d82d4f49cc555fd7cb7; is_negative_control=True"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "AGGAUCCAGAAGAUCACCUUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ positional 2'-OMe/2'-F/terminal_PS/5'-VP guide + 3-sense triantennary GalNAc: 5VP-mA*fG*mGmAmUfCmCmAmGmAmAmGmAfUmCfAmCmCmU*mU*mU",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-vinylphosphonate",
+        "triantennary_GalNAc"
+      ]
+    },
+    "mechanism": "WP-05 sirna_galnac therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-OLIGO-PNPLA3-SIRNA_GALNAC-01",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#3ad5795f78fe4fcea82ebd167a811b8c3743b8981b2be769b92c936e644f0ce4",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "3ad5795f78fe4fcea82ebd167a811b8c3743b8981b2be769b92c936e644f0ce4",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 sirna_galnac descriptor linked to constructs_wp05.json (construct_sha256=3ad5795f78fe)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=3ad5795f78fe4fcea82ebd167a811b8c3743b8981b2be769b92c936e644f0ce4; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:sirna_galnac:PNPLA3:MASLD",
+      "sha256": "f7401c560c564dac55b748a98086a2ba2ee46bf5e41e5d3b39b087fb28138eb8",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=3ad5795f78fe4fcea82ebd167a811b8c3743b8981b2be769b92c936e644f0ce4; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "GATCCAGAAGATCACCTGCT",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "moe_5_10_5 full phosphorothioate + 5-methylcytosine ASO: moeG*moeA*moeT*moeC*moeC*dA*dG*dA*dA*dG*dA*dT*dC*dA*dC*moeC*moeT*moeG*moeC*moeT",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-MOE_wings",
+        "full phosphorothioate",
+        "5-methylcytosine"
+      ]
+    },
+    "mechanism": "WP-05 aso_gapmer therapeutic modulation of human PNPLA3 in MASLD",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human PNPLA3 target tissue (MASLD)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human PNPLA3 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-OLIGO-PNPLA3-ASO_GAPMER-01",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#a868e83df2b8f13f4ded060ff5594cfd5cb946f6be253c4a5eb5c8897d68e27b",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "a868e83df2b8f13f4ded060ff5594cfd5cb946f6be253c4a5eb5c8897d68e27b",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 aso_gapmer descriptor linked to constructs_wp05.json (construct_sha256=a868e83df2b8)",
+        "model_card_ref": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=a868e83df2b8f13f4ded060ff5594cfd5cb946f6be253c4a5eb5c8897d68e27b; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aso_gapmer:PNPLA3:MASLD",
+      "sha256": "c9c9af290c32fd3cc0d515b967ace56b9c62668f71a5cc77fcaf300303fca8bb",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=a868e83df2b8f13f4ded060ff5594cfd5cb946f6be253c4a5eb5c8897d68e27b; is_negative_control=False"
+  }
+]

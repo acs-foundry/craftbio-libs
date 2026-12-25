@@ -1,0 +1,184 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-APTAMER-VEGFA",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-aptamer-expansion/1.0",
+    "url_or_path": "modalities/wp13/aptamers:VEGFA",
+    "version": "1.0.0",
+    "sha256": "5fbf0634b8d2ab5326cb74ae8577b41020f3fe213f6bd934e0b08cf638e7acb0",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-aptamer-expansion/1.0",
+    "original_sha256": "5fbf0634b8d2ab5326cb74ae8577b41020f3fe213f6bd934e0b08cf638e7acb0"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-aptamer-expansion/1.0",
+    "modality_family_id": "aptamers",
+    "human_target": "VEGFA",
+    "indication": "diabetes",
+    "seed": 20261225,
+    "n_variants": 7,
+    "n_negative_controls": 1,
+    "variants": [
+      {
+        "candidate_id": "WP13-APT-N36-VEGFA-01",
+        "modality": "aptamer",
+        "subtype": "selex_initial_pool_N36",
+        "sequence_rna_5to3": "GGGAGACUAGCGCAGGAUUUACCCGUGUCGUCUCCC",
+        "length_nt": 36,
+        "stabilization_chemistry": "2'-F_pyr + 2'-OMe_pur + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -17.13,
+        "g4_detected": false,
+        "cg_3d_rg_a": 15.149,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": false,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-N36-VEGFA-02",
+        "modality": "aptamer",
+        "subtype": "selex_initial_pool_N36",
+        "sequence_rna_5to3": "GGGAGACUACUCGUGCAUAAGGCAGGCGUGUCUCCC",
+        "length_nt": 36,
+        "stabilization_chemistry": "2'-F_pyr + 2'-OMe_pur + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -15.52,
+        "g4_detected": false,
+        "cg_3d_rg_a": 15.064,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": false,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-N36-VEGFA-03",
+        "modality": "aptamer",
+        "subtype": "selex_initial_pool_N36",
+        "sequence_rna_5to3": "GGGAGACGGCCAGAGUGCUGCCAUGACUGGUCUCCC",
+        "length_nt": 36,
+        "stabilization_chemistry": "2'-F_pyr + 2'-OMe_pur + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -13.88,
+        "g4_detected": false,
+        "cg_3d_rg_a": 14.939,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": false,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-N36-VEGFA-04",
+        "modality": "aptamer",
+        "subtype": "selex_initial_pool_N36",
+        "sequence_rna_5to3": "GGGAGACGUAUCCAACGACUAAGGGGUCAGUCUCCC",
+        "length_nt": 36,
+        "stabilization_chemistry": "2'-F_pyr + 2'-OMe_pur + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -15.38,
+        "g4_detected": false,
+        "cg_3d_rg_a": 15.274,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": true,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-TRUNC-VEGFA-05",
+        "modality": "aptamer",
+        "subtype": "rational_truncated_stem_loop_24nt",
+        "sequence_rna_5to3": "GGCGAACCCACCAGUCACGUCGCC",
+        "length_nt": 24,
+        "stabilization_chemistry": "2'-F_pyr + 2'-OMe_pur + terminal_PS + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -5.61,
+        "g4_detected": false,
+        "cg_3d_rg_a": 12.266,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": false,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-G4-VEGFA-06",
+        "modality": "aptamer",
+        "subtype": "parallel_g4_stabilized_28nt",
+        "sequence_rna_5to3": "GGCAAGGGUAGGGUAGGGUAGGGUUGCC",
+        "length_nt": 28,
+        "stabilization_chemistry": "2'-OMe_flank + native_G4_core + 3'-inverted_dT + 5'-PEG40k",
+        "turner_2004_mfe_kcal_mol": -2.07,
+        "g4_detected": true,
+        "cg_3d_rg_a": 15.341,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "specificity_nonspecific_polyanion_watch": true,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_pass",
+        "is_negative_control": false
+      },
+      {
+        "candidate_id": "WP13-APT-NEG-VEGFA-07",
+        "modality": "aptamer",
+        "subtype": "negative_control_unfolded_unmodified",
+        "sequence_rna_5to3": "ACACACACACACACACACACACAC",
+        "length_nt": 24,
+        "stabilization_chemistry": "unmodified_rna_negative_control",
+        "turner_2004_mfe_kcal_mol": 0.0,
+        "g4_detected": false,
+        "cg_3d_rg_a": null,
+        "wp04_innate_safety_score_0_1": 0.65,
+        "specificity_nonspecific_polyanion_watch": true,
+        "predicted_affinity_kd_nm": null,
+        "affinity_status": "uncalibrated_pending_wp02",
+        "verdict": "fail",
+        "is_negative_control": true
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Expanded SELEX/truncated/G4 aptamers; Turner-2004/CG-3D structural heuristic only, binding Kd uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "de45993bfe00de50af080595d0396fc5054e2c97ca09ebca76356a70989da035"
+}

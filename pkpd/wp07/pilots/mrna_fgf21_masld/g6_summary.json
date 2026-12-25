@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp07-g6-summary/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "human_targets": [
+    "FGF21"
+  ],
+  "indications": [
+    "MASLD"
+  ],
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 4,
+    "g6_pass": 0,
+    "g6_conditional_pass": 3,
+    "g6_fail": 1
+  },
+  "handoff_wp08_sha256": "07cea8b6cb61dc7f56c6d1481d31c9af71cafc1166e8a4b1f4b4c091efcb0b6c",
+  "ledger": {
+    "path": "g6_pkpd_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 10,
+    "negative_results_preserved": 2,
+    "gate_decisions_preserved": 5,
+    "final_chain_sha256": "d08e9076f9e18d510ec4956b36a1bf1af9eda45d89cad55abfd425608eb5d62b"
+  },
+  "summary_sha256": "eb0cf78fad1850b9707cf480675b49b2eb447f55ec22b0c0a01414bdd5a59cba"
+}

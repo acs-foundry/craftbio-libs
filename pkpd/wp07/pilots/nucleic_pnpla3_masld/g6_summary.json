@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp07-g6-summary/1.0",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "indications": [
+    "MASLD"
+  ],
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 12,
+    "g6_pass": 0,
+    "g6_conditional_pass": 12,
+    "g6_fail": 0
+  },
+  "handoff_wp08_sha256": "60c4363e0bbcef30ebae1a3d41e26225023555c0dfde6eacef880d2fee7edf9a",
+  "ledger": {
+    "path": "g6_pkpd_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 26,
+    "negative_results_preserved": 0,
+    "gate_decisions_preserved": 13,
+    "final_chain_sha256": "d54b70588d9ad11eed1c8f7cb7e8654e083c1db21fb79226ae8435fa75825c36"
+  },
+  "summary_sha256": "1f5c54c7d8a3a71838d40db14c277699cb761319f90ca5eeed42af23e5368051"
+}

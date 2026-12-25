@@ -1,0 +1,17 @@
+candidate_id,human_target,indication,modality,upstream_g8_decision,g9_decision,fto_risk_label,public_patents_matched,negative_zero_hit_queries,guidances_mapped,pending_wp09_resolved_by_source,pending_wp09_still_pending
+PEP-GLP1R-012,GLP1R,diabetes,peptide_cyclic,conditional_pass,conditional_pass,high,1,1,10,4,0
+PEP-GLP1R-006,GLP1R,diabetes,peptide_n_methylated,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-008,GLP1R,diabetes,peptide_d_amino,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-009,GLP1R,diabetes,peptide_d_amino,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-007,GLP1R,diabetes,peptide_n_methylated,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-013,GLP1R,diabetes,peptide_stapled,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-016,GLP1R,diabetes,peptide_lipopeptide,conditional_pass,conditional_pass,high,1,1,10,4,0
+PEP-GLP1R-011,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-015,GLP1R,diabetes,peptide_lipopeptide,conditional_pass,conditional_pass,high,1,1,10,4,0
+PEP-GLP1R-010,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-002,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-001,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-003,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-014,GLP1R,diabetes,peptide_stapled,conditional_pass,conditional_pass,high,1,1,9,4,0
+PEP-GLP1R-005,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0
+PEP-GLP1R-004,GLP1R,diabetes,peptide_linear,fail,fail,high,1,1,9,4,0

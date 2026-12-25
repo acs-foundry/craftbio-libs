@@ -1,0 +1,780 @@
+{
+  "schema_version": "craftbio-wp04-assessment/1.0",
+  "assessed_utc": "2026-12-25T12:45:00Z",
+  "author": "CraftBio WP-05 RNA Design Pipeline",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "FGF21"
+  ],
+  "modality_families": [
+    "nucleic_acid"
+  ],
+  "delivery_criterion": "pending_wp06",
+  "wp04_calibration_sha256": "0ccbef1dfb641da5e5fd5cdb881af31b9a3f42b2413b3ead73f94778fb67fbe8",
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "offtarget_index_metadata": {
+    "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+    "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+    "records_indexed": 47,
+    "bases_indexed": 3828,
+    "index_build_ms": 1.24,
+    "full_grch38_verified": false,
+    "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38"
+  },
+  "campaign_g4_decision": "conditional_pass",
+  "counts": {
+    "total": 4,
+    "g4_pass": 0,
+    "g4_conditional_pass": 3,
+    "g4_fail": 1
+  },
+  "candidates": [
+    {
+      "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 1,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 1,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_serum_stability_chemistry",
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [
+          "nuc_innate_immunogenicity"
+        ],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "summary": "Length > 320 nt exceeds BiomolCraft fold AD -> abstain"
+          },
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "verdict": "abstain",
+          "reason": "Sequence length 732 nt > 320 nt BiomolCraft applicability ceiling",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "279ee9095d6d653e4eb32892c2dc1da0eb08ac87b02da9f57b6f92374fceced1",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.5,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Chemistry stability prob=0.500 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "3ca36078f8fea20dedb83e1ef3628373ce4cfeec105817c7155ccdbad9da5d4d",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": true,
+            "rnase_a_dinucleotide_sites": 76,
+            "raw_stability_index": 0.5
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.24ms, query=0.017ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "0377d7baf2010ce3e3da03df3e11dafbe1cca5939ef977faf6e6987b71e2168d",
+          "details": {
+            "query": "GAATAAACTAGTATTCTTCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.24,
+            "query_ms": 0.017,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'mrna_linear' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2fa538e4b9ad080da11ef1e01e26a8df74d9d5fc654507f37478d32a6a2f9da8",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.760: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b2ac3744769655c841c138414d34b35dcb4e78827a3055bd9b02bac836ea74fe",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 1,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 1,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_serum_stability_chemistry",
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [
+          "nuc_innate_immunogenicity"
+        ],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "summary": "Length > 320 nt exceeds BiomolCraft fold AD -> abstain"
+          },
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "verdict": "abstain",
+          "reason": "Sequence length 504 nt > 320 nt BiomolCraft applicability ceiling",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ae40bb2992294dab55ad0d37a2d2d03b396725be0738ad388db851169c0e1841",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.6283,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Chemistry stability prob=0.628 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ee805c477f58e7c3d6d3eda6a4412f964cc1824481cbfb060ccafdc7c13d595b",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 46,
+            "raw_stability_index": 0.57
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.24ms, query=0.034ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "e8ee64a4ecb31c146edadb41846bbbe695c37f6afca51ba4fec27c69552a3fcf",
+          "details": {
+            "query": "GGACGAACTACCCCGAGACT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.24,
+            "query_ms": 0.034,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'circrna' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ac2223afa20aff03927fe1f557be4f687fa8b299c6454392f8b1600a9fcde01f",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.760: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8fe4dd95cd5ede9fe63d3450aef0fca0f7b3c03cdf1de7740f919cf7dc689462",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 1,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 1,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_serum_stability_chemistry",
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [
+          "nuc_innate_immunogenicity"
+        ],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "summary": "Length > 320 nt exceeds BiomolCraft fold AD -> abstain"
+          },
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "verdict": "abstain",
+          "reason": "Sequence length 584 nt > 320 nt BiomolCraft applicability ceiling",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "b1cbce7d41f7d58fa63b921656bd43156b03d6fa09455fc03598e9712fb06b2a",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.5,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Chemistry stability prob=0.500 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ba705074c5a7683b6322c8c55d4123f2a574f1b6c42ec39c0ab19b96cfb998e5",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": true,
+            "rnase_a_dinucleotide_sites": 49,
+            "raw_stability_index": 0.5
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.24ms, query=0.02ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "67465c92303af1a7d22e2c9059807d1e34387bff0d65db81300f8ddc2a5ebea8",
+          "details": {
+            "query": "GGAATGGCGCGCCTCTAGCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.24,
+            "query_ms": 0.02,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'sarna' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "81d936c2fb7f5dc668d8f30e921f325ed9ce37c5195fef8a532f6545312346ee",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.760: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8a49f8208e30747100ffa342614cd47a1177fc0886ff861007d3e96edafc0237",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "g4_decision": "fail",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 1,
+        "flag": 1,
+        "fail": 1,
+        "abstain": 1,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [
+          "nuc_serum_stability_chemistry"
+        ],
+        "abstain": [
+          "nuc_innate_immunogenicity"
+        ],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Hard G4 failure on endpoint(s): nuc_serum_stability_chemistry"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "summary": "Length > 320 nt exceeds BiomolCraft fold AD -> abstain"
+          },
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "verdict": "abstain",
+          "reason": "Sequence length 421 nt > 320 nt BiomolCraft applicability ceiling",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "f6b852829e39bdf0399c386fb6fedec9ae37ef084ea5c82de3875206f2895ec6",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.0316,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Chemistry stability prob=0.032 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=False, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "78d34b0ff6c21fd782bc4cff71dc7fa07b70ec4090be4f087087fcd11cba2db1",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 23,
+            "raw_stability_index": 0.044
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.24ms, query=0.012ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "1098a5d69c9332c4b01b6748fc9640b76c407e0db0d1276e0b87816a00ef6776",
+          "details": {
+            "query": "TGTGTTGTGTTGTGTTGTGT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.24,
+            "query_ms": 0.012,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'mrna_linear' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2fa538e4b9ad080da11ef1e01e26a8df74d9d5fc654507f37478d32a6a2f9da8",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.760: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b2ac3744769655c841c138414d34b35dcb4e78827a3055bd9b02bac836ea74fe",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment_canonical_sha256": "bf220120665e4dc101d8e1000ca740818d9cef67085e87af96122cd49f089f73"
+}

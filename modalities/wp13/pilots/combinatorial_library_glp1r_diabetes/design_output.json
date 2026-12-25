@@ -1,0 +1,189 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-COMBLIB-PEPTIDE-GLP1R",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_linear"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-combinatorial-library/1.0",
+    "url_or_path": "modalities/wp13/combinatorial:peptide:GLP1R",
+    "version": "1.0.0",
+    "sha256": "10289e161554c02c51f7a4679b9a538aba02c933356134a76e1ffda4cff5530e",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-combinatorial-library/1.0",
+    "original_sha256": "10289e161554c02c51f7a4679b9a538aba02c933356134a76e1ffda4cff5530e"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp13-combinatorial-library/1.0",
+    "modality_family_id": "combinatorial_libraries",
+    "library_family": "peptide",
+    "human_target": "GLP1R",
+    "indication": "diabetes",
+    "scaffold_template": "HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG",
+    "seed": 20261225,
+    "computed_space_metrics": {
+      "evidence_type": "computed",
+      "sequence_space_cardinality": 144,
+      "chemistry_variants_count": 3,
+      "total_combinatorial_space_cardinality": 432,
+      "n_sampled_passed_compliance": 6,
+      "n_discarded_compliance": 2,
+      "mean_pairwise_3mer_jaccard_diversity_0_1": 0.4189,
+      "mean_novelty_vs_wp03_catalog_0_1": 0.7653
+    },
+    "synthesis_proposed": false,
+    "sampled_members": [
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-01",
+        "sequence": "HSEGTFTSDVSSYLEEQAAREFIVWLVKGRG",
+        "chemistry_pattern": "Aib2_C18_lipopeptide",
+        "mutations": [
+          "A2S",
+          "G16E",
+          "K20R",
+          "A24V"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.8065,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-02",
+        "sequence": "HAEGTFTSDVSSYLEEQAAREFILWLVKGRG",
+        "chemistry_pattern": "cyclo_lactam_16_20",
+        "mutations": [
+          "G16E",
+          "K20R",
+          "A24L"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.7241,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-03",
+        "sequence": "HAEGTFTSDVSSYLEAQAAREFIIWLVKGRG",
+        "chemistry_pattern": "linear_amidated",
+        "mutations": [
+          "G16A",
+          "K20R",
+          "A24I"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.7241,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-05",
+        "sequence": "HSEGTFTSDVSSYLEKQAAREFIVWLVKGRG",
+        "chemistry_pattern": "Aib2_C18_lipopeptide",
+        "mutations": [
+          "A2S",
+          "G16K",
+          "K20R",
+          "A24V"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.8065,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-07",
+        "sequence": "HSEGTFTSDVSSYLEAQAAQEFILWLVKGRG",
+        "chemistry_pattern": "linear_amidated",
+        "mutations": [
+          "A2S",
+          "G16A",
+          "K20Q",
+          "A24L"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.8065,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-08",
+        "sequence": "HAEGTFTSDVSSYLEAQAAKEFIAWLVKGRG",
+        "chemistry_pattern": "cyclo_lactam_16_20",
+        "mutations": [
+          "G16A"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.7241,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      }
+    ],
+    "discarded_members": [
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-04",
+        "sequence": "HAEGTFTSDVSSYLEQQAAQEFIVWLVKGRG",
+        "chemistry_pattern": "Aib2_C18_lipopeptide",
+        "mutations": [
+          "G16Q",
+          "K20Q",
+          "A24V"
+        ],
+        "compliance_gate_allowed": false,
+        "verdict": "fail",
+        "discard_reason": "ComplianceGate BLOCKED export: [BANNED_MOTIF] banned motif 'QQAA' detected in construct"
+      },
+      {
+        "member_id": "WP13-LIB-PEP-GLP1R-06",
+        "sequence": "HAEGTFTSDVSSYLEQQAAREFIVWLVKGRG",
+        "chemistry_pattern": "cyclo_lactam_16_20",
+        "mutations": [
+          "G16Q",
+          "K20R",
+          "A24V"
+        ],
+        "compliance_gate_allowed": false,
+        "verdict": "fail",
+        "discard_reason": "ComplianceGate BLOCKED export: [BANNED_MOTIF] banned motif 'QQAA' detected in construct"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Exact combinatorial cardinality (432), diversity (0.4189), and catalog novelty (0.7653) are computed; biological hit rate uncalibrated_pending_wp02.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "b568ac735cde8592dd79b08327d6c77c61412814a572929db5afe1498e80ccb6"
+}

@@ -1,0 +1,1496 @@
+{
+  "schema_version": "craftbio-wp08-pilot-qc-specs/1.0",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "descriptor_only": true,
+  "non_binding_not_regulatory_advice": true,
+  "specs_by_candidate": {
+    "PEP-GLP1R-012": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "2d8af5dff16df5ad385e563a692548164807578187325d3bebb39ab37088503a"
+    },
+    "PEP-GLP1R-006": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47"
+    },
+    "PEP-GLP1R-008": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836"
+    },
+    "PEP-GLP1R-009": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836"
+    },
+    "PEP-GLP1R-007": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47"
+    },
+    "PEP-GLP1R-013": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4"
+    },
+    "PEP-GLP1R-016": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "delivery_route_class": "lipid_conjugate",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa"
+    },
+    "PEP-GLP1R-011": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-015": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "delivery_route_class": "lipid_conjugate",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa"
+    },
+    "PEP-GLP1R-010": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-002": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-001": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-003": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-014": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4"
+    },
+    "PEP-GLP1R-005": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    },
+    "PEP-GLP1R-004": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 11,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Purity & Related Substances",
+          "analytical_method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "desired_specification": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption",
+          "reference": "Ph. Eur. 2034 (Substances for Pharmaceutical Use, peptide guidance)"
+        },
+        {
+          "attribute": "Peptide Content / Assay",
+          "analytical_method": "RP-HPLC against reference standard / AAA / qNMR",
+          "desired_specification": "80-95% anhydrous free base (mass balance accounted with acetate & water)",
+          "evidence_type": "assumption",
+          "reference": "Industry synthetic peptide CMC practice"
+        },
+        {
+          "attribute": "Counterion (Acetate) & Residual TFA",
+          "analytical_method": "Ion Chromatography (IC) / 19F-NMR",
+          "desired_specification": "Acetate stoichiometric; residual TFA <= 0.1-0.5% w/w",
+          "evidence_type": "literature",
+          "reference": "Synthetic peptide CMC literature (Isidro-Llobet 2019)"
+        },
+        {
+          "attribute": "Aggregation / HMW Species",
+          "analytical_method": "SEC-HPLC + ThT fibrillation check (if lipopeptide)",
+          "desired_specification": "HMW <= 2.0%; no visible gelation/fibrils",
+          "evidence_type": "assumption",
+          "reference": "Peptide formulation CMC best practice"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5"
+    }
+  }
+}

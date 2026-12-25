@@ -1,0 +1,5325 @@
+{
+  "schema_version": "craftbio-wp07-pilot-dossiers/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 6,
+    "g6_pass": 0,
+    "g6_conditional_pass": 3,
+    "g6_fail": 3
+  },
+  "dossiers": [
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "fail",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "49b138a4489b95d39bb381fd257a643ad88c957bbd4e7c9dc732d0b38b2d33a6",
+      "g6_decision": "fail",
+      "g6_reasons": [
+        "Inherited hard failure from upstream WP-04/WP-06 Gate G4 (fail)",
+        "Hard WP-07 PK/PD failure on endpoint(s): pkpd_immunogenicity_pk_impact"
+      ],
+      "counts": {
+        "pass": 2,
+        "flag": 2,
+        "fail": 1,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_interspecies_scaling"
+        ],
+        "flag": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "fail": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              8.612,
+              17.224,
+              34.448
+            ],
+            "plasma_auc_p5_p50_p95": [
+              663.814,
+              1334.51,
+              2675.657
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=2.3e-15); predicted t1/2=17.224 h, Kp_pancreas=0.55 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "07538c9a216e6e877da0e61ebdf931795b208ccb9bf7256d4919b5751e635d73",
+          "details": {
+            "t_half_systemic_h": 17.224,
+            "cmax_plasma_nm": 26.4263,
+            "ctrough_plasma_nm": 0.1309,
+            "kp_target_tissue": 0.55,
+            "mass_balance_max_rel_err": 2.2737367544323206e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.506,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Sub-optimal trough PD durability (peak=94.57%, trough=6.66%; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "95afd4cc086959107ce4a4d8eb6aeea6088e4f704ad3540e7d01839c45b3a456",
+          "details": {
+            "pd_mechanism": "qss_tmdd_receptor_occupancy",
+            "peak_effect_pct": 94.57,
+            "trough_effect_pct": 6.66,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.56,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Narrow projected window or trough engagement (trough=6.66%, margin=10.0x; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "bf59fce394b0593fb3db71b4080fe8eb3894c8fc6489c6f9c0e7b416564c5c3b",
+          "details": {
+            "dose_mg": 30.0,
+            "route": "sc",
+            "interval_days": 7.0,
+            "safety_margin_ratio": 10.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.68,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.78,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.78); Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4f616d356a09d6e2d09d1a128de6bdd46312c6449e465c8b4806d96454f508e8",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "rat",
+            "cl_exponent": 0.78
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.2,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Upstream WP-04 innate immunity FAIL (RIG-I/TLR7/8/PKR) drives cytokine clearance & translation shutoff.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "78bd9c84cffdd78a5a66077569f740c697615e5fd40bdabe960dc9066bb427c8",
+          "details": {
+            "upstream_innate_verdict": "fail",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "qss_tmdd_receptor_occupancy",
+        "pd_biomarker": "Extracellular target ligand neutralization / RO (%)",
+        "regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 50.0,
+          "fu_plasma": 0.65,
+          "f_sc": 0.72,
+          "ka_sc_h": 0.08,
+          "cl_renal_l_h": 0.24633,
+          "cl_hepatic_prot_l_h": 0.08,
+          "cl_total_l_h": 0.32633,
+          "vdss_l": 8.109,
+          "kp_organs": {
+            "liver": 0.4,
+            "pancreas": 0.55,
+            "tumor": 0.5,
+            "kidney": 0.6,
+            "peripheral": 0.35
+          },
+          "f_endosomal_escape": 1.0,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 300.0,
+          "sources": "Healy Pharm Res 2004 (PEGylated aptamer PK); Pegaptanib/Avacincaptad FDA labels"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 2400.0,
+          "final_accounted_nmol": 2400.0,
+          "max_relative_error": 2.2737367544323206e-15,
+          "final_relative_error": 3.789561257387201e-16,
+          "mass_conserved": true,
+          "n_rk4_steps": 1776,
+          "dt_h": 0.378378
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 17.224,
+          "t_half_systemic_days": 0.718,
+          "cmax_plasma_nm": 26.4263,
+          "ctrough_plasma_nm": 0.1309,
+          "auc_last_interval_plasma_nm_h": 1334.51,
+          "auc_last_interval_target_tissue_nm_h": 734.09,
+          "target_tissue_to_plasma_auc_ratio": 0.55,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0006,
+            "plasma": 0.4083,
+            "liver": 0.0889,
+            "pancreas": 0.0103,
+            "tumor": 0.0033,
+            "kidney": 0.0244,
+            "peripheral": 0.5412,
+            "eliminated_cumulative": 1726.923,
+            "unabsorbed_sc": 672.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.57,
+          "trough_effect_last_interval_pct": 6.66,
+          "safety_margin_ratio_vs_class_ceiling": 10.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 4.97,
+            "plasma_nm": 16.3567,
+            "target_tissue_nm": 8.4722,
+            "pd_effect_pct": 91.44
+          },
+          {
+            "time_h": 9.94,
+            "plasma_nm": 23.5663,
+            "target_tissue_nm": 12.7288,
+            "pd_effect_pct": 93.94
+          },
+          {
+            "time_h": 14.91,
+            "plasma_nm": 26.1586,
+            "target_tissue_nm": 14.329,
+            "pd_effect_pct": 94.51
+          },
+          {
+            "time_h": 19.89,
+            "plasma_nm": 26.0518,
+            "target_tissue_nm": 14.3699,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 24.86,
+            "plasma_nm": 24.4626,
+            "target_tissue_nm": 13.5483,
+            "pd_effect_pct": 94.15
+          },
+          {
+            "time_h": 29.83,
+            "plasma_nm": 22.149,
+            "target_tissue_nm": 12.2993,
+            "pd_effect_pct": 93.58
+          },
+          {
+            "time_h": 34.8,
+            "plasma_nm": 19.5717,
+            "target_tissue_nm": 10.8878,
+            "pd_effect_pct": 92.78
+          },
+          {
+            "time_h": 39.77,
+            "plasma_nm": 17.0005,
+            "target_tissue_nm": 9.4697,
+            "pd_effect_pct": 91.77
+          },
+          {
+            "time_h": 44.74,
+            "plasma_nm": 14.5835,
+            "target_tissue_nm": 8.1312,
+            "pd_effect_pct": 90.51
+          },
+          {
+            "time_h": 49.71,
+            "plasma_nm": 12.3937,
+            "target_tissue_nm": 6.9153,
+            "pd_effect_pct": 88.99
+          },
+          {
+            "time_h": 54.69,
+            "plasma_nm": 10.4578,
+            "target_tissue_nm": 5.8384,
+            "pd_effect_pct": 87.17
+          },
+          {
+            "time_h": 59.66,
+            "plasma_nm": 8.7757,
+            "target_tissue_nm": 4.9014,
+            "pd_effect_pct": 85.02
+          },
+          {
+            "time_h": 64.63,
+            "plasma_nm": 7.3323,
+            "target_tissue_nm": 4.0967,
+            "pd_effect_pct": 82.51
+          },
+          {
+            "time_h": 69.6,
+            "plasma_nm": 6.1055,
+            "target_tissue_nm": 3.4121,
+            "pd_effect_pct": 79.61
+          },
+          {
+            "time_h": 132.0,
+            "plasma_nm": 0.5433,
+            "target_tissue_nm": 0.3039,
+            "pd_effect_pct": 23.62
+          },
+          {
+            "time_h": 171.43,
+            "plasma_nm": 12.8643,
+            "target_tissue_nm": 6.4282,
+            "pd_effect_pct": 89.33
+          },
+          {
+            "time_h": 176.4,
+            "plasma_nm": 22.031,
+            "target_tissue_nm": 11.8099,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 181.37,
+            "plasma_nm": 25.7929,
+            "target_tissue_nm": 14.0841,
+            "pd_effect_pct": 94.44
+          },
+          {
+            "time_h": 186.34,
+            "plasma_nm": 26.3528,
+            "target_tissue_nm": 14.5112,
+            "pd_effect_pct": 94.56
+          },
+          {
+            "time_h": 191.31,
+            "plasma_nm": 25.1136,
+            "target_tissue_nm": 13.8943,
+            "pd_effect_pct": 94.3
+          },
+          {
+            "time_h": 196.29,
+            "plasma_nm": 22.9548,
+            "target_tissue_nm": 12.7379,
+            "pd_effect_pct": 93.79
+          },
+          {
+            "time_h": 201.26,
+            "plasma_nm": 20.4156,
+            "target_tissue_nm": 11.3518,
+            "pd_effect_pct": 93.06
+          },
+          {
+            "time_h": 206.23,
+            "plasma_nm": 17.8157,
+            "target_tissue_nm": 9.9204,
+            "pd_effect_pct": 92.12
+          },
+          {
+            "time_h": 211.2,
+            "plasma_nm": 15.3352,
+            "target_tissue_nm": 8.5481,
+            "pd_effect_pct": 90.94
+          },
+          {
+            "time_h": 216.17,
+            "plasma_nm": 13.0661,
+            "target_tissue_nm": 7.289,
+            "pd_effect_pct": 89.5
+          },
+          {
+            "time_h": 221.14,
+            "plasma_nm": 11.047,
+            "target_tissue_nm": 6.1663,
+            "pd_effect_pct": 87.78
+          },
+          {
+            "time_h": 226.11,
+            "plasma_nm": 9.2843,
+            "target_tissue_nm": 5.1849,
+            "pd_effect_pct": 85.74
+          },
+          {
+            "time_h": 231.09,
+            "plasma_nm": 7.7667,
+            "target_tissue_nm": 4.3389,
+            "pd_effect_pct": 83.35
+          },
+          {
+            "time_h": 236.06,
+            "plasma_nm": 6.4733,
+            "target_tissue_nm": 3.6174,
+            "pd_effect_pct": 80.58
+          },
+          {
+            "time_h": 264.0,
+            "plasma_nm": 2.2336,
+            "target_tissue_nm": 1.2492,
+            "pd_effect_pct": 57.75
+          },
+          {
+            "time_h": 337.89,
+            "plasma_nm": 8.4229,
+            "target_tissue_nm": 3.8247,
+            "pd_effect_pct": 84.42
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 19.8958,
+            "target_tissue_nm": 10.5474,
+            "pd_effect_pct": 92.88
+          },
+          {
+            "time_h": 347.83,
+            "plasma_nm": 25.0523,
+            "target_tissue_nm": 13.6242,
+            "pd_effect_pct": 94.28
+          },
+          {
+            "time_h": 352.8,
+            "plasma_nm": 26.4248,
+            "target_tissue_nm": 14.5209,
+            "pd_effect_pct": 94.57
+          },
+          {
+            "time_h": 357.77,
+            "plasma_nm": 25.6296,
+            "target_tissue_nm": 14.1625,
+            "pd_effect_pct": 94.41
+          },
+          {
+            "time_h": 362.74,
+            "plasma_nm": 23.6855,
+            "target_tissue_nm": 13.1329,
+            "pd_effect_pct": 93.97
+          },
+          {
+            "time_h": 367.71,
+            "plasma_nm": 21.2217,
+            "target_tissue_nm": 11.7935,
+            "pd_effect_pct": 93.31
+          },
+          {
+            "time_h": 372.69,
+            "plasma_nm": 18.6162,
+            "target_tissue_nm": 10.3619,
+            "pd_effect_pct": 92.44
+          },
+          {
+            "time_h": 377.66,
+            "plasma_nm": 16.0854,
+            "target_tissue_nm": 8.9636,
+            "pd_effect_pct": 91.33
+          },
+          {
+            "time_h": 382.63,
+            "plasma_nm": 13.7446,
+            "target_tissue_nm": 7.6658,
+            "pd_effect_pct": 89.98
+          },
+          {
+            "time_h": 387.6,
+            "plasma_nm": 11.646,
+            "target_tissue_nm": 6.4996,
+            "pd_effect_pct": 88.35
+          },
+          {
+            "time_h": 392.57,
+            "plasma_nm": 9.8044,
+            "target_tissue_nm": 5.4746,
+            "pd_effect_pct": 86.41
+          },
+          {
+            "time_h": 397.54,
+            "plasma_nm": 8.2126,
+            "target_tissue_nm": 4.5876,
+            "pd_effect_pct": 84.13
+          },
+          {
+            "time_h": 402.51,
+            "plasma_nm": 6.8522,
+            "target_tissue_nm": 3.8288,
+            "pd_effect_pct": 81.48
+          },
+          {
+            "time_h": 407.49,
+            "plasma_nm": 5.6993,
+            "target_tissue_nm": 3.1854,
+            "pd_effect_pct": 78.43
+          },
+          {
+            "time_h": 504.34,
+            "plasma_nm": 2.5549,
+            "target_tissue_nm": 0.5302,
+            "pd_effect_pct": 60.91
+          },
+          {
+            "time_h": 509.31,
+            "plasma_nm": 17.1624,
+            "target_tissue_nm": 8.9414,
+            "pd_effect_pct": 91.82
+          },
+          {
+            "time_h": 514.29,
+            "plasma_nm": 23.9535,
+            "target_tissue_nm": 12.9579,
+            "pd_effect_pct": 94.03
+          },
+          {
+            "time_h": 519.26,
+            "plasma_nm": 26.2922,
+            "target_tissue_nm": 14.4121,
+            "pd_effect_pct": 94.54
+          },
+          {
+            "time_h": 524.23,
+            "plasma_nm": 26.0378,
+            "target_tissue_nm": 14.3676,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 529.2,
+            "plasma_nm": 24.3679,
+            "target_tissue_nm": 13.4991,
+            "pd_effect_pct": 94.13
+          },
+          {
+            "time_h": 534.17,
+            "plasma_nm": 22.0153,
+            "target_tissue_nm": 12.227,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 539.14,
+            "plasma_nm": 19.4245,
+            "target_tissue_nm": 10.8071,
+            "pd_effect_pct": 92.73
+          },
+          {
+            "time_h": 544.11,
+            "plasma_nm": 16.8543,
+            "target_tissue_nm": 9.3891,
+            "pd_effect_pct": 91.7
+          },
+          {
+            "time_h": 549.09,
+            "plasma_nm": 14.4466,
+            "target_tissue_nm": 8.0554,
+            "pd_effect_pct": 90.43
+          },
+          {
+            "time_h": 554.06,
+            "plasma_nm": 12.2699,
+            "target_tissue_nm": 6.8465,
+            "pd_effect_pct": 88.89
+          },
+          {
+            "time_h": 559.03,
+            "plasma_nm": 10.3485,
+            "target_tissue_nm": 5.7776,
+            "pd_effect_pct": 87.05
+          },
+          {
+            "time_h": 564.0,
+            "plasma_nm": 8.6808,
+            "target_tissue_nm": 4.8486,
+            "pd_effect_pct": 84.88
+          },
+          {
+            "time_h": 568.97,
+            "plasma_nm": 7.251,
+            "target_tissue_nm": 4.0513,
+            "pd_effect_pct": 82.34
+          },
+          {
+            "time_h": 573.94,
+            "plasma_nm": 6.0364,
+            "target_tissue_nm": 3.3736,
+            "pd_effect_pct": 79.42
+          },
+          {
+            "time_h": 644.0,
+            "plasma_nm": 0.3966,
+            "target_tissue_nm": 0.2219,
+            "pd_effect_pct": 18.23
+          },
+          {
+            "time_h": 672.0,
+            "plasma_nm": 0.1309,
+            "target_tissue_nm": 0.0732,
+            "pd_effect_pct": 6.66
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "e5b8bf9f28db15829a4afd8b5d277675af79d6db668a485a73ed1249f6bdf740"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 17.224,
+          "plasma_auc_nm_h": 1334.51,
+          "trough_pd_pct": 6.66
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            8.612,
+            17.224,
+            34.448
+          ],
+          "plasma_auc_nm_h": [
+            663.814,
+            1334.51,
+            2675.657
+          ],
+          "trough_pd_pct": [
+            0.0,
+            6.66,
+            60.94
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              60.88
+            ],
+            "trough_pd_swing_pp": 60.88,
+            "plasma_auc_range_nm_h": [
+              663.814,
+              2675.657
+            ],
+            "t_half_h_range": [
+              8.612,
+              34.448
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              3.76,
+              10.99
+            ],
+            "trough_pd_swing_pp": 7.23,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              6.66,
+              6.66
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "865ab228fb1d107ef21e65101646fe474ccb27be48ffa961e33545b75b5ebd5d"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allometric_exponents": {
+          "cl_exponent": 0.78,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.96,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 30.0,
+          "dose_mg_kg": 0.4286,
+          "cl_l_h": 0.32633,
+          "vd_l": 8.109
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "rat",
+          "translation_confidence_0_1": 0.68,
+          "caveats": [
+            "Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00067,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0003,
+              0.00148
+            ],
+            "predicted_vd_l": 0.004,
+            "predicted_t_half_h": 4.127,
+            "auc_matched_dose_mg": 0.0614,
+            "auc_matched_dose_mg_kg": 2.457
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00403,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00229,
+              0.00707
+            ],
+            "predicted_vd_l": 0.0363,
+            "predicted_t_half_h": 6.247,
+            "auc_matched_dose_mg": 0.3701,
+            "auc_matched_dose_mg_kg": 1.4805
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.03154,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.02337,
+              0.04256
+            ],
+            "predicted_vd_l": 0.4571,
+            "predicted_t_half_h": 10.045,
+            "auc_matched_dose_mg": 2.8995,
+            "auc_matched_dose_mg_kg": 0.8284
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 0.32633,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.32633,
+              0.32633
+            ],
+            "predicted_vd_l": 8.109,
+            "predicted_t_half_h": 17.224,
+            "auc_matched_dose_mg": 30.0,
+            "auc_matched_dose_mg_kg": 0.4286
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "93f0b3207af0a0f775cf73187861f7cbfb5aeb8a372a0ea8732cae7404a8d110"
+      },
+      "admetcraft_small_mol_component_check": null,
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 8.6 h.",
+        "Run primary human target-cell 4PL potency assay (Extracellular target ligand neutralization / RO (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.55."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "APT-VEGFA-SL-FULL-01",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "g6_decision": "fail",
+        "projected_clinical_regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "projected_annual_api_mg_per_patient": 1564.2,
+        "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 17.224,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "peg_aptamer_conjugate",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+          "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "d98827c11574ab30f9bd8ef4d9c37bc1cc09b5cd2d7bed1904b4e9238648a6eb"
+      },
+      "dossier_sha256": "a4c956087ff2c6b35a55cbe822a0cb85aeb73d346b87c67626b2cdddd661368e"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "8239a344f5686339d9a7aea0db8563dfe084105fb204b3e106ab60c9807aae0f",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_tmdd_and_duration, pkpd_exposure_response_margin); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "flag": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              8.612,
+              17.224,
+              34.448
+            ],
+            "plasma_auc_p5_p50_p95": [
+              663.814,
+              1334.51,
+              2675.657
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=2.3e-15); predicted t1/2=17.224 h, Kp_pancreas=0.55 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "07538c9a216e6e877da0e61ebdf931795b208ccb9bf7256d4919b5751e635d73",
+          "details": {
+            "t_half_systemic_h": 17.224,
+            "cmax_plasma_nm": 26.4263,
+            "ctrough_plasma_nm": 0.1309,
+            "kp_target_tissue": 0.55,
+            "mass_balance_max_rel_err": 2.2737367544323206e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.506,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Sub-optimal trough PD durability (peak=94.57%, trough=6.66%; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "95afd4cc086959107ce4a4d8eb6aeea6088e4f704ad3540e7d01839c45b3a456",
+          "details": {
+            "pd_mechanism": "qss_tmdd_receptor_occupancy",
+            "peak_effect_pct": 94.57,
+            "trough_effect_pct": 6.66,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.56,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Narrow projected window or trough engagement (trough=6.66%, margin=10.0x; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "bf59fce394b0593fb3db71b4080fe8eb3894c8fc6489c6f9c0e7b416564c5c3b",
+          "details": {
+            "dose_mg": 30.0,
+            "route": "sc",
+            "interval_days": 7.0,
+            "safety_margin_ratio": 10.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.68,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.78,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.78); Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4f616d356a09d6e2d09d1a128de6bdd46312c6449e465c8b4806d96454f508e8",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "rat",
+            "cl_exponent": 0.78
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "No hard upstream immunogenicity triggers; clinical ADA/NAb incidence remains uncalibrated.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8ba3d56f6ae28bc885a54ba26e3a7c54e89a52f825864a8885f846cdeb9b5244",
+          "details": {
+            "upstream_innate_verdict": "pass",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "qss_tmdd_receptor_occupancy",
+        "pd_biomarker": "Extracellular target ligand neutralization / RO (%)",
+        "regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 50.0,
+          "fu_plasma": 0.65,
+          "f_sc": 0.72,
+          "ka_sc_h": 0.08,
+          "cl_renal_l_h": 0.24633,
+          "cl_hepatic_prot_l_h": 0.08,
+          "cl_total_l_h": 0.32633,
+          "vdss_l": 8.109,
+          "kp_organs": {
+            "liver": 0.4,
+            "pancreas": 0.55,
+            "tumor": 0.5,
+            "kidney": 0.6,
+            "peripheral": 0.35
+          },
+          "f_endosomal_escape": 1.0,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 300.0,
+          "sources": "Healy Pharm Res 2004 (PEGylated aptamer PK); Pegaptanib/Avacincaptad FDA labels"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 2400.0,
+          "final_accounted_nmol": 2400.0,
+          "max_relative_error": 2.2737367544323206e-15,
+          "final_relative_error": 3.789561257387201e-16,
+          "mass_conserved": true,
+          "n_rk4_steps": 1776,
+          "dt_h": 0.378378
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 17.224,
+          "t_half_systemic_days": 0.718,
+          "cmax_plasma_nm": 26.4263,
+          "ctrough_plasma_nm": 0.1309,
+          "auc_last_interval_plasma_nm_h": 1334.51,
+          "auc_last_interval_target_tissue_nm_h": 734.09,
+          "target_tissue_to_plasma_auc_ratio": 0.55,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0006,
+            "plasma": 0.4083,
+            "liver": 0.0889,
+            "pancreas": 0.0103,
+            "tumor": 0.0033,
+            "kidney": 0.0244,
+            "peripheral": 0.5412,
+            "eliminated_cumulative": 1726.923,
+            "unabsorbed_sc": 672.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.57,
+          "trough_effect_last_interval_pct": 6.66,
+          "safety_margin_ratio_vs_class_ceiling": 10.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 4.97,
+            "plasma_nm": 16.3567,
+            "target_tissue_nm": 8.4722,
+            "pd_effect_pct": 91.44
+          },
+          {
+            "time_h": 9.94,
+            "plasma_nm": 23.5663,
+            "target_tissue_nm": 12.7288,
+            "pd_effect_pct": 93.94
+          },
+          {
+            "time_h": 14.91,
+            "plasma_nm": 26.1586,
+            "target_tissue_nm": 14.329,
+            "pd_effect_pct": 94.51
+          },
+          {
+            "time_h": 19.89,
+            "plasma_nm": 26.0518,
+            "target_tissue_nm": 14.3699,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 24.86,
+            "plasma_nm": 24.4626,
+            "target_tissue_nm": 13.5483,
+            "pd_effect_pct": 94.15
+          },
+          {
+            "time_h": 29.83,
+            "plasma_nm": 22.149,
+            "target_tissue_nm": 12.2993,
+            "pd_effect_pct": 93.58
+          },
+          {
+            "time_h": 34.8,
+            "plasma_nm": 19.5717,
+            "target_tissue_nm": 10.8878,
+            "pd_effect_pct": 92.78
+          },
+          {
+            "time_h": 39.77,
+            "plasma_nm": 17.0005,
+            "target_tissue_nm": 9.4697,
+            "pd_effect_pct": 91.77
+          },
+          {
+            "time_h": 44.74,
+            "plasma_nm": 14.5835,
+            "target_tissue_nm": 8.1312,
+            "pd_effect_pct": 90.51
+          },
+          {
+            "time_h": 49.71,
+            "plasma_nm": 12.3937,
+            "target_tissue_nm": 6.9153,
+            "pd_effect_pct": 88.99
+          },
+          {
+            "time_h": 54.69,
+            "plasma_nm": 10.4578,
+            "target_tissue_nm": 5.8384,
+            "pd_effect_pct": 87.17
+          },
+          {
+            "time_h": 59.66,
+            "plasma_nm": 8.7757,
+            "target_tissue_nm": 4.9014,
+            "pd_effect_pct": 85.02
+          },
+          {
+            "time_h": 64.63,
+            "plasma_nm": 7.3323,
+            "target_tissue_nm": 4.0967,
+            "pd_effect_pct": 82.51
+          },
+          {
+            "time_h": 69.6,
+            "plasma_nm": 6.1055,
+            "target_tissue_nm": 3.4121,
+            "pd_effect_pct": 79.61
+          },
+          {
+            "time_h": 132.0,
+            "plasma_nm": 0.5433,
+            "target_tissue_nm": 0.3039,
+            "pd_effect_pct": 23.62
+          },
+          {
+            "time_h": 171.43,
+            "plasma_nm": 12.8643,
+            "target_tissue_nm": 6.4282,
+            "pd_effect_pct": 89.33
+          },
+          {
+            "time_h": 176.4,
+            "plasma_nm": 22.031,
+            "target_tissue_nm": 11.8099,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 181.37,
+            "plasma_nm": 25.7929,
+            "target_tissue_nm": 14.0841,
+            "pd_effect_pct": 94.44
+          },
+          {
+            "time_h": 186.34,
+            "plasma_nm": 26.3528,
+            "target_tissue_nm": 14.5112,
+            "pd_effect_pct": 94.56
+          },
+          {
+            "time_h": 191.31,
+            "plasma_nm": 25.1136,
+            "target_tissue_nm": 13.8943,
+            "pd_effect_pct": 94.3
+          },
+          {
+            "time_h": 196.29,
+            "plasma_nm": 22.9548,
+            "target_tissue_nm": 12.7379,
+            "pd_effect_pct": 93.79
+          },
+          {
+            "time_h": 201.26,
+            "plasma_nm": 20.4156,
+            "target_tissue_nm": 11.3518,
+            "pd_effect_pct": 93.06
+          },
+          {
+            "time_h": 206.23,
+            "plasma_nm": 17.8157,
+            "target_tissue_nm": 9.9204,
+            "pd_effect_pct": 92.12
+          },
+          {
+            "time_h": 211.2,
+            "plasma_nm": 15.3352,
+            "target_tissue_nm": 8.5481,
+            "pd_effect_pct": 90.94
+          },
+          {
+            "time_h": 216.17,
+            "plasma_nm": 13.0661,
+            "target_tissue_nm": 7.289,
+            "pd_effect_pct": 89.5
+          },
+          {
+            "time_h": 221.14,
+            "plasma_nm": 11.047,
+            "target_tissue_nm": 6.1663,
+            "pd_effect_pct": 87.78
+          },
+          {
+            "time_h": 226.11,
+            "plasma_nm": 9.2843,
+            "target_tissue_nm": 5.1849,
+            "pd_effect_pct": 85.74
+          },
+          {
+            "time_h": 231.09,
+            "plasma_nm": 7.7667,
+            "target_tissue_nm": 4.3389,
+            "pd_effect_pct": 83.35
+          },
+          {
+            "time_h": 236.06,
+            "plasma_nm": 6.4733,
+            "target_tissue_nm": 3.6174,
+            "pd_effect_pct": 80.58
+          },
+          {
+            "time_h": 264.0,
+            "plasma_nm": 2.2336,
+            "target_tissue_nm": 1.2492,
+            "pd_effect_pct": 57.75
+          },
+          {
+            "time_h": 337.89,
+            "plasma_nm": 8.4229,
+            "target_tissue_nm": 3.8247,
+            "pd_effect_pct": 84.42
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 19.8958,
+            "target_tissue_nm": 10.5474,
+            "pd_effect_pct": 92.88
+          },
+          {
+            "time_h": 347.83,
+            "plasma_nm": 25.0523,
+            "target_tissue_nm": 13.6242,
+            "pd_effect_pct": 94.28
+          },
+          {
+            "time_h": 352.8,
+            "plasma_nm": 26.4248,
+            "target_tissue_nm": 14.5209,
+            "pd_effect_pct": 94.57
+          },
+          {
+            "time_h": 357.77,
+            "plasma_nm": 25.6296,
+            "target_tissue_nm": 14.1625,
+            "pd_effect_pct": 94.41
+          },
+          {
+            "time_h": 362.74,
+            "plasma_nm": 23.6855,
+            "target_tissue_nm": 13.1329,
+            "pd_effect_pct": 93.97
+          },
+          {
+            "time_h": 367.71,
+            "plasma_nm": 21.2217,
+            "target_tissue_nm": 11.7935,
+            "pd_effect_pct": 93.31
+          },
+          {
+            "time_h": 372.69,
+            "plasma_nm": 18.6162,
+            "target_tissue_nm": 10.3619,
+            "pd_effect_pct": 92.44
+          },
+          {
+            "time_h": 377.66,
+            "plasma_nm": 16.0854,
+            "target_tissue_nm": 8.9636,
+            "pd_effect_pct": 91.33
+          },
+          {
+            "time_h": 382.63,
+            "plasma_nm": 13.7446,
+            "target_tissue_nm": 7.6658,
+            "pd_effect_pct": 89.98
+          },
+          {
+            "time_h": 387.6,
+            "plasma_nm": 11.646,
+            "target_tissue_nm": 6.4996,
+            "pd_effect_pct": 88.35
+          },
+          {
+            "time_h": 392.57,
+            "plasma_nm": 9.8044,
+            "target_tissue_nm": 5.4746,
+            "pd_effect_pct": 86.41
+          },
+          {
+            "time_h": 397.54,
+            "plasma_nm": 8.2126,
+            "target_tissue_nm": 4.5876,
+            "pd_effect_pct": 84.13
+          },
+          {
+            "time_h": 402.51,
+            "plasma_nm": 6.8522,
+            "target_tissue_nm": 3.8288,
+            "pd_effect_pct": 81.48
+          },
+          {
+            "time_h": 407.49,
+            "plasma_nm": 5.6993,
+            "target_tissue_nm": 3.1854,
+            "pd_effect_pct": 78.43
+          },
+          {
+            "time_h": 504.34,
+            "plasma_nm": 2.5549,
+            "target_tissue_nm": 0.5302,
+            "pd_effect_pct": 60.91
+          },
+          {
+            "time_h": 509.31,
+            "plasma_nm": 17.1624,
+            "target_tissue_nm": 8.9414,
+            "pd_effect_pct": 91.82
+          },
+          {
+            "time_h": 514.29,
+            "plasma_nm": 23.9535,
+            "target_tissue_nm": 12.9579,
+            "pd_effect_pct": 94.03
+          },
+          {
+            "time_h": 519.26,
+            "plasma_nm": 26.2922,
+            "target_tissue_nm": 14.4121,
+            "pd_effect_pct": 94.54
+          },
+          {
+            "time_h": 524.23,
+            "plasma_nm": 26.0378,
+            "target_tissue_nm": 14.3676,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 529.2,
+            "plasma_nm": 24.3679,
+            "target_tissue_nm": 13.4991,
+            "pd_effect_pct": 94.13
+          },
+          {
+            "time_h": 534.17,
+            "plasma_nm": 22.0153,
+            "target_tissue_nm": 12.227,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 539.14,
+            "plasma_nm": 19.4245,
+            "target_tissue_nm": 10.8071,
+            "pd_effect_pct": 92.73
+          },
+          {
+            "time_h": 544.11,
+            "plasma_nm": 16.8543,
+            "target_tissue_nm": 9.3891,
+            "pd_effect_pct": 91.7
+          },
+          {
+            "time_h": 549.09,
+            "plasma_nm": 14.4466,
+            "target_tissue_nm": 8.0554,
+            "pd_effect_pct": 90.43
+          },
+          {
+            "time_h": 554.06,
+            "plasma_nm": 12.2699,
+            "target_tissue_nm": 6.8465,
+            "pd_effect_pct": 88.89
+          },
+          {
+            "time_h": 559.03,
+            "plasma_nm": 10.3485,
+            "target_tissue_nm": 5.7776,
+            "pd_effect_pct": 87.05
+          },
+          {
+            "time_h": 564.0,
+            "plasma_nm": 8.6808,
+            "target_tissue_nm": 4.8486,
+            "pd_effect_pct": 84.88
+          },
+          {
+            "time_h": 568.97,
+            "plasma_nm": 7.251,
+            "target_tissue_nm": 4.0513,
+            "pd_effect_pct": 82.34
+          },
+          {
+            "time_h": 573.94,
+            "plasma_nm": 6.0364,
+            "target_tissue_nm": 3.3736,
+            "pd_effect_pct": 79.42
+          },
+          {
+            "time_h": 644.0,
+            "plasma_nm": 0.3966,
+            "target_tissue_nm": 0.2219,
+            "pd_effect_pct": 18.23
+          },
+          {
+            "time_h": 672.0,
+            "plasma_nm": 0.1309,
+            "target_tissue_nm": 0.0732,
+            "pd_effect_pct": 6.66
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "e5b8bf9f28db15829a4afd8b5d277675af79d6db668a485a73ed1249f6bdf740"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 17.224,
+          "plasma_auc_nm_h": 1334.51,
+          "trough_pd_pct": 6.66
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            8.612,
+            17.224,
+            34.448
+          ],
+          "plasma_auc_nm_h": [
+            663.814,
+            1334.51,
+            2675.657
+          ],
+          "trough_pd_pct": [
+            0.0,
+            6.66,
+            60.94
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              60.88
+            ],
+            "trough_pd_swing_pp": 60.88,
+            "plasma_auc_range_nm_h": [
+              663.814,
+              2675.657
+            ],
+            "t_half_h_range": [
+              8.612,
+              34.448
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              3.76,
+              10.99
+            ],
+            "trough_pd_swing_pp": 7.23,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              6.66,
+              6.66
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "865ab228fb1d107ef21e65101646fe474ccb27be48ffa961e33545b75b5ebd5d"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allometric_exponents": {
+          "cl_exponent": 0.78,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.96,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 30.0,
+          "dose_mg_kg": 0.4286,
+          "cl_l_h": 0.32633,
+          "vd_l": 8.109
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "rat",
+          "translation_confidence_0_1": 0.68,
+          "caveats": [
+            "Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00067,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0003,
+              0.00148
+            ],
+            "predicted_vd_l": 0.004,
+            "predicted_t_half_h": 4.127,
+            "auc_matched_dose_mg": 0.0614,
+            "auc_matched_dose_mg_kg": 2.457
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00403,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00229,
+              0.00707
+            ],
+            "predicted_vd_l": 0.0363,
+            "predicted_t_half_h": 6.247,
+            "auc_matched_dose_mg": 0.3701,
+            "auc_matched_dose_mg_kg": 1.4805
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.03154,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.02337,
+              0.04256
+            ],
+            "predicted_vd_l": 0.4571,
+            "predicted_t_half_h": 10.045,
+            "auc_matched_dose_mg": 2.8995,
+            "auc_matched_dose_mg_kg": 0.8284
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 0.32633,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.32633,
+              0.32633
+            ],
+            "predicted_vd_l": 8.109,
+            "predicted_t_half_h": 17.224,
+            "auc_matched_dose_mg": 30.0,
+            "auc_matched_dose_mg_kg": 0.4286
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "93f0b3207af0a0f775cf73187861f7cbfb5aeb8a372a0ea8732cae7404a8d110"
+      },
+      "admetcraft_small_mol_component_check": null,
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 8.6 h.",
+        "Run primary human target-cell 4PL potency assay (Extracellular target ligand neutralization / RO (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.55."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "projected_annual_api_mg_per_patient": 1564.2,
+        "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 17.224,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "peg_aptamer_conjugate",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+          "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "601ef0cfa329edefc2bfc62136fed55c3c22c119caf2b9403f8ab33ed09e9fd4"
+      },
+      "dossier_sha256": "dcc7a17ee057e9ba1fcd6a18151e3f0f1dd34d5659f14563f941cc5b9705ed23"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "2105dde6a47cd1b35f23e8a71ef4321d2fc3313bdf8b02cce9e13d493903eeab",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_tmdd_and_duration, pkpd_exposure_response_margin); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "flag": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              8.612,
+              17.224,
+              34.448
+            ],
+            "plasma_auc_p5_p50_p95": [
+              663.814,
+              1334.51,
+              2675.657
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=2.3e-15); predicted t1/2=17.224 h, Kp_pancreas=0.55 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "07538c9a216e6e877da0e61ebdf931795b208ccb9bf7256d4919b5751e635d73",
+          "details": {
+            "t_half_systemic_h": 17.224,
+            "cmax_plasma_nm": 26.4263,
+            "ctrough_plasma_nm": 0.1309,
+            "kp_target_tissue": 0.55,
+            "mass_balance_max_rel_err": 2.2737367544323206e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.506,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Sub-optimal trough PD durability (peak=94.57%, trough=6.66%; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "95afd4cc086959107ce4a4d8eb6aeea6088e4f704ad3540e7d01839c45b3a456",
+          "details": {
+            "pd_mechanism": "qss_tmdd_receptor_occupancy",
+            "peak_effect_pct": 94.57,
+            "trough_effect_pct": 6.66,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.56,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Narrow projected window or trough engagement (trough=6.66%, margin=10.0x; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "bf59fce394b0593fb3db71b4080fe8eb3894c8fc6489c6f9c0e7b416564c5c3b",
+          "details": {
+            "dose_mg": 30.0,
+            "route": "sc",
+            "interval_days": 7.0,
+            "safety_margin_ratio": 10.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.68,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.78,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.78); Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4f616d356a09d6e2d09d1a128de6bdd46312c6449e465c8b4806d96454f508e8",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "rat",
+            "cl_exponent": 0.78
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "No hard upstream immunogenicity triggers; clinical ADA/NAb incidence remains uncalibrated.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8ba3d56f6ae28bc885a54ba26e3a7c54e89a52f825864a8885f846cdeb9b5244",
+          "details": {
+            "upstream_innate_verdict": "pass",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "qss_tmdd_receptor_occupancy",
+        "pd_biomarker": "Extracellular target ligand neutralization / RO (%)",
+        "regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 50.0,
+          "fu_plasma": 0.65,
+          "f_sc": 0.72,
+          "ka_sc_h": 0.08,
+          "cl_renal_l_h": 0.24633,
+          "cl_hepatic_prot_l_h": 0.08,
+          "cl_total_l_h": 0.32633,
+          "vdss_l": 8.109,
+          "kp_organs": {
+            "liver": 0.4,
+            "pancreas": 0.55,
+            "tumor": 0.5,
+            "kidney": 0.6,
+            "peripheral": 0.35
+          },
+          "f_endosomal_escape": 1.0,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 300.0,
+          "sources": "Healy Pharm Res 2004 (PEGylated aptamer PK); Pegaptanib/Avacincaptad FDA labels"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 2400.0,
+          "final_accounted_nmol": 2400.0,
+          "max_relative_error": 2.2737367544323206e-15,
+          "final_relative_error": 3.789561257387201e-16,
+          "mass_conserved": true,
+          "n_rk4_steps": 1776,
+          "dt_h": 0.378378
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 17.224,
+          "t_half_systemic_days": 0.718,
+          "cmax_plasma_nm": 26.4263,
+          "ctrough_plasma_nm": 0.1309,
+          "auc_last_interval_plasma_nm_h": 1334.51,
+          "auc_last_interval_target_tissue_nm_h": 734.09,
+          "target_tissue_to_plasma_auc_ratio": 0.55,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0006,
+            "plasma": 0.4083,
+            "liver": 0.0889,
+            "pancreas": 0.0103,
+            "tumor": 0.0033,
+            "kidney": 0.0244,
+            "peripheral": 0.5412,
+            "eliminated_cumulative": 1726.923,
+            "unabsorbed_sc": 672.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.57,
+          "trough_effect_last_interval_pct": 6.66,
+          "safety_margin_ratio_vs_class_ceiling": 10.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 4.97,
+            "plasma_nm": 16.3567,
+            "target_tissue_nm": 8.4722,
+            "pd_effect_pct": 91.44
+          },
+          {
+            "time_h": 9.94,
+            "plasma_nm": 23.5663,
+            "target_tissue_nm": 12.7288,
+            "pd_effect_pct": 93.94
+          },
+          {
+            "time_h": 14.91,
+            "plasma_nm": 26.1586,
+            "target_tissue_nm": 14.329,
+            "pd_effect_pct": 94.51
+          },
+          {
+            "time_h": 19.89,
+            "plasma_nm": 26.0518,
+            "target_tissue_nm": 14.3699,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 24.86,
+            "plasma_nm": 24.4626,
+            "target_tissue_nm": 13.5483,
+            "pd_effect_pct": 94.15
+          },
+          {
+            "time_h": 29.83,
+            "plasma_nm": 22.149,
+            "target_tissue_nm": 12.2993,
+            "pd_effect_pct": 93.58
+          },
+          {
+            "time_h": 34.8,
+            "plasma_nm": 19.5717,
+            "target_tissue_nm": 10.8878,
+            "pd_effect_pct": 92.78
+          },
+          {
+            "time_h": 39.77,
+            "plasma_nm": 17.0005,
+            "target_tissue_nm": 9.4697,
+            "pd_effect_pct": 91.77
+          },
+          {
+            "time_h": 44.74,
+            "plasma_nm": 14.5835,
+            "target_tissue_nm": 8.1312,
+            "pd_effect_pct": 90.51
+          },
+          {
+            "time_h": 49.71,
+            "plasma_nm": 12.3937,
+            "target_tissue_nm": 6.9153,
+            "pd_effect_pct": 88.99
+          },
+          {
+            "time_h": 54.69,
+            "plasma_nm": 10.4578,
+            "target_tissue_nm": 5.8384,
+            "pd_effect_pct": 87.17
+          },
+          {
+            "time_h": 59.66,
+            "plasma_nm": 8.7757,
+            "target_tissue_nm": 4.9014,
+            "pd_effect_pct": 85.02
+          },
+          {
+            "time_h": 64.63,
+            "plasma_nm": 7.3323,
+            "target_tissue_nm": 4.0967,
+            "pd_effect_pct": 82.51
+          },
+          {
+            "time_h": 69.6,
+            "plasma_nm": 6.1055,
+            "target_tissue_nm": 3.4121,
+            "pd_effect_pct": 79.61
+          },
+          {
+            "time_h": 132.0,
+            "plasma_nm": 0.5433,
+            "target_tissue_nm": 0.3039,
+            "pd_effect_pct": 23.62
+          },
+          {
+            "time_h": 171.43,
+            "plasma_nm": 12.8643,
+            "target_tissue_nm": 6.4282,
+            "pd_effect_pct": 89.33
+          },
+          {
+            "time_h": 176.4,
+            "plasma_nm": 22.031,
+            "target_tissue_nm": 11.8099,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 181.37,
+            "plasma_nm": 25.7929,
+            "target_tissue_nm": 14.0841,
+            "pd_effect_pct": 94.44
+          },
+          {
+            "time_h": 186.34,
+            "plasma_nm": 26.3528,
+            "target_tissue_nm": 14.5112,
+            "pd_effect_pct": 94.56
+          },
+          {
+            "time_h": 191.31,
+            "plasma_nm": 25.1136,
+            "target_tissue_nm": 13.8943,
+            "pd_effect_pct": 94.3
+          },
+          {
+            "time_h": 196.29,
+            "plasma_nm": 22.9548,
+            "target_tissue_nm": 12.7379,
+            "pd_effect_pct": 93.79
+          },
+          {
+            "time_h": 201.26,
+            "plasma_nm": 20.4156,
+            "target_tissue_nm": 11.3518,
+            "pd_effect_pct": 93.06
+          },
+          {
+            "time_h": 206.23,
+            "plasma_nm": 17.8157,
+            "target_tissue_nm": 9.9204,
+            "pd_effect_pct": 92.12
+          },
+          {
+            "time_h": 211.2,
+            "plasma_nm": 15.3352,
+            "target_tissue_nm": 8.5481,
+            "pd_effect_pct": 90.94
+          },
+          {
+            "time_h": 216.17,
+            "plasma_nm": 13.0661,
+            "target_tissue_nm": 7.289,
+            "pd_effect_pct": 89.5
+          },
+          {
+            "time_h": 221.14,
+            "plasma_nm": 11.047,
+            "target_tissue_nm": 6.1663,
+            "pd_effect_pct": 87.78
+          },
+          {
+            "time_h": 226.11,
+            "plasma_nm": 9.2843,
+            "target_tissue_nm": 5.1849,
+            "pd_effect_pct": 85.74
+          },
+          {
+            "time_h": 231.09,
+            "plasma_nm": 7.7667,
+            "target_tissue_nm": 4.3389,
+            "pd_effect_pct": 83.35
+          },
+          {
+            "time_h": 236.06,
+            "plasma_nm": 6.4733,
+            "target_tissue_nm": 3.6174,
+            "pd_effect_pct": 80.58
+          },
+          {
+            "time_h": 264.0,
+            "plasma_nm": 2.2336,
+            "target_tissue_nm": 1.2492,
+            "pd_effect_pct": 57.75
+          },
+          {
+            "time_h": 337.89,
+            "plasma_nm": 8.4229,
+            "target_tissue_nm": 3.8247,
+            "pd_effect_pct": 84.42
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 19.8958,
+            "target_tissue_nm": 10.5474,
+            "pd_effect_pct": 92.88
+          },
+          {
+            "time_h": 347.83,
+            "plasma_nm": 25.0523,
+            "target_tissue_nm": 13.6242,
+            "pd_effect_pct": 94.28
+          },
+          {
+            "time_h": 352.8,
+            "plasma_nm": 26.4248,
+            "target_tissue_nm": 14.5209,
+            "pd_effect_pct": 94.57
+          },
+          {
+            "time_h": 357.77,
+            "plasma_nm": 25.6296,
+            "target_tissue_nm": 14.1625,
+            "pd_effect_pct": 94.41
+          },
+          {
+            "time_h": 362.74,
+            "plasma_nm": 23.6855,
+            "target_tissue_nm": 13.1329,
+            "pd_effect_pct": 93.97
+          },
+          {
+            "time_h": 367.71,
+            "plasma_nm": 21.2217,
+            "target_tissue_nm": 11.7935,
+            "pd_effect_pct": 93.31
+          },
+          {
+            "time_h": 372.69,
+            "plasma_nm": 18.6162,
+            "target_tissue_nm": 10.3619,
+            "pd_effect_pct": 92.44
+          },
+          {
+            "time_h": 377.66,
+            "plasma_nm": 16.0854,
+            "target_tissue_nm": 8.9636,
+            "pd_effect_pct": 91.33
+          },
+          {
+            "time_h": 382.63,
+            "plasma_nm": 13.7446,
+            "target_tissue_nm": 7.6658,
+            "pd_effect_pct": 89.98
+          },
+          {
+            "time_h": 387.6,
+            "plasma_nm": 11.646,
+            "target_tissue_nm": 6.4996,
+            "pd_effect_pct": 88.35
+          },
+          {
+            "time_h": 392.57,
+            "plasma_nm": 9.8044,
+            "target_tissue_nm": 5.4746,
+            "pd_effect_pct": 86.41
+          },
+          {
+            "time_h": 397.54,
+            "plasma_nm": 8.2126,
+            "target_tissue_nm": 4.5876,
+            "pd_effect_pct": 84.13
+          },
+          {
+            "time_h": 402.51,
+            "plasma_nm": 6.8522,
+            "target_tissue_nm": 3.8288,
+            "pd_effect_pct": 81.48
+          },
+          {
+            "time_h": 407.49,
+            "plasma_nm": 5.6993,
+            "target_tissue_nm": 3.1854,
+            "pd_effect_pct": 78.43
+          },
+          {
+            "time_h": 504.34,
+            "plasma_nm": 2.5549,
+            "target_tissue_nm": 0.5302,
+            "pd_effect_pct": 60.91
+          },
+          {
+            "time_h": 509.31,
+            "plasma_nm": 17.1624,
+            "target_tissue_nm": 8.9414,
+            "pd_effect_pct": 91.82
+          },
+          {
+            "time_h": 514.29,
+            "plasma_nm": 23.9535,
+            "target_tissue_nm": 12.9579,
+            "pd_effect_pct": 94.03
+          },
+          {
+            "time_h": 519.26,
+            "plasma_nm": 26.2922,
+            "target_tissue_nm": 14.4121,
+            "pd_effect_pct": 94.54
+          },
+          {
+            "time_h": 524.23,
+            "plasma_nm": 26.0378,
+            "target_tissue_nm": 14.3676,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 529.2,
+            "plasma_nm": 24.3679,
+            "target_tissue_nm": 13.4991,
+            "pd_effect_pct": 94.13
+          },
+          {
+            "time_h": 534.17,
+            "plasma_nm": 22.0153,
+            "target_tissue_nm": 12.227,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 539.14,
+            "plasma_nm": 19.4245,
+            "target_tissue_nm": 10.8071,
+            "pd_effect_pct": 92.73
+          },
+          {
+            "time_h": 544.11,
+            "plasma_nm": 16.8543,
+            "target_tissue_nm": 9.3891,
+            "pd_effect_pct": 91.7
+          },
+          {
+            "time_h": 549.09,
+            "plasma_nm": 14.4466,
+            "target_tissue_nm": 8.0554,
+            "pd_effect_pct": 90.43
+          },
+          {
+            "time_h": 554.06,
+            "plasma_nm": 12.2699,
+            "target_tissue_nm": 6.8465,
+            "pd_effect_pct": 88.89
+          },
+          {
+            "time_h": 559.03,
+            "plasma_nm": 10.3485,
+            "target_tissue_nm": 5.7776,
+            "pd_effect_pct": 87.05
+          },
+          {
+            "time_h": 564.0,
+            "plasma_nm": 8.6808,
+            "target_tissue_nm": 4.8486,
+            "pd_effect_pct": 84.88
+          },
+          {
+            "time_h": 568.97,
+            "plasma_nm": 7.251,
+            "target_tissue_nm": 4.0513,
+            "pd_effect_pct": 82.34
+          },
+          {
+            "time_h": 573.94,
+            "plasma_nm": 6.0364,
+            "target_tissue_nm": 3.3736,
+            "pd_effect_pct": 79.42
+          },
+          {
+            "time_h": 644.0,
+            "plasma_nm": 0.3966,
+            "target_tissue_nm": 0.2219,
+            "pd_effect_pct": 18.23
+          },
+          {
+            "time_h": 672.0,
+            "plasma_nm": 0.1309,
+            "target_tissue_nm": 0.0732,
+            "pd_effect_pct": 6.66
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "e5b8bf9f28db15829a4afd8b5d277675af79d6db668a485a73ed1249f6bdf740"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 17.224,
+          "plasma_auc_nm_h": 1334.51,
+          "trough_pd_pct": 6.66
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            8.612,
+            17.224,
+            34.448
+          ],
+          "plasma_auc_nm_h": [
+            663.814,
+            1334.51,
+            2675.657
+          ],
+          "trough_pd_pct": [
+            0.0,
+            6.66,
+            60.94
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              60.88
+            ],
+            "trough_pd_swing_pp": 60.88,
+            "plasma_auc_range_nm_h": [
+              663.814,
+              2675.657
+            ],
+            "t_half_h_range": [
+              8.612,
+              34.448
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              3.76,
+              10.99
+            ],
+            "trough_pd_swing_pp": 7.23,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              6.66,
+              6.66
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "865ab228fb1d107ef21e65101646fe474ccb27be48ffa961e33545b75b5ebd5d"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allometric_exponents": {
+          "cl_exponent": 0.78,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.96,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 30.0,
+          "dose_mg_kg": 0.4286,
+          "cl_l_h": 0.32633,
+          "vd_l": 8.109
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "rat",
+          "translation_confidence_0_1": 0.68,
+          "caveats": [
+            "Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00067,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0003,
+              0.00148
+            ],
+            "predicted_vd_l": 0.004,
+            "predicted_t_half_h": 4.127,
+            "auc_matched_dose_mg": 0.0614,
+            "auc_matched_dose_mg_kg": 2.457
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00403,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00229,
+              0.00707
+            ],
+            "predicted_vd_l": 0.0363,
+            "predicted_t_half_h": 6.247,
+            "auc_matched_dose_mg": 0.3701,
+            "auc_matched_dose_mg_kg": 1.4805
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.03154,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.02337,
+              0.04256
+            ],
+            "predicted_vd_l": 0.4571,
+            "predicted_t_half_h": 10.045,
+            "auc_matched_dose_mg": 2.8995,
+            "auc_matched_dose_mg_kg": 0.8284
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 0.32633,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.32633,
+              0.32633
+            ],
+            "predicted_vd_l": 8.109,
+            "predicted_t_half_h": 17.224,
+            "auc_matched_dose_mg": 30.0,
+            "auc_matched_dose_mg_kg": 0.4286
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "93f0b3207af0a0f775cf73187861f7cbfb5aeb8a372a0ea8732cae7404a8d110"
+      },
+      "admetcraft_small_mol_component_check": null,
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 8.6 h.",
+        "Run primary human target-cell 4PL potency assay (Extracellular target ligand neutralization / RO (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.55."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "APT-VEGFA-SL-STAB-03",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "projected_annual_api_mg_per_patient": 1564.2,
+        "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 17.224,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "peg_aptamer_conjugate",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+          "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "ba71360b8973d77ed60353469ef0ffe2a919769afe56e69bef90b0dd9c9bd0e0"
+      },
+      "dossier_sha256": "88321368f1606bc45a85493c2d6a4e8bea1c35e84d2ff8ba997c1ba49536b4d1"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "6b7872fac9f456e8a0527dddf80db42fb25f3e04627d16fb967962a5039708a0",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_tmdd_and_duration, pkpd_exposure_response_margin); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "flag": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              8.612,
+              17.224,
+              34.448
+            ],
+            "plasma_auc_p5_p50_p95": [
+              663.814,
+              1334.51,
+              2675.657
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=2.3e-15); predicted t1/2=17.224 h, Kp_pancreas=0.55 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "07538c9a216e6e877da0e61ebdf931795b208ccb9bf7256d4919b5751e635d73",
+          "details": {
+            "t_half_systemic_h": 17.224,
+            "cmax_plasma_nm": 26.4263,
+            "ctrough_plasma_nm": 0.1309,
+            "kp_target_tissue": 0.55,
+            "mass_balance_max_rel_err": 2.2737367544323206e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.506,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Sub-optimal trough PD durability (peak=94.57%, trough=6.66%; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "95afd4cc086959107ce4a4d8eb6aeea6088e4f704ad3540e7d01839c45b3a456",
+          "details": {
+            "pd_mechanism": "qss_tmdd_receptor_occupancy",
+            "peak_effect_pct": 94.57,
+            "trough_effect_pct": 6.66,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.56,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              6.66,
+              60.94
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Narrow projected window or trough engagement (trough=6.66%, margin=10.0x; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "bf59fce394b0593fb3db71b4080fe8eb3894c8fc6489c6f9c0e7b416564c5c3b",
+          "details": {
+            "dose_mg": 30.0,
+            "route": "sc",
+            "interval_days": 7.0,
+            "safety_margin_ratio": 10.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.68,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.78,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.78); Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4f616d356a09d6e2d09d1a128de6bdd46312c6449e465c8b4806d96454f508e8",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "rat",
+            "cl_exponent": 0.78
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.78,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "No hard upstream immunogenicity triggers; clinical ADA/NAb incidence remains uncalibrated.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8ba3d56f6ae28bc885a54ba26e3a7c54e89a52f825864a8885f846cdeb9b5244",
+          "details": {
+            "upstream_innate_verdict": "pass",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "qss_tmdd_receptor_occupancy",
+        "pd_biomarker": "Extracellular target ligand neutralization / RO (%)",
+        "regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 50.0,
+          "fu_plasma": 0.65,
+          "f_sc": 0.72,
+          "ka_sc_h": 0.08,
+          "cl_renal_l_h": 0.24633,
+          "cl_hepatic_prot_l_h": 0.08,
+          "cl_total_l_h": 0.32633,
+          "vdss_l": 8.109,
+          "kp_organs": {
+            "liver": 0.4,
+            "pancreas": 0.55,
+            "tumor": 0.5,
+            "kidney": 0.6,
+            "peripheral": 0.35
+          },
+          "f_endosomal_escape": 1.0,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 300.0,
+          "sources": "Healy Pharm Res 2004 (PEGylated aptamer PK); Pegaptanib/Avacincaptad FDA labels"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 2400.0,
+          "final_accounted_nmol": 2400.0,
+          "max_relative_error": 2.2737367544323206e-15,
+          "final_relative_error": 3.789561257387201e-16,
+          "mass_conserved": true,
+          "n_rk4_steps": 1776,
+          "dt_h": 0.378378
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 17.224,
+          "t_half_systemic_days": 0.718,
+          "cmax_plasma_nm": 26.4263,
+          "ctrough_plasma_nm": 0.1309,
+          "auc_last_interval_plasma_nm_h": 1334.51,
+          "auc_last_interval_target_tissue_nm_h": 734.09,
+          "target_tissue_to_plasma_auc_ratio": 0.55,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0006,
+            "plasma": 0.4083,
+            "liver": 0.0889,
+            "pancreas": 0.0103,
+            "tumor": 0.0033,
+            "kidney": 0.0244,
+            "peripheral": 0.5412,
+            "eliminated_cumulative": 1726.923,
+            "unabsorbed_sc": 672.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.57,
+          "trough_effect_last_interval_pct": 6.66,
+          "safety_margin_ratio_vs_class_ceiling": 10.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 4.97,
+            "plasma_nm": 16.3567,
+            "target_tissue_nm": 8.4722,
+            "pd_effect_pct": 91.44
+          },
+          {
+            "time_h": 9.94,
+            "plasma_nm": 23.5663,
+            "target_tissue_nm": 12.7288,
+            "pd_effect_pct": 93.94
+          },
+          {
+            "time_h": 14.91,
+            "plasma_nm": 26.1586,
+            "target_tissue_nm": 14.329,
+            "pd_effect_pct": 94.51
+          },
+          {
+            "time_h": 19.89,
+            "plasma_nm": 26.0518,
+            "target_tissue_nm": 14.3699,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 24.86,
+            "plasma_nm": 24.4626,
+            "target_tissue_nm": 13.5483,
+            "pd_effect_pct": 94.15
+          },
+          {
+            "time_h": 29.83,
+            "plasma_nm": 22.149,
+            "target_tissue_nm": 12.2993,
+            "pd_effect_pct": 93.58
+          },
+          {
+            "time_h": 34.8,
+            "plasma_nm": 19.5717,
+            "target_tissue_nm": 10.8878,
+            "pd_effect_pct": 92.78
+          },
+          {
+            "time_h": 39.77,
+            "plasma_nm": 17.0005,
+            "target_tissue_nm": 9.4697,
+            "pd_effect_pct": 91.77
+          },
+          {
+            "time_h": 44.74,
+            "plasma_nm": 14.5835,
+            "target_tissue_nm": 8.1312,
+            "pd_effect_pct": 90.51
+          },
+          {
+            "time_h": 49.71,
+            "plasma_nm": 12.3937,
+            "target_tissue_nm": 6.9153,
+            "pd_effect_pct": 88.99
+          },
+          {
+            "time_h": 54.69,
+            "plasma_nm": 10.4578,
+            "target_tissue_nm": 5.8384,
+            "pd_effect_pct": 87.17
+          },
+          {
+            "time_h": 59.66,
+            "plasma_nm": 8.7757,
+            "target_tissue_nm": 4.9014,
+            "pd_effect_pct": 85.02
+          },
+          {
+            "time_h": 64.63,
+            "plasma_nm": 7.3323,
+            "target_tissue_nm": 4.0967,
+            "pd_effect_pct": 82.51
+          },
+          {
+            "time_h": 69.6,
+            "plasma_nm": 6.1055,
+            "target_tissue_nm": 3.4121,
+            "pd_effect_pct": 79.61
+          },
+          {
+            "time_h": 132.0,
+            "plasma_nm": 0.5433,
+            "target_tissue_nm": 0.3039,
+            "pd_effect_pct": 23.62
+          },
+          {
+            "time_h": 171.43,
+            "plasma_nm": 12.8643,
+            "target_tissue_nm": 6.4282,
+            "pd_effect_pct": 89.33
+          },
+          {
+            "time_h": 176.4,
+            "plasma_nm": 22.031,
+            "target_tissue_nm": 11.8099,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 181.37,
+            "plasma_nm": 25.7929,
+            "target_tissue_nm": 14.0841,
+            "pd_effect_pct": 94.44
+          },
+          {
+            "time_h": 186.34,
+            "plasma_nm": 26.3528,
+            "target_tissue_nm": 14.5112,
+            "pd_effect_pct": 94.56
+          },
+          {
+            "time_h": 191.31,
+            "plasma_nm": 25.1136,
+            "target_tissue_nm": 13.8943,
+            "pd_effect_pct": 94.3
+          },
+          {
+            "time_h": 196.29,
+            "plasma_nm": 22.9548,
+            "target_tissue_nm": 12.7379,
+            "pd_effect_pct": 93.79
+          },
+          {
+            "time_h": 201.26,
+            "plasma_nm": 20.4156,
+            "target_tissue_nm": 11.3518,
+            "pd_effect_pct": 93.06
+          },
+          {
+            "time_h": 206.23,
+            "plasma_nm": 17.8157,
+            "target_tissue_nm": 9.9204,
+            "pd_effect_pct": 92.12
+          },
+          {
+            "time_h": 211.2,
+            "plasma_nm": 15.3352,
+            "target_tissue_nm": 8.5481,
+            "pd_effect_pct": 90.94
+          },
+          {
+            "time_h": 216.17,
+            "plasma_nm": 13.0661,
+            "target_tissue_nm": 7.289,
+            "pd_effect_pct": 89.5
+          },
+          {
+            "time_h": 221.14,
+            "plasma_nm": 11.047,
+            "target_tissue_nm": 6.1663,
+            "pd_effect_pct": 87.78
+          },
+          {
+            "time_h": 226.11,
+            "plasma_nm": 9.2843,
+            "target_tissue_nm": 5.1849,
+            "pd_effect_pct": 85.74
+          },
+          {
+            "time_h": 231.09,
+            "plasma_nm": 7.7667,
+            "target_tissue_nm": 4.3389,
+            "pd_effect_pct": 83.35
+          },
+          {
+            "time_h": 236.06,
+            "plasma_nm": 6.4733,
+            "target_tissue_nm": 3.6174,
+            "pd_effect_pct": 80.58
+          },
+          {
+            "time_h": 264.0,
+            "plasma_nm": 2.2336,
+            "target_tissue_nm": 1.2492,
+            "pd_effect_pct": 57.75
+          },
+          {
+            "time_h": 337.89,
+            "plasma_nm": 8.4229,
+            "target_tissue_nm": 3.8247,
+            "pd_effect_pct": 84.42
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 19.8958,
+            "target_tissue_nm": 10.5474,
+            "pd_effect_pct": 92.88
+          },
+          {
+            "time_h": 347.83,
+            "plasma_nm": 25.0523,
+            "target_tissue_nm": 13.6242,
+            "pd_effect_pct": 94.28
+          },
+          {
+            "time_h": 352.8,
+            "plasma_nm": 26.4248,
+            "target_tissue_nm": 14.5209,
+            "pd_effect_pct": 94.57
+          },
+          {
+            "time_h": 357.77,
+            "plasma_nm": 25.6296,
+            "target_tissue_nm": 14.1625,
+            "pd_effect_pct": 94.41
+          },
+          {
+            "time_h": 362.74,
+            "plasma_nm": 23.6855,
+            "target_tissue_nm": 13.1329,
+            "pd_effect_pct": 93.97
+          },
+          {
+            "time_h": 367.71,
+            "plasma_nm": 21.2217,
+            "target_tissue_nm": 11.7935,
+            "pd_effect_pct": 93.31
+          },
+          {
+            "time_h": 372.69,
+            "plasma_nm": 18.6162,
+            "target_tissue_nm": 10.3619,
+            "pd_effect_pct": 92.44
+          },
+          {
+            "time_h": 377.66,
+            "plasma_nm": 16.0854,
+            "target_tissue_nm": 8.9636,
+            "pd_effect_pct": 91.33
+          },
+          {
+            "time_h": 382.63,
+            "plasma_nm": 13.7446,
+            "target_tissue_nm": 7.6658,
+            "pd_effect_pct": 89.98
+          },
+          {
+            "time_h": 387.6,
+            "plasma_nm": 11.646,
+            "target_tissue_nm": 6.4996,
+            "pd_effect_pct": 88.35
+          },
+          {
+            "time_h": 392.57,
+            "plasma_nm": 9.8044,
+            "target_tissue_nm": 5.4746,
+            "pd_effect_pct": 86.41
+          },
+          {
+            "time_h": 397.54,
+            "plasma_nm": 8.2126,
+            "target_tissue_nm": 4.5876,
+            "pd_effect_pct": 84.13
+          },
+          {
+            "time_h": 402.51,
+            "plasma_nm": 6.8522,
+            "target_tissue_nm": 3.8288,
+            "pd_effect_pct": 81.48
+          },
+          {
+            "time_h": 407.49,
+            "plasma_nm": 5.6993,
+            "target_tissue_nm": 3.1854,
+            "pd_effect_pct": 78.43
+          },
+          {
+            "time_h": 504.34,
+            "plasma_nm": 2.5549,
+            "target_tissue_nm": 0.5302,
+            "pd_effect_pct": 60.91
+          },
+          {
+            "time_h": 509.31,
+            "plasma_nm": 17.1624,
+            "target_tissue_nm": 8.9414,
+            "pd_effect_pct": 91.82
+          },
+          {
+            "time_h": 514.29,
+            "plasma_nm": 23.9535,
+            "target_tissue_nm": 12.9579,
+            "pd_effect_pct": 94.03
+          },
+          {
+            "time_h": 519.26,
+            "plasma_nm": 26.2922,
+            "target_tissue_nm": 14.4121,
+            "pd_effect_pct": 94.54
+          },
+          {
+            "time_h": 524.23,
+            "plasma_nm": 26.0378,
+            "target_tissue_nm": 14.3676,
+            "pd_effect_pct": 94.49
+          },
+          {
+            "time_h": 529.2,
+            "plasma_nm": 24.3679,
+            "target_tissue_nm": 13.4991,
+            "pd_effect_pct": 94.13
+          },
+          {
+            "time_h": 534.17,
+            "plasma_nm": 22.0153,
+            "target_tissue_nm": 12.227,
+            "pd_effect_pct": 93.54
+          },
+          {
+            "time_h": 539.14,
+            "plasma_nm": 19.4245,
+            "target_tissue_nm": 10.8071,
+            "pd_effect_pct": 92.73
+          },
+          {
+            "time_h": 544.11,
+            "plasma_nm": 16.8543,
+            "target_tissue_nm": 9.3891,
+            "pd_effect_pct": 91.7
+          },
+          {
+            "time_h": 549.09,
+            "plasma_nm": 14.4466,
+            "target_tissue_nm": 8.0554,
+            "pd_effect_pct": 90.43
+          },
+          {
+            "time_h": 554.06,
+            "plasma_nm": 12.2699,
+            "target_tissue_nm": 6.8465,
+            "pd_effect_pct": 88.89
+          },
+          {
+            "time_h": 559.03,
+            "plasma_nm": 10.3485,
+            "target_tissue_nm": 5.7776,
+            "pd_effect_pct": 87.05
+          },
+          {
+            "time_h": 564.0,
+            "plasma_nm": 8.6808,
+            "target_tissue_nm": 4.8486,
+            "pd_effect_pct": 84.88
+          },
+          {
+            "time_h": 568.97,
+            "plasma_nm": 7.251,
+            "target_tissue_nm": 4.0513,
+            "pd_effect_pct": 82.34
+          },
+          {
+            "time_h": 573.94,
+            "plasma_nm": 6.0364,
+            "target_tissue_nm": 3.3736,
+            "pd_effect_pct": 79.42
+          },
+          {
+            "time_h": 644.0,
+            "plasma_nm": 0.3966,
+            "target_tissue_nm": 0.2219,
+            "pd_effect_pct": 18.23
+          },
+          {
+            "time_h": 672.0,
+            "plasma_nm": 0.1309,
+            "target_tissue_nm": 0.0732,
+            "pd_effect_pct": 6.66
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "e5b8bf9f28db15829a4afd8b5d277675af79d6db668a485a73ed1249f6bdf740"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 17.224,
+          "plasma_auc_nm_h": 1334.51,
+          "trough_pd_pct": 6.66
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            8.612,
+            17.224,
+            34.448
+          ],
+          "plasma_auc_nm_h": [
+            663.814,
+            1334.51,
+            2675.657
+          ],
+          "trough_pd_pct": [
+            0.0,
+            6.66,
+            60.94
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              60.88
+            ],
+            "trough_pd_swing_pp": 60.88,
+            "plasma_auc_range_nm_h": [
+              663.814,
+              2675.657
+            ],
+            "t_half_h_range": [
+              8.612,
+              34.448
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              3.76,
+              10.99
+            ],
+            "trough_pd_swing_pp": 7.23,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              6.66,
+              6.66
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              1334.51,
+              1334.51
+            ],
+            "t_half_h_range": [
+              17.224,
+              17.224
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "865ab228fb1d107ef21e65101646fe474ccb27be48ffa961e33545b75b5ebd5d"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allometric_exponents": {
+          "cl_exponent": 0.78,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.96,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 30.0,
+          "dose_mg_kg": 0.4286,
+          "cl_l_h": 0.32633,
+          "vd_l": 8.109
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "rat",
+          "translation_confidence_0_1": 0.68,
+          "caveats": [
+            "Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00067,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0003,
+              0.00148
+            ],
+            "predicted_vd_l": 0.004,
+            "predicted_t_half_h": 4.127,
+            "auc_matched_dose_mg": 0.0614,
+            "auc_matched_dose_mg_kg": 2.457
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00403,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00229,
+              0.00707
+            ],
+            "predicted_vd_l": 0.0363,
+            "predicted_t_half_h": 6.247,
+            "auc_matched_dose_mg": 0.3701,
+            "auc_matched_dose_mg_kg": 1.4805
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.03154,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.02337,
+              0.04256
+            ],
+            "predicted_vd_l": 0.4571,
+            "predicted_t_half_h": 10.045,
+            "auc_matched_dose_mg": 2.8995,
+            "auc_matched_dose_mg_kg": 0.8284
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 0.32633,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.32633,
+              0.32633
+            ],
+            "predicted_vd_l": 8.109,
+            "predicted_t_half_h": 17.224,
+            "auc_matched_dose_mg": 30.0,
+            "auc_matched_dose_mg_kg": 0.4286
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "93f0b3207af0a0f775cf73187861f7cbfb5aeb8a372a0ea8732cae7404a8d110"
+      },
+      "admetcraft_small_mol_component_check": null,
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 8.6 h.",
+        "Run primary human target-cell 4PL potency assay (Extracellular target ligand neutralization / RO (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.55."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "APT-VEGFA-G4-04",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 600.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "projected_annual_api_mg_per_patient": 1564.2,
+        "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 17.224,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "peg_aptamer_conjugate",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+          "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "2791ee8496063bcd1b6026b1bf38c6bcda8c78ba87479d026234a438db071edf"
+      },
+      "dossier_sha256": "a29f0dfce7ffabe459b9f3a1a45cd386b6bc3dddaa9ae5c634050c35f231a395"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "fail",
+      "upstream_delivery_criterion": "wp06_fail",
+      "upstream_wp06_handoff_sha256": "8df964e368269d0e6fd6573b23d999424e003f08b5da740986657bdd0f54ea8b",
+      "g6_decision": "fail",
+      "g6_reasons": [
+        "Inherited hard failure from upstream WP-04/WP-06 Gate G4 (fail)",
+        "Upstream WP-06 delivery failure (wp06_fail)",
+        "Hard WP-07 PK/PD failure on endpoint(s): pkpd_systemic_pk_pbpk, pkpd_immunogenicity_pk_impact"
+      ],
+      "counts": {
+        "pass": 1,
+        "flag": 2,
+        "fail": 2,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_interspecies_scaling"
+        ],
+        "flag": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "fail": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.2,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              0.11,
+              0.219,
+              0.439
+            ],
+            "plasma_auc_p5_p50_p95": [
+              18.051,
+              36.439,
+              73.295
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Rapid clearance/instability (predicted t1/2=0.219 h; upstream stability=fail)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "86d6849d67a33a84bf33d471acd46d13b8a8712d4afbac39b3e10c738dfb065d",
+          "details": {
+            "t_half_systemic_h": 0.219,
+            "cmax_plasma_nm": 14.4821,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 0.556,
+            "mass_balance_max_rel_err": 1.2126596023639043e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.452,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Sub-optimal trough PD durability (peak=90.4%, trough=0.0%; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ee0800a99e7f8982215f20b22d1c44ab1414fad752ed6430483b02d48d8fa3fc",
+          "details": {
+            "pd_mechanism": "qss_tmdd_receptor_occupancy",
+            "peak_effect_pct": 90.4,
+            "trough_effect_pct": 0.0,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.56,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Narrow projected window or trough engagement (trough=0.0%, margin=10.0x; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "8636516a0d85345454aac93ca349dc515a12b51512933489affa291cbbb52909",
+          "details": {
+            "dose_mg": 30.0,
+            "route": "sc",
+            "interval_days": 7.0,
+            "safety_margin_ratio": 10.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.68,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.78,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.78); Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4f616d356a09d6e2d09d1a128de6bdd46312c6449e465c8b4806d96454f508e8",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "rat",
+            "cl_exponent": 0.78
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.2,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Upstream WP-04 innate immunity FAIL (RIG-I/TLR7/8/PKR) drives cytokine clearance & translation shutoff.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "78bd9c84cffdd78a5a66077569f740c697615e5fd40bdabe960dc9066bb427c8",
+          "details": {
+            "upstream_innate_verdict": "fail",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "qss_tmdd_receptor_occupancy",
+        "pd_biomarker": "Extracellular target ligand neutralization / RO (%)",
+        "regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 3000.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 10.0,
+          "fu_plasma": 0.65,
+          "f_sc": 0.35,
+          "ka_sc_h": 0.6,
+          "cl_renal_l_h": 4.46953,
+          "cl_hepatic_prot_l_h": 24.0,
+          "cl_total_l_h": 28.46953,
+          "vdss_l": 9.008,
+          "kp_organs": {
+            "liver": 0.4,
+            "pancreas": 0.55,
+            "tumor": 0.5,
+            "kidney": 3.5,
+            "peripheral": 0.35
+          },
+          "f_endosomal_escape": 1.0,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 300.0,
+          "sources": "Healy Pharm Res 2004 (PEGylated aptamer PK); Pegaptanib/Avacincaptad FDA labels"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 12000.0,
+          "final_accounted_nmol": 12000.0,
+          "max_relative_error": 1.2126596023639043e-15,
+          "final_relative_error": 9.094947017729283e-16,
+          "mass_conserved": true,
+          "n_rk4_steps": 1776,
+          "dt_h": 0.378378
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 0.219,
+          "t_half_systemic_days": 0.009,
+          "cmax_plasma_nm": 14.4821,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 36.439,
+          "auc_last_interval_target_tissue_nm_h": 20.27,
+          "target_tissue_to_plasma_auc_ratio": 0.556,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 4200.0,
+            "unabsorbed_sc": 7800.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 90.4,
+          "trough_effect_last_interval_pct": 0.0,
+          "safety_margin_ratio_vs_class_ceiling": 10.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 4.97,
+            "plasma_nm": 1.4628,
+            "target_tissue_nm": 0.9011,
+            "pd_effect_pct": 46.22
+          },
+          {
+            "time_h": 9.94,
+            "plasma_nm": 0.0757,
+            "target_tissue_nm": 0.0468,
+            "pd_effect_pct": 3.91
+          },
+          {
+            "time_h": 14.91,
+            "plasma_nm": 0.0038,
+            "target_tissue_nm": 0.0024,
+            "pd_effect_pct": 0.2
+          },
+          {
+            "time_h": 19.89,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 24.86,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 29.83,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 34.8,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 39.77,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 44.74,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 49.71,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 54.69,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 59.66,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 64.63,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 69.6,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 132.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 171.43,
+            "plasma_nm": 3.5684,
+            "target_tissue_nm": 2.1878,
+            "pd_effect_pct": 68.8
+          },
+          {
+            "time_h": 176.4,
+            "plasma_nm": 0.1908,
+            "target_tissue_nm": 0.1178,
+            "pd_effect_pct": 9.4
+          },
+          {
+            "time_h": 181.37,
+            "plasma_nm": 0.0097,
+            "target_tissue_nm": 0.006,
+            "pd_effect_pct": 0.51
+          },
+          {
+            "time_h": 186.34,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 191.31,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 196.29,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 201.26,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 206.23,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 211.2,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 216.17,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 221.14,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 226.11,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 231.09,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 236.06,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 264.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 337.89,
+            "plasma_nm": 8.2493,
+            "target_tissue_nm": 4.9867,
+            "pd_effect_pct": 84.08
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 0.4792,
+            "target_tissue_nm": 0.2958,
+            "pd_effect_pct": 21.07
+          },
+          {
+            "time_h": 347.83,
+            "plasma_nm": 0.0245,
+            "target_tissue_nm": 0.0151,
+            "pd_effect_pct": 1.29
+          },
+          {
+            "time_h": 352.8,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 357.77,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 362.74,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 367.71,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 372.69,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 377.66,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 382.63,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 387.6,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 392.57,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 397.54,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 402.51,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 407.49,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 504.34,
+            "plasma_nm": 14.4809,
+            "target_tissue_nm": 5.9317,
+            "pd_effect_pct": 90.4
+          },
+          {
+            "time_h": 509.31,
+            "plasma_nm": 1.1958,
+            "target_tissue_nm": 0.7371,
+            "pd_effect_pct": 41.0
+          },
+          {
+            "time_h": 514.29,
+            "plasma_nm": 0.0617,
+            "target_tissue_nm": 0.0381,
+            "pd_effect_pct": 3.2
+          },
+          {
+            "time_h": 519.26,
+            "plasma_nm": 0.0031,
+            "target_tissue_nm": 0.0019,
+            "pd_effect_pct": 0.17
+          },
+          {
+            "time_h": 524.23,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 529.2,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 534.17,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 539.14,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 544.11,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 549.09,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 554.06,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 559.03,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 564.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 568.97,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 573.94,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 644.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 672.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "9d3fea47860f5b95b1b892f1eb70b72c8d87d5d4e432822b37741536ca6deffc"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 0.219,
+          "plasma_auc_nm_h": 36.439,
+          "trough_pd_pct": 0.0
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            0.11,
+            0.219,
+            0.439
+          ],
+          "plasma_auc_nm_h": [
+            18.051,
+            36.439,
+            73.295
+          ],
+          "trough_pd_pct": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              0.0
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              18.051,
+              73.295
+            ],
+            "t_half_h_range": [
+              0.11,
+              0.439
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              0.0
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              36.439,
+              36.439
+            ],
+            "t_half_h_range": [
+              0.219,
+              0.219
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.0,
+              0.0
+            ],
+            "trough_pd_swing_pp": 0.0,
+            "plasma_auc_range_nm_h": [
+              36.439,
+              36.439
+            ],
+            "t_half_h_range": [
+              0.219,
+              0.219
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "87d32460615bcc5c187c1cff3ec8399aa0912b91b1fd8b59b3f916a11c7dbfe1"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allometric_exponents": {
+          "cl_exponent": 0.78,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.96,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 30.0,
+          "dose_mg_kg": 0.4286,
+          "cl_l_h": 28.46953,
+          "vd_l": 9.008
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "rat",
+          "translation_confidence_0_1": 0.68,
+          "caveats": [
+            "Confirm cross-species binding affinity (SPR/BLI) against rodent/NHP target ortholog before preclinical PK/PD."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.05829,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.02636,
+              0.12892
+            ],
+            "predicted_vd_l": 0.0044,
+            "predicted_t_half_h": 0.053,
+            "auc_matched_dose_mg": 0.0614,
+            "auc_matched_dose_mg_kg": 2.457
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.35123,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.19993,
+              0.61704
+            ],
+            "predicted_vd_l": 0.0403,
+            "predicted_t_half_h": 0.08,
+            "auc_matched_dose_mg": 0.3701,
+            "auc_matched_dose_mg_kg": 1.4805
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 2.75155,
+            "predicted_cl_uncertainty_range_l_h": [
+              2.03927,
+              3.71261
+            ],
+            "predicted_vd_l": 0.5077,
+            "predicted_t_half_h": 0.128,
+            "auc_matched_dose_mg": 2.8995,
+            "auc_matched_dose_mg_kg": 0.8284
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 28.46953,
+            "predicted_cl_uncertainty_range_l_h": [
+              28.46953,
+              28.46953
+            ],
+            "predicted_vd_l": 9.008,
+            "predicted_t_half_h": 0.219,
+            "auc_matched_dose_mg": 30.0,
+            "auc_matched_dose_mg_kg": 0.4286
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "57d6e7ab44f062ea446a17c7db158b48e8159471affa2910cafc12f10558d5a9"
+      },
+      "admetcraft_small_mol_component_check": null,
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 1.0 h.",
+        "Run primary human target-cell 4PL potency assay (Extracellular target ligand neutralization / RO (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.556."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "g6_decision": "fail",
+        "projected_clinical_regimen": {
+          "route": "sc",
+          "dose_mg": 30.0,
+          "dose_nmol": 3000.0,
+          "interval_h": 168.0,
+          "interval_days": 7.0,
+          "n_doses": 4,
+          "total_duration_h": 672.0
+        },
+        "projected_annual_api_mg_per_patient": 1564.2,
+        "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 0.219,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "unconjugated_reference",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.219 h).",
+          "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "733e07475ee6fd7623eedfbd9383f302293e6c5e5ebac337421bd99fbb19efd7"
+      },
+      "dossier_sha256": "8bfc729459b2a0bb9c213de9c64f9d73cc8152fd1680efb351c098767cdf8ae9"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "target_tissue": "pancreas",
+      "upstream_g4_decision": "fail",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "37fe060b1962b7d893c39431f52abc675bec74cf984ac52eec503d2dd8075f70",
+      "g6_decision": "fail",
+      "g6_reasons": [
+        "Inherited hard failure from upstream WP-04/WP-06 Gate G4 (fail)",
+        "Hard WP-07 PK/PD failure on endpoint(s): pkpd_tmdd_and_duration, pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact"
+      ],
+      "counts": {
+        "pass": 0,
+        "flag": 2,
+        "fail": 3,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [],
+        "flag": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_interspecies_scaling"
+        ],
+        "fail": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.55,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              4.158,
+              8.315,
+              16.63
+            ],
+            "plasma_auc_p5_p50_p95": [
+              10.317,
+              19.881,
+              39.932
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Short systemic t1/2 (8.315 h) or low target-tissue partition (Kp_pancreas=0.142; extrahepatic barrier)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "0eb98c1736ed3e0e9c5e480c7156e1a44f59b439d6adc22a9662e6159ed1b9a7",
+          "details": {
+            "t_half_systemic_h": 8.315,
+            "cmax_plasma_nm": 8.5202,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 0.142,
+            "mass_balance_max_rel_err": 4.5439634277499864e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.001,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              0.03,
+              0.19
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Insufficient pharmacodynamic engagement (peak=0.13%, trough=0.03%; mechanism=vector_transgene_durability)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "c45b06578d05a0c46b6b89388ee9ceedaee43f8ceb86eabc6e0dfc9d6b3ac726",
+          "details": {
+            "pd_mechanism": "vector_transgene_durability",
+            "peak_effect_pct": 0.13,
+            "trough_effect_pct": 0.03,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.25,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              0.0,
+              0.03,
+              0.19
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Inadequate exposure-response or therapeutic margin (peak=0.13%, margin=2.4x vs class ceiling)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "478d21ab14a63bd0f0f7e37e8c356423c0bc031dccb6ac54f1dbf065dac892d7",
+          "details": {
+            "dose_mg": 25.0,
+            "route": "iv",
+            "interval_days": 28.0,
+            "safety_margin_ratio": 2.4
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.52,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.9,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.9); AAV serotype hepatocyte tropism (especially AAV3B/AAV8) and pre-existing NAb differ strongly between mouse and human; NHP + FRG humanized-liver mouse required.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1aedfc6dfe4a3bbc2c3c58b49eac34f5f94e677120440c7d2b85b675131b43aa",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "humanized_liver_mouse_FRG",
+            "cl_exponent": 0.9
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.2,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Upstream WP-04 innate immunity FAIL (RIG-I/TLR7/8/PKR) drives cytokine clearance & translation shutoff.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ccdec3e958795ff74e62ed649b3df7cb6b44eb4eff4a9d52bd4a4adde96be808",
+          "details": {
+            "upstream_innate_verdict": "fail",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "plasmid_dna_vector",
+        "target_tissue": "pancreas",
+        "pd_mechanism": "vector_transgene_durability",
+        "pd_biomarker": "Episomal somatic transgene expression (%)",
+        "regimen": {
+          "route": "iv",
+          "dose_mg": 25.0,
+          "dose_nmol": 26.583,
+          "interval_h": 672.0,
+          "interval_days": 28.0,
+          "n_doses": 3,
+          "total_duration_h": 2016.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 940.45,
+          "fu_plasma": 0.1,
+          "f_sc": 1.0,
+          "ka_sc_h": 0.0,
+          "cl_renal_l_h": 0.002,
+          "cl_hepatic_prot_l_h": 1.4,
+          "cl_total_l_h": 1.402,
+          "vdss_l": 16.819,
+          "kp_organs": {
+            "liver": 6.0,
+            "pancreas": 0.15,
+            "tumor": 0.2,
+            "kidney": 0.25,
+            "peripheral": 0.3
+          },
+          "f_endosomal_escape": 0.004,
+          "pd_ec50_nm": 1.0,
+          "pd_emax_pct": 45.0,
+          "pd_hill": 1.1,
+          "max_safe_dose_mg_class_ceiling": 60.0,
+          "sources": "Nathwani NEJM 2011; Pipe NEJM 2023; Hardee Genes 2017 (non-viral pDNA nuclear barrier)"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 79.749056,
+          "final_accounted_nmol": 79.749056,
+          "max_relative_error": 4.5439634277499864e-15,
+          "final_relative_error": 1.9601410864803864e-15,
+          "mass_conserved": true,
+          "n_rk4_steps": 1335,
+          "dt_h": 1.510112
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 8.315,
+          "t_half_systemic_days": 0.346,
+          "cmax_plasma_nm": 8.5202,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 19.881,
+          "auc_last_interval_target_tissue_nm_h": 2.828,
+          "target_tissue_to_plasma_auc_ratio": 0.142,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 79.7491,
+            "unabsorbed_sc": 0.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 0.13,
+          "trough_effect_last_interval_pct": 0.03,
+          "safety_margin_ratio_vs_class_ceiling": 2.4
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 8.5202,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 3.77,
+            "plasma_nm": 0.9757,
+            "target_tissue_nm": 0.148,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 7.54,
+            "plasma_nm": 0.7233,
+            "target_tissue_nm": 0.1095,
+            "pd_effect_pct": 0.01
+          },
+          {
+            "time_h": 11.31,
+            "plasma_nm": 0.545,
+            "target_tissue_nm": 0.0825,
+            "pd_effect_pct": 0.01
+          },
+          {
+            "time_h": 15.09,
+            "plasma_nm": 0.4107,
+            "target_tissue_nm": 0.0622,
+            "pd_effect_pct": 0.01
+          },
+          {
+            "time_h": 18.86,
+            "plasma_nm": 0.3096,
+            "target_tissue_nm": 0.0468,
+            "pd_effect_pct": 0.02
+          },
+          {
+            "time_h": 22.63,
+            "plasma_nm": 0.2333,
+            "target_tissue_nm": 0.0353,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 26.4,
+            "plasma_nm": 0.1759,
+            "target_tissue_nm": 0.0266,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 30.17,
+            "plasma_nm": 0.1326,
+            "target_tissue_nm": 0.0201,
+            "pd_effect_pct": 0.04
+          },
+          {
+            "time_h": 33.94,
+            "plasma_nm": 0.0999,
+            "target_tissue_nm": 0.0151,
+            "pd_effect_pct": 0.05
+          },
+          {
+            "time_h": 37.71,
+            "plasma_nm": 0.0753,
+            "target_tissue_nm": 0.0114,
+            "pd_effect_pct": 0.05
+          },
+          {
+            "time_h": 41.49,
+            "plasma_nm": 0.0568,
+            "target_tissue_nm": 0.0086,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 45.26,
+            "plasma_nm": 0.0428,
+            "target_tissue_nm": 0.0065,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 49.03,
+            "plasma_nm": 0.0322,
+            "target_tissue_nm": 0.0049,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 52.8,
+            "plasma_nm": 0.0243,
+            "target_tissue_nm": 0.0037,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 56.57,
+            "plasma_nm": 0.0183,
+            "target_tissue_nm": 0.0028,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 60.34,
+            "plasma_nm": 0.0138,
+            "target_tissue_nm": 0.0021,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 64.11,
+            "plasma_nm": 0.0104,
+            "target_tissue_nm": 0.0016,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 67.89,
+            "plasma_nm": 0.0078,
+            "target_tissue_nm": 0.0012,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 71.66,
+            "plasma_nm": 0.0059,
+            "target_tissue_nm": 0.0009,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 552.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 674.91,
+            "plasma_nm": 1.0624,
+            "target_tissue_nm": 0.1615,
+            "pd_effect_pct": 0.02
+          },
+          {
+            "time_h": 678.69,
+            "plasma_nm": 0.7718,
+            "target_tissue_nm": 0.1168,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 682.46,
+            "plasma_nm": 0.5811,
+            "target_tissue_nm": 0.0879,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 686.23,
+            "plasma_nm": 0.438,
+            "target_tissue_nm": 0.0663,
+            "pd_effect_pct": 0.04
+          },
+          {
+            "time_h": 690.0,
+            "plasma_nm": 0.3301,
+            "target_tissue_nm": 0.05,
+            "pd_effect_pct": 0.04
+          },
+          {
+            "time_h": 693.77,
+            "plasma_nm": 0.2488,
+            "target_tissue_nm": 0.0377,
+            "pd_effect_pct": 0.05
+          },
+          {
+            "time_h": 697.54,
+            "plasma_nm": 0.1876,
+            "target_tissue_nm": 0.0284,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 701.31,
+            "plasma_nm": 0.1414,
+            "target_tissue_nm": 0.0214,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 705.09,
+            "plasma_nm": 0.1066,
+            "target_tissue_nm": 0.0161,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 708.86,
+            "plasma_nm": 0.0803,
+            "target_tissue_nm": 0.0122,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 712.63,
+            "plasma_nm": 0.0605,
+            "target_tissue_nm": 0.0092,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 716.4,
+            "plasma_nm": 0.0456,
+            "target_tissue_nm": 0.0069,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 720.17,
+            "plasma_nm": 0.0344,
+            "target_tissue_nm": 0.0052,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 723.94,
+            "plasma_nm": 0.0259,
+            "target_tissue_nm": 0.0039,
+            "pd_effect_pct": 0.1
+          },
+          {
+            "time_h": 727.71,
+            "plasma_nm": 0.0195,
+            "target_tissue_nm": 0.003,
+            "pd_effect_pct": 0.1
+          },
+          {
+            "time_h": 731.49,
+            "plasma_nm": 0.0147,
+            "target_tissue_nm": 0.0022,
+            "pd_effect_pct": 0.1
+          },
+          {
+            "time_h": 735.26,
+            "plasma_nm": 0.0111,
+            "target_tissue_nm": 0.0017,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 739.03,
+            "plasma_nm": 0.0084,
+            "target_tissue_nm": 0.0013,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 742.8,
+            "plasma_nm": 0.0063,
+            "target_tissue_nm": 0.001,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 1104.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 1346.06,
+            "plasma_nm": 1.1861,
+            "target_tissue_nm": 0.1813,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 1349.83,
+            "plasma_nm": 0.8241,
+            "target_tissue_nm": 0.1248,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 1353.6,
+            "plasma_nm": 0.6197,
+            "target_tissue_nm": 0.0938,
+            "pd_effect_pct": 0.03
+          },
+          {
+            "time_h": 1357.37,
+            "plasma_nm": 0.4671,
+            "target_tissue_nm": 0.0707,
+            "pd_effect_pct": 0.04
+          },
+          {
+            "time_h": 1361.14,
+            "plasma_nm": 0.352,
+            "target_tissue_nm": 0.0533,
+            "pd_effect_pct": 0.05
+          },
+          {
+            "time_h": 1364.91,
+            "plasma_nm": 0.2653,
+            "target_tissue_nm": 0.0402,
+            "pd_effect_pct": 0.05
+          },
+          {
+            "time_h": 1368.69,
+            "plasma_nm": 0.2,
+            "target_tissue_nm": 0.0303,
+            "pd_effect_pct": 0.06
+          },
+          {
+            "time_h": 1372.46,
+            "plasma_nm": 0.1507,
+            "target_tissue_nm": 0.0228,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 1376.23,
+            "plasma_nm": 0.1136,
+            "target_tissue_nm": 0.0172,
+            "pd_effect_pct": 0.07
+          },
+          {
+            "time_h": 1380.0,
+            "plasma_nm": 0.0856,
+            "target_tissue_nm": 0.013,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 1383.77,
+            "plasma_nm": 0.0646,
+            "target_tissue_nm": 0.0098,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 1387.54,
+            "plasma_nm": 0.0487,
+            "target_tissue_nm": 0.0074,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 1391.31,
+            "plasma_nm": 0.0367,
+            "target_tissue_nm": 0.0055,
+            "pd_effect_pct": 0.09
+          },
+          {
+            "time_h": 1395.09,
+            "plasma_nm": 0.0276,
+            "target_tissue_nm": 0.0042,
+            "pd_effect_pct": 0.1
+          },
+          {
+            "time_h": 1398.86,
+            "plasma_nm": 0.0208,
+            "target_tissue_nm": 0.0032,
+            "pd_effect_pct": 0.1
+          },
+          {
+            "time_h": 1402.63,
+            "plasma_nm": 0.0157,
+            "target_tissue_nm": 0.0024,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 1406.4,
+            "plasma_nm": 0.0118,
+            "target_tissue_nm": 0.0018,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 1410.17,
+            "plasma_nm": 0.0089,
+            "target_tissue_nm": 0.0013,
+            "pd_effect_pct": 0.11
+          },
+          {
+            "time_h": 1413.94,
+            "plasma_nm": 0.0067,
+            "target_tissue_nm": 0.001,
+            "pd_effect_pct": 0.12
+          },
+          {
+            "time_h": 1656.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.08
+          },
+          {
+            "time_h": 2016.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.03
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "7e5a310c130c79cfb060ec1df0a69d75988fc40b00edd58c3aff10a48b3f707c"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "plasmid_dna_vector",
+        "target_tissue": "pancreas",
+        "nominal": {
+          "t_half_h": 8.315,
+          "plasma_auc_nm_h": 19.881,
+          "trough_pd_pct": 0.03
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            4.158,
+            8.315,
+            16.63
+          ],
+          "plasma_auc_nm_h": [
+            10.317,
+            19.881,
+            39.932
+          ],
+          "trough_pd_pct": [
+            0.0,
+            0.03,
+            0.19
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.01,
+              0.06
+            ],
+            "trough_pd_swing_pp": 0.05,
+            "plasma_auc_range_nm_h": [
+              10.317,
+              39.932
+            ],
+            "t_half_h_range": [
+              4.158,
+              16.63
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.01,
+              0.06
+            ],
+            "trough_pd_swing_pp": 0.05,
+            "plasma_auc_range_nm_h": [
+              19.881,
+              19.881
+            ],
+            "t_half_h_range": [
+              8.315,
+              8.315
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              0.01,
+              0.06
+            ],
+            "trough_pd_swing_pp": 0.05,
+            "plasma_auc_range_nm_h": [
+              19.881,
+              19.881
+            ],
+            "t_half_h_range": [
+              8.315,
+              8.315
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "9583854fd672d0214ee8630235f5aaccba788124f127fa7d10a727a10591735a"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "plasmid_dna_vector",
+        "allometric_exponents": {
+          "cl_exponent": 0.9,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 1.0,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 25.0,
+          "dose_mg_kg": 0.3571,
+          "cl_l_h": 1.402,
+          "vd_l": 16.819
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "humanized_liver_mouse_FRG",
+          "translation_confidence_0_1": 0.52,
+          "caveats": [
+            "AAV serotype hepatocyte tropism (especially AAV3B/AAV8) and pre-existing NAb differ strongly between mouse and human; NHP + FRG humanized-liver mouse required.",
+            "Vector dosing scales by body weight (vg/kg) with strict hepatotoxicity/DRG dose ceilings in NHP."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00111,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0005,
+              0.00245
+            ],
+            "predicted_vd_l": 0.006,
+            "predicted_t_half_h": 3.76,
+            "auc_matched_dose_mg": 0.0197,
+            "auc_matched_dose_mg_kg": 0.7899
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.0088,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00501,
+              0.01545
+            ],
+            "predicted_vd_l": 0.0601,
+            "predicted_t_half_h": 4.733,
+            "auc_matched_dose_mg": 0.1569,
+            "auc_matched_dose_mg_kg": 0.6274
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.09458,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.0701,
+              0.12762
+            ],
+            "predicted_vd_l": 0.8409,
+            "predicted_t_half_h": 6.163,
+            "auc_matched_dose_mg": 1.6866,
+            "auc_matched_dose_mg_kg": 0.4819
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 1.402,
+            "predicted_cl_uncertainty_range_l_h": [
+              1.402,
+              1.402
+            ],
+            "predicted_vd_l": 16.819,
+            "predicted_t_half_h": 8.315,
+            "auc_matched_dose_mg": 25.0,
+            "auc_matched_dose_mg_kg": 0.3571
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "1922b916d50c316eade7a5b7d9250b3a3c64cebb38f280483230f4d22d4badc2"
+      },
+      "admetcraft_small_mol_component_check": {
+        "evaluated": true,
+        "tool": "admetcraft-cli",
+        "tool_version": "admetcraft-cli 1.4.0 (admetcraft_tdc_v1.json 1.1.0)",
+        "component_name": "SM102_biodegradable_ester_head",
+        "component_role": "ionizable_lipid",
+        "parent_modality": "plasmid_dna_vector",
+        "smiles": "CCCCCCCCCCC(=O)OCCCCCN(CCO)CCCCCC(=O)OC",
+        "molecular_weight_da": 443.67,
+        "consensus_logp": 4.76,
+        "tpsa_a2": 76.07,
+        "metabolite_bioactivation_alerts": 0,
+        "tox21_max_probability": 0.091,
+        "qsar_ad_counts": {},
+        "ad_status": "in_domain",
+        "abstain": false,
+        "note": "Small-molecule ionizable_lipid within AdmetCraft domain (MW=443.7 Da); NOT applied to parent macromolecule PK.",
+        "peptide_pk_exclusion_enforced": true,
+        "provenance_sha256": "8fc9c5da36d4c2d4dcd822363b440a4e8920befeb9364d6a4253ab29c6b03dd2"
+      },
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 4.2 h.",
+        "Run primary human target-cell 4PL potency assay (Episomal somatic transgene expression (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.0 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_pancreas=0.142."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "plasmid_dna_vector",
+        "g6_decision": "fail",
+        "projected_clinical_regimen": {
+          "route": "iv",
+          "dose_mg": 25.0,
+          "dose_nmol": 26.583,
+          "interval_h": 672.0,
+          "interval_days": 28.0,
+          "n_doses": 3,
+          "total_duration_h": 2016.0
+        },
+        "projected_annual_api_mg_per_patient": 326.0,
+        "sc_injection_volume_note": "IV administration (25.0 mg); sterile dilution & stability in infusion bag required.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 8.315,
+          "target_tissue": "pancreas",
+          "delivery_route_class": "lnp_plus_governed_pdna_vector",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (8.315 h).",
+          "Revoke WP-06 delivery choice (lnp_plus_governed_pdna_vector) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "a76571de4d22552ff70d1919f43631aaa051d6311b56a8e7148fb1ec16db4658"
+      },
+      "dossier_sha256": "2408f50df264d3d4e56838028bca651870ac833ed135160128810450efe4a11d"
+    }
+  ]
+}

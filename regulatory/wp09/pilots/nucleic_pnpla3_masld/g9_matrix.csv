@@ -1,0 +1,13 @@
+candidate_id,human_target,indication,modality,upstream_g8_decision,g9_decision,fto_risk_label,public_patents_matched,negative_zero_hit_queries,guidances_mapped,pending_wp09_resolved_by_source,pending_wp09_still_pending
+NUC-PNPLA3-007,PNPLA3,MASLD,somatic_crispr_cas9,conditional_pass,conditional_pass,high,4,1,8,4,1
+NUC-PNPLA3-008,PNPLA3,MASLD,somatic_crispr_cas9,conditional_pass,conditional_pass,high,4,1,8,4,1
+NUC-PNPLA3-009,PNPLA3,MASLD,somatic_crispr_cas9,conditional_pass,conditional_pass,high,4,1,8,4,1
+NUC-PNPLA3-010,PNPLA3,MASLD,somatic_prime_editing,conditional_pass,conditional_pass,high,5,1,8,4,1
+NUC-PNPLA3-011,PNPLA3,MASLD,somatic_prime_editing,conditional_pass,conditional_pass,high,5,1,8,4,1
+NUC-PNPLA3-012,PNPLA3,MASLD,somatic_prime_editing,conditional_pass,conditional_pass,high,5,1,8,4,1
+NUC-PNPLA3-001,PNPLA3,MASLD,sirna_galnac,conditional_pass,conditional_pass,high,1,1,9,4,0
+NUC-PNPLA3-004,PNPLA3,MASLD,aso_gapmer,conditional_pass,conditional_pass,unclear,0,2,8,4,0
+NUC-PNPLA3-002,PNPLA3,MASLD,sirna_galnac,conditional_pass,conditional_pass,high,1,1,9,4,0
+NUC-PNPLA3-003,PNPLA3,MASLD,sirna_galnac,conditional_pass,conditional_pass,high,1,1,9,4,0
+NUC-PNPLA3-005,PNPLA3,MASLD,aso_gapmer,conditional_pass,conditional_pass,unclear,0,2,8,4,0
+NUC-PNPLA3-006,PNPLA3,MASLD,aso_gapmer,conditional_pass,conditional_pass,unclear,0,2,8,4,0

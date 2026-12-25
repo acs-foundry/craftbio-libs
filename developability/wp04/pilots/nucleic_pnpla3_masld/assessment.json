@@ -1,0 +1,2547 @@
+{
+  "schema_version": "craftbio-wp04-assessment/1.0",
+  "assessed_utc": "2026-12-25T12:30:00Z",
+  "author": "CraftBio WP-04 Developability Triage",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "modality_families": [
+    "nucleic_acid"
+  ],
+  "delivery_criterion": "pending_wp06",
+  "wp04_calibration_sha256": "29bb76bd02d12bea6c9b32fef346d28e6cc6e908a719a1dd365950a8a16c7326",
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "offtarget_index_metadata": {
+    "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+    "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+    "records_indexed": 47,
+    "bases_indexed": 3828,
+    "index_build_ms": 1.345,
+    "full_grch38_verified": false,
+    "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38"
+  },
+  "campaign_g4_decision": "conditional_pass",
+  "counts": {
+    "total": 12,
+    "g4_pass": 0,
+    "g4_conditional_pass": 12,
+    "g4_fail": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "NUC-PNPLA3-007",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "c3599c030b3f1c6f7799f72af8b5e1ad90ee1a2e252b501ce3dd79c213248c81",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 15.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "cfe0403a5feb84a899f1a84814c6123cccc9148ec6ed2d89334410b5b05090f6",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.053ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "b70b00fc8db74f109e2431fb8351beb447a29e30cc7bf7fb313f8c33b17e8b47",
+          "details": {
+            "query": "CCAGAAGATCACCTGCTCCA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.053,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ab7a104d1ad001ad60259f4ce29d5f80e0932407a14dac2fe7f4439fbe7990af",
+          "details": {
+            "spacer_20nt": "CCAGAAGATCACCTGCTCCA",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "GAAGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-008",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "6e7f46dddc86e6397295be40e145b717e8152efdcbedf2ee07f6e0d0b438b6fa",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 20.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "a5dc73d8000a58072293eedf413a542732590142d41ef40ffd1f3667f3760073",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.025ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "8cff05d7513993ed9d8f4351a65fd6e7b53de811c2a422fb8e9d304fc9a4328b",
+          "details": {
+            "query": "TCCAGAAGATCACCTGCTCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.025,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "bed3c8423ed77fa1973323a71b23cc0d7591e849fbe6b00abdc21b84c76dff3e",
+          "details": {
+            "spacer_20nt": "TCCAGAAGATCACCTGCTCC",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "AGAAG",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-009",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=6bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "14cb367b307f14ae79371e9c318da97e4678f79d46dc6c08de40397a449d4424",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 30.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "b62ee410b48d505a8dbe66b47dec7af030a26bb02d336abf4bb8e3e50a942094",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 1,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.085ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "8dcafb455c164790d6ba07727da1b70cc7937cc24e52bfc851b230fae02dc15d",
+          "details": {
+            "query": "GCAGGTGATCTTCTGGATCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.085,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "f6d1c3527f27e8c559f5e4be6f3ed60188c0aaddb2c804fad1b279e5053c2fda",
+          "details": {
+            "spacer_20nt": "GCAGGTGATCTTCTGGATCC",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "GGTGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-010",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 4,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=6bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "65827b2c2b9123ece8961da2337ab989bf70b32cfe25ba013faffd2ec3b9b49c",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 14.9,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "17ff97f2feacc6705a0dae7ef1ac59b6d5bdb74e491e7a54f0e0035b61728437",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 7,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.03ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "6e703aee65fef93303b1bb89924c96a54b4966df71d151f412708ddf331ef99e",
+          "details": {
+            "query": "CCAGAAGATCACCTGCTCCA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.03,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9411,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.941 (bystander_risk=0.0, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0102fb958cffaec3f5b7a9fb0e325aa698ae303a4f8bbd7e9d0e0b704e6d036f",
+          "details": {
+            "spacer_20nt": "CCAGAAGATCACCTGCTCCA",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "GAAGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ecdd46a0f4cef26787099436eef4cc0844fac8eb668197a42963ecf1c23279a0",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-011",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 4,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "3675412c8584cda98ad7dabc63d10d3a36a575e1637b0b2c98189334bb32f7bd",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 19.1,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7041f47da0a3d7f4eff25bf39abb5032e3e2642c0da1ec14b4c7d0f611e8aa6f",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 6,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.037ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "0210fa51cfb1126931568093207e99673dfefaaf91cd4467a7bc231f3fd7652a",
+          "details": {
+            "query": "TCCAGAAGATCACCTGCTCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.037,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9411,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.941 (bystander_risk=0.0, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "18c3a6e892c371f95bdc030e424dde93be79a536dffcd252bd4c12b620de1f37",
+          "details": {
+            "spacer_20nt": "TCCAGAAGATCACCTGCTCC",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "AGAAG",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ecdd46a0f4cef26787099436eef4cc0844fac8eb668197a42963ecf1c23279a0",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-012",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 4,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=1, stem=6bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "e770fab7e80aaa6b7eff49268687b2e3d0432ff01cbc0007efaafc91e087252f",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 27.7,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 1,
+            "tlr9_risk": 0.03,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "33ce903f98bc0107d89eab5c1013a45260641fabd6b984bf564c3b636678e6a0",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 4,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.052ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "b2434acf1c1e52d8fa8b648f459365b4d40c42ff6e44f567106e50c78ba6d285",
+          "details": {
+            "query": "GCAGGTGATCTTCTGGATCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.052,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9411,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.941 (bystander_risk=0.0, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7a91cae98e209230ba5bafe707417c1f5f3028bb60cab53676af34b7cb7796f9",
+          "details": {
+            "spacer_20nt": "GCAGGTGATCTTCTGGATCC",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "GGTGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ecdd46a0f4cef26787099436eef4cc0844fac8eb668197a42963ecf1c23279a0",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-001",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9435,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.944 (TLR7/8=0, CpG=0, stem=6bp, RIG-I=0.08, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "a58e72ad11b60fa1ba859b7455bcc5d7079c9ee1531c6499e364c339cce87403",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 23.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.08,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": true
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=True, PS_full=False, PS_term=True, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ef4a0a10ee97e68be7fa4398f6d7ff3f95a4e40a31295b9b6bef5872fd4a0cae",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 1.38
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.043ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "d0485236779ac72c9ccfacbdf017873e68c746cf9d28fc69b436f49e2d1e1183",
+          "details": {
+            "query": "AGGATCCAGAAGATCACCTT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.043,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'sirna_galnac' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2b0a7f08c400e61523add8db8e5bcee94bf512b0b7b601bc756e705bc357fe0a",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b4fa58c3d89383779ccce0def28fda36ff64d9887cbd9cb1b4695ae8473df29f",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-004",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "699cc06c13e470a7b00085e42911d27cdc736c1d409d8806a9fd7d507af1e8c5",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 20.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": true,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9168,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.917 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=True, PS_full=True, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "173b530af58a65e1f1fc16276c6ed4d97c475146e05a16b791b37ec9e708e2b9",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": true,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.82
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.037ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "9805990e2db1a90b7384b8346e67a1d588a350e55069a2695f09ec875ba78b13",
+          "details": {
+            "query": "GATCCAGAAGATCACCTGCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.037,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aso_gapmer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0fd47ae408f0e0e203cfc0509d4acb5201b749cd03b08fa97a3c070c7522658e",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.88,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.880: Full-PS ASO class risk: complement/thrombocytopenia monitoring required",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "298c27a21d612d330c559854ea3a5a2d175f4293a0dbaf43b944a620b6a2a9dd",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": true,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-002",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9435,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.944 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.08, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "3765f7f60aabf25c6a17f674db62de8c2a4d93a39e7c57cc3f2c330fba38815b",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 23.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.08,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": true
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=True, PS_full=False, PS_term=True, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ef4a0a10ee97e68be7fa4398f6d7ff3f95a4e40a31295b9b6bef5872fd4a0cae",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 1.38
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.047ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "dcd6e7585462ab9c280c63e4c0d319244b4e15e562e9e21b4540e545bff91247",
+          "details": {
+            "query": "AAGATCACCTGCTCCAGGGT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.047,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'sirna_galnac' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2b0a7f08c400e61523add8db8e5bcee94bf512b0b7b601bc756e705bc357fe0a",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b4fa58c3d89383779ccce0def28fda36ff64d9887cbd9cb1b4695ae8473df29f",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-003",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9435,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.944 (TLR7/8=0, CpG=0, stem=6bp, RIG-I=0.08, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "a58e72ad11b60fa1ba859b7455bcc5d7079c9ee1531c6499e364c339cce87403",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 23.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.08,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": true
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=True, PS_full=False, PS_term=True, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ef4a0a10ee97e68be7fa4398f6d7ff3f95a4e40a31295b9b6bef5872fd4a0cae",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 1.38
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.042ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "2ca6eea1eb171026263aad7845bc5543590def63227f01a456e9a68f3e3ef646",
+          "details": {
+            "query": "AGCTCCTCCAGGATCCAGAT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.042,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'sirna_galnac' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2b0a7f08c400e61523add8db8e5bcee94bf512b0b7b601bc756e705bc357fe0a",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b4fa58c3d89383779ccce0def28fda36ff64d9887cbd9cb1b4695ae8473df29f",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-005",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "3f0ea003f6e57b5b3a276cfaaaf88d48a05b77b3faa2479901f449c088237720",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 25.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": true,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9168,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.917 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=True, PS_full=True, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "9d21f6ae4f93b329a27d218e4c02f9064de050499c80ec14fd36bfc4c568aadc",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": true,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 0.82
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.057ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "f3422f89ba31fbb33d23603d9766fc7e0dbe1a5382ada0e1fe2f25a0f871d57a",
+          "details": {
+            "query": "TGCTCCAGGCTGGCATCCAT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.057,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aso_gapmer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0fd47ae408f0e0e203cfc0509d4acb5201b749cd03b08fa97a3c070c7522658e",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.88,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.880: Full-PS ASO class risk: complement/thrombocytopenia monitoring required",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "298c27a21d612d330c559854ea3a5a2d175f4293a0dbaf43b944a620b6a2a9dd",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": true,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-006",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "de47a4d1553b5018601ce1d294eb8dd1328aa658a7ca61604887332392b2f3bb",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 15.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": true,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9168,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.917 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=True, PS_full=True, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "173b530af58a65e1f1fc16276c6ed4d97c475146e05a16b791b37ec9e708e2b9",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": true,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.82
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=1.345ms, query=0.053ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "99948031d78172d4f070a26ac6e097da9c998cb27656b994ad261deadb04a892",
+          "details": {
+            "query": "AAGATCACCTGCTCCAGGGC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 1.345,
+            "query_ms": 0.053,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aso_gapmer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0fd47ae408f0e0e203cfc0509d4acb5201b749cd03b08fa97a3c070c7522658e",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.88,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.880: Full-PS ASO class risk: complement/thrombocytopenia monitoring required",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "298c27a21d612d330c559854ea3a5a2d175f4293a0dbaf43b944a620b6a2a9dd",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": true,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment_canonical_sha256": "5d864c6e5418bf0880c78fb62622d499e3ea8a8e60161fa404c5f34a14554d52"
+}

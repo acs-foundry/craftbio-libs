@@ -1,0 +1,34 @@
+{
+  "schema_version": "craftbio-wp08-g8-summary/1.0",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "indications": [
+    "MASLD"
+  ],
+  "campaign_g8_decision": "conditional_pass",
+  "counts": {
+    "total": 12,
+    "g8_pass": 0,
+    "g8_conditional_pass": 12,
+    "g8_fail": 0
+  },
+  "lead_candidate_id": "NUC-PNPLA3-007",
+  "lead_route_id": "ivt_rna_plus_lnp_formulation",
+  "lead_budget_usd_range_estimate": [
+    584951.0,
+    835647.0,
+    1462379.0
+  ],
+  "non_transactional_guards_verified": true,
+  "ledger": {
+    "path": "g8_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 26,
+    "negative_results_preserved": 0,
+    "gate_decisions_preserved": 13,
+    "final_chain_sha256": "de4a2b63aa0a88e295541d88a9d47cc06057ff764caf60948abb72a052c4df01"
+  },
+  "summary_sha256": "8b0db1d3a87d0832e7cc227295fd30967b8bec7cba96d8df6621bc8aab80c071"
+}

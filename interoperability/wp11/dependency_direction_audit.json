@@ -1,0 +1,11 @@
+{
+  "schema_version": "craftbio-wp11-dependency-audit/1.0",
+  "audited_at": "2026-12-25T18:00:00Z",
+  "policy": "STRICT private -> public: public craftbio-libs MUST NOT import or depend on craftbio-daemon or private app repos.",
+  "py_files_scanned": 95,
+  "cargo_files_scanned": 10,
+  "n_violations": 0,
+  "clean": true,
+  "violations": [],
+  "audit_sha256": "7c9c85c1799ec562a7db848c7e64cf502e9c9dd3477523346c3d287b6d4f8720"
+}

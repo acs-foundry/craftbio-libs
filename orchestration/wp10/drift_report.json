@@ -1,0 +1,123 @@
+{
+  "schema_version": "craftbio-wp10-drift-report/1.0",
+  "evaluated_at": "2026-12-25T17:00:00Z",
+  "registry_sha256": "0adb643454189b376cc49abe1f55d8a076ddfb55a5c9e5a380995bb72973f739",
+  "n_alerts": 14,
+  "n_blocking_alerts": 14,
+  "any_blocking_drift": true,
+  "alerts": [
+    {
+      "alert_id": "DRIFT-001",
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-DOMAIN-SHIFT",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-ADMETCRAFT-PEPTIDE-DOMAIN-SHIFT' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-002",
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-HALFLIFE-REG",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-ADMETCRAFT-PEPTIDE-HALFLIFE-REG' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-003",
+      "model_id": "MC-WP02-SEQCRAFT-PEPTIDE-SOLUBILITY",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-SEQCRAFT-PEPTIDE-SOLUBILITY' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-004",
+      "model_id": "MC-WP04-PEP-MHC1-NOT-EVALUATED",
+      "drift_type": "missing_calibration_endpoint",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Endpoint 'pep_mhc1_immunogenicity' is not_evaluated (100% abstention); blocks unconditional G4/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-005",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_crispr_cas9' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-006",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_prime_editing' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-007",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'sirna_galnac' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-008",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-MRNA-CAP1-M1PSI' (mrna_linear, 732 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-009",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'mrna_linear' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-010",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-CIRCRNA-PIE-IRES' (circrna, 504 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-011",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-SARNA-SUBGENOMIC' (sarna, 584 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-012",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'sarna' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-013",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_base_editing' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-014",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'aptamer' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    }
+  ],
+  "drift_report_sha256": "5ddd54b22233907dbcbffe67bda84739c37bdc0ef28e8d800036154e68bce6c8"
+}

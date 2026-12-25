@@ -1,0 +1,577 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "APT-VEGFA-SL-FULL-01",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "sequence_or_structure": "GGGAGACAAGGCCAGCUUACCAAGCUGCUGGCCUUGUCUCCC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "2'-F pyrimidine / 2'-OMe purine / 3'-inverted dT + optional 40 kDa PEG descriptor",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "3'-inverted_dT"
+      ]
+    },
+    "mechanism": "WP-05 aptamer therapeutic modulation of human VEGFA in diabetes",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human VEGFA target tissue (diabetes)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-APT-VEGFA-SL-FULL-01",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#17973d88194ff09591b629aa927452d720eba04551838495c49f1e72dd46f5f8",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "17973d88194ff09591b629aa927452d720eba04551838495c49f1e72dd46f5f8",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 aptamer descriptor linked to constructs_wp05.json (construct_sha256=17973d88194f)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=17973d88194ff09591b629aa927452d720eba04551838495c49f1e72dd46f5f8; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aptamer:VEGFA:diabetes",
+      "sha256": "8f7801ca7ed5103573eb8c6de9a926f7de6b283f7f9bfccd2b0f1af40fa0b849",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=17973d88194ff09591b629aa927452d720eba04551838495c49f1e72dd46f5f8; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "APT-VEGFA-SL-TRUNC-02",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "sequence_or_structure": "GGCCAGCUUACCAAGCUGCUGGCC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "2'-F pyrimidine / 2'-OMe purine / 3'-inverted dT (truncated for SPPS yield)",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "3'-inverted_dT"
+      ]
+    },
+    "mechanism": "WP-05 aptamer therapeutic modulation of human VEGFA in diabetes",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human VEGFA target tissue (diabetes)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-APT-VEGFA-SL-TRUNC-02",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#5524ca49ce1aa70796096765104a040f9b563d1c20668feaf43906b46a766ecc",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "5524ca49ce1aa70796096765104a040f9b563d1c20668feaf43906b46a766ecc",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 aptamer descriptor linked to constructs_wp05.json (construct_sha256=5524ca49ce1a)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=5524ca49ce1aa70796096765104a040f9b563d1c20668feaf43906b46a766ecc; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aptamer:VEGFA:diabetes",
+      "sha256": "5f3566282d7ef76588fd7664d519034f55bf77c8a734ff2e23d567cddd73d9c7",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=5524ca49ce1aa70796096765104a040f9b563d1c20668feaf43906b46a766ecc; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "APT-VEGFA-SL-STAB-03",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "sequence_or_structure": "GGCGAACCCACCAGUGUGUUCGCC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "2'-F pyrimidine / 2'-OMe purine / terminal_PS / 3'-inverted dT",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "terminal_PS",
+        "3'-inverted_dT"
+      ]
+    },
+    "mechanism": "WP-05 aptamer therapeutic modulation of human VEGFA in diabetes",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human VEGFA target tissue (diabetes)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-APT-VEGFA-SL-STAB-03",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#9ecc40af07a1a60b39b43881948f1d9da5437cac5a4954aa60ad40957283e1c8",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "9ecc40af07a1a60b39b43881948f1d9da5437cac5a4954aa60ad40957283e1c8",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 aptamer descriptor linked to constructs_wp05.json (construct_sha256=9ecc40af07a1)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=9ecc40af07a1a60b39b43881948f1d9da5437cac5a4954aa60ad40957283e1c8; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aptamer:VEGFA:diabetes",
+      "sha256": "5f1d4506129d2a8195978ed690b702f97d92016bb977d5805bb53897a39d9a72",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=9ecc40af07a1a60b39b43881948f1d9da5437cac5a4954aa60ad40957283e1c8; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "APT-VEGFA-G4-04",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "sequence_or_structure": "GGCAAGGGUAGGGUAGGGUAGGGUUGCC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "2'-OMe flanking stem / native-G G4 core / 3'-inverted_dT",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "2'-OMe",
+        "2'-F_flank",
+        "3'-inverted_dT",
+        "g4_structural_core"
+      ]
+    },
+    "mechanism": "WP-05 aptamer therapeutic modulation of human VEGFA in diabetes",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human VEGFA target tissue (diabetes)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-APT-VEGFA-G4-04",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#872a619d5dee35b8473f53509b4c71c5448320b7a1c11adcd428e5259ca2193b",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "872a619d5dee35b8473f53509b4c71c5448320b7a1c11adcd428e5259ca2193b",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 aptamer descriptor linked to constructs_wp05.json (construct_sha256=872a619d5dee)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=872a619d5dee35b8473f53509b4c71c5448320b7a1c11adcd428e5259ca2193b; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aptamer:VEGFA:diabetes",
+      "sha256": "5e59b4149709b0d060244e50f3254883ae7cd224c453ac9e947d34b35bd74b40",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=872a619d5dee35b8473f53509b4c71c5448320b7a1c11adcd428e5259ca2193b; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "sequence_or_structure": "UGUGUUGUGUUGUGUUGUGUUGUGUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Negative control: unmodified naked RNA lacking structure and nuclease protection",
+      "backbone": "Phosphorothioate / modified nucleic acid descriptor",
+      "modifications": [
+        "unmodified"
+      ]
+    },
+    "mechanism": "WP-05 aptamer therapeutic modulation of human VEGFA in diabetes",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "target_tissue": "Human VEGFA target tissue (diabetes)",
+      "formulation_notes": "Delivery/formulation optimization deferred to WP-06."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-APT-VEGFA-NEG-UNMOD-UNFOLDED",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "negative_control",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#44ebc11f683eabff674fa6c151ea818d584f1539bad2644749b7f36a92485104",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "44ebc11f683eabff674fa6c151ea818d584f1539bad2644749b7f36a92485104",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 negative control retained for G3/G4 falsification (construct_sha256=44ebc11f683e)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "WP-05 descriptor linked by construct_sha256=44ebc11f683eabff674fa6c151ea818d584f1539bad2644749b7f36a92485104; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain as negative/discarded control in WP-01 ledger; do not advance",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:aptamer:VEGFA:diabetes",
+      "sha256": "325f134ee34b5a894146de2641307e2f6c2fe9e4d5702f8c4a30591f2d3039ca",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=44ebc11f683eabff674fa6c151ea818d584f1539bad2644749b7f36a92485104; is_negative_control=True"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "plasmid_dna_vector",
+    "sequence_or_structure": "ATGAAGACCATCATTGCCCTGAGCTACATCTTCTGCCTGGTGTTTGCCTGA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Somatic non-replicating lnp_cpg_depleted_pdna cassette (1438 bp; CpG_depleted_guard)",
+      "backbone": "lnp_cpg_depleted_pdna",
+      "modifications": [
+        "CpG_depleted_backbone",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Somatic therapeutic expression of human VEGFA in pancreas (diabetes)",
+    "delivery": {
+      "system": "lnp",
+      "route": "Somatic targeted therapeutic delivery (pending_wp06)",
+      "target_tissue": "Human pancreas somatic tissue",
+      "formulation_notes": "Existing therapeutic serotype/backbone only; no replication or tropism modification."
+    },
+    "TPP": {
+      "id": "TPP-WP05-VEGFA-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Somatic targeted therapeutic delivery (pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human VEGFA (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#6cb8fee658970578778aa5f906aad1026404c6a4dd62cb30461cb124d7b54af8",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "6cb8fee658970578778aa5f906aad1026404c6a4dd62cb30461cb124d7b54af8",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 plasmid_dna_vector descriptor linked to constructs_wp05.json (construct_sha256=6cb8fee65897)",
+        "model_card_ref": "MC-WP05-APTAMER_VEGFA-VEGFA",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=6cb8fee658970578778aa5f906aad1026404c6a4dd62cb30461cb124d7b54af8; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:plasmid_dna_vector:VEGFA:diabetes",
+      "sha256": "0f4209a7a80bcd846829a3d8471bf4de8a14cfebe3510062b2f67277deac2289",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=6cb8fee658970578778aa5f906aad1026404c6a4dd62cb30461cb124d7b54af8; is_negative_control=False"
+  }
+]

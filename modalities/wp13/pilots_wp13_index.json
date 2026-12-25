@@ -1,0 +1,243 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-PILOTS-INDEX",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "circrna",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "sarna",
+      "sirna_galnac",
+      "somatic_adar",
+      "somatic_cas12_cas13",
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-pilots-index/1.0",
+    "url_or_path": "modalities/wp13/pilots_wp13_index.json",
+    "version": "1.0.0",
+    "sha256": "752941e30368d04ba0e42e90b10a7d25696ff9f84b5ab591eecc2dea76ecce6e",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-pilots-index/1.0",
+    "original_sha256": "752941e30368d04ba0e42e90b10a7d25696ff9f84b5ab591eecc2dea76ecce6e"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-pilots-index/1.0",
+    "pilots_evaluated": 6,
+    "design_sheet_hashes": {
+      "circrna_sarna_advanced": "3dabe40174b7bdd410d9dbb025c02cb13391a4e0bd40932adacce927dbddf38f",
+      "aptamers": "5ec456f6907ef0cefff54306232142ecedebab8d4d02de1599486d7707a89efb",
+      "aav_cassettes_governed": "b86b9778fc18c963fac589e8f31c7d8a4c9ed01fd3089ef11bc09039b021506f",
+      "rna_editing_adar_cas13": "8f4af41e1975091fe079345188b7f71b8b455f4654e78f3cf3de33c265da3f66",
+      "conjugated_peptides": "9df27ac6c876587c53d1e2ae169c9d7d370c93d39eb367f14fcad43796fb3e8e",
+      "combinatorial_libraries": "3f70d88f8b70e02f8562111012dbfae60da7eadabdadab9b560de1d806bc4daa"
+    },
+    "scope_safety_review_content_sha256": "cf84fc692dfd96ddf720f86d365863630fa1bc87d0ac67e75cc333600be0bcf8",
+    "benchmark_manifest_sha256": "a9d2f13676a549e7739b297f19c27695ab3aa93e8ff577f6acbf0e5957632b8e",
+    "benchmark_results_content_sha256": "a7d19acf9c24c2984eb800a49a12e1bc10b6c0bc8eba37fad38c12046b0d18d5",
+    "capability_matrix_wp13_content_sha256": "d9865690835b11f928288dc2fad65d6d9ac9fd7ad694727fe1a575fff6b2a1b2",
+    "orchestrator_g5_check": {
+      "gate": "G5",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_struct + craftbio_orchestrator.g5_structural_honesty",
+      "evaluated_at": "2026-12-25T21:00:00Z",
+      "rationale": "G5 audited 4 structural/RNA/peptide candidates and 6 WP-12 Contract v1 structural envelopes (1 candidate-level G5 fails preserved): all hypotheses explicitly labeled predicted (never measured) with Turner-2004/BiomolCraft/CG-3D AD limits; capped at conditional_pass pending WP-02 calibration & experimental biophysics (SPR/CD/cryo-EM).",
+      "evidence_sha256": "c0cbc2b9ec5e4ed8db5a1182f1db6c634efbd2fd3bfebef69cb95d5076e2a060"
+    },
+    "kras_cancer_adar_spotcheck_sha256": "2e0b3e001ef61d76de29c74fb82bb0077185fa63f02b030f49e44dee74378760",
+    "pnpla3_oligo_combinatorial_sha256": "3ed74d9224861110577028991c76ca2bb04a4bd7a0133b51d5a57acd599bb08e",
+    "pilots": {
+      "circrna_sarna_fgf21_masld": {
+        "modality_family_id": "circrna_sarna_advanced",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "n_records": 5,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 4,
+          "fail": 1
+        },
+        "lead_id": "WP13-CIRC-FGF21-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "conditional_pass",
+        "design_output_content_sha256": "de31a840bc22a0d5905592386b3ae7de3a9706e59405dcd08505ae34749b3377",
+        "g5_check_content_sha256": "1e644350c8233cc52197bd0c7f716c9f08095137e1f9561509de47daf190dc87",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 8,
+          "negative_results_preserved": 1,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "601de036c79bda03d5de30a9cf63ae306143e02e5c67235b45e5dd5b9abed068"
+        }
+      },
+      "aptamer_vegfa_diabetes_exp": {
+        "modality_family_id": "aptamers",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "n_records": 7,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 6,
+          "fail": 1
+        },
+        "lead_id": "WP13-APT-N36-VEGFA-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "conditional_pass",
+        "design_output_content_sha256": "de45993bfe00de50af080595d0396fc5054e2c97ca09ebca76356a70989da035",
+        "g5_check_content_sha256": "1efd4227f266a0acf91041b6846a2788d30eb1e3cc9fd233e7a4c7fc345ded77",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 10,
+          "negative_results_preserved": 1,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "bbd66cb1836df93c43a63db029d7ce26e5c1016d4ab82910e01854bf2fea253f"
+        }
+      },
+      "aav_cassette_fgf21_masld": {
+        "modality_family_id": "aav_cassettes_governed",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "n_records": 4,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 3,
+          "fail": 1
+        },
+        "lead_id": "WP13-AAV-ssAAV8-FGF21-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "conditional_pass",
+        "design_output_content_sha256": "a3ac875c5b24802725e096b2b380e42141411832243d301a27b63b0f9d47817b",
+        "g5_check_content_sha256": "670b9ad2c24a2443debecf5e94715841cb0c5a4cdd10fffe55f7ead4722ab52d",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 7,
+          "negative_results_preserved": 1,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "5da17706e36c09568f21b3304bd2ac1c89e1350de9a3d415b5fb06be9def4927"
+        }
+      },
+      "rna_editing_adar_cas13_pnpla3_masld": {
+        "modality_family_id": "rna_editing_adar_cas13",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "n_records": 3,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 2,
+          "fail": 1
+        },
+        "lead_id": "WP13-ADAR-PNPLA3-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "fail",
+        "design_output_content_sha256": "06e4eff662b5d0c407308cb3363b9ccdb59b8429e9d961f03d86283db53cd634",
+        "g5_check_content_sha256": "7d113b13a14a5ae567616a4d4c3bf461d0d72934119a5d02375aaf5c0f28e03a",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 6,
+          "negative_results_preserved": 2,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "2e6e2cce720a22f53df0b9e41be6f4582388ee2f9f1aad975791b6dab44fe47c"
+        }
+      },
+      "conjugated_peptide_glp1r_diabetes": {
+        "modality_family_id": "conjugated_peptides",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "n_records": 4,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 3,
+          "fail": 1
+        },
+        "lead_id": "WP13-CPEP-C18-K20-GLP1R-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "conditional_pass",
+        "design_output_content_sha256": "666135f07e29d65bc9fdbe95e4e6852627e46809ef4c9390b1e2910a16d3dc30",
+        "g5_check_content_sha256": "cf08b47fd67022a9b682fa6083ee098ade910d1e2b86da76fb6568c091a6e8e4",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 7,
+          "negative_results_preserved": 1,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "f55ea945110bdc2e7b1eb9bdbd17908ee72a01e5c1f07f63092167aee7e23334"
+        }
+      },
+      "combinatorial_library_glp1r_diabetes": {
+        "modality_family_id": "combinatorial_libraries",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "n_records": 8,
+        "counts": {
+          "pass": 0,
+          "conditional_pass": 6,
+          "fail": 2
+        },
+        "lead_id": "WP13-LIB-PEP-GLP1R-01",
+        "g3_decision": "conditional_pass",
+        "g5_lead_decision": "conditional_pass",
+        "design_output_content_sha256": "b568ac735cde8592dd79b08327d6c77c61412814a572929db5afe1498e80ccb6",
+        "g5_check_content_sha256": "d1bedccfb718c3e098ecaf9b9d78813e11e0fc9c858522615448b65c71a4c7c8",
+        "ledger": {
+          "ledger_path": "wp13_ledger.jsonl",
+          "verified": true,
+          "entries_checked": 11,
+          "negative_results_preserved": 2,
+          "gate_decisions_preserved": 2,
+          "final_chain_sha256": "8e7001090686a56e1e83f73c361d37a7bdb285d4986e3cb3ce61725b084de49c"
+        }
+      }
+    }
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 6-modality expansion complete (6 design sheets, safety review, 6 anti-leakage benchmarks, 6 pilots + cancer KRAS & MASLD oligo checks; 0 unconditional pass).",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "f53b67f315bfbc2f4d935247dbe730c06e8c36a08beba7c693cbb186af02011b"
+}

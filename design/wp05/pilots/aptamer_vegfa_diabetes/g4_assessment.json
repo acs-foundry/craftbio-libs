@@ -1,0 +1,1258 @@
+{
+  "schema_version": "craftbio-wp04-assessment/1.0",
+  "assessed_utc": "2026-12-25T12:45:00Z",
+  "author": "CraftBio WP-05 RNA Design Pipeline",
+  "indications": [
+    "diabetes"
+  ],
+  "human_targets": [
+    "VEGFA"
+  ],
+  "modality_families": [
+    "nucleic_acid"
+  ],
+  "delivery_criterion": "pending_wp06",
+  "wp04_calibration_sha256": "0ccbef1dfb641da5e5fd5cdb881af31b9a3f42b2413b3ead73f94778fb67fbe8",
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "offtarget_index_metadata": {
+    "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+    "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+    "records_indexed": 47,
+    "bases_indexed": 3828,
+    "index_build_ms": 0.953,
+    "full_grch38_verified": false,
+    "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38"
+  },
+  "campaign_g4_decision": "conditional_pass",
+  "counts": {
+    "total": 6,
+    "g4_pass": 0,
+    "g4_conditional_pass": 3,
+    "g4_fail": 3
+  },
+  "candidates": [
+    {
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision": "fail",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 2,
+        "flag": 1,
+        "fail": 1,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [
+          "nuc_innate_immunogenicity"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.1978,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Innate safety prob=0.198 (TLR7/8=0, CpG=0, stem=16bp, RIG-I=0.2, PKR=0.7, dsRNA=0.7)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7e6bad2c5d0ff9b12642614619cbd1f1b48f8f5b919c858562c22bbd3d1b2014",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 19.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 16,
+            "pkr_risk": 0.7,
+            "oas_risk": 0.41,
+            "dsrna_burden_risk": 0.7,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=False, PS_full=True, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "9dede4ffd99319de7afd553764adaa0e68b8b19c4c2556223e910fc5ee679b4a",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": true,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 4,
+            "raw_stability_index": 1.14
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.026ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "1157b9a4dfe07ebce8429d4a80aa949430882eed05f85d805c5335af7c270129",
+          "details": {
+            "query": "GGGAGACAAGGCCAGCTTAC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.026,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aptamer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7480bd506fcc9c3a603811551d2cc22a6740c1f1322b5eb480f5ab3c957002b4",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.774,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.774: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "98baa026b2f572366fad9d9ce0803286ce5754840d8e1b7e36296217381286bf",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=7bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2d220d0e928d3bef98e0f9bad891962e6e8315002104c2d0cd95e3b11e0a6450",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 16.7,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 7,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=False, PS_full=True, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "13fc70c74de9e593f63c93d349e4d3b7eac7965a1313cf41d4676a9489dfc5e8",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": true,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 1.14
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.022ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "a9f7fdb987769df16c98d5e59dfe6c1a7fff28d6e072f49742d1d0f1851fe851",
+          "details": {
+            "query": "GGCCAGCTTACCAAGCTGCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.022,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aptamer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7480bd506fcc9c3a603811551d2cc22a6740c1f1322b5eb480f5ab3c957002b4",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "04f44d3c433bcb85e1120b94e3435f786a26e709b99aa6a5a97c81c74cdde39a",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=2, CpG=2, stem=7bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "06528ee20b2cd3eb4f8ab5495268b0e1b16cdec2ee4f905eeedb66d32a1db1bf",
+          "details": {
+            "tlr7_8_motifs": 2,
+            "uridine_pct": 16.7,
+            "tlr7_8_risk": 0.14,
+            "cpg_count": 2,
+            "tlr9_risk": 0.06,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 7,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.9802,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.980 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "b4fbda505083db639c3fae850f06b137fff17ba5da9665c7407afabf408dd4c5",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 1.02
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.023ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "4adb35ab14086bdabb244d10522e321e7352c379b13497dec05e14099719dcc1",
+          "details": {
+            "query": "GGCGAACCCACCAGTGTGTT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.023,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aptamer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7480bd506fcc9c3a603811551d2cc22a6740c1f1322b5eb480f5ab3c957002b4",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "04f44d3c433bcb85e1120b94e3435f786a26e709b99aa6a5a97c81c74cdde39a",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 3,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (nuc_genotoxicity_reactogenicity); delivery/formulation criterion pending_wp06"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=1, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.15)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "da3b1c954b33ebbaf36ba5885bc9be4ec1330885c9674337e694b80f35b513c3",
+          "details": {
+            "tlr7_8_motifs": 1,
+            "uridine_pct": 17.9,
+            "tlr7_8_risk": 0.07,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.15,
+            "g_quadruplex_count": 1,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=False, PS_full=True, PS_term=False, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "9dede4ffd99319de7afd553764adaa0e68b8b19c4c2556223e910fc5ee679b4a",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": true,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 4,
+            "raw_stability_index": 1.14
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.041ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "e193e5379be58651db7270624d213b4c05ed88f32e22cb017180cd809ae9da33",
+          "details": {
+            "query": "GGCAAGGGTAGGGTAGGGTA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.041,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aptamer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7480bd506fcc9c3a603811551d2cc22a6740c1f1322b5eb480f5ab3c957002b4",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "04f44d3c433bcb85e1120b94e3435f786a26e709b99aa6a5a97c81c74cdde39a",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision": "fail",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 0,
+        "flag": 2,
+        "fail": 2,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity, nuc_serum_stability_chemistry"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.0311,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Innate safety prob=0.031 (TLR7/8=14, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0e933a2a81e9f655b134d4d67bfd95d4e16bd1e45e13e235ce4b0a529c010717",
+          "details": {
+            "tlr7_8_motifs": 14,
+            "uridine_pct": 61.5,
+            "tlr7_8_risk": 1.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": false,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.0547,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Chemistry stability prob=0.055 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=True, PS_term=False, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ed35b5b1f2c692d61d18baf4b3874b6ae6ff2f1a25f8f81c332cf93f4b63ec47",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": true,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 0,
+            "raw_stability_index": 0.12
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.016ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "0576fdc543ecfc5b86cf3c38f56720858696d050076b81012639740a56f2e118",
+          "details": {
+            "query": "TGTGTTGTGTTGTGTTGTGT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.016,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aptamer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7480bd506fcc9c3a603811551d2cc22a6740c1f1322b5eb480f5ab3c957002b4",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aptamer",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.699,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.699: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "418c843eb5eb92998069fc7a041143fd536932bf7e3667b6277b9d7051ff47b2",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "g4_decision": "fail",
+      "delivery_criterion": "pending_wp06",
+      "counts": {
+        "pass": 0,
+        "flag": 3,
+        "fail": 1,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [],
+        "flag": [
+          "nuc_serum_stability_chemistry",
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [
+          "nuc_innate_immunogenicity"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.3898,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Innate safety prob=0.390 (TLR7/8=2, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "8040a76693e3dd95142ec625e901aaf87825fcae95468580125a269d439e8d54",
+          "details": {
+            "tlr7_8_motifs": 2,
+            "uridine_pct": 31.4,
+            "tlr7_8_risk": 0.56,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": false,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.6283,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Chemistry stability prob=0.628 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=False, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0acef9c7860f94a54f22131b83b6cc81b9015f721cf89b051323000e88de51a8",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 4,
+            "raw_stability_index": 0.57
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.953ms, query=0.018ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "8fb95d11713f60dfda96372eec78443bfae89846a47476e958dc5f662cab29a4",
+          "details": {
+            "query": "ATGAAGACCATCATTGCCCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.953,
+            "query_ms": 0.018,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'plasmid_dna_vector' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "b5e1bc50098ec11c71e3f4c7852c06c6d70877f680c6c4e882530610fe738505",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "plasmid_dna_vector",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "value": 0.4604,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.460: DNA vector integration risk (somatic_only enforced); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4d5f73808f5b29cdb5759bc5a2a6e5d7b2e9f5c83a82336095eb104071ce2af5",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": true,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        }
+      ]
+    }
+  ],
+  "assessment_canonical_sha256": "4fd5db41cc479a4178a29f24b421f1d19a68ab59314e7d3e2656e6155e2c9d1b"
+}

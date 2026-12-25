@@ -1,0 +1,484 @@
+{
+  "schema_version": "craftbio-pnt/1.2",
+  "campaign_id": "CAMP-CRAFTBIO-WP10-FIVE-PILOTS-R1",
+  "title": "CraftBio Five-Pilot In Silico Therapeutic Campaign (Diabetes & MASLD — Round 1 DBTL)",
+  "indications": [
+    "MASLD",
+    "diabetes"
+  ],
+  "human_targets": [
+    "FGF21",
+    "GLP1R",
+    "PNPLA3",
+    "VEGFA"
+  ],
+  "modalities": [
+    "aptamer",
+    "mrna_linear",
+    "peptide_cyclic",
+    "somatic_crispr_cas9"
+  ],
+  "lifecycle_state": "next_round",
+  "round_number": 1,
+  "seed": 20261225,
+  "dry_run": false,
+  "pilots": [
+    {
+      "pilot_slug": "peptide_glp1r_diabetes",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "lead_candidate_id": "PEP-GLP1R-012",
+      "lead_modality": "peptide_cyclic",
+      "n_candidates": 16,
+      "n_failed_or_discarded": 7,
+      "gate_verdicts": {
+        "G0": "pass",
+        "G1": "pass",
+        "G2": "conditional_pass",
+        "G3": "conditional_pass",
+        "G4": "conditional_pass",
+        "G5": "conditional_pass",
+        "G6": "conditional_pass",
+        "G7": "pending_experimental",
+        "G8": "conditional_pass",
+        "G9": "conditional_pass",
+        "G10": "conditional_pass"
+      },
+      "wp08_base_budget_usd_est": 680164.0,
+      "wp09_fto_risk_label": "high"
+    },
+    {
+      "pilot_slug": "nucleic_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "NUC-PNPLA3-007",
+      "lead_modality": "somatic_crispr_cas9",
+      "n_candidates": 12,
+      "n_failed_or_discarded": 0,
+      "gate_verdicts": {
+        "G0": "pass",
+        "G1": "pass",
+        "G2": "conditional_pass",
+        "G3": "conditional_pass",
+        "G4": "conditional_pass",
+        "G5": "conditional_pass",
+        "G6": "conditional_pass",
+        "G7": "pending_experimental",
+        "G8": "conditional_pass",
+        "G9": "conditional_pass",
+        "G10": "conditional_pass"
+      },
+      "wp08_base_budget_usd_est": 835647.0,
+      "wp09_fto_risk_label": "high"
+    },
+    {
+      "pilot_slug": "mrna_fgf21_masld",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "lead_modality": "mrna_linear",
+      "n_candidates": 4,
+      "n_failed_or_discarded": 1,
+      "gate_verdicts": {
+        "G0": "pass",
+        "G1": "pass",
+        "G2": "conditional_pass",
+        "G3": "conditional_pass",
+        "G4": "conditional_pass",
+        "G5": "conditional_pass",
+        "G6": "conditional_pass",
+        "G7": "pending_experimental",
+        "G8": "conditional_pass",
+        "G9": "conditional_pass",
+        "G10": "conditional_pass"
+      },
+      "wp08_base_budget_usd_est": 989678.0,
+      "wp09_fto_risk_label": "high"
+    },
+    {
+      "pilot_slug": "somatic_editing_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "lead_modality": "somatic_crispr_cas9",
+      "n_candidates": 9,
+      "n_failed_or_discarded": 1,
+      "gate_verdicts": {
+        "G0": "pass",
+        "G1": "pass",
+        "G2": "conditional_pass",
+        "G3": "conditional_pass",
+        "G4": "conditional_pass",
+        "G5": "conditional_pass",
+        "G6": "conditional_pass",
+        "G7": "pending_experimental",
+        "G8": "conditional_pass",
+        "G9": "conditional_pass",
+        "G10": "conditional_pass"
+      },
+      "wp08_base_budget_usd_est": 835647.0,
+      "wp09_fto_risk_label": "high"
+    },
+    {
+      "pilot_slug": "aptamer_vegfa_diabetes",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "lead_candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "lead_modality": "aptamer",
+      "n_candidates": 6,
+      "n_failed_or_discarded": 3,
+      "gate_verdicts": {
+        "G0": "pass",
+        "G1": "pass",
+        "G2": "conditional_pass",
+        "G3": "conditional_pass",
+        "G4": "conditional_pass",
+        "G5": "conditional_pass",
+        "G6": "conditional_pass",
+        "G7": "pending_experimental",
+        "G8": "conditional_pass",
+        "G9": "conditional_pass",
+        "G10": "conditional_pass"
+      },
+      "wp08_base_budget_usd_est": 603778.0,
+      "wp09_fto_risk_label": "medium"
+    }
+  ],
+  "gate_states": {
+    "G0": {
+      "gate": "G0",
+      "decision": "pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_orchestrator.g0_provenance_privacy",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "G0 verified SHA-256 provenance & privacy-safe local paths for 7 input artifacts (zero restricted/PII paths).",
+      "evidence_sha256": "0fa4f50d7738d3ccce3e67609f62bbc62cc9f93a5e28039938c3da96b2e31b0b"
+    },
+    "G1": {
+      "gate": "G1",
+      "decision": "pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_orchestrator.g1_scope_tpp",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "G1 verified all 5 pilots against WP-01 47-target human allowlist (diabetes/MASLD/cancer), somatic_only=true & governed vectors.",
+      "evidence_sha256": "fb892e1022557f6bf65da9c4e070f6cbeca146b0b39d4c9e2e53c03b3cc22ee5"
+    },
+    "G2": {
+      "gate": "G2",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_discover (WP-03 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-03 discovery catalogs & scope-guarded candidate pools across all 5 pilots; PathCraft remains uncalibrated_pending_wp02.",
+      "evidence_sha256": "463f63193581a3d28c830135bc3cdf7823b6377475183fb090921387d8d11168"
+    },
+    "G3": {
+      "gate": "G3",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_rna + craftbio_discover (WP-03/WP-05 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-03/WP-05 peptide, oligo, mRNA/circRNA/saRNA, somatic editing (somatic_only=true), and aptamer construct designs.",
+      "evidence_sha256": "931e67d4f7c13e6329c7d9c48a6ab13daebcfc10d22cd789297cea77db2674f2"
+    },
+    "G5": {
+      "gate": "G5",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_orchestrator.g5_structural_honesty",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "G5 audited 25 structural/RNA/peptide candidates: all hypotheses explicitly labeled predicted with Turner-2004/BiomolCraft AD limits (no pseudoknots, no m1Psi DeltaG); capped at conditional_pass pending experimental biophysics (SPR/CD/cryo-EM).",
+      "evidence_sha256": "2bebf676e46de0d0524b71da319ce27721dc74e52052e2ae38a9f360ad93cac3"
+    },
+    "G4": {
+      "gate": "G4",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_develop + craftbio_delivery (WP-04/WP-06 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-04/WP-06 Gate G4 with real delivery integration; unconditional pass blocked (dependent models remain uncalibrated_pending_wp02; active blocking drift_alert(s) present in ModelRegistry).",
+      "evidence_sha256": "443aa37c71266a752c229594a0f42954b2b1282ab333d7935b0b45b9d2cb5588"
+    },
+    "G6": {
+      "gate": "G6",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_pkpd (WP-07 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-07 PBPK/PD/TMDD Gate G6 (t1/2 calibrated MAE 0.321-0.365 log10(h), n=12-14; EC50/Kp/f_esc/ADA uncalibrated_pending_wp02).",
+      "evidence_sha256": "443aa37c71266a752c229594a0f42954b2b1282ab333d7935b0b45b9d2cb5588"
+    },
+    "G8": {
+      "gate": "G8",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_cmc (WP-08 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-08 CMC ProductionPNT v1.1.0 & Gate G8 (CoA 100% pending_measurement; non-transactional guards verified).",
+      "evidence_sha256": "443aa37c71266a752c229594a0f42954b2b1282ab333d7935b0b45b9d2cb5588"
+    },
+    "G9": {
+      "gate": "G9",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_regulatory (WP-09 reused)",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "Reused WP-09 Regulatory catalog, preliminary FTO screening & eCTD Module 3 checklist (NOT legal/regulatory/investment advice).",
+      "evidence_sha256": "443aa37c71266a752c229594a0f42954b2b1282ab333d7935b0b45b9d2cb5588"
+    },
+    "G7": {
+      "gate": "G7",
+      "decision": "hold",
+      "status": "pending_experimental",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_orchestrator.g7_falsifiable_plan",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "G7 pre-registered 5 falsifiable experimental assay descriptors with explicit go/no-go thresholds; status=pending_experimental (zero wet-lab execution performed or simulated).",
+      "evidence_sha256": "ed874070844328e7c011c102630c1cd8265df794a7b8e104f508d44bf4891ffc"
+    },
+    "G10": {
+      "gate": "G10",
+      "decision": "conditional_pass",
+      "status": "evaluated",
+      "stale": false,
+      "stale_reason": null,
+      "evaluator": "craftbio_orchestrator.g10_dbtl_prioritization",
+      "evaluated_at": "2026-12-25T17:00:00Z",
+      "rationale": "G10 prioritized 4/5 G7 assays within $250,000 USD descriptive cap (seed=20261225); decision=conditional_pass; unconditional pass blocked by: dependent models remain uncalibrated_pending_wp02; WP-08 CoAs remain pending_measurement; active blocking drift_alert(s) present in ModelRegistry; Gate G7 experimental validation remains pending_experimental.",
+      "evidence_sha256": "6afb6285da8739edc9713f8080a6f401e4ce5bc2431b33c28b46e818a309e203"
+    }
+  },
+  "stale_gates": [],
+  "model_registry_sha256": "0adb643454189b376cc49abe1f55d8a076ddfb55a5c9e5a380995bb72973f739",
+  "drift_alerts": [
+    {
+      "alert_id": "DRIFT-001",
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-DOMAIN-SHIFT",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-ADMETCRAFT-PEPTIDE-DOMAIN-SHIFT' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-002",
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-HALFLIFE-REG",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-ADMETCRAFT-PEPTIDE-HALFLIFE-REG' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-003",
+      "model_id": "MC-WP02-SEQCRAFT-PEPTIDE-SOLUBILITY",
+      "drift_type": "excluded_model_guard",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Model 'MC-WP02-SEQCRAFT-PEPTIDE-SOLUBILITY' failed WP-02 benchmark and is hard-excluded from ranking/promotion."
+    },
+    {
+      "alert_id": "DRIFT-004",
+      "model_id": "MC-WP04-PEP-MHC1-NOT-EVALUATED",
+      "drift_type": "missing_calibration_endpoint",
+      "severity": "high",
+      "blocks_unconditional_pass": true,
+      "reason": "Endpoint 'pep_mhc1_immunogenicity' is not_evaluated (100% abstention); blocks unconditional G4/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-005",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_crispr_cas9' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-006",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_prime_editing' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-007",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'sirna_galnac' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-008",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-MRNA-CAP1-M1PSI' (mrna_linear, 732 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-009",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'mrna_linear' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-010",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-CIRCRNA-PIE-IRES' (circrna, 504 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-011",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "applicability_domain_length_ood",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Construct 'RNA-FGF21-SARNA-SUBGENOMIC' (sarna, 584 nt) exceeds BiomolCraft 2D AD ceiling (320 nt); abstention active."
+    },
+    {
+      "alert_id": "DRIFT-012",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'sarna' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-013",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'somatic_base_editing' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    },
+    {
+      "alert_id": "DRIFT-014",
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "drift_type": "novel_chemistry_thermodynamic_gap",
+      "severity": "medium",
+      "blocks_unconditional_pass": true,
+      "reason": "Modality 'aptamer' uses modified nucleosides/sugars (m1Psi/2'-OMe/LNA) lacking native Turner-2004 NN DeltaG parameters; blocks unconditional G5/G10 pass."
+    }
+  ],
+  "next_round_proposal_sha256": "ed874070844328e7c011c102630c1cd8265df794a7b8e104f508d44bf4891ffc",
+  "ledger_path": "gates_ledger.jsonl",
+  "ledger_final_chain_sha256": "a2d5d305359288cdfa8e51c605b601fe98fb00596600c88832f531536878062f",
+  "transition_history": [
+    {
+      "from_state": "draft",
+      "to_state": "scoped",
+      "trigger_gate": "G1",
+      "gate_decision": "pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G0 provenance/privacy and G1 scope/allowlist cleared."
+    },
+    {
+      "from_state": "scoped",
+      "to_state": "discovered",
+      "trigger_gate": "G2",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G2 discovery pool validated."
+    },
+    {
+      "from_state": "discovered",
+      "to_state": "designed",
+      "trigger_gate": "G3",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G3 construct designs and G5 structural prediction labeling verified."
+    },
+    {
+      "from_state": "designed",
+      "to_state": "triaged",
+      "trigger_gate": "G4",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G4 developability & delivery triage evaluated."
+    },
+    {
+      "from_state": "triaged",
+      "to_state": "profiled",
+      "trigger_gate": "G6",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G6 PK/PD & translational exposure-response evaluated."
+    },
+    {
+      "from_state": "profiled",
+      "to_state": "cmc",
+      "trigger_gate": "G8",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G8 CMC manufacturability & ProductionPNT package evaluated."
+    },
+    {
+      "from_state": "cmc",
+      "to_state": "regulatory",
+      "trigger_gate": "G9",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G9 regulatory, preliminary FTO & portfolio audit evaluated."
+    },
+    {
+      "from_state": "regulatory",
+      "to_state": "awaiting_g7",
+      "trigger_gate": "G7",
+      "gate_decision": "hold",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G7 falsifiable experimental plan registered (status=pending_experimental)."
+    },
+    {
+      "from_state": "awaiting_g7",
+      "to_state": "next_round",
+      "trigger_gate": "G10",
+      "gate_decision": "conditional_pass",
+      "timestamp": "2026-12-25T17:00:00Z",
+      "note": "G10 DBTL next-round prioritization complete (conditional_pass pending G7 data)."
+    }
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true,
+    "not_legal_regulatory_or_investment_advice": true
+  },
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "provenance": {
+    "author": "CraftBio WP-10 DBTL Campaign Orchestrator",
+    "date": "2026-12-25T17:00:00Z",
+    "source": "wp10_campaign:CAMP-CRAFTBIO-WP10-FIVE-PILOTS-R1",
+    "sha256": "f2e925e07c136f74a92a8d25af097b236074b51ff6f9e727e179874c6397cbf8",
+    "tool": "craftbio-campaign",
+    "tool_version": "1.0.0"
+  },
+  "synthetic_pilot": true
+}

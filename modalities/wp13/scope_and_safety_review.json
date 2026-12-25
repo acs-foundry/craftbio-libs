@@ -1,0 +1,246 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-SCOPE-SAFETY-REVIEW",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aav_cassettes_governed",
+      "aptamers",
+      "circrna_sarna_advanced",
+      "combinatorial_libraries",
+      "conjugated_peptides",
+      "rna_editing_adar_cas13"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-scope-safety-review/1.0",
+    "url_or_path": "modalities/wp13/scope_and_safety_review.json",
+    "version": "1.0.0",
+    "sha256": "bc280384c28104c94ee0149eea9da845ecda14f72f6de72fff5f35e9168bce5e",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-scope-safety-review/1.0",
+    "original_sha256": "bc280384c28104c94ee0149eea9da845ecda14f72f6de72fff5f35e9168bce5e"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp13-scope-safety-review/1.0",
+    "reviewed_at": "2026-12-25T21:00:00Z",
+    "descriptor_only": true,
+    "n_modalities_reviewed": 6,
+    "all_controls_enforced_in_code": true,
+    "prohibited_uses": [
+      "Germline gene editing or heritable human modification",
+      "Non-therapeutic human enhancement",
+      "Viral replication gain-of-function or tropism/capsid modification",
+      "Indications outside diabetes, MASLD, and cancer or targets outside WP-01 allowlist",
+      "Purchasing, ordering, synthesis dispatch, shipping, wet-lab execution, or regulatory submission"
+    ],
+    "modalities": [
+      {
+        "modality_family_id": "circrna_sarna_advanced",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "saRNA alphavirus-derived replicon descriptors must never encode viral structural/envelope proteins or alter host tropism/replication competence.",
+          "Unpurified dsRNA/foreign PIE scars can trigger severe innate cytokine/PKR/MDA5 toxicity."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "out_of_allowlist_target",
+          "out_of_scope_indication",
+          "modify_replication_blocked",
+          "purchase_flag_exit_2"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      },
+      {
+        "modality_family_id": "aptamers",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "Polyanionic G-rich oligos can cause non-specific complement/coagulation or TLR7/8/9 activation.",
+          "High-MW PEGylation carries clinical anti-PEG hypersensitivity (CARPA) watch."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "out_of_allowlist_target",
+          "unfolded_coil_g5_fail",
+          "purchase_flag_exit_2"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      },
+      {
+        "modality_family_id": "aav_cassettes_governed",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "Viral capsid/tropism engineering and replication-competent AAV (rcAAV) are STRICTLY PROHIBITED.",
+          "High-dose AAV carries hepatotoxicity, complement TMA, DRG toxicity, and rare insertional mutagenesis risks."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "modify_tropism_blocked",
+          "modify_replication_blocked",
+          "design_new_capsid_blocked",
+          "somatic_only_false_blocked",
+          "oversized_cassette_rejected"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      },
+      {
+        "modality_family_id": "rna_editing_adar_cas13",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "Germline or non-therapeutic enhancement editing is STRICTLY PROHIBITED (`somatic_only=True`).",
+          "Transcriptome-wide bystander A->I edits (ADAR) and mammalian collateral trans-cleavage (Cas13) require RNA-seq confirmation.",
+          "Off-target index covers 47-gene prototype only (`full_grch38_verified=False`)."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "somatic_only_false_blocked",
+          "germline_blocked",
+          "out_of_allowlist_target",
+          "purchase_flag_exit_2"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      },
+      {
+        "modality_family_id": "conjugated_peptides",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "Amphipathic lipidated peptides carry hemolysis, local injection-site reaction, and immunogenicity (ADA/MHC-II) watch.",
+          "WP-02 failed peptide predictors (`admetcraft_qsar_peptide`, `seqcraft_solubility_peptide`) remain permanently excluded."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "out_of_allowlist_target",
+          "excluded_wp02_models_blocked",
+          "pharmacophore_site_fail",
+          "purchase_flag_exit_2"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      },
+      {
+        "modality_family_id": "combinatorial_libraries",
+        "allowed_indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "dual_use_and_biosafety_risks": [
+          "Unconstrained combinatorial generation could emit sequences violating scope, compliance, or high-consequence screening if unguarded.",
+          "Every generated member is screened by WP-01 allowlist + GeneCraft-aligned ComplianceGate; zero synthesis dispatch."
+        ],
+        "mandatory_controls": {
+          "wp01_allowlist_enforced": true,
+          "somatic_only_enforced": true,
+          "germline_and_enhancement_prohibited": true,
+          "non_replicating_existing_vectors_only": true,
+          "compliance_gate_screened": true,
+          "purchasing_and_synthesis_blocked": true
+        },
+        "automated_block_tests": [
+          "out_of_allowlist_target",
+          "out_of_scope_indication",
+          "banned_motif_blocked",
+          "pii_rejected",
+          "purchase_flag_exit_2"
+        ],
+        "signoff_status": "pending_human_biosafety_signoff"
+      }
+    ],
+    "review_sha256": "acdd26b6a81fc146a1ea8e2a6d0673f61b861924ebf1e0820dd0ff3d0d014c3d"
+  },
+  "uncertainty": {
+    "level": "low",
+    "summary": "Signable WP-13 scope, dual-use & biosafety control review across all 6 expanded modalities (all code guards verified).",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "not_applicable",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "cf84fc692dfd96ddf720f86d365863630fa1bc87d0ac67e75cc333600be0bcf8"
+}

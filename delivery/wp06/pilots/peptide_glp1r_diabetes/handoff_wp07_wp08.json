@@ -1,0 +1,1223 @@
+{
+  "schema_version": "craftbio-wp06-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "title": "peptide_glp1r_diabetes (GLP1R / diabetes)",
+  "n_candidates": 16,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-012",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~0.9 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_cyclic",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "f36e13f3aa39145237239386fb68f3f5a4da55e4d2a0d1f9b8ffcbe3fbe3afa3"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-006",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_n_methylated",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "ecba702088783785c27fe0ee5ebd26d5b6a5b080e8b1b346c00753e258d9645f"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-008",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_d_amino",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "02cc877412a24dc148dc8e3cae50631d65129af43e356919ab7a4804c89fc5d3"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-009",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_d_amino",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "ac5cf691ddad1356c46c9d9b18c0672643e162520b9d20b9a3aade7441b4357b"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-007",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_n_methylated",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "0484a178ce36aa4c139062fe14b57d6ff278a22dfb2a88d8bae078bc96a87ab7"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-013",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_stapled",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "548d8bbd5c1e261a3af3aa682f46f6f4f88d12ce63589b4d4e0e53a481b8cb06"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-016",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lipid_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "lipid",
+          "attachment_site": "Lys_sidechain",
+          "linker": "gammaGlu_2xOEG",
+          "valency": null,
+          "lipid_moiety": "C16_palmitoyl_gammaGlu",
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Fatty-acylated peptide engages extracellular receptor (e.g. GLP1R); albumin binding shields renal clearance and proteolysis without requiring endosomal escape."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_lipopeptide",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lipid_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": true,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_lipid_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "1d7a9d92efa296ca80822bee40d2a134104d9cc1944404b3ff7f42ae6d271a3b"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-011",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~0.9 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "75f8232c939fafefcb6e68761a6fe6a8806c940fe828af6834102894ed120e0e"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-015",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lipid_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "lipid",
+          "attachment_site": "Lys_sidechain",
+          "linker": "gammaGlu_2xOEG",
+          "valency": null,
+          "lipid_moiety": "C16_palmitoyl_gammaGlu",
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Fatty-acylated peptide engages extracellular receptor (e.g. GLP1R); albumin binding shields renal clearance and proteolysis without requiring endosomal escape."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_lipopeptide",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lipid_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": true,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_lipid_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "4017afcbae75052b5eb7ce21f3c9db1661d7f014062c5055a5aa4d49cc4b4ab6"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-010",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.0 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "f3ae0c20f3ee7714235d8aee6d33e93fbd892abf59ae994416c62c9332face7c"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-002",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "e9007ebb3231779a32eb82ea5250989ec2d8e3ab9fe30e881b84b32ab60ed65f"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-001",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "f6ea73e9f7a651dd244a1a1b1223bd65276024b1b9d8bbf0cde776443375deb8"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-003",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "7e6dcfde41f9c9ec367b158669a43a633a1742f87804723ccd41ebb7a695c23e"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-014",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_stapled",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "0a646d619f8d0debd7133bfca455769dd9e8af1dd9a6dd72feeae0607ab68481"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-005",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_fail",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Cargo failed WP-04 serum stability; non-encapsulated conjugate cannot shield unprotected backbone from plasma nucleases/proteases.",
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "d5bd359b6285ff4f42cc3cc7339a308533ba1470e2b66209f1441df99b846a31"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "PEP-GLP1R-004",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_fail",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "Free peptide without half-life extension (acylation/PEG/Fc) faces rapid renal filtration unless dosed frequently or formulated as depot/oral permeation-enhanced tablet."
+      ],
+      "risks": [
+        "Cargo failed WP-04 serum stability; non-encapsulated conjugate cannot shield unprotected backbone from plasma nucleases/proteases.",
+        "Unconjugated free peptide (MW~1.1 kDa < 5 kDa glomerular cutoff) lacks albumin-binding lipidation/Fc/PEG half-life extension."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or oral bRo5 macrocycle",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "593437cea74d7f676a89b6f85234d297e31ff844a7bd4676956a4485236bcab2"
+    }
+  ],
+  "bundle_sha256": "7d549917d46c804365686bb238b16d220b5a0fe3b6a0beb2b632c8a8b1ff5365"
+}

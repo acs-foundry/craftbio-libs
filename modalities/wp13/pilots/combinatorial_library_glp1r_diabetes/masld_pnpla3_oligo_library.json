@@ -1,0 +1,158 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-COMBLIB-OLIGO-PNPLA3",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-combinatorial-library/1.0",
+    "url_or_path": "modalities/wp13/combinatorial:oligo:PNPLA3",
+    "version": "1.0.0",
+    "sha256": "6fde2d1b6c2d0221373a793f8d55f2e1b77ebf3049a64d3a2b0252ce6c0efcf7",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-combinatorial-library/1.0",
+    "original_sha256": "6fde2d1b6c2d0221373a793f8d55f2e1b77ebf3049a64d3a2b0252ce6c0efcf7"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp13-combinatorial-library/1.0",
+    "modality_family_id": "combinatorial_libraries",
+    "library_family": "oligo",
+    "human_target": "PNPLA3",
+    "indication": "MASLD",
+    "scaffold_template": "UGGAGCAGGUGAUCUUCUGGA",
+    "seed": 20261225,
+    "computed_space_metrics": {
+      "evidence_type": "computed",
+      "sequence_space_cardinality": 54,
+      "chemistry_variants_count": 3,
+      "total_combinatorial_space_cardinality": 162,
+      "n_sampled_passed_compliance": 6,
+      "n_discarded_compliance": 0,
+      "mean_pairwise_3mer_jaccard_diversity_0_1": 0.3597,
+      "mean_novelty_vs_wp03_catalog_0_1": 0.5401
+    },
+    "synthesis_proposed": false,
+    "sampled_members": [
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-01",
+        "sequence": "AGGAGCAGGUGAACUUCUAGA",
+        "chemistry_pattern": "ESC_2OMe_2F_GalNAc",
+        "mutations": [
+          "U1A",
+          "U13A",
+          "G19A"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.6,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-02",
+        "sequence": "AGGAGCAGGUGAUCUGCUGGA",
+        "chemistry_pattern": "2OMe_rich_5VP_GalNAc",
+        "mutations": [
+          "U1A",
+          "U16G"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.3846,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-03",
+        "sequence": "AGGAGCAGGUGAACUUCUAGA",
+        "chemistry_pattern": "2OMe_rich_5VP_GalNAc",
+        "mutations": [
+          "U1A",
+          "U13A",
+          "G19A"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.6,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-04",
+        "sequence": "AGGAGCAGGUGAUCUUCUUGA",
+        "chemistry_pattern": "gapmer_5_10_5_2MOE_PS",
+        "mutations": [
+          "U1A",
+          "G19U"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.4815,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-05",
+        "sequence": "UGGAGCAGGUGAACUUCUAGA",
+        "chemistry_pattern": "2OMe_rich_5VP_GalNAc",
+        "mutations": [
+          "U13A",
+          "G19A"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.5938,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      },
+      {
+        "member_id": "WP13-LIB-OLI-PNPLA3-06",
+        "sequence": "AGGAGCAGGUGACCUUCUAGA",
+        "chemistry_pattern": "ESC_2OMe_2F_GalNAc",
+        "mutations": [
+          "U1A",
+          "U13C",
+          "G19A"
+        ],
+        "novelty_vs_wp03_catalog_0_1": 0.5806,
+        "compliance_gate_allowed": true,
+        "verdict": "conditional_pass",
+        "descriptor_only_no_synthesis": true
+      }
+    ],
+    "discarded_members": []
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Exact combinatorial cardinality (162), diversity (0.3597), and catalog novelty (0.5401) are computed; biological hit rate uncalibrated_pending_wp02.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "3ed74d9224861110577028991c76ca2bb04a4bd7a0133b51d5a57acd599bb08e"
+}

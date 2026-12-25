@@ -1,0 +1,1175 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-007",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "CCAGAAGATCACCTGCTCCA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_crispr_cas9 (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_crispr_cas9 targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-007",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "b639d2a8666ff03cd7d6894f7cb37bbb7687e07d96ce190b8579cf669d930452",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #1: Selected rank #1 (score=0.9000, diversity_novelty=1.000, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=1.000) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": false,
+      "summary": "Score=0.9000 (novelty=1.000) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "bbe0666be10ff6d2e48eb77a932cd2ad5380e3ff0fde183ad0f81da1eadf0a03",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=1.000; reason=Selected rank #1 (score=0.9000, diversity_novelty=1.000, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-008",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "TCCAGAAGATCACCTGCTCC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_crispr_cas9 (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_crispr_cas9 targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-008",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "9007e92cd5732f42fb01d9075b150d8a909c0821503e951e67e3fbe54f4ecb59",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Discarded for shortlist diversity (3-mer Jaccard=1.00 > threshold 0.78 vs higher-ranked selected candidate)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=0.000) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.9000 (novelty=0.000) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "ba416fea908c9bae7ce3363f687b24f67546fb90176cd3df1ec09e348238dbff",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['low_diversity_near_duplicate']; novelty=0.000; reason=Discarded for shortlist diversity (3-mer Jaccard=1.00 > threshold 0.78 vs higher-ranked selected candidate)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-009",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "GCAGGTGATCTTCTGGATCC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_crispr_cas9 (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_crispr_cas9 targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-009",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "579756a694abc836b3c4615c1e7e219d981790c6ddb00b1c1738bddc4914077d",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #2: Selected rank #2 (score=0.9000, diversity_novelty=0.808, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=0.808) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": false,
+      "summary": "Score=0.9000 (novelty=0.808) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "9155dd2625743b81ca727abae7dc47828a57635d8ba60f1d1159bb22964174c8",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.808; reason=Selected rank #2 (score=0.9000, diversity_novelty=0.808, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-010",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_prime_editing",
+    "sequence_or_structure": "CCAGAAGATCACCTGCTCCACCAGAAGATCACCATGGATGCCAGCCT",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_prime_editing (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_prime_editing targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-010",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "c328e46c041e29a2b60178534392c860c4770c1679d7deaade28dcaba11d0bae",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #3: Selected rank #3 (score=0.9000, diversity_novelty=0.273, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=0.273) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": false,
+      "summary": "Score=0.9000 (novelty=0.273) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "fe5d4a2fa2e6af59629e0f094a6cc40af006f96e5cd06f7c90c7cbafe11b2c18",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.273; reason=Selected rank #3 (score=0.9000, diversity_novelty=0.273, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-011",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_prime_editing",
+    "sequence_or_structure": "TCCAGAAGATCACCTGCTCCTCCAGAAGATCACATGGATGCCAGCCT",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_prime_editing (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_prime_editing targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-011",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "875e5e6b352438909fe196637297f70f42581e752671ca41337b66b70b18477a",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Discarded for shortlist diversity (3-mer Jaccard=0.96 > threshold 0.78 vs higher-ranked selected candidate)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=0.043) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.9000 (novelty=0.043) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "9078c916c68745b886d9b54202b3861208f63e4d2b29a60134c9e886679012c5",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['low_diversity_near_duplicate']; novelty=0.043; reason=Discarded for shortlist diversity (3-mer Jaccard=0.96 > threshold 0.78 vs higher-ranked selected candidate)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-012",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_prime_editing",
+    "sequence_or_structure": "GCAGGTGATCTTCTGGATCCGCAGGTGATCTTCATGGATGCCAGCCT",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified synthetic guide/pegRNA descriptor (2'-OMe/PS terminal 3 nt) for somatic_prime_editing (somatic_only)",
+      "backbone": "Synthetic single-guide / pegRNA with 5'/3' 2'-OMe + PS end protection",
+      "modifications": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ]
+    },
+    "mechanism": "Strictly somatic somatic_prime_editing targeting human PNPLA3 locus",
+    "delivery": {
+      "system": "lnp",
+      "route": "Intravenous (IV) hepatic/somatic LNP",
+      "target_tissue": "Human somatic tissue (non-germline strictly enforced)",
+      "formulation_notes": "Co-formulated editor mRNA + sgRNA/pegRNA descriptor (WP-05/WP-06)."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-012",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.9,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "8d75b0be61266a99a0fe6f75ff2f7d3576bee949501d8c18157e4031cc693264",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #4: Selected rank #4 (score=0.9000, diversity_novelty=0.400, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.9000 (novelty=0.400) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": false,
+      "summary": "Score=0.9000 (novelty=0.400) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "198c7b0ae2a679c4d61ae9767443d51cc4299c873eaccecb1b426e3d9a9bf57c",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.400; reason=Selected rank #4 (score=0.9000, diversity_novelty=0.400, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-001",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "AGGAUCCAGAAGAUCACCUUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC-style 2'-OMe / 2'-F alternating pattern with terminal PS linkages and 3'-sense triantennary GalNAc",
+      "backbone": "Phosphodiester with 2x terminal phosphorothioate (PS) overhangs",
+      "conjugate": "Triantennary GalNAc (ASGPR hepatocyte targeting)",
+      "termini_or_cap": "5'-VP (vinylphosphonate) on antisense guide; 3'-GalNAc on sense",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-vinylphosphonate",
+        "triantennary_GalNAc",
+        "pattern:5VP-mA*fG*mGmAmUfCmCmAmGmAmAmGmAfUmCfAmCmCmUmU*mU"
+      ]
+    },
+    "mechanism": "RISC/Ago2-mediated hepatic mRNA cleavage of human PNPLA3",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "Subcutaneous (SC)",
+      "target_tissue": "Human hepatocyte (ASGPR-mediated uptake)",
+      "formulation_notes": "Aqueous PBS/saline buffer descriptor; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-001",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.89,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "722aa0d4bc19191220df85ae38b23b53111973e92e899216c428d9135e099520",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #5: Selected rank #5 (score=0.8900, diversity_novelty=0.720, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.8900 (novelty=0.720) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "Score=0.8900 (novelty=0.720) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "6d7547c0678fe953b45f212a80db4900b4d2ef0c3342337d6b8cc7714fd21ebc",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.720; reason=Selected rank #5 (score=0.8900, diversity_novelty=0.720, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-004",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "GAUCCAGAAGAUCACCUGCU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA phosphorothioate RNase H1 gapmer descriptor",
+      "backbone": "Full phosphorothioate (PS) with 5-Me-C in CpG motifs",
+      "termini_or_cap": "5-nt 2'-MOE wings flanking 10-nt 2'-deoxy gap",
+      "modifications": [
+        "2'-MOE_wings",
+        "phosphorothioate",
+        "5-methylcytosine",
+        "pattern:[MOE-G]*[MOE-A]*[MOE-T]*[MOE-C]*[MOE-C]*dA*dG*dA*dA*dG*dA*dT*dC*dA*dC*[MOE-C]*[MOE-T]*[MOE-G]*[MOE-C]*[MOE-T]"
+      ]
+    },
+    "mechanism": "RNase H1-mediated degradation of human PNPLA3 pre-mRNA/mRNA",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV",
+      "target_tissue": "Human liver / disease tissue",
+      "formulation_notes": "Unconjugated or GalNAc-conjugated ASO descriptor."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-004",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.68,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "920a03481da81137a3360489ab83ca4d2c3fcad5e1070aab8ab89cb6efea0c9c",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.6800) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.6800 (novelty=0.368) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "Score=0.6800 (novelty=0.368) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "c5a63faf94121bf99b63397bf2e2cb428f258bddd0ace3ec0cefd3299454c2a1",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.368; reason=Passed filters (score=0.6800) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-002",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "AAGAUCACCUGCUCCAGGGUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC-style 2'-OMe / 2'-F alternating pattern with terminal PS linkages and 3'-sense triantennary GalNAc",
+      "backbone": "Phosphodiester with 2x terminal phosphorothioate (PS) overhangs",
+      "conjugate": "Triantennary GalNAc (ASGPR hepatocyte targeting)",
+      "termini_or_cap": "5'-VP (vinylphosphonate) on antisense guide; 3'-GalNAc on sense",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-vinylphosphonate",
+        "triantennary_GalNAc",
+        "pattern:5VP-mA*fA*mGmAmUfCmAmCmCmUmGmCmUfCmCfAmGmGmGmU*mU"
+      ]
+    },
+    "mechanism": "RISC/Ago2-mediated hepatic mRNA cleavage of human PNPLA3",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "Subcutaneous (SC)",
+      "target_tissue": "Human hepatocyte (ASGPR-mediated uptake)",
+      "formulation_notes": "Aqueous PBS/saline buffer descriptor; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-002",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.67,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "aa42b5d59f14f4f187ab5ea37daa0a21a5d679f973960372537dd8094bd51582",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.6700) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.6700 (novelty=0.478) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "Score=0.6700 (novelty=0.478) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "3f45bff5149975fb69f69773014a85db6ed386b657a5fbbeb3fb5f52de413e9c",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.478; reason=Passed filters (score=0.6700) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-003",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "AGCUCCUCCAGGAUCCAGAUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC-style 2'-OMe / 2'-F alternating pattern with terminal PS linkages and 3'-sense triantennary GalNAc",
+      "backbone": "Phosphodiester with 2x terminal phosphorothioate (PS) overhangs",
+      "conjugate": "Triantennary GalNAc (ASGPR hepatocyte targeting)",
+      "termini_or_cap": "5'-VP (vinylphosphonate) on antisense guide; 3'-GalNAc on sense",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-vinylphosphonate",
+        "triantennary_GalNAc",
+        "pattern:5VP-mA*fG*mCmUmCfCmUmCmCmAmGmGmAfUmCfCmAmGmAmU*mU"
+      ]
+    },
+    "mechanism": "RISC/Ago2-mediated hepatic mRNA cleavage of human PNPLA3",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "Subcutaneous (SC)",
+      "target_tissue": "Human hepatocyte (ASGPR-mediated uptake)",
+      "formulation_notes": "Aqueous PBS/saline buffer descriptor; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-003",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.57,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "82c6a35e193989071131c35fe42ea040603e3425dac7fc05a55c3c08d8721ecb",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.5700) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5700 (novelty=0.550) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "Score=0.5700 (novelty=0.550) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "d0eb80b2c9982117cedcff6060fa17ea8bb236a4409c7b584e65e927f9904079",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.550; reason=Passed filters (score=0.5700) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-005",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "UGCUCCAGGCUGGCAUCCAU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA phosphorothioate RNase H1 gapmer descriptor",
+      "backbone": "Full phosphorothioate (PS) with 5-Me-C in CpG motifs",
+      "termini_or_cap": "5-nt 2'-MOE wings flanking 10-nt 2'-deoxy gap",
+      "modifications": [
+        "2'-MOE_wings",
+        "phosphorothioate",
+        "5-methylcytosine",
+        "pattern:[MOE-T]*[MOE-G]*[MOE-C]*[MOE-T]*[MOE-C]*dC*dA*dG*dG*dC*dT*dG*dG*dC*dA*[MOE-T]*[MOE-C]*[MOE-C]*[MOE-A]*[MOE-T]"
+      ]
+    },
+    "mechanism": "RNase H1-mediated degradation of human PNPLA3 pre-mRNA/mRNA",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV",
+      "target_tissue": "Human liver / disease tissue",
+      "formulation_notes": "Unconjugated or GalNAc-conjugated ASO descriptor."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-005",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.56,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "d22bae9fa1e44a1efb8fb4e55122bd464438fe915b6b347821ee0d60e62658d0",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.5600) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5600 (novelty=0.792) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "Score=0.5600 (novelty=0.792) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "4290a867c11b692b99f33310a0fe522d28f4514a9df97d5c75cfcc6c87b9e23c",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.792; reason=Passed filters (score=0.5600) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "NUC-PNPLA3-006",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "AAGAUCACCUGCUCCAGGGC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA phosphorothioate RNase H1 gapmer descriptor",
+      "backbone": "Full phosphorothioate (PS) with 5-Me-C in CpG motifs",
+      "termini_or_cap": "5-nt 2'-MOE wings flanking 10-nt 2'-deoxy gap",
+      "modifications": [
+        "2'-MOE_wings",
+        "phosphorothioate",
+        "5-methylcytosine",
+        "pattern:[MOE-A]*[MOE-A]*[MOE-G]*[MOE-A]*[MOE-T]*dC*dA*dC*dC*dT*dG*dC*dT*dC*dC*[MOE-A]*[MOE-G]*[MOE-G]*[MOE-G]*[MOE-C]"
+      ]
+    },
+    "mechanism": "RNase H1-mediated degradation of human PNPLA3 pre-mRNA/mRNA",
+    "delivery": {
+      "system": "other_therapeutic_delivery",
+      "route": "Subcutaneous (SC) or IV",
+      "target_tissue": "Human liver / disease tissue",
+      "formulation_notes": "Unconjugated or GalNAc-conjugated ASO descriptor."
+    },
+    "TPP": {
+      "id": "TPP-WP03-NUC-PNPLA3-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "Subcutaneous GalNAc (hepatic) or somatic LNP IV",
+      "dosing_frequency": "Q1M-Q3M (siRNA/ASO) or somatic single/repeat dose",
+      "potency_target": ">= 70% mRNA knockdown / functional modulation of human PNPLA3 (pending assay)",
+      "selectivity_target": "Zero <=2mm cross-target hits in reference panel; GRCh38 transcriptome scan required at G4",
+      "safety_margin_target": "Minimal TLR7/8 and G-quadruplex motifs; somatic_only enforced for editing/vectors",
+      "cmc_constraints": "Standard phosphoramidite / IVT descriptor only (no order or synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-NUC-PNPLA3-006",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.56,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:nucleic:PNPLA3:MASLD",
+        "tool": "biomolcraft-cli+seqcraft-cli",
+        "tool_version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+        "sha256": "5db17c06e63e7bc76ee742b94ec1e06406a301b2defbc0fd5d43bb2d51f9c77d",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.5600) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-NUC-PNPLA3",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5600 (novelty=0.455) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "Score=0.5600 (novelty=0.455) at chr22:43928820-43928891 (ENST00000216180.8 / NM_025225.3, exon 3); BiomolCraft uses in-house 2D stacking scale (not Turner-2004); potency uncalibrated_pending_wp02.",
+      "missing_data": [
+        "Experimental potency/IC50 or editing indel/bystander rate (uncalibrated_pending_wp02 / WP-05)",
+        "Full GRCh38 transcriptome/genome-wide off-target scan (local 10-gene panel only in WP-03)",
+        "Chemical modification stability & LNP/GalNAc biodistribution (deferred to WP-04/WP-06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Romeo et al. Nat Genet 2008 (rs738409); Ensembl ENST00000216180.8",
+      "sha256": "c84816a90dae9ec74aaee76610f41e868d019acde9d8a4efe50193576bdc9e6a",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.455; reason=Passed filters (score=0.5600) but ranked below shortlist top_k=5"
+  }
+]

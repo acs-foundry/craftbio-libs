@@ -1,0 +1,139 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "protocol_pnt",
+  "envelope_id": "ENV-WP13-SHEET-AAV_CASSETTES_GOVERNED",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aav_cassettes_governed"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-design-sheet/1.0",
+    "url_or_path": "modalities/wp13/design_sheets/aav_cassettes_governed.json",
+    "version": "1.0.0",
+    "sha256": "3285fd40bfd9e0633f971e9a95e1c4cbff39da19424e91a1f939d508d9d217d1",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-design-sheet/1.0",
+    "original_sha256": "3285fd40bfd9e0633f971e9a95e1c4cbff39da19424e91a1f939d508d9d217d1"
+  },
+  "evidence_type": "assumption",
+  "payload": {
+    "schema_version": "craftbio-wp13-design-sheet/1.0",
+    "modality_family_id": "aav_cassettes_governed",
+    "title": "Governed Non-Replicating AAV Therapeutic Cassettes (Existing Serotypes ONLY)",
+    "extends": [
+      "craftbio_delivery.vectors",
+      "craftbio_rna.aptamer_cassette_designer"
+    ],
+    "therapeutic_fit": {
+      "diabetes": "Somatic beta-cell/pancreatic or hepatic endocrine gene expression using existing serotypes (ssAAV8/ssAAV5/ssAAV9) or non-viral CpG-depleted pDNA.",
+      "MASLD": "Single-dose somatic hepatic gene expression (e.g. FGF21, protective metabolic factors) via clinical-precedent ssAAV8/scAAV8/ssAAV5.",
+      "cancer": "Strictly localized somatic expression descriptors with tumor-selective promoters (no oncolytic/replicating vectors)."
+    },
+    "subtypes": [
+      "ssAAV_cassette_descriptor (<= 4,700 bp total including 2x145 bp ITRs; usable <= 4,410 bp)",
+      "scAAV_compact_cassette_descriptor (<= 2,300 bp total including 2x145 bp ITRs; usable <= 2,010 bp)",
+      "non_viral_cpg_depleted_pdna_minicircle (<= 8,000 bp repeat-dosable LNP-DNA alternative)"
+    ],
+    "design_rules_and_constraints": [
+      "HARD GOVERNANCE: Existing non-replicating serotypes from WP-06 `EXISTING_VECTOR_CATALOG` ONLY (`ssAAV8`, `scAAV8`, `ssAAV5`, `ssAAV3B`, `ssAAV9`, `ssAAV6`, `lnp_cpg_depleted_pdna`).",
+      "HARD BLOCK: `modify_replication=True`, `modify_tropism=True`, `design_new_capsid=True`, `somatic_only=False` raise `VectorGovernanceError`.",
+      "Explicit element-by-element bp budget: `5'-ITR + promoter + 5'-UTR/intron + Kozak + CDS + WPRE/3'-UTR + poly(A) + 3'-ITR <= max_payload_bp`.",
+      "CpG dinucleotide depletion check on CDS/regulatory elements to mitigate TLR9 innate DNA sensing (especially critical for scAAV)."
+    ],
+    "inputs_outputs_and_schema": {
+      "inputs": [
+        "WP-01 allowlisted human_target & indication",
+        "Authorized tissue (`liver|pancreas|tumor`)",
+        "Existing vector_id",
+        "Promoter/UTR/CDS/poly(A) selections"
+      ],
+      "outputs": [
+        "Modular cassette coordinate table & exact bp budget",
+        "Packaging feasibility verdict",
+        "CpG/TLR9 risk audit",
+        "WP-06/WP-08 CMC handoff"
+      ],
+      "contract_schema": "craftbio-contract/1.0"
+    },
+    "reused_engines": [
+      "craftbio_delivery.vectors",
+      "craftbio_rna.mrna_designer",
+      "craftbio_rna.aptamer_cassette_designer",
+      "craftbio_cmc.guardrails"
+    ],
+    "parameters_and_seeds": {
+      "default_seed": 20261225,
+      "ssaav_max_bp": 4700,
+      "scaav_max_bp": 2300,
+      "itr_bp_pair": 290
+    },
+    "ad_uncertainty_abstention": {
+      "applicability_domain": "Exact bp stoichiometry is `computed`; human hepatocyte/pancreatic transduction potency, pre-existing NAb neutralization, and liver transaminitis remain `uncalibrated_pending_wp02`.",
+      "abstention_policy": "Fail over-packaged cassettes (>max_payload_bp); cap feasible cassettes at conditional_pass pending G7 NAb & transduction assays.",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "safety_and_scope_controls": [
+      "ZERO capsid engineering, ZERO tropism alteration, ZERO replication-competent vectors (`rcAAV` absence mandatory in CMC).",
+      "Strictly somatic delivery (`somatic_only=True`); germline delivery hard-blocked; FDA long-term integration follow-up noted."
+    ],
+    "delivery_cmc_pk_handoff": {
+      "delivery_wp06": "Direct reuse of WP-06 `evaluate_vector_compatibility` & public seroprevalence tables (AAV5 5-15% vs AAV8 20-40% NAb).",
+      "pkpd_wp07": "Episomal persistence & single-dose transduction kinetics (repeat dosing infeasible for AAV due to NAb).",
+      "cmc_wp08": "HEK293/Sf9 platform, empty:full capsid ratio (AEX/AUC), vg/mL ddPCR titer, mandatory rcAAV absence QC (pending_measurement)."
+    },
+    "datasets_and_licenses": [
+      "Public AAV serotype literature (Wang NRDD 2019; Nathwani NEJM 2011; Pipe NEJM 2023) + CraftBio WP-13 synthetic_labeled_v1 benchmark (MIT OR Apache-2.0)."
+    ],
+    "limitations": [
+      "No experimental transduction efficiency or patient NAb titration dataset mounted for WP-02 calibration.",
+      "Promoter transcriptional strength in primary human tissues is a literature descriptor, not a calibrated predictor."
+    ],
+    "experimental_validation_plan": [
+      "G7-1: Plasmid ITR integrity sequencing (SmaI/ddPCR) + packaged vector full:empty ratio & rcAAV-negative release assay.",
+      "G7-2: Primary human hepatocyte/islet transduction & secreted protein expression + anti-capsid NAb neutralization screen."
+    ],
+    "date": "2026-12-25T21:00:00Z",
+    "sheet_sha256": "e7301198baf43cfede2b671bfcc39039dfb3b5cbb9f8d3c880d5090b5b3d8cec"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 structured modality design sheet for aav_cassettes_governed; real experimental benchmarks remain not_evaluated.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "b86b9778fc18c963fac589e8f31c7d8a4c9ed01fd3089ef11bc09039b021506f"
+}

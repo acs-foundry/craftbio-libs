@@ -1,0 +1,316 @@
+{
+  "schema_version": "craftbio-wp09-competitive-tpp/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "pilot_slug": "mrna_fgf21_masld",
+  "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+  "indication": "MASLD",
+  "human_target": "FGF21",
+  "modality": "mrna_linear",
+  "consulted_at": "2026-12-25T16:00:00Z",
+  "tpp_attributes": {
+    "target_population": "Adult MASLD/MASH patients with moderate-to-advanced fibrosis (F2-F3)",
+    "projected_regimen_wp07": {
+      "route": "iv",
+      "dose_mg": 14.0,
+      "interval_days": 14.0,
+      "annual_api_mg_per_patient": 364.98,
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "durability_profile": "Repeat dosing per WP-07 PK/PD projection (interval=14.0 d; uncalibrated_pending_wp02)",
+    "standard_of_care_benchmark": "Oral resmetirom (Rezdiffra, NCT03900429) plus late-stage Phase 3 protein biologics pegozafermin (ENLIGHTEN NCT06318169, QW/Q2W SC) and efruxifermin (SYNCHRONY NCT06215716, QW SC).",
+    "competitive_advantage_and_bar": "High bar: chronic repeat IV LNP-mRNA/circRNA/saRNA faces steep dosing-convenience, CARPA/anti-PEG tolerability, and CMC cost ($990k-$1.24M est.) hurdles versus QW/Q2W SC Fc-FGF21/glycoPEG-FGF21 proteins unless circRNA achieves multi-week durability at low LNP lipid load.",
+    "differentiation_status": "high_risk",
+    "cmc_summary_wp08": {
+      "lead_route_id": "ivt_rna_plus_lnp_formulation",
+      "g8_decision": "conditional_pass",
+      "budget_usd_min_base_high_assumption": [
+        692773.0,
+        989678.0,
+        1731933.0
+      ],
+      "coa_status": "pending_measurement"
+    },
+    "ip_fto_summary_wp09": {
+      "fto_risk_label": "high",
+      "matched_patent_families": [
+        "US9364435B2",
+        "US9868692B2",
+        "US10166298B2",
+        "US10519189B2",
+        "US10913768B2"
+      ],
+      "requires_patent_counsel": true
+    },
+    "regulatory_pathway_summary_wp09": {
+      "fda_center": "CBER or CDER (confirm jurisdiction at Pre-IND; therapeutic protein-encoding mRNA often CBER/CDER case-by-case)",
+      "fda_application_pathway": "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+      "ema_pathway": "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA",
+      "combination_product_note": "IV LNP infusion vial (21 CFR Part 4 triggered only if co-packaged device is added)."
+    },
+    "wp07_falsification_triggers": [
+      "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+      "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+      "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+    ],
+    "critical_missing_data_for_g7": [
+      "Wet-lab potency (IC50/EC50), primary human hepatocyte/islet functional response, and target engagement.",
+      "Measured human serum/plasma stability, endosomal escape / tissue Kp, and innate cytokine / ADA immunogenicity.",
+      "Non-GMP feasibility synthesis batch replacing CoA pending_measurement and validating yield/impurity assumptions.",
+      "Formal patent attorney FTO clearance (sequence & Markush) and FDA pre-IND / EMA Scientific Advice alignment."
+    ]
+  },
+  "public_clinical_comparators": {
+    "connector_status": "ok",
+    "query_sha256": "52bb9d47e8bb844189621dc1c4495f9049a5754bd728c8bb29b9d823dc4cb383",
+    "response_sha256": "198fd8fbdfee982dd6ba3cc713f7e18cc65c80c6097349a03e89e84fdb638e9f",
+    "records": [
+      {
+        "record_id": "NCT04822181",
+        "title": "ESSENCE: Research Study on Whether Semaglutide Works in People With Non-alcoholic Steatohepatitis (NASH/MASH)",
+        "applicant": "Novo Nordisk A/S",
+        "dates": {
+          "phase_status": "Phase 3"
+        },
+        "family": "NCT04822181",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC 2.4 mg in MASH F2-F3",
+        "human_targets": [
+          "GLP1R"
+        ],
+        "indications": [
+          "MASLD",
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04822181",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT04166773",
+        "title": "SYNERGY-NASH: A Study of Tirzepatide in Participants With Nonalcoholic Steatohepatitis",
+        "applicant": "Eli Lilly and Company",
+        "dates": {
+          "phase_status": "Phase 2"
+        },
+        "family": "NCT04166773",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "peptide_lipopeptide",
+        "dosing_summary": "Once-weekly SC 5-15 mg in MASH F2-F3",
+        "human_targets": [
+          "GLP1R",
+          "GIPR"
+        ],
+        "indications": [
+          "MASLD",
+          "diabetes"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04166773",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT03900429",
+        "title": "MAESTRO-NASH: A Phase 3 Study to Evaluate the Efficacy and Safety of MGL-3196 (Resmetirom) in Patients With NASH and Fibrosis",
+        "applicant": "Madrigal Pharmaceuticals, Inc.",
+        "dates": {
+          "phase_status": "Phase 3 (FDA Approved March 2024 as Rezdiffra - first approved MASH SoC)"
+        },
+        "family": "NCT03900429",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "small_molecule_comparator",
+        "dosing_summary": "Once-daily oral 80-100 mg THR-beta agonist (MASH F2-F3 standard of care benchmark)",
+        "human_targets": [
+          "THRB",
+          "PNPLA3",
+          "FGF21"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT03900429",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT05809934",
+        "title": "FORTUNA: Phase 2b Study of AZD2693 (GalNAc-ASO) in Participants With NASH Carrying the PNPLA3 I148M Risk Allele",
+        "applicant": "AstraZeneca / Ionis Pharmaceuticals",
+        "dates": {
+          "phase_status": "Phase 2b (prior Phase 1 NCT04483947)"
+        },
+        "family": "NCT05809934",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "aso_gapmer",
+        "dosing_summary": "Monthly SC GalNAc-conjugated ASO in PNPLA3 I148M homozygous/carrier MASH",
+        "human_targets": [
+          "PNPLA3"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT05809934",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT04844450",
+        "title": "Phase 1 Study of JNJ-75220795 (ARO-PNPLA3) GalNAc-siRNA in Subjects With NAFLD/NASH",
+        "applicant": "Janssen / Arrowhead Pharmaceuticals",
+        "dates": {
+          "phase_status": "Phase 1 (with Japanese Phase 1 NCT05039710)"
+        },
+        "family": "NCT04844450",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "sirna_galnac",
+        "dosing_summary": "Single/repeat SC GalNAc-siRNA demonstrating liver fat reduction in PNPLA3 I148M carriers",
+        "human_targets": [
+          "PNPLA3"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04844450",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT06318169",
+        "title": "ENLIGHTEN-Fibrosis: Phase 3 Study of Pegozafermin (GlycoPEGylated FGF21 Analog) in MASH With Fibrosis",
+        "applicant": "89bio, Inc.",
+        "dates": {
+          "phase_status": "Phase 3 (paired with ENLIGHTEN-Cirrhosis NCT06419374)"
+        },
+        "family": "NCT06318169",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "biologic_comparator",
+        "dosing_summary": "Once-weekly or every-2-weeks SC glycoPEGylated FGF21 analog",
+        "human_targets": [
+          "FGF21"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT06318169",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "NCT06215716",
+        "title": "SYNCHRONY Histology: Phase 3 Study of Efruxifermin (Fc-FGF21 Fusion Protein) in Non-Cirrhotic MASH",
+        "applicant": "Akero Therapeutics, Inc.",
+        "dates": {
+          "phase_status": "Phase 3 (prior Phase 2b HARMONY NCT04767529 / SYMMETRY NCT05039450)"
+        },
+        "family": "NCT06215716",
+        "jurisdiction": [
+          "US/Global (ClinicalTrials.gov)"
+        ],
+        "modality": "biologic_comparator",
+        "dosing_summary": "Once-weekly SC 28-50 mg Fc-FGF21 fusion protein",
+        "human_targets": [
+          "FGF21"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT06215716",
+        "source_connector": "clinicaltrials_gov",
+        "evidence_type": "literature"
+      }
+    ]
+  },
+  "public_literature_context": {
+    "connector_status": "ok",
+    "query_sha256": "6819110b1d0cf26977c60b16432872bce094e548caad10d76f6583831222b9a4",
+    "response_sha256": "24fa75c0ee443c6c3682db21222114cd4938ce534f492d9efed329e181464319",
+    "records": [
+      {
+        "record_id": "EPMC-PNPLA3-I148M-2008",
+        "title": "Genetic variation in PNPLA3 confers susceptibility to nonalcoholic fatty liver disease (Romeo et al., Nature Genetics 2008)",
+        "applicant": "Romeo S, Kozlitina J, Xing C, et al.",
+        "dates": {
+          "year": 2008
+        },
+        "family": "EPMC-PNPLA3-I148M-2008",
+        "jurisdiction": [
+          "Global (EuropePMC)"
+        ],
+        "human_targets": [
+          "PNPLA3"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://europepmc.org/search?query=PNPLA3+I148M+Romeo+2008",
+        "source_connector": "europepmc",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "EPMC-FGF21-MASH-2023",
+        "title": "FGF21 analogues (pegozafermin & efruxifermin) in MASH with fibrosis: Phase 2b histologic resolution and fibrosis improvement",
+        "applicant": "Loomba R, Sanyal AJ, Harrison SA, et al.",
+        "dates": {
+          "year": 2023
+        },
+        "family": "EPMC-FGF21-MASH-2023",
+        "jurisdiction": [
+          "Global (EuropePMC)"
+        ],
+        "human_targets": [
+          "FGF21"
+        ],
+        "indications": [
+          "MASLD"
+        ],
+        "url": "https://europepmc.org/search?query=FGF21+pegozafermin+efruxifermin+MASH",
+        "source_connector": "europepmc",
+        "evidence_type": "literature"
+      },
+      {
+        "record_id": "EPMC-GLP1R-INCRETIN-2021",
+        "title": "Once-weekly GLP-1 and GIP/GLP-1 receptor agonists in Type 2 Diabetes and metabolic steatohepatitis",
+        "applicant": "Frias JP, Davies MJ, Newsome PN, et al.",
+        "dates": {
+          "year": 2021
+        },
+        "family": "EPMC-GLP1R-INCRETIN-2021",
+        "jurisdiction": [
+          "Global (EuropePMC)"
+        ],
+        "human_targets": [
+          "GLP1R"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD"
+        ],
+        "url": "https://europepmc.org/search?query=semaglutide+tirzepatide+GLP1R+diabetes+NASH",
+        "source_connector": "europepmc",
+        "evidence_type": "literature"
+      }
+    ]
+  },
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "tpp_sha256": "f4917c7daeff60af9d275728b4fbacc66025d811d314eb54557db8d30008aa5e"
+}

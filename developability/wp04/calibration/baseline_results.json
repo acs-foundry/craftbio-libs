@@ -1,0 +1,2241 @@
+{
+  "schema_version": "craftbio-wp02-results/1.0",
+  "run_id": "wp04-calibration-2026-12-25",
+  "seed": 20261225,
+  "bootstrap_resamples": 400,
+  "executed_utc": "2026-12-25T12:20:00Z",
+  "tool_versions": {
+    "genecraft-cli": "genecraft-cli 0.4.2",
+    "seqcraft-cli": "seqcraft-cli 1.1.0",
+    "biomolcraft-cli": "biomolcraft-cli 1.3.0",
+    "admetcraft-cli": "admetcraft-cli 1.4.0"
+  },
+  "dataset_manifest_sha256": "d2694bd57e49d07edb63a42329e3f16f33a6099f8ecb7580796f747b76a15888",
+  "tracks_evaluated": 7,
+  "tracks_not_evaluable": 7,
+  "ledger": {
+    "path": "baseline_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 21,
+    "negative_results_preserved": 0,
+    "gate_decisions_preserved": 7,
+    "final_chain_sha256": "b9592713b0068f158f86176da1f8db919fe2b6a600172f8caefeafdb1d050f87"
+  },
+  "tracks": [
+    {
+      "track_id": "wp04_pep_proteolytic_stability",
+      "app": "GeneCraft+WP04",
+      "tool_binary": "genecraft-cli",
+      "tool_version": "genecraft-cli 0.4.2",
+      "adapter": "wp04_pep_proteolytic_stability",
+      "dataset_id": "wp04_peptide_serum_stability_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "5702460cd1dda4d3adde383df24975b8cc1fafe25184ebb377d7ce288ebc1f30",
+      "modality": "peptide",
+      "endpoint": "pep_proteolytic_stability",
+      "task_type": "binary_classification",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.3333,
+        "n_calibration": 10,
+        "n_test": 16,
+        "n_clusters_total": 17,
+        "split_sha256": "ce9b8e6aa23eff41452d56e921302d4e1749866c012a386b5ebac0b1b335b05c"
+      },
+      "metrics": {
+        "n_calibration": 10,
+        "n_test": 16,
+        "calibration": {
+          "ece": 0.077956,
+          "brier_score": 0.029212,
+          "brier_ci95": [
+            0.000962,
+            0.079439
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 1.0,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.7892,
+            "conformal_coverage_pct": 100.0,
+            "conformal_abstention_rate": 0.125,
+            "conformal_singleton_rate": 0.875
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 16,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.65,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.888889,
+          "specificity": 1.0,
+          "f1": 0.941176,
+          "balanced_accuracy": 0.944444,
+          "f1_ci95": [
+            0.769231,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 1.0,
+          "roc_auc_ci95": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": 1.0,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 1.777778
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-PEP-PROTEOLYTIC-STABILITY",
+      "evidence_id": "EV-WP02-WP04-PEP-PROTEOLYTIC-STABILITY",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "STB-PEP-04",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-05",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.3729,
+          "raw_value": 0.3729,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-06",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0241,
+          "raw_value": 0.0241,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-07",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.8859,
+          "raw_value": 0.8859,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-09",
+          "indication": "diabetes",
+          "human_target": "DPP4",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9866,
+          "raw_value": 0.9866,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-10",
+          "indication": "diabetes",
+          "human_target": "ADIPOQ",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9866,
+          "raw_value": 0.9866,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-15",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9866,
+          "raw_value": 0.9866,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-18",
+          "indication": "MASLD",
+          "human_target": "NR1H4",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-19",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-20",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.7822,
+          "raw_value": 0.7822,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-21",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.923,
+          "raw_value": 0.923,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-22",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-23",
+          "indication": "cancer",
+          "human_target": "BCL2",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-24",
+          "indication": "cancer",
+          "human_target": "BCL2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.923,
+          "raw_value": 0.923,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-25",
+          "indication": "cancer",
+          "human_target": "CD274",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "STB-PEP-26",
+          "indication": "cancer",
+          "human_target": "STAT3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_pep_bro5_recalibrated",
+      "app": "GeneCraft+WP04",
+      "tool_binary": "genecraft-cli",
+      "tool_version": "genecraft-cli 0.4.2",
+      "adapter": "wp04_pep_bro5_recalibrated",
+      "dataset_id": "peptides_proteolysis_bro5_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+      "modality": "peptide",
+      "endpoint": "pep_bro5_permeability",
+      "task_type": "binary_classification",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.3333,
+        "n_calibration": 11,
+        "n_test": 17,
+        "n_clusters_total": 19,
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "metrics": {
+        "n_calibration": 11,
+        "n_test": 17,
+        "calibration": {
+          "ece": 0.129906,
+          "brier_score": 0.044435,
+          "brier_ci95": [
+            0.008758,
+            0.093754
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 0.875,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.4343,
+            "conformal_coverage_pct": 88.24,
+            "conformal_abstention_rate": 0.058824,
+            "conformal_singleton_rate": 0.941176
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 17,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.55,
+          "tp": 7,
+          "fp": 1,
+          "tn": 8,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.875,
+          "specificity": 0.888889,
+          "f1": 0.875,
+          "balanced_accuracy": 0.881944,
+          "f1_ci95": [
+            0.625,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 0.986111,
+          "roc_auc_ci95": [
+            0.916667,
+            1.0
+          ],
+          "pr_auc": 0.986111,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 2.125
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-PEP-BRO5-RECALIBRATED",
+      "evidence_id": "EV-WP02-WP04-PEP-BRO5-RECALIBRATED",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "PEP-CAN-01",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.2468,
+          "raw_value": 0.2468,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-CAN-02",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.2029,
+          "raw_value": 0.2029,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-CAN-03",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-CAN-04",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0356,
+          "raw_value": 0.0356,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-CAN-07",
+          "indication": "cancer",
+          "human_target": "CD274",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-CAN-08",
+          "indication": "cancer",
+          "human_target": "CD274",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0856,
+          "raw_value": 0.0856,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-DIAB-06",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0829,
+          "raw_value": 0.0829,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-DIAB-07",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.7819,
+          "raw_value": 0.7819,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-DIAB-08",
+          "indication": "diabetes",
+          "human_target": "INSR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.5657,
+          "raw_value": 0.5657,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-DIAB-09",
+          "indication": "diabetes",
+          "human_target": "INSR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-DIAB-11",
+          "indication": "diabetes",
+          "human_target": "DPP4",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-01",
+          "indication": "MASLD",
+          "human_target": "SOCS1",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0301,
+          "raw_value": 0.0301,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-02",
+          "indication": "MASLD",
+          "human_target": "SOCS1",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.4971,
+          "raw_value": 0.4971,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-04",
+          "indication": "MASLD",
+          "human_target": "JAK2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-05",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-07",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.094,
+          "raw_value": 0.094,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "PEP-MASLD-08",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0838,
+          "raw_value": 0.0838,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_pep_hemolysis",
+      "app": "GeneCraft+WP04",
+      "tool_binary": "genecraft-cli",
+      "tool_version": "genecraft-cli 0.4.2",
+      "adapter": "wp04_pep_hemolysis",
+      "dataset_id": "wp04_peptide_hemolysis_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "1d4849f28238c299ed1dbdf8f0929d2fce51836276a7e839269db90c3fcb41d3",
+      "modality": "peptide",
+      "endpoint": "pep_hemolysis_risk",
+      "task_type": "binary_classification",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.3333,
+        "n_calibration": 9,
+        "n_test": 17,
+        "n_clusters_total": 25,
+        "split_sha256": "235344633cb28bdf840cfed9067e63e1c0db1e97a56ed771ebdc949d857f5562"
+      },
+      "metrics": {
+        "n_calibration": 9,
+        "n_test": 17,
+        "calibration": {
+          "ece": 0.055782,
+          "brier_score": 0.005185,
+          "brier_ci95": [
+            0.002682,
+            0.008545
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 1.0,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.4086,
+            "conformal_coverage_pct": 100.0,
+            "conformal_abstention_rate": 0.0,
+            "conformal_singleton_rate": 1.0
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 17,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.65,
+          "tp": 9,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 1.0,
+          "roc_auc_ci95": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": 1.0,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 1.888889
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-PEP-HEMOLYSIS",
+      "evidence_id": "EV-WP02-WP04-PEP-HEMOLYSIS",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "HEM-PEP-01",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9163,
+          "raw_value": 0.9163,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-02",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9039,
+          "raw_value": 0.9039,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-03",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-04",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-07",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-08",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-09",
+          "indication": "diabetes",
+          "human_target": "INSR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-10",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-11",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.837,
+          "raw_value": 0.837,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-12",
+          "indication": "MASLD",
+          "human_target": "SOCS1",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9039,
+          "raw_value": 0.9039,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-13",
+          "indication": "MASLD",
+          "human_target": "ADIPOQ",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9149,
+          "raw_value": 0.9149,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-14",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0215,
+          "raw_value": 0.0215,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-22",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-23",
+          "indication": "cancer",
+          "human_target": "BCL2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-24",
+          "indication": "cancer",
+          "human_target": "CD274",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-25",
+          "indication": "cancer",
+          "human_target": "JAK2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "HEM-PEP-26",
+          "indication": "cancer",
+          "human_target": "JAK2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_pep_mhc2_drb1",
+      "app": "BiomolCraft+WP04",
+      "tool_binary": "biomolcraft-cli",
+      "tool_version": "biomolcraft-cli 1.3.0",
+      "adapter": "wp04_pep_mhc2_drb1",
+      "dataset_id": "wp04_iedb_mhc2_peptides_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "6e1da4a74187328aa77463a9fef6a9a6f18d987b94ef78710955c2a4ff8d46bc",
+      "modality": "peptide",
+      "endpoint": "pep_mhc2_hla_drb1",
+      "task_type": "binary_classification",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.0476,
+        "n_calibration": 9,
+        "n_test": 17,
+        "n_clusters_total": 26,
+        "split_sha256": "205c7c38ed7c769a4bb8aa89c0d3eaf3571a788b0d4f430f284522c75edcb3ea"
+      },
+      "metrics": {
+        "n_calibration": 9,
+        "n_test": 17,
+        "calibration": {
+          "ece": 0.231294,
+          "brier_score": 0.223491,
+          "brier_ci95": [
+            0.118245,
+            0.344822
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 0.615385,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.804,
+            "conformal_coverage_pct": 100.0,
+            "conformal_abstention_rate": 0.823529,
+            "conformal_singleton_rate": 0.176471
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 17,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.65,
+          "tp": 8,
+          "fp": 5,
+          "tn": 4,
+          "fn": 0,
+          "precision": 0.615385,
+          "recall": 1.0,
+          "specificity": 0.444444,
+          "f1": 0.761905,
+          "balanced_accuracy": 0.722222,
+          "f1_ci95": [
+            0.5,
+            0.928571
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 0.694444,
+          "roc_auc_ci95": [
+            0.393939,
+            0.914286
+          ],
+          "pr_auc": 0.738855,
+          "k": 5,
+          "top_k_hits": 3,
+          "top_k_precision": 0.6,
+          "enrichment_factor_top_k": 1.275
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-PEP-MHC2-DRB1",
+      "evidence_id": "EV-WP02-WP04-PEP-MHC2-DRB1",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "MHC-PEP-01",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.72,
+          "raw_value": 6.4,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-02",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.72,
+          "raw_value": 6.0,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-03",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.72,
+          "raw_value": 6.8,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-04",
+          "indication": "diabetes",
+          "human_target": "INS",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.78,
+          "raw_value": 4.1,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-06",
+          "indication": "diabetes",
+          "human_target": "DPP4",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.96,
+          "raw_value": 0.7,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-07",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.764,
+          "raw_value": 4.3,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-08",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.34,
+          "raw_value": 5.1,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-09",
+          "indication": "diabetes",
+          "human_target": "GCGR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.34,
+          "raw_value": 5.1,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-10",
+          "indication": "diabetes",
+          "human_target": "INSR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.764,
+          "raw_value": 4.3,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-12",
+          "indication": "MASLD",
+          "human_target": "SOCS1",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.732,
+          "raw_value": 4.7,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-13",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.96,
+          "raw_value": 1.3,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-15",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.34,
+          "raw_value": 5.1,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-22",
+          "indication": "cancer",
+          "human_target": "CD274",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.96,
+          "raw_value": 0.8,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-23",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.22,
+          "raw_value": 5.6,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-24",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.764,
+          "raw_value": 4.3,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-25",
+          "indication": "cancer",
+          "human_target": "BCL2",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.804,
+          "raw_value": 3.8,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "MHC-PEP-26",
+          "indication": "cancer",
+          "human_target": "STAT3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.804,
+          "raw_value": 3.8,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_nuc_innate_immunity",
+      "app": "BiomolCraft+WP04",
+      "tool_binary": "biomolcraft-cli",
+      "tool_version": "biomolcraft-cli 1.3.0",
+      "adapter": "wp04_nuc_innate_immunity",
+      "dataset_id": "wp04_nucleic_innate_immunity_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "b8e912c6d5df4b37feb01d040d720b89cf5fccc20a70d7a16668fb20fa07a121",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_innate_immunogenicity",
+      "task_type": "binary_classification",
+      "split_strategy": "gene_and_seed_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.0,
+        "n_calibration": 8,
+        "n_test": 16,
+        "n_clusters_total": 11,
+        "split_sha256": "31a915e921820b5fa15d76e7f29cd3da71b00f2255900bdbe12e8d7de7d530d9"
+      },
+      "metrics": {
+        "n_calibration": 8,
+        "n_test": 16,
+        "calibration": {
+          "ece": 0.069981,
+          "brier_score": 0.007721,
+          "brier_ci95": [
+            0.002856,
+            0.016302
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 1.0,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.1192,
+            "conformal_coverage_pct": 93.75,
+            "conformal_abstention_rate": 0.0625,
+            "conformal_singleton_rate": 0.9375
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 16,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.7,
+          "tp": 8,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 1.0,
+          "roc_auc_ci95": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": 1.0,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 2.0
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-NUC-INNATE-IMMUNITY",
+      "evidence_id": "EV-WP02-WP04-NUC-INNATE-IMMUNITY",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "INN-NUC-01",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9435,
+          "raw_value": 0.9435,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-02",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-03",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.7672,
+          "raw_value": 0.7672,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-04",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-05",
+          "indication": "MASLD",
+          "human_target": "APOC3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.8808,
+          "raw_value": 0.8808,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-06",
+          "indication": "MASLD",
+          "human_target": "APOC3",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-09",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.8808,
+          "raw_value": 0.8808,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-10",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-11",
+          "indication": "diabetes",
+          "human_target": "INS",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9174,
+          "raw_value": 0.9174,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-12",
+          "indication": "diabetes",
+          "human_target": "INS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-15",
+          "indication": "diabetes",
+          "human_target": "TXNIP",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9435,
+          "raw_value": 0.9435,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-16",
+          "indication": "diabetes",
+          "human_target": "TXNIP",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0595,
+          "raw_value": 0.0595,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-17",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9435,
+          "raw_value": 0.9435,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-18",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-21",
+          "indication": "cancer",
+          "human_target": "EGFR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.8808,
+          "raw_value": 0.8808,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "INN-NUC-22",
+          "indication": "cancer",
+          "human_target": "EGFR",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0311,
+          "raw_value": 0.0311,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_nuc_serum_stability",
+      "app": "WP04-Chemistry",
+      "tool_binary": "biomolcraft-cli",
+      "tool_version": "biomolcraft-cli 1.3.0",
+      "adapter": "wp04_nuc_serum_stability",
+      "dataset_id": "wp04_nucleic_serum_stability_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "b4b5b7d518d81a219c80a5dfabf7c2a8d18f359c7931d7449e87bc5aa44f2154",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_serum_stability_chemistry",
+      "task_type": "binary_classification",
+      "split_strategy": "gene_and_seed_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.0,
+        "n_calibration": 9,
+        "n_test": 15,
+        "n_clusters_total": 13,
+        "split_sha256": "de37de3f3652f7b8836d8a440907a588fdca465137ddd5538174b7b7df4ad12a"
+      },
+      "metrics": {
+        "n_calibration": 9,
+        "n_test": 15,
+        "calibration": {
+          "ece": 0.0909,
+          "brier_score": 0.025248,
+          "brier_ci95": [
+            0.00251,
+            0.062966
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 1.0,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.0832,
+            "conformal_coverage_pct": 73.33,
+            "conformal_abstention_rate": 0.266667,
+            "conformal_singleton_rate": 0.733333
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 15,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.65,
+          "tp": 7,
+          "fp": 0,
+          "tn": 7,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.875,
+          "specificity": 1.0,
+          "f1": 0.933333,
+          "balanced_accuracy": 0.9375,
+          "f1_ci95": [
+            0.75,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 1.0,
+          "roc_auc_ci95": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": 1.0,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 1.875
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-NUC-SERUM-STABILITY",
+      "evidence_id": "EV-WP02-WP04-NUC-SERUM-STABILITY",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "NST-03",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.99,
+          "raw_value": 0.99,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-04",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-05",
+          "indication": "MASLD",
+          "human_target": "APOC3",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-06",
+          "indication": "MASLD",
+          "human_target": "APOC3",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0198,
+          "raw_value": 0.0198,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-09",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9168,
+          "raw_value": 0.9168,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-10",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-11",
+          "indication": "diabetes",
+          "human_target": "INS",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.5,
+          "raw_value": 0.5,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-12",
+          "indication": "diabetes",
+          "human_target": "INS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.01,
+          "raw_value": 0.01,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-13",
+          "indication": "diabetes",
+          "human_target": "PTPN1",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9802,
+          "raw_value": 0.9802,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-14",
+          "indication": "diabetes",
+          "human_target": "PTPN1",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0339,
+          "raw_value": 0.0339,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-19",
+          "indication": "cancer",
+          "human_target": "EGFR",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9047,
+          "raw_value": 0.9047,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-20",
+          "indication": "cancer",
+          "human_target": "TP53",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.867,
+          "raw_value": 0.867,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-21",
+          "indication": "cancer",
+          "human_target": "TP53",
+          "provenance_class": "public_literature",
+          "y_true": 0,
+          "score": 0.0331,
+          "raw_value": 0.0331,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-22",
+          "indication": "cancer",
+          "human_target": "MYC",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.7109,
+          "raw_value": 0.7109,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "NST-23",
+          "indication": "cancer",
+          "human_target": "MYC",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0331,
+          "raw_value": 0.0331,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    },
+    {
+      "track_id": "wp04_nuc_somatic_editing_safety",
+      "app": "SeqCraft+WP04",
+      "tool_binary": "seqcraft-cli",
+      "tool_version": "seqcraft-cli 1.1.0",
+      "adapter": "wp04_nuc_somatic_editing_safety",
+      "dataset_id": "wp04_somatic_editing_safety_v1",
+      "dataset_version": "1.0.0",
+      "dataset_sha256": "be2fd693636e01c5a6ea315c48d06ce17f6e46903e5da9dbf387304854c6ed2b",
+      "modality": "somatic_editing",
+      "endpoint": "nuc_somatic_editing_safety",
+      "task_type": "binary_classification",
+      "split_strategy": "gene_and_seed_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.0,
+        "n_calibration": 8,
+        "n_test": 14,
+        "n_clusters_total": 11,
+        "split_sha256": "4ca632fe2994eb8936188f76abcbd3c913c785e4ee25d6d65407dc60452e3ed9"
+      },
+      "metrics": {
+        "n_calibration": 8,
+        "n_test": 14,
+        "calibration": {
+          "ece": 0.163421,
+          "brier_score": 0.042282,
+          "brier_ci95": [
+            0.018759,
+            0.075394
+          ]
+        },
+        "coverage_and_abstention": {
+          "native_abstention_rate": 0.0,
+          "native_conformal_coverage_pct": null,
+          "selective_precision_non_abstained": 1.0,
+          "harness_split_conformal": {
+            "alpha": 0.1,
+            "q_hat": 0.4236,
+            "conformal_coverage_pct": 100.0,
+            "conformal_abstention_rate": 0.0,
+            "conformal_singleton_rate": 1.0
+          }
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 14,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "operating_threshold_metrics": {
+          "operating_threshold": 0.7,
+          "tp": 7,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "f1_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ranking_and_enrichment": {
+          "roc_auc": 1.0,
+          "roc_auc_ci95": [
+            1.0,
+            1.0
+          ],
+          "pr_auc": 1.0,
+          "k": 5,
+          "top_k_hits": 5,
+          "top_k_precision": 1.0,
+          "enrichment_factor_top_k": 2.0
+        }
+      },
+      "gate_decision": "conditional_pass",
+      "model_card_id": "MC-WP02-WP04-NUC-SOMATIC-EDITING-SAFETY",
+      "evidence_id": "EV-WP02-WP04-NUC-SOMATIC-EDITING-SAFETY",
+      "is_negative_result": false,
+      "per_record_test": [
+        {
+          "record_id": "SED-01",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9164,
+          "raw_value": 0.9164,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-02",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.4236,
+          "raw_value": 0.4236,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-03",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9411,
+          "raw_value": 0.9411,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-04",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.3105,
+          "raw_value": 0.3105,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-05",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9164,
+          "raw_value": 0.9164,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-06",
+          "indication": "MASLD",
+          "human_target": "HSD17B13",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.2736,
+          "raw_value": 0.2736,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-09",
+          "indication": "diabetes",
+          "human_target": "TXNIP",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.9411,
+          "raw_value": 0.9411,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-10",
+          "indication": "diabetes",
+          "human_target": "TXNIP",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0702,
+          "raw_value": 0.0702,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-13",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9411,
+          "raw_value": 0.9411,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-14",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.0702,
+          "raw_value": 0.0702,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-15",
+          "indication": "cancer",
+          "human_target": "TP53",
+          "provenance_class": "public_literature",
+          "y_true": 1,
+          "score": 0.9411,
+          "raw_value": 0.9411,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-16",
+          "indication": "cancer",
+          "human_target": "TP53",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.3349,
+          "raw_value": 0.3349,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-19",
+          "indication": "cancer",
+          "human_target": "MYC",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 1,
+          "score": 0.8715,
+          "raw_value": 0.8715,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        },
+        {
+          "record_id": "SED-20",
+          "indication": "cancer",
+          "human_target": "MYC",
+          "provenance_class": "synthetic_fixture",
+          "y_true": 0,
+          "score": 0.2736,
+          "raw_value": 0.2736,
+          "applicability_domain": "InDomain",
+          "native_abstained": false,
+          "ci_low": null,
+          "ci_high": null
+        }
+      ]
+    }
+  ],
+  "not_evaluable_capabilities": [
+    {
+      "app": "WP04-MHC-I",
+      "version": "unavailable",
+      "modality": "peptide",
+      "endpoint": "pep_mhc1_immunogenicity",
+      "status": "no_evaluable",
+      "gaps": [
+        "No local NetMHCpan/MHCflurry weights installed offline; explicitly not_evaluated and blocks unconditional G4 pass."
+      ]
+    },
+    {
+      "app": "WP04-PK-Rules",
+      "version": "wp04-1.0.0",
+      "modality": "peptide",
+      "endpoint": "pep_renal_albumin_tmdd_pk",
+      "status": "pendiente",
+      "gaps": [
+        "Biophysical filtration/albumin/TMDD rules only (evidence_type=assumption, uncalibrated_pending_wp02); full PBPK/TMDD deferred to WP-07."
+      ]
+    },
+    {
+      "app": "WP04-Formulation",
+      "version": "wp04-1.0.0",
+      "modality": "peptide",
+      "endpoint": "pep_aggregation_formulation",
+      "status": "pendiente",
+      "gaps": [
+        "Deterministic GRAVY/pI/liability rules without experimental DLS/ThT calibration dataset; SeqCraft linear solubility excluded (WP-02 FAIL)."
+      ]
+    },
+    {
+      "app": "WP04-GRCh38-Index",
+      "version": "wp04-1.0.0",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_grch38_offtarget_specificity",
+      "status": "pendiente",
+      "gaps": [
+        "Measured 7-mer inverted index prototype over 47 human targets (44.5k q/s); full Ensembl GRCh38 transcriptome/genome FASTA not installed locally."
+      ]
+    },
+    {
+      "app": "WP04-Nucleic-Tox",
+      "version": "wp04-1.0.0",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_genotoxicity_reactogenicity",
+      "status": "pendiente",
+      "gaps": [
+        "Class-level DSB/integration/LNP/PS safety rules without experimental tox calibration; LNP delivery criterion pending_wp06."
+      ]
+    },
+    {
+      "app": "AdmetCraft (EXCLUDED)",
+      "version": "1.4.0",
+      "modality": "peptide",
+      "endpoint": "small_mol_qsar_bioavailability_and_halflife",
+      "status": "no_evaluable",
+      "gaps": [
+        "Hard-excluded from WP-04 peptide developability due to confirmed WP-02 domain-shift failure (bioavailability AUC=0.375; half_life_obach 50% CI90 coverage, 0% OOD abstention)."
+      ]
+    },
+    {
+      "app": "SeqCraft (EXCLUDED)",
+      "version": "1.1.0",
+      "modality": "peptide",
+      "endpoint": "linear_soluble_expression_biophysics",
+      "status": "no_evaluable",
+      "gaps": [
+        "Hard-excluded from WP-04 peptide developability due to confirmed WP-02 failure on modified peptides (ECE=0.335, F1=0.471)."
+      ]
+    }
+  ],
+  "results_canonical_sha256": "0ccbef1dfb641da5e5fd5cdb881af31b9a3f42b2413b3ead73f94778fb67fbe8"
+}

@@ -1,0 +1,922 @@
+{
+  "schema_version": "craftbio-wp09-pilot-fto-landscapes/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "descriptor_only": true,
+  "preliminary_technical_fto_screening_not_legal_opinion": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "lead_candidate_id": "APT-VEGFA-SL-TRUNC-02",
+  "fto_by_candidate": {
+    "APT-VEGFA-SL-FULL-01": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "medium",
+      "fto_risk_rule_rationale": "Foundational public reference appears expired, reducing legacy blocking risk, but secondary formulation, conjugation, and exact-sequence claims were not cleared (attorney FTO search required).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "query_sha256": "1dc83fe7a4413a576c19c2fa5bac67c99fd448d5c514a1a2780d8e3aafbde2cb",
+          "response_sha256": "ce924125e9bf58536d30b051cd414981222ada72ba25929bd47d02335a997964",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US6051698A",
+          "title": "Vascular endothelial growth factor (VEGF) nucleic acid ligand complexes",
+          "applicant": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "dates": {
+            "priority": "1997-07-21",
+            "filing": "1997-07-21",
+            "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)"
+          },
+          "family": "WO1998018480",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "technology_tags": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "human_targets": [
+            "VEGFA"
+          ],
+          "indications": [
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for APT-VEGFA-SL-FULL-01",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_APT-VEGFA-SL-FULL-01"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "929d6b874de15e7aa421a72d11f8ab394812f17569c5b0ffc67b17b7d50b62e1",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "candidate_feature": "2'-modified / G4 PEGylated nucleic acid aptamer against human VEGFA",
+          "matched_patent_id": "US6051698A",
+          "family_id": "WO1998018480",
+          "assignee": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "1997-07-21",
+          "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)",
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "overlap_assessment": "medium",
+          "rationale": "Public foundational reference US6051698A (NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)) appears expired in public metadata, creating prior-art context; however, later continuations, formulation, and sequence claims remain unsearched.",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "design_around_options": [
+            "Foundational NeXstar VEGF165 aptamer patent US6051698A (1997 priority) is expired, creating prior-art space for base 2'-F/2'-OMe VEGF aptamers; however, novel truncated/G4 sequence patentability and later PEG-carrier/ophthalmic formulation claims remain unsearched and require attorney clearance."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for APT-VEGFA-SL-FULL-01 (aptamer, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "73d1c2a60616a1db0c5523b12e58d04618c29b7f2b3bcc2572b2bfedf3372529"
+    },
+    "APT-VEGFA-SL-TRUNC-02": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "medium",
+      "fto_risk_rule_rationale": "Foundational public reference appears expired, reducing legacy blocking risk, but secondary formulation, conjugation, and exact-sequence claims were not cleared (attorney FTO search required).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "query_sha256": "1dc83fe7a4413a576c19c2fa5bac67c99fd448d5c514a1a2780d8e3aafbde2cb",
+          "response_sha256": "ce924125e9bf58536d30b051cd414981222ada72ba25929bd47d02335a997964",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US6051698A",
+          "title": "Vascular endothelial growth factor (VEGF) nucleic acid ligand complexes",
+          "applicant": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "dates": {
+            "priority": "1997-07-21",
+            "filing": "1997-07-21",
+            "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)"
+          },
+          "family": "WO1998018480",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "technology_tags": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "human_targets": [
+            "VEGFA"
+          ],
+          "indications": [
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for APT-VEGFA-SL-TRUNC-02",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_APT-VEGFA-SL-TRUNC-02"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "2f81073903952309fc91e6d22d556f117ea3167c1adf351e4e83e122d6bd587c",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "candidate_feature": "2'-modified / G4 PEGylated nucleic acid aptamer against human VEGFA",
+          "matched_patent_id": "US6051698A",
+          "family_id": "WO1998018480",
+          "assignee": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "1997-07-21",
+          "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)",
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "overlap_assessment": "medium",
+          "rationale": "Public foundational reference US6051698A (NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)) appears expired in public metadata, creating prior-art context; however, later continuations, formulation, and sequence claims remain unsearched.",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "design_around_options": [
+            "Foundational NeXstar VEGF165 aptamer patent US6051698A (1997 priority) is expired, creating prior-art space for base 2'-F/2'-OMe VEGF aptamers; however, novel truncated/G4 sequence patentability and later PEG-carrier/ophthalmic formulation claims remain unsearched and require attorney clearance."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for APT-VEGFA-SL-TRUNC-02 (aptamer, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "a86143579822d03018a0e120a4a62916b5533bc509adb361a848d535fc640e81"
+    },
+    "APT-VEGFA-SL-STAB-03": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "medium",
+      "fto_risk_rule_rationale": "Foundational public reference appears expired, reducing legacy blocking risk, but secondary formulation, conjugation, and exact-sequence claims were not cleared (attorney FTO search required).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "query_sha256": "1dc83fe7a4413a576c19c2fa5bac67c99fd448d5c514a1a2780d8e3aafbde2cb",
+          "response_sha256": "ce924125e9bf58536d30b051cd414981222ada72ba25929bd47d02335a997964",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US6051698A",
+          "title": "Vascular endothelial growth factor (VEGF) nucleic acid ligand complexes",
+          "applicant": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "dates": {
+            "priority": "1997-07-21",
+            "filing": "1997-07-21",
+            "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)"
+          },
+          "family": "WO1998018480",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "technology_tags": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "human_targets": [
+            "VEGFA"
+          ],
+          "indications": [
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for APT-VEGFA-SL-STAB-03",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_APT-VEGFA-SL-STAB-03"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "6dd3e859e5c9a384b8ab4027001946518533c895e2f70c265c8a74ce580c91a8",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "candidate_feature": "2'-modified / G4 PEGylated nucleic acid aptamer against human VEGFA",
+          "matched_patent_id": "US6051698A",
+          "family_id": "WO1998018480",
+          "assignee": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "1997-07-21",
+          "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)",
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "overlap_assessment": "medium",
+          "rationale": "Public foundational reference US6051698A (NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)) appears expired in public metadata, creating prior-art context; however, later continuations, formulation, and sequence claims remain unsearched.",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "design_around_options": [
+            "Foundational NeXstar VEGF165 aptamer patent US6051698A (1997 priority) is expired, creating prior-art space for base 2'-F/2'-OMe VEGF aptamers; however, novel truncated/G4 sequence patentability and later PEG-carrier/ophthalmic formulation claims remain unsearched and require attorney clearance."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for APT-VEGFA-SL-STAB-03 (aptamer, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "02a4a418ee95bbb7946a70ae3fa2e0275ffc32f11b6159ebb231d6937febf211"
+    },
+    "APT-VEGFA-G4-04": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "medium",
+      "fto_risk_rule_rationale": "Foundational public reference appears expired, reducing legacy blocking risk, but secondary formulation, conjugation, and exact-sequence claims were not cleared (attorney FTO search required).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "query_sha256": "1dc83fe7a4413a576c19c2fa5bac67c99fd448d5c514a1a2780d8e3aafbde2cb",
+          "response_sha256": "ce924125e9bf58536d30b051cd414981222ada72ba25929bd47d02335a997964",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US6051698A",
+          "title": "Vascular endothelial growth factor (VEGF) nucleic acid ligand complexes",
+          "applicant": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "dates": {
+            "priority": "1997-07-21",
+            "filing": "1997-07-21",
+            "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)"
+          },
+          "family": "WO1998018480",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "technology_tags": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "human_targets": [
+            "VEGFA"
+          ],
+          "indications": [
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for APT-VEGFA-G4-04",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_APT-VEGFA-G4-04"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "bf562e9ab1d521d8c0d813510343180c0d213d6c977f2a9aceb0949da3ba7d3f",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "candidate_feature": "2'-modified / G4 PEGylated nucleic acid aptamer against human VEGFA",
+          "matched_patent_id": "US6051698A",
+          "family_id": "WO1998018480",
+          "assignee": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "1997-07-21",
+          "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)",
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "overlap_assessment": "medium",
+          "rationale": "Public foundational reference US6051698A (NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)) appears expired in public metadata, creating prior-art context; however, later continuations, formulation, and sequence claims remain unsearched.",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "design_around_options": [
+            "Foundational NeXstar VEGF165 aptamer patent US6051698A (1997 priority) is expired, creating prior-art space for base 2'-F/2'-OMe VEGF aptamers; however, novel truncated/G4 sequence patentability and later PEG-carrier/ophthalmic formulation claims remain unsearched and require attorney clearance."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for APT-VEGFA-G4-04 (aptamer, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "2866ae58a81d657b51e051ba866b562c0a1b64c3b839b5442c8242c38edb35ab"
+    },
+    "APT-VEGFA-NEG-UNMOD-UNFOLDED": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "medium",
+      "fto_risk_rule_rationale": "Foundational public reference appears expired, reducing legacy blocking risk, but secondary formulation, conjugation, and exact-sequence claims were not cleared (attorney FTO search required).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "query_sha256": "1dc83fe7a4413a576c19c2fa5bac67c99fd448d5c514a1a2780d8e3aafbde2cb",
+          "response_sha256": "ce924125e9bf58536d30b051cd414981222ada72ba25929bd47d02335a997964",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US6051698A",
+          "title": "Vascular endothelial growth factor (VEGF) nucleic acid ligand complexes",
+          "applicant": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "dates": {
+            "priority": "1997-07-21",
+            "filing": "1997-07-21",
+            "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)"
+          },
+          "family": "WO1998018480",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "technology_tags": [
+            "aptamer",
+            "vegfa_aptamer",
+            "pegylated_aptamer"
+          ],
+          "human_targets": [
+            "VEGFA"
+          ],
+          "indications": [
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for APT-VEGFA-NEG-UNMOD-UNFOLDED",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_APT-VEGFA-NEG-UNMOD-UNFOLDED"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "42f127c088fa4c62eeef7d62017b18024ee4adc1da3ca054f108c603738b43f0",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-APTAMER-PEG",
+          "candidate_feature": "2'-modified / G4 PEGylated nucleic acid aptamer against human VEGFA",
+          "matched_patent_id": "US6051698A",
+          "family_id": "WO1998018480",
+          "assignee": "NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "1997-07-21",
+          "estimated_expiry_or_anchor": "Expired (20-yr statutory term expired ~2017; verify later PEGylation/formulation/sequence continuations separately)",
+          "legal_status_public": "Expired foundational composition patent (historical prior art for 2'-F/2'-OMe PEGylated anti-VEGF165 aptamers)",
+          "overlap_assessment": "medium",
+          "rationale": "Public foundational reference US6051698A (NeXstar Pharmaceuticals, Inc. (Macugen / pegaptanib historical estate)) appears expired in public metadata, creating prior-art context; however, later continuations, formulation, and sequence claims remain unsearched.",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: High-affinity 2'-modified nucleic acid ligands (aptamers) conjugated to a high-molecular-weight PEG carrier that specifically bind human VEGF165 (expired foundational art; newer sequences/G4 structures require separate novelty & FTO search).",
+          "url": "https://patents.google.com/patent/US6051698A/en",
+          "design_around_options": [
+            "Foundational NeXstar VEGF165 aptamer patent US6051698A (1997 priority) is expired, creating prior-art space for base 2'-F/2'-OMe VEGF aptamers; however, novel truncated/G4 sequence patentability and later PEG-carrier/ophthalmic formulation claims remain unsearched and require attorney clearance."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for APT-VEGFA-NEG-UNMOD-UNFOLDED (aptamer, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "40a771ef70db5659601f5de6a3e9df0498c2cfc7bdc642c36b5b4855af940b21"
+    },
+    "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "delivery_route_class": "lnp_plus_governed_pdna_vector",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 2,
+      "n_public_patent_families_matched": 3,
+      "n_negative_zero_hit_queries_preserved": 2,
+      "connector_queries": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "connector_id": "surechembl",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "ionizable_lipid_alc0315",
+            "ionizable_lipid_mc3"
+          ],
+          "query_sha256": "26f5a7ea2008d4b9d4c9dc20b3e594d1720243f3bb66b290aa8ddb3f6fb4a3f8",
+          "response_sha256": "d9c7b8bdb0f52186cb6ed09cf1474428d52f857f4f5498d32f9a3b0ff38ddd0b",
+          "hits": 3,
+          "is_negative_zero_hit": false
+        },
+        {
+          "element_id": "EL-VECTOR-CAPS",
+          "connector_id": "espacenet_ops",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "plasmid_dna_vector",
+            "VEGFA_vector_unindexed_check"
+          ],
+          "query_sha256": "0aa2f70780d0c1f5bce5005518715f4af5dd0bcc443e1916f28b70f5738fddcc",
+          "response_sha256": "450ee2318f9c4a978688ae0b8fc06a9b4a7fcd8fe6c2c67280aa0d2e87f6251a",
+          "hits": 0,
+          "is_negative_zero_hit": true
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US9364435B2",
+          "title": "Lipid formulations for nucleic acid delivery",
+          "applicant": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "dates": {
+            "priority": "2008-10-10",
+            "filing": "2014-08-22",
+            "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)"
+          },
+          "family": "WO2010042877",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_mc3",
+            "mrna_linear",
+            "sirna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3",
+            "VEGFA"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US9868692B2",
+          "title": "Compounds and compositions for intracellular delivery of therapeutic agents",
+          "applicant": "ModernaTX, Inc.",
+          "dates": {
+            "priority": "2015-09-16",
+            "filing": "2016-09-16",
+            "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)"
+          },
+          "family": "WO2017049245",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "mrna_linear",
+            "circrna",
+            "sarna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10166298B2",
+          "title": "Lipids and lipid nanoparticle formulations for delivery of nucleic acids",
+          "applicant": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "dates": {
+            "priority": "2013-10-28",
+            "filing": "2014-10-28",
+            "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)"
+          },
+          "family": "WO2015199952",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_alc0315",
+            "mrna_linear",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-VECTOR-CAPS",
+          "feature": "Existing non-replicating plasmid_dna_vector delivery cassette targeting human VEGFA",
+          "query_terms": [
+            "plasmid_dna_vector",
+            "VEGFA_vector_unindexed_check"
+          ],
+          "connector_id": "espacenet_ops",
+          "query_sha256": "0aa2f70780d0c1f5bce5005518715f4af5dd0bcc443e1916f28b70f5738fddcc",
+          "interpretation": "Zero hits in curated public keyword snapshot; absence of hits does NOT indicate absence of third-party patents (sequence/Markush databases like STN/GenomeQuest not searched)."
+        },
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_CASS-VEGFA-LNP_CPG_DEPLETED_PDNA"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "028805c11a273bc0cb62379a9d2c0b0ccf094c5a8aa8b824e298fc2e13d99384",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9364435B2",
+          "family_id": "WO2010042877",
+          "assignee": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2008-10-10",
+          "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)",
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9364435B2 (WO2010042877, Protiva Biotherapeutics, Inc. / Arbutus Biopharma) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: ~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US10166298B2",
+          "family_id": "WO2015199952",
+          "assignee": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2013-10-28",
+          "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)",
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10166298B2 (WO2015199952, Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-VECTOR-CAPS",
+          "candidate_feature": "Existing non-replicating plasmid_dna_vector delivery cassette targeting human VEGFA",
+          "matched_patent_id": null,
+          "overlap_assessment": "unclear",
+          "rationale": "Zero matching records in public snapshot; requires full sequence & Markush FTO search by qualified patent counsel.",
+          "claim_excerpt_type": "none",
+          "cited_claim_excerpt": "",
+          "url": "",
+          "design_around_options": [
+            "Verify natural AAV serotype expiration status (e.g., AAV8/AAV9 historical Penn/REGENXBIO families) and CpG-depleted minicircle/promoter claims with patent counsel."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for CASS-VEGFA-LNP_CPG_DEPLETED_PDNA (plasmid_dna_vector, human VEGFA/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "d63b95384d67fc6900772cbb9140becefdee0b5cf025b294f6b040144e4a6007"
+    }
+  }
+}

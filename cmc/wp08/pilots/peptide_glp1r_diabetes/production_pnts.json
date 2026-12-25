@@ -1,0 +1,3891 @@
+{
+  "schema_version": "craftbio-wp08-production-pnts-bundle/1.0",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "n_pnts": 16,
+  "production_pnts": [
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-012",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-012",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S}$PEPTIDE1,PEPTIDE1,1:R1-8:R2$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft cyclization peptide analog (head-to-tail cyclo(1-8))",
+        "backbone": "Macrocyclic peptide",
+        "modifications": [
+          "mode:cyclization",
+          "mutation:head-to-tail cyclo(1-8)"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.3148,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          221053.0,
+          561136.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "2d8af5dff16df5ad385e563a692548164807578187325d3bebb39ab37088503a",
+        "coa_template_sha256": "26bd81dd59d7d948b7796ec222ead997c27679d93506eba7dd4c457d7f906f33",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 1159.4648,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "5cfca002714c73875a58c7a52eab391044b28811cc20231e88105d52d8885ba7",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "27ef9329f8178e8a896a3f7945855b3f466b7528c63031792999221bfac1298e",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "2d8af5dff16df5ad385e563a692548164807578187325d3bebb39ab37088503a",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "5cfca002714c73875a58c7a52eab391044b28811cc20231e88105d52d8885ba7",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": {
+          "available": true,
+          "invoked": true,
+          "descriptor_only": true,
+          "no_purchase_or_wet_protocol": true,
+          "tool": "genecraft-cli 0.4.2 (lab plan)",
+          "kind": "nrp",
+          "scale": "preparative",
+          "summary_categories": [
+            "available_equipment",
+            "biosafety_level",
+            "case_name",
+            "host",
+            "notes",
+            "purification",
+            "qc_gates",
+            "release_check",
+            "scale",
+            "schema",
+            "steps",
+            "target_kind",
+            "vendor_categories"
+          ],
+          "advisor_sha256": "dbf04afbf01db62b001ddf336f68046d6ad6dd8c8dddeba4039faa938877bdf4"
+        },
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-012",
+        "sha256": "f85d17ffd4d07444700da07089b1d70f6d4ff9e57ccc5485cd6c727e18949ad9",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-006",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-006",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "sequence_or_structure": "PEPTIDE1{[meH].[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft n_methyl peptide analog (His -> NMe-His)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:n_methyl",
+          "mutation:His -> NMe-His"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.32766,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          214546.0,
+          544616.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47",
+        "coa_template_sha256": "4af99098046b8addfda2d2b3de06050243d6d82ebe59d67a05a9ef12f854e8dc",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 1113.957,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "fd47e10b7bb7d010d9cc37652f6076aba47a3d1095c027864773869ae942a6e2",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "f750e919145f20c754245734d9571bb618825b80080aaaa95c0e342a5c231073",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "fd47e10b7bb7d010d9cc37652f6076aba47a3d1095c027864773869ae942a6e2",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-006",
+        "sha256": "d2e87751e56abe526170a27fb80d9bf04fdd0ef2ea4f78ba9e1995eed3f043a9",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-008",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-008",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "sequence_or_structure": "PEPTIDE1{[dH].[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft d_amino peptide analog (His -> D-His)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:d_amino",
+          "mutation:His -> D-His"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          187438.0,
+          475805.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836",
+        "coa_template_sha256": "837db94d6940664ae502d2eda2ac5294e89551a6b56cccf0389f7a999c1f852d",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 924.3942,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "713938dd3493d5191b0a0997fbd47cb1c4b04f6f1316aad57796a11d7d2cb429",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "cd4f145f158e3db4f1a6221d80f4a4c1c73dc28eb73ebcf09cc2f8e2479c3046",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "713938dd3493d5191b0a0997fbd47cb1c4b04f6f1316aad57796a11d7d2cb429",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-008",
+        "sha256": "868a470c5c6bd0eb6cb5ba6cbfd87a49107b474961e1c704398b5f6c357d06f2",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-009",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-009",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.[dT].F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft d_amino peptide analog (Thr -> D-Thr)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:d_amino",
+          "mutation:Thr -> D-Thr"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          187438.0,
+          475805.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836",
+        "coa_template_sha256": "4842996d96a72102418db86f6fc38e98e3862bec7db6328fee56e5f9cd5f94fb",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 924.3942,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "b00aca75a56ced2a1dcee6cd206fbf9276245be46fbc1b1a471ef41eead1c222",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "cd4f145f158e3db4f1a6221d80f4a4c1c73dc28eb73ebcf09cc2f8e2479c3046",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "f2508a8c4541bb4e48904f1bdc4f5b6d088edd970053db0262a4fc8b2fdd4836",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "b00aca75a56ced2a1dcee6cd206fbf9276245be46fbc1b1a471ef41eead1c222",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-009",
+        "sha256": "91fbd3e73addb69d9868a902323d498261b3197dba199b0072f0eddaa854180a",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-007",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-007",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.[meT].F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft n_methyl peptide analog (Thr -> NMe-Thr)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:n_methyl",
+          "mutation:Thr -> NMe-Thr"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.32766,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          214546.0,
+          544616.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47",
+        "coa_template_sha256": "d860bbb37c76824042b45c62f96cc68bdc277aa6eceb93b8e25c09520dc8a8c3",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 1113.957,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "d7aa8a26667af8f8cc043dacef2165b2c72d7e97118bcf90d4035eae0c938521",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "f750e919145f20c754245734d9571bb618825b80080aaaa95c0e342a5c231073",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "57416b41a3b1a48c03f97fe45279193c95593a52f271fca104b9cf75eed99a47",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "d7aa8a26667af8f8cc043dacef2165b2c72d7e97118bcf90d4035eae0c938521",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-007",
+        "sha256": "c44588b7a5cbca9874ee539e001c606aee2f500de2f10d5c75c90a882736e3df",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-013",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-013",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.[S5].T.F.T.[S5].D.V.[am]}$PEPTIDE1,PEPTIDE1,4:R3-8:R3\"RCM\"$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft staple peptide analog (S5(4)–S5(8) RCM i,i+4)",
+        "backbone": "Macrocyclic peptide",
+        "modifications": [
+          "mode:staple",
+          "mutation:S5(4)–S5(8) RCM i,i+4"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.24833,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265432.0,
+          673789.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4",
+        "coa_template_sha256": "37cbd11b928aef4624ee892dc6f985bf58d794e19739c6a5eb9e55a7fc20d438",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 1469.8043,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "fffb642a9b9f5347e54250af91cd53fc44bfbad019bf2d894ce70a99ed48b447",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "c8d01eb111064b465785b0ba9524e2c451839dc166cbbc58b47f75f67845e79d",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "fffb642a9b9f5347e54250af91cd53fc44bfbad019bf2d894ce70a99ed48b447",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-013",
+        "sha256": "4daaa8d6f87d00818ec909183f632e345dfa33106954d4d683a8fd6282103966",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-016",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-016",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{[C12].H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft lipidation peptide analog (N-term C12 lauroylation)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:lipidation",
+          "mutation:N-term C12 lauroylation"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.29178,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          57805.0,
+          146737.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa",
+        "coa_template_sha256": "be72f0f2c887687016ee6d42ce2bb83421f3241e8659e9e79515fd31651b3b2b",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 0.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 52.14,
+        "cohort_100_patients_net_g_year": 5.214,
+        "gross_starting_api_g_year": 17.8699,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "024a0f89fdd0f4ad37598e27497cf5cec432a291bf4931a4eb9642f9493a1c38",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "e921faa2aa391951eb5698ffa781831e5bb28d8653639df2e105b42b0091ead2",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "024a0f89fdd0f4ad37598e27497cf5cec432a291bf4931a4eb9642f9493a1c38",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-016",
+        "sha256": "9856f064a9027b278a3e5d22c05e0d73ec170b78828476eb57439696a93bf9f9",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-011",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-011",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft truncation peptide analog (C-term -2 truncation)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:truncation",
+          "mutation:C-term -2 truncation"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.41536,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          118081.0,
+          299744.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "0d86aac876a6d5f6cc8edd5ac9daa05df5fa8fb16ed5ed2328179cbcb8107a17",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 439.3761,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "66f810ebe719f1ddc0d5424f72ee1a7fd0bc967d544009504d344e2ec63acb1d",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "3cafe5c104ae400efbf3b239f0d818fc8e69d62ba409708a08629c364db74ab3",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "66f810ebe719f1ddc0d5424f72ee1a7fd0bc967d544009504d344e2ec63acb1d",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-011",
+        "sha256": "72ee5e0f1c06744515fb7b4fc8cb14908777652dad3721aa4269e33ac7f3ffab",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-015",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-015",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{[C16].H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft lipidation peptide analog (N-term C16 palmitoylation)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:lipidation",
+          "mutation:N-term C16 palmitoylation"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.29178,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          57805.0,
+          146737.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa",
+        "coa_template_sha256": "05763ff43024e1baa698ea9c792a2963375593df4bd415c3d70de07fbd40503b",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 0.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 52.14,
+        "cohort_100_patients_net_g_year": 5.214,
+        "gross_starting_api_g_year": 17.8699,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "0f4f7820ab0bde6f2c6671a76963e41ae960970a0b19b052e9e5ee267b02e5d6",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "e921faa2aa391951eb5698ffa781831e5bb28d8653639df2e105b42b0091ead2",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "fbd153d5ff9616c1efcfea651b6ea6b65d7b10b6e74637434c2908bcda8cbcfa",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "0f4f7820ab0bde6f2c6671a76963e41ae960970a0b19b052e9e5ee267b02e5d6",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-015",
+        "sha256": "726ddd7bfad6922766550b62c52eddab79a4a18c2e0093661a35ff54b6e1f04b",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-010",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-010",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.D.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft truncation peptide analog (C-term -1 truncation)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:truncation",
+          "mutation:C-term -1 truncation"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.40498,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          119692.0,
+          303833.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "de58f969cc3e01ce627080492e16a3c711ef3540a53231a851c6bfa24387dc87",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 450.6422,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "16f6d6c59f0468dd41710104021ccf22468b8225f50d1de127d789faf1735d04",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "d1a835d8f8982915c8f3b5aa27dff22d8fffec09046fd0f58a16597b2a2282f7",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "16f6d6c59f0468dd41710104021ccf22468b8225f50d1de127d789faf1735d04",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-010",
+        "sha256": "f9891b1698bf97d0ec6f406d21b55e7c14361cb2201f15e5b64e7249d0e5a52d",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-002",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-002",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.A.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft ala peptide analog (Gly -> Ala)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:ala",
+          "mutation:Gly -> Ala"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          121344.0,
+          308028.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "dc9b500fd84b56c37935e6f97b7dbf5464aeb421a170f2659c67b8ad519b76b5",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 462.1971,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "2a6f250d45c0093c15fc4e8d8e4f4862fd1170988d03a1b2e34c92465032a241",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "bf7f6b13280a16d433909be828d91933e4f0f8623f4329c8455dede0ebd2b518",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "2a6f250d45c0093c15fc4e8d8e4f4862fd1170988d03a1b2e34c92465032a241",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-002",
+        "sha256": "f243dd88243ca001e367c0880776fe2526590b8a1d798a839aaf53184cc02294",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-001",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-001",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft parent peptide analog (parent_seed)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:parent",
+          "mutation:parent_seed"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          121344.0,
+          308028.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "170839a54069ce87e01bae18055347126ebfd185d83fa5fdb7c487c6b753ce4d",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 462.1971,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "e99b6b7d35151453ac43b1753120ad2fc3eeccd0c944f2eead0b8b388a1b7c57",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "bf7f6b13280a16d433909be828d91933e4f0f8623f4329c8455dede0ebd2b518",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "e99b6b7d35151453ac43b1753120ad2fc3eeccd0c944f2eead0b8b388a1b7c57",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-001",
+        "sha256": "dfe03768d44b1c752fa4fbb6b97316dafa96ce3c98b5f1fbbae385bf321bfc8b",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-003",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-003",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.A.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft ala peptide analog (Phe -> Ala)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:ala",
+          "mutation:Phe -> Ala"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          121344.0,
+          308028.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "9649c17d7e9c96054b068b62fe1ebf3e67ba626946f0805248a7852130e2632d",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 462.1971,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "1ed5efcfc3e8bc404fdbbcd0cde0de23d5437085d6e9cf12345124bfae8679c7",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "bf7f6b13280a16d433909be828d91933e4f0f8623f4329c8455dede0ebd2b518",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "1ed5efcfc3e8bc404fdbbcd0cde0de23d5437085d6e9cf12345124bfae8679c7",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-003",
+        "sha256": "f53ec30e19a0e2f395b9576e565ee96263ff7dbbd0842aed9e274f41da474c4f",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-014",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-014",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "sequence_or_structure": "PEPTIDE1{H.[S5].E.G.T.[S5].T.S.D.V.[am]}$PEPTIDE1,PEPTIDE1,2:R3-6:R3\"RCM\"$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft staple peptide analog (S5(2)–S5(6) RCM i,i+4)",
+        "backbone": "Macrocyclic peptide",
+        "modifications": [
+          "mode:staple",
+          "mutation:S5(2)–S5(6) RCM i,i+4"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.24833,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          265432.0,
+          673789.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4",
+        "coa_template_sha256": "421ff1e5b051c90ad81af630710497c6c05159927aaec2f21ebc3be505af2953",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 6.67 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 3650.0,
+        "cohort_100_patients_net_g_year": 365.0,
+        "gross_starting_api_g_year": 1469.8043,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "6d465e44d3848aa7225d9758a2b98b83cb82bbd3bd4b317dfa9a9770ac4c81d6",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "c8d01eb111064b465785b0ba9524e2c451839dc166cbbc58b47f75f67845e79d",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "b5089b963012b27aee1b40f0797f77baf52603a6d45ebb324d140140c32976b4",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "6d465e44d3848aa7225d9758a2b98b83cb82bbd3bd4b317dfa9a9770ac4c81d6",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-014",
+        "sha256": "ec2a8240263ab3388a8b3a97b2542a9b7ebff0bf03be305e67e308877c896670",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-005",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-005",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].W.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft trp peptide analog (Pos 3: Glu -> Trp)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:trp",
+          "mutation:Pos 3: Glu -> Trp"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          121344.0,
+          308028.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "5acef439fceffe3360a1d2edc93b2aedf723e52d6cd6102c6c040975f4ae84a9",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 462.1971,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "b39ee7299fefaee2b5d606436d1c0e87a8b48c75236b8cdb3bfedaefd89c2aba",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "bf7f6b13280a16d433909be828d91933e4f0f8623f4329c8455dede0ebd2b518",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "b39ee7299fefaee2b5d606436d1c0e87a8b48c75236b8cdb3bfedaefd89c2aba",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-005",
+        "sha256": "e6954b08de8ffdff2d0c4dbfa40c7a87e7aae5bdc780bdc58651b3b35f7be84e",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    },
+    {
+      "schema_version": "craftbio-pnt/1.1",
+      "id": "PNT-PROD-PEP-GLP1R-004",
+      "version": "1.1.0",
+      "candidate_id": "PEP-GLP1R-004",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{W.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+      "modifications_chemistry": {
+        "summary": "WP-03 GeneCraft trp peptide analog (Pos 1: His -> Trp)",
+        "backbone": "Linear / modified peptide backbone",
+        "modifications": [
+          "mode:trp",
+          "mutation:Pos 1: His -> Trp"
+        ]
+      },
+      "selected_process": {
+        "route_id": "spps_fmoc_peptide",
+        "route_name": "Fmoc Solid-Phase Peptide Synthesis (SPPS) + RP-HPLC + Acetate Counterion Exchange",
+        "unit_steps": [
+          "Resin loading & iterative Fmoc deprotection / amino-acid coupling",
+          "On-resin or solution-phase cyclization / fatty-acid acylation (if applicable)",
+          "Acidolytic cleavage & global side-chain deprotection",
+          "Preparative RP-HPLC purification (deletion & epimer removal)",
+          "TFA-to-acetate counterion exchange & lyophilization"
+        ],
+        "overall_yield_fraction": 0.39485,
+        "yield_evidence_type": "assumption",
+        "cost_usd_range_estimate": [
+          121344.0,
+          308028.0
+        ],
+        "cost_evidence_type": "assumption",
+        "critical_impurities": [
+          "n-1 deletion peptides & truncated sequences",
+          "D/L racemization / epimerization (especially His/Cys/C-term)",
+          "Residual trifluoroacetate (TFA) counterion",
+          "Residual DMF / NMP / piperidine solvents (ICH Q3C)",
+          "Aspartimide / deamidation / Met-Trp oxidation products"
+        ],
+        "disclaimer": "In silico order-of-magnitude CMC cost range (USD 2026 assumption/literature reference); NOT a commercial CDMO quotation or procurement offer."
+      },
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Purity & Related Substances",
+          "method": "RP-HPLC / UPLC-UV (214/220 nm)",
+          "target": ">= 95.0% main peak; single unspecified impurity <= 1.0%",
+          "evidence_type": "assumption"
+        }
+      ],
+      "cpps": [
+        {
+          "cpp": "Coupling equivalents & reaction time (steric Aib/NMe cycles)",
+          "target_control": "Monitored via IPC Kaiser/chloranil/LC-MS",
+          "impacted_cqa": "n-1 deletions & purity"
+        },
+        {
+          "cpp": "Cleavage temperature & scavenger ratio",
+          "target_control": "Controlled thermal/time envelope",
+          "impacted_cqa": "Trp/Met oxidation & side-chain adducts"
+        },
+        {
+          "cpp": "RP-HPLC gradient & acetate exchange cycles",
+          "target_control": "Fraction pooling IPC + IC TFA check",
+          "impacted_cqa": "Purity >=95% & TFA <=0.5%"
+        }
+      ],
+      "qc_and_coa": {
+        "qc_spec_sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+        "coa_template_sha256": "4f215a5a9f96ff730380803642af5a7f4e4845d264daee87786b82528dbf34af",
+        "coa_status": "pending_measurement",
+        "non_binding_disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice)."
+      },
+      "stability_plan": {
+        "storage_condition": "2-8 C (lyophilized DS or buffered SC solution; -20 C backup if Met/Asp-labile)",
+        "conditions": [
+          {
+            "study": "long_term",
+            "condition": "2-8 C (or -20 C lyophilized DS)",
+            "timepoints": "0, 3, 6, 12, 24 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "accelerated",
+            "condition": "25 C / 60% RH",
+            "timepoints": "0, 1, 3, 6 months",
+            "reference": "ICH Q1A(R2) (2003) concept"
+          },
+          {
+            "study": "stress_pH_ionic_agitation",
+            "condition": "pH 4.5-8.5, ionic strength sweep, agitation (ThT fibrillation), 3x freeze-thaw",
+            "timepoints": "0, 3, 7, 14 days",
+            "reference": "Peptide preformulation stress practice"
+          },
+          {
+            "study": "photostability",
+            "condition": "ICH Q1B confirmatory screen (Trp/Tyr photo-oxidation)",
+            "timepoints": "Short-term stress",
+            "reference": "ICH Q1B (1996) concept"
+          }
+        ],
+        "sensitive_cqas": [
+          "RP-HPLC purity (Asp isomerization, Asn deamidation, Met/Trp oxidation)",
+          "SEC-HPLC HMW aggregates & ThT amyloid fibrillation (especially lipopeptides)",
+          "Solution viscosity & syringeability at >= 3.33 mg/mL SC"
+        ]
+      },
+      "annual_api_demand": {
+        "per_patient_mg_year": 1825.0,
+        "cohort_100_patients_net_g_year": 182.5,
+        "gross_starting_api_g_year": 462.1971,
+        "lipid_total_g_year_cohort_100": null,
+        "wp07_handoff_sha256": "257af9fe7a08e0014634320c27ca2e559ecdee61f695ec3650a735638b2d4fa4",
+        "evidence_type": "computed"
+      },
+      "supplier_category": {
+        "category_id": "SPPS_Peptide_CDMO",
+        "capability": "GMP Fmoc solid-phase peptide synthesis (linear, cyclic, D-aa, N-Me, stapled, lipopeptides) + RP-HPLC + lyophilization",
+        "transactional_data_absent": true
+      },
+      "risks": [
+        "High Process Mass Intensity (PMI ~2000-5000 kg solvent/kg API) in DMF/acetonitrile",
+        "Hydrophobic lipopeptides can gel or foul RP-HPLC columns",
+        "Steric hindrance on N-methyl / Aib couplings requiring double-coupling monitoring",
+        "TFA carryover causes cellular toxicity if counterion exchange is incomplete"
+      ],
+      "evidence": [
+        {
+          "source": "wp08_route_comparison",
+          "sha256": "bf7f6b13280a16d433909be828d91933e4f0f8623f4329c8455dede0ebd2b518",
+          "evidence_type": "computed_mass_balance_with_yield_assumptions"
+        },
+        {
+          "source": "wp08_qc_spec",
+          "sha256": "c8e1146b4ff4668d0b1c4f44c276768fd1b019974e0067d97049cb52db9311c5",
+          "evidence_type": "literature_and_pending_wp09"
+        },
+        {
+          "source": "wp07_cmc_handoff",
+          "sha256": "257af9fe7a08e0014634320c27ca2e559ecdee61f695ec3650a735638b2d4fa4",
+          "evidence_type": "uncalibrated_pending_wp02"
+        }
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02_and_pending_wp09",
+        "summary": "Mass balance and lipid stoichiometry are computed; step yields, impurity levels, order-of-magnitude USD cost bands, WP-07 API demand, and regulatory release limits are uncalibrated assumptions / pending_wp09.",
+        "missing_data": [
+          "Lab-scale feasibility synthesis/IVT yield and impurity analytical data (G7)",
+          "CoA analytical measurements (currently all pending_measurement)",
+          "Real-time stability kinetics and GMP CDMO engineering-run quotes",
+          "WP-09 regulatory agency alignment and FTO review"
+        ]
+      },
+      "next_action": {
+        "action": "Human CMC & QA review of draft specification, experimental G7 feasibility batch, and handoff to WP-09 regulatory/IP.",
+        "target_gate": "G8",
+        "human_approval_required": true
+      },
+      "order_specification": {
+        "status": "draft_requires_human_approval",
+        "purchasing_enabled": false,
+        "shipping_enabled": false,
+        "wet_execution_enabled": false,
+        "transactional_fields_absent": true,
+        "descriptor_only_notice": "DESCRIPTOR ONLY: No synthesis order, purchase, payment, reservation, or shipment has been placed. Any future procurement requires explicit human authorization outside this pipeline.",
+        "genecraft_lab_advisor_ref": null,
+        "seqcraft_vendor_order_note": "seqcraft-cli vendor-order (v1.1.0) is restricted to primer-pair JSON descriptors and places zero orders."
+      },
+      "compliance_gate": {
+        "allowed": true,
+        "policy": "GeneCraft gene-core CompliancePolicy::default() + WP-01 HumanTargetAllowlist + WP-06 VectorGovernance",
+        "tool": "craftbio-cmc+genecraft-compliance-rules",
+        "screened_utc": "2026-12-25T15:00:00Z",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "findings": [],
+        "decision_sha256": "5737606fd4e8c3a56e8610afbb1436f0a583497b4d116d5b7ebbb73226360185"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "synthetic",
+        "compliance_gate_status": "allowed"
+      },
+      "provenance": {
+        "author": "CraftBio WP-08 CMC & Production PNT Pipeline",
+        "date": "2026-12-25T15:00:00Z",
+        "source": "wp08_production_pnt:GLP1R:diabetes:PEP-GLP1R-004",
+        "sha256": "96625678c503c1c6ba670539a39b3194a029d863c6d3e609efec0bc49d29d109",
+        "tool": "craftbio-cmc",
+        "tool_version": "1.0.0"
+      },
+      "gate_ref": "G8",
+      "synthetic_pilot": true
+    }
+  ]
+}

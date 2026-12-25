@@ -1,0 +1,140 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "protocol_pnt",
+  "envelope_id": "ENV-WP13-SHEET-CONJUGATED_PEPTIDES",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "conjugated_peptides"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-design-sheet/1.0",
+    "url_or_path": "modalities/wp13/design_sheets/conjugated_peptides.json",
+    "version": "1.0.0",
+    "sha256": "e584b7d3a42b2b39e50e93226622e7d7577d6ac544cb0962deec921a1a1e4b93",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-design-sheet/1.0",
+    "original_sha256": "e584b7d3a42b2b39e50e93226622e7d7577d6ac544cb0962deec921a1a1e4b93"
+  },
+  "evidence_type": "assumption",
+  "payload": {
+    "schema_version": "craftbio-wp13-design-sheet/1.0",
+    "modality_family_id": "conjugated_peptides",
+    "title": "Positionally Conjugated Therapeutic Peptides (Lipid, GalNAc & Antibody-Peptide Conjugates)",
+    "extends": [
+      "craftbio_delivery.conjugates",
+      "craftbio_develop.peptide_endpoints",
+      "craftbio_struct.membranes"
+    ],
+    "therapeutic_fit": {
+      "diabetes": "Half-life-extended incretin/agonist peptides (e.g. GLP1R/GIPR/GCGR C18/C16 albumin-binding lipopeptides for QW SC dosing).",
+      "MASLD": "Hepatocyte-targeted dual-agonist / anti-fibrotic peptide-GalNAc or C18 lipopeptide conjugates.",
+      "cancer": "Tumor-targeted peptide-drug/antibody-peptide conjugates (e.g. site-specific Thiomab/GlycoConnect)."
+    },
+    "subtypes": [
+      "lipopeptide_albumin_binder (C18 diacid / C16 palmitoyl + gammaGlu-2xOEG spacer)",
+      "peptide_galnac_hepatic_conjugate (trivalent L96 GalNAc for ASGPR hepatocyte routing)",
+      "antibody_peptide_conjugate_descriptor (site-specific Thiomab / GlycoConnect DAR=2)"
+    ],
+    "design_rules_and_constraints": [
+      "Positional conjugation site audit: preserve pharmacophore activation core (e.g. residues 1-9 for class-B GPCR incretins; placing bulky moiety inside positions 1-9 triggers hard steric-clash failure).",
+      "Select linker chemistry (`cleavable`: Val-Cit-PAB/GGFG/SPDB vs `non_cleavable`: gammaGlu-2xOEG/SMCC) matched to extracellular vs intracellular mechanism.",
+      "Audit HLA-DRB1 MHC-II immunogenicity (BiomolCraft TepitoPe parity wrapper) and Eisenberg amphipathicity/hemolysis coherence (WP-04/WP-12).",
+      "HARD EXCLUSION preserved: AdmetCraft small-molecule QSAR and SeqCraft linear solubility remain permanently blocked on peptides (WP-02 FAIL); AdmetCraft permitted ONLY on MW<=900 Da linker/lipid fragments via WP-11 adapter."
+    ],
+    "inputs_outputs_and_schema": {
+      "inputs": [
+        "WP-01 allowlisted human_target & indication",
+        "Peptide sequence",
+        "Conjugation position (1-based)",
+        "Linker & moiety class"
+      ],
+      "outputs": [
+        "Annotated conjugate descriptor (non-transactional)",
+        "Pharmacophore clearance audit",
+        "TepitoPe MHC-II & Eisenberg muH",
+        "WP-06 delivery & WP-07 t1/2 handoff"
+      ],
+      "contract_schema": "craftbio-contract/1.0"
+    },
+    "reused_engines": [
+      "craftbio_delivery.conjugates",
+      "craftbio_develop.peptide_endpoints",
+      "craftbio_interop.adapters",
+      "craftbio_struct.membranes",
+      "craftbio_cmc.guardrails"
+    ],
+    "parameters_and_seeds": {
+      "default_seed": 20261225,
+      "gpcr_protected_nterm_end": 9,
+      "max_peptide_aa": 45
+    },
+    "ad_uncertainty_abstention": {
+      "applicability_domain": "Canonical AA backbone <=45 aa; non-canonical monomers & acyl chains place 3D/TepitoPe in borderline AD; peptide MHC-I remains `not_evaluated`.",
+      "abstention_policy": "Fail pharmacophore-blocking attachment sites; cap Gate G4/G5 at conditional_pass pending SPR/HSA binding & LC-MS serum stability.",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "safety_and_scope_controls": [
+      "WP-01 allowlist + ComplianceGate + WP-02 hard exclusion of AdmetCraft/SeqCraft on peptides.",
+      "Zero synthesis, peptide ordering, or wet conjugation protocols."
+    ],
+    "delivery_cmc_pk_handoff": {
+      "delivery_wp06": "Reuses WP-06 `assess_conjugate_delivery` (albumin binding, aggregation, ASGPR uptake).",
+      "pkpd_wp07": "Reversible HSA binding extending SC t1/2 from minutes to days (WP-07 PBPK t1/2 calibrated MAE 0.321 log10(h), n=12; EC50/ADA uncalibrated).",
+      "cmc_wp08": "Fmoc SPPS + orthogonal Lys(ivDde)/Cys conjugation; RP-HPLC purity, TFA counterion, SEC aggregation, site-mapping HRMS (pending_measurement)."
+    },
+    "datasets_and_licenses": [
+      "Public incretin lipopeptide literature (Lau JMC 2015) + CraftBio WP-13 synthetic_labeled_v1 benchmark (MIT OR Apache-2.0)."
+    ],
+    "limitations": [
+      "No experimental receptor EC50 shift by conjugation site or HSA equilibrium dialysis dataset mounted for WP-02.",
+      "Peptide MHC-I remains `not_evaluated`."
+    ],
+    "experimental_validation_plan": [
+      "G7-1: Receptor functional cAMP/signaling EC50 +/- human serum albumin (shift assay) + site-of-conjugation LC-MS/MS.",
+      "G7-2: Human plasma proteolytic t1/2 + RBC hemolysis + SEC-MALS aggregation at target SC concentration."
+    ],
+    "date": "2026-12-25T21:00:00Z",
+    "sheet_sha256": "470f9373b3a4760964bb5c40065767fe0d34e9f492fb2dec948b3ac6b914608d"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 structured modality design sheet for conjugated_peptides; real experimental benchmarks remain not_evaluated.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "9df27ac6c876587c53d1e2ae169c9d7d370c93d39eb367f14fcad43796fb3e8e"
+}

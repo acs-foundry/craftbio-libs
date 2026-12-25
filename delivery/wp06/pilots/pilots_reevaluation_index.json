@@ -1,0 +1,202 @@
+{
+  "schema_version": "craftbio-wp06-pilots-index/1.0",
+  "pilots_reevaluated": 5,
+  "pilots": {
+    "peptide_glp1r_diabetes": {
+      "human_targets": [
+        "GLP1R"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "before": {
+        "delivery_criterion": "pending_wp06",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 16,
+          "g4_pass": 0,
+          "g4_conditional_pass": 14,
+          "g4_fail": 2
+        }
+      },
+      "after": {
+        "delivery_criterion": "wp06_evaluated_mixed_conditional_and_fail",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 16,
+          "g4_pass": 0,
+          "g4_conditional_pass": 14,
+          "g4_fail": 2
+        }
+      },
+      "n_candidates_g4_decision_changed": 0,
+      "ledger": {
+        "path": "g4_delivery_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 34,
+        "negative_results_preserved": 4,
+        "gate_decisions_preserved": 17,
+        "final_chain_sha256": "0579ce1ca7244153577522149272cdebc4b9fbc320f4cece4916113e1f281395"
+      },
+      "handoff_bundle_sha256": "7d549917d46c804365686bb238b16d220b5a0fe3b6a0beb2b632c8a8b1ff5365",
+      "summary_sha256": "6a83cd9554e2bc6326a4752031be0abcfbb479356b15173a59f78f6d4f6e39c8"
+    },
+    "nucleic_pnpla3_masld": {
+      "human_targets": [
+        "PNPLA3"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "before": {
+        "delivery_criterion": "pending_wp06",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 12,
+          "g4_pass": 0,
+          "g4_conditional_pass": 12,
+          "g4_fail": 0
+        }
+      },
+      "after": {
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 12,
+          "g4_pass": 0,
+          "g4_conditional_pass": 12,
+          "g4_fail": 0
+        }
+      },
+      "n_candidates_g4_decision_changed": 0,
+      "ledger": {
+        "path": "g4_delivery_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 26,
+        "negative_results_preserved": 0,
+        "gate_decisions_preserved": 13,
+        "final_chain_sha256": "5bb9f3aba46c5161564f6bab2f1a36d3f7d9b492a1dc91f32bfdd2a287d5539a"
+      },
+      "handoff_bundle_sha256": "48b13e50e24afb1ff8bf7521c91d4e2307019a40166f7a93933e9bb4a869e94b",
+      "summary_sha256": "add6aeefb3ed1d82574761a635dafdf5705cc4b82fd5b694fa883e140bc38bec"
+    },
+    "mrna_fgf21_masld": {
+      "human_targets": [
+        "FGF21"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "before": {
+        "delivery_criterion": "pending_wp06",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 4,
+          "g4_pass": 0,
+          "g4_conditional_pass": 3,
+          "g4_fail": 1
+        }
+      },
+      "after": {
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 4,
+          "g4_pass": 0,
+          "g4_conditional_pass": 3,
+          "g4_fail": 1
+        }
+      },
+      "n_candidates_g4_decision_changed": 0,
+      "ledger": {
+        "path": "g4_delivery_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 10,
+        "negative_results_preserved": 2,
+        "gate_decisions_preserved": 5,
+        "final_chain_sha256": "28c0a860351db8a2e844843814cfc6ef00f8b06c863aaddefefac57dc2306f26"
+      },
+      "handoff_bundle_sha256": "9af574c91fb7c38f5d37f83307cd0d5e026cf48c72d38ccf891f8c85ae9145de",
+      "summary_sha256": "72f002f0cc3c0905d77ac06c274d214c19e6fae24cdd72a52ba5eefc58b17049"
+    },
+    "somatic_editing_pnpla3_masld": {
+      "human_targets": [
+        "PNPLA3"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "before": {
+        "delivery_criterion": "pending_wp06",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 9,
+          "g4_pass": 0,
+          "g4_conditional_pass": 8,
+          "g4_fail": 1
+        }
+      },
+      "after": {
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 9,
+          "g4_pass": 0,
+          "g4_conditional_pass": 8,
+          "g4_fail": 1
+        }
+      },
+      "n_candidates_g4_decision_changed": 0,
+      "ledger": {
+        "path": "g4_delivery_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 20,
+        "negative_results_preserved": 2,
+        "gate_decisions_preserved": 10,
+        "final_chain_sha256": "17131dfba47cdd470dff568599b8efb5903ad5130799c5f413dd8aa4ba5def08"
+      },
+      "handoff_bundle_sha256": "a8b0e6584b8d674cbf6977c3eed951349ebdcb11314e42a30afc19a33efedffd",
+      "summary_sha256": "3e14fc2cc54a8c65f4ed2eb5de989c9009365e199dfadd3d3c1cdce8d6e21b87"
+    },
+    "aptamer_vegfa_diabetes": {
+      "human_targets": [
+        "VEGFA"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "before": {
+        "delivery_criterion": "pending_wp06",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 6,
+          "g4_pass": 0,
+          "g4_conditional_pass": 3,
+          "g4_fail": 3
+        }
+      },
+      "after": {
+        "delivery_criterion": "wp06_evaluated_mixed_conditional_and_fail",
+        "campaign_g4_decision": "conditional_pass",
+        "counts": {
+          "total": 6,
+          "g4_pass": 0,
+          "g4_conditional_pass": 3,
+          "g4_fail": 3
+        }
+      },
+      "n_candidates_g4_decision_changed": 0,
+      "ledger": {
+        "path": "g4_delivery_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 14,
+        "negative_results_preserved": 6,
+        "gate_decisions_preserved": 7,
+        "final_chain_sha256": "0516db1f2014edab99c8883c83e3e531ff4d0236be923a906be62f6e003c8c81"
+      },
+      "handoff_bundle_sha256": "809f64adc935836e70d45e0803e3717584587d3032c7fd7d9593e589011296d3",
+      "summary_sha256": "49a4cec4f26a1871ca7e6fbcec667fdbf38ebd0692f6c086426f37c6627bbca3"
+    }
+  },
+  "index_sha256": "dbd02d596d3e72235c40287fe5e7feb77540f90070e85d9f122ff235672da98b"
+}

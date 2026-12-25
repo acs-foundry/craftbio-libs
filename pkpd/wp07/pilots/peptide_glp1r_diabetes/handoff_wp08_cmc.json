@@ -1,0 +1,555 @@
+{
+  "schema_version": "craftbio-wp07-wp08-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "no_purchasing_or_wet_execution": true,
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "campaign_g6_decision": "conditional_pass",
+  "n_candidates": 16,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-012",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 3.492,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (3.492 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "5cfca002714c73875a58c7a52eab391044b28811cc20231e88105d52d8885ba7"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-006",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 2.22,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (2.22 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "fd47e10b7bb7d010d9cc37652f6076aba47a3d1095c027864773869ae942a6e2"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-008",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 2.423,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (2.423 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "713938dd3493d5191b0a0997fbd47cb1c4b04f6f1316aad57796a11d7d2cb429"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-009",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 2.423,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (2.423 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "b00aca75a56ced2a1dcee6cd206fbf9276245be46fbc1b1a471ef41eead1c222"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-007",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 1.671,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (1.671 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "d7aa8a26667af8f8cc043dacef2165b2c72d7e97118bcf90d4035eae0c938521"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-013",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 2.558,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (2.558 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "fffb642a9b9f5347e54250af91cd53fc44bfbad019bf2d894ce70a99ed48b447"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-016",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 1.0,
+        "dose_nmol": 243.902,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 52.14,
+      "sc_injection_volume_note": "Projected SC dose 1.0 mg requires concentration >= 0.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 81.646,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lipid_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (81.646 h).",
+        "Revoke WP-06 delivery choice (lipid_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "024a0f89fdd0f4ad37598e27497cf5cec432a291bf4931a4eb9642f9493a1c38"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-011",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.252,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.252 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "66f810ebe719f1ddc0d5424f72ee1a7fd0bc967d544009504d344e2ec63acb1d"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-015",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 1.0,
+        "dose_nmol": 243.902,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 52.14,
+      "sc_injection_volume_note": "Projected SC dose 1.0 mg requires concentration >= 0.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 81.646,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lipid_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (81.646 h).",
+        "Revoke WP-06 delivery choice (lipid_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "0f4f7820ab0bde6f2c6671a76963e41ae960970a0b19b052e9e5ee267b02e5d6"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-010",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.252,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.252 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "16f6d6c59f0468dd41710104021ccf22468b8225f50d1de127d789faf1735d04"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-002",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.252,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.252 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "2a6f250d45c0093c15fc4e8d8e4f4862fd1170988d03a1b2e34c92465032a241"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-001",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.252,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.252 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "e99b6b7d35151453ac43b1753120ad2fc3eeccd0c944f2eead0b8b388a1b7c57"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-003",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.252,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.252 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "1ed5efcfc3e8bc404fdbbcd0cde0de23d5437085d6e9cf12345124bfae8679c7"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-014",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 10.0,
+        "dose_nmol": 6250.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 3650.0,
+      "sc_injection_volume_note": "Projected SC dose 10.0 mg requires concentration >= 6.67 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 2.247,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (2.247 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "6d465e44d3848aa7225d9758a2b98b83cb82bbd3bd4b317dfa9a9770ac4c81d6"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-005",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.154,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.154 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "b39ee7299fefaee2b5d606436d1c0e87a8b48c75236b8cdb3bfedaefd89c2aba"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "PEP-GLP1R-004",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 5.0,
+        "dose_nmol": 3125.0,
+        "interval_h": 24.0,
+        "interval_days": 1.0,
+        "n_doses": 7,
+        "total_duration_h": 168.0
+      },
+      "projected_annual_api_mg_per_patient": 1825.0,
+      "sc_injection_volume_note": "Projected SC dose 5.0 mg requires concentration >= 3.33 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.154,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.154 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "257af9fe7a08e0014634320c27ca2e559ecdee61f695ec3650a735638b2d4fa4"
+    }
+  ],
+  "bundle_sha256": "20706fc320266db81b66bec62b941ab4a897671cf79aa13047bf82e95c151ace"
+}

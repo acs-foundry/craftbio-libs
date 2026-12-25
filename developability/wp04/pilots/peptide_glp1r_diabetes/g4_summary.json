@@ -1,0 +1,33 @@
+{
+  "schema_version": "craftbio-wp04-g4-summary/1.0",
+  "indications": [
+    "diabetes"
+  ],
+  "human_targets": [
+    "GLP1R"
+  ],
+  "modality_families": [
+    "peptide"
+  ],
+  "campaign_g4_decision": "conditional_pass",
+  "delivery_criterion": "pending_wp06",
+  "counts": {
+    "total": 16,
+    "g4_pass": 0,
+    "g4_conditional_pass": 14,
+    "g4_fail": 2
+  },
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "assessment_canonical_sha256": "5b181973451a93c62a6d381a4978dac9d97bd8ac6bb5fb265b158ceea9758cab",
+  "ledger": {
+    "path": "g4_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 34,
+    "negative_results_preserved": 4,
+    "gate_decisions_preserved": 17,
+    "final_chain_sha256": "6c81838b3e8e3436a25e3b4267c9828d136faa77cff6efcd735c929674198870"
+  }
+}

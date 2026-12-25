@@ -1,0 +1,215 @@
+{
+  "schema_version": "craftbio-wp07-wp08-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "no_purchasing_or_wet_execution": true,
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "campaign_g6_decision": "conditional_pass",
+  "n_candidates": 6,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 30.0,
+        "dose_nmol": 600.0,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 1564.2,
+      "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 17.224,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+        "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "d98827c11574ab30f9bd8ef4d9c37bc1cc09b5cd2d7bed1904b4e9238648a6eb"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 30.0,
+        "dose_nmol": 600.0,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 1564.2,
+      "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 17.224,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+        "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "601ef0cfa329edefc2bfc62136fed55c3c22c119caf2b9403f8ab33ed09e9fd4"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 30.0,
+        "dose_nmol": 600.0,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 1564.2,
+      "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 17.224,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+        "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "ba71360b8973d77ed60353469ef0ffe2a919769afe56e69bef90b0dd9c9bd0e0"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 30.0,
+        "dose_nmol": 600.0,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 1564.2,
+      "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 17.224,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (17.224 h).",
+        "Revoke WP-06 delivery choice (peg_aptamer_conjugate) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "2791ee8496063bcd1b6026b1bf38c6bcda8c78ba87479d026234a438db071edf"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "sc",
+        "dose_mg": 30.0,
+        "dose_nmol": 3000.0,
+        "interval_h": 168.0,
+        "interval_days": 7.0,
+        "n_doses": 4,
+        "total_duration_h": 672.0
+      },
+      "projected_annual_api_mg_per_patient": 1564.2,
+      "sc_injection_volume_note": "Projected SC dose 30.0 mg requires concentration >= 20.0 mg/mL for <=1.5 mL single injection.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 0.219,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (0.219 h).",
+        "Revoke WP-06 delivery choice (unconjugated_reference) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "733e07475ee6fd7623eedfbd9383f302293e6c5e5ebac337421bd99fbb19efd7"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "iv",
+        "dose_mg": 25.0,
+        "dose_nmol": 26.583,
+        "interval_h": 672.0,
+        "interval_days": 28.0,
+        "n_doses": 3,
+        "total_duration_h": 2016.0
+      },
+      "projected_annual_api_mg_per_patient": 326.0,
+      "sc_injection_volume_note": "IV administration (25.0 mg); sterile dilution & stability in infusion bag required.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 8.315,
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lnp_plus_governed_pdna_vector",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (8.315 h).",
+        "Revoke WP-06 delivery choice (lnp_plus_governed_pdna_vector) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "a76571de4d22552ff70d1919f43631aaa051d6311b56a8e7148fb1ec16db4658"
+    }
+  ],
+  "bundle_sha256": "da99b56348fa5c3d985a32b40105fcc43522156be9264f017c262d677f7cc932"
+}

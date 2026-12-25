@@ -1,0 +1,369 @@
+{
+  "schema_version": "craftbio-wp08-pilot-supplier-budget/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "transactional_data_absent": true,
+  "lead_candidate_id": "APT-VEGFA-SL-TRUNC-02",
+  "lead_candidate_budget": {
+    "schema_version": "craftbio-wp08-budget-estimate/1.0",
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+    "calibration_status": "uncalibrated_pending_wp02",
+    "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+    "currency": "USD",
+    "reference_year": 2026,
+    "stage": "preclinical_tox_and_phase1_cmc",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aptamer",
+    "selected_route_id": "phosphoramidite_oligo",
+    "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+    "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+    "scenarios": {
+      "min": {
+        "api_synthesis_or_upstream_usd": 196228.0,
+        "formulation_and_fill_finish_usd": 49057.0,
+        "analytical_dev_and_qc_release_usd": 68680.0,
+        "stability_program_usd": 35321.0,
+        "qa_and_tech_transfer_usd": 43170.0,
+        "total_usd": 392456.0
+      },
+      "base": {
+        "api_synthesis_or_upstream_usd": 301889.0,
+        "formulation_and_fill_finish_usd": 75472.0,
+        "analytical_dev_and_qc_release_usd": 105661.0,
+        "stability_program_usd": 54340.0,
+        "qa_and_tech_transfer_usd": 66416.0,
+        "total_usd": 603778.0
+      },
+      "high": {
+        "api_synthesis_or_upstream_usd": 513211.0,
+        "formulation_and_fill_finish_usd": 128303.0,
+        "analytical_dev_and_qc_release_usd": 179624.0,
+        "stability_program_usd": 92378.0,
+        "qa_and_tech_transfer_usd": 112906.0,
+        "total_usd": 1026422.0
+      }
+    },
+    "assumptions": [
+      "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+      "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+      "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+    ],
+    "budget_sha256": "425caf7cc7de7396bb4e4515457a11a6cbcfd68b95a5a97a3ac2885d2433a0bb"
+  },
+  "budgets_by_candidate": {
+    "APT-VEGFA-SL-FULL-01": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 242377.0,
+          "formulation_and_fill_finish_usd": 60594.0,
+          "analytical_dev_and_qc_release_usd": 84832.0,
+          "stability_program_usd": 43628.0,
+          "qa_and_tech_transfer_usd": 53323.0,
+          "total_usd": 484754.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 372888.0,
+          "formulation_and_fill_finish_usd": 93222.0,
+          "analytical_dev_and_qc_release_usd": 130511.0,
+          "stability_program_usd": 67120.0,
+          "qa_and_tech_transfer_usd": 82035.0,
+          "total_usd": 745776.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 633910.0,
+          "formulation_and_fill_finish_usd": 158478.0,
+          "analytical_dev_and_qc_release_usd": 221868.0,
+          "stability_program_usd": 114104.0,
+          "qa_and_tech_transfer_usd": 139460.0,
+          "total_usd": 1267820.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "fa5fab8ba52cdeb1200e241d975a38f9ce0246c616570110f8001320117d004e"
+    },
+    "APT-VEGFA-SL-TRUNC-02": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 196228.0,
+          "formulation_and_fill_finish_usd": 49057.0,
+          "analytical_dev_and_qc_release_usd": 68680.0,
+          "stability_program_usd": 35321.0,
+          "qa_and_tech_transfer_usd": 43170.0,
+          "total_usd": 392456.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 301889.0,
+          "formulation_and_fill_finish_usd": 75472.0,
+          "analytical_dev_and_qc_release_usd": 105661.0,
+          "stability_program_usd": 54340.0,
+          "qa_and_tech_transfer_usd": 66416.0,
+          "total_usd": 603778.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 513211.0,
+          "formulation_and_fill_finish_usd": 128303.0,
+          "analytical_dev_and_qc_release_usd": 179624.0,
+          "stability_program_usd": 92378.0,
+          "qa_and_tech_transfer_usd": 112906.0,
+          "total_usd": 1026422.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "425caf7cc7de7396bb4e4515457a11a6cbcfd68b95a5a97a3ac2885d2433a0bb"
+    },
+    "APT-VEGFA-SL-STAB-03": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 196228.0,
+          "formulation_and_fill_finish_usd": 49057.0,
+          "analytical_dev_and_qc_release_usd": 68680.0,
+          "stability_program_usd": 35321.0,
+          "qa_and_tech_transfer_usd": 43170.0,
+          "total_usd": 392456.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 301889.0,
+          "formulation_and_fill_finish_usd": 75472.0,
+          "analytical_dev_and_qc_release_usd": 105661.0,
+          "stability_program_usd": 54340.0,
+          "qa_and_tech_transfer_usd": 66416.0,
+          "total_usd": 603778.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 513211.0,
+          "formulation_and_fill_finish_usd": 128303.0,
+          "analytical_dev_and_qc_release_usd": 179624.0,
+          "stability_program_usd": 92378.0,
+          "qa_and_tech_transfer_usd": 112906.0,
+          "total_usd": 1026422.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "425caf7cc7de7396bb4e4515457a11a6cbcfd68b95a5a97a3ac2885d2433a0bb"
+    },
+    "APT-VEGFA-G4-04": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 205084.0,
+          "formulation_and_fill_finish_usd": 51271.0,
+          "analytical_dev_and_qc_release_usd": 71779.0,
+          "stability_program_usd": 36915.0,
+          "qa_and_tech_transfer_usd": 45118.0,
+          "total_usd": 410167.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 315514.0,
+          "formulation_and_fill_finish_usd": 78878.0,
+          "analytical_dev_and_qc_release_usd": 110430.0,
+          "stability_program_usd": 56793.0,
+          "qa_and_tech_transfer_usd": 69413.0,
+          "total_usd": 631028.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 536374.0,
+          "formulation_and_fill_finish_usd": 134094.0,
+          "analytical_dev_and_qc_release_usd": 187731.0,
+          "stability_program_usd": 96547.0,
+          "qa_and_tech_transfer_usd": 118002.0,
+          "total_usd": 1072748.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "316ad6da2073c46de710187d945f7be9560c434e3c769a650cadf1d641e76a56"
+    },
+    "APT-VEGFA-NEG-UNMOD-UNFOLDED": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 200567.0,
+          "formulation_and_fill_finish_usd": 50142.0,
+          "analytical_dev_and_qc_release_usd": 70198.0,
+          "stability_program_usd": 36102.0,
+          "qa_and_tech_transfer_usd": 44125.0,
+          "total_usd": 401134.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 308564.0,
+          "formulation_and_fill_finish_usd": 77141.0,
+          "analytical_dev_and_qc_release_usd": 107997.0,
+          "stability_program_usd": 55542.0,
+          "qa_and_tech_transfer_usd": 67884.0,
+          "total_usd": 617128.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 524559.0,
+          "formulation_and_fill_finish_usd": 131140.0,
+          "analytical_dev_and_qc_release_usd": 183596.0,
+          "stability_program_usd": 94421.0,
+          "qa_and_tech_transfer_usd": 115403.0,
+          "total_usd": 1049119.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "48e3ed55237a038e4bc692bf5f95fc8ec227a152f832d891a09e837240face00"
+    },
+    "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "selected_route_id": "governed_vector_production",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 171109.0,
+          "formulation_and_fill_finish_usd": 76999.0,
+          "analytical_dev_and_qc_release_usd": 59888.0,
+          "stability_program_usd": 30800.0,
+          "qa_and_tech_transfer_usd": 37644.0,
+          "total_usd": 376440.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 244441.0,
+          "formulation_and_fill_finish_usd": 109998.0,
+          "analytical_dev_and_qc_release_usd": 85554.0,
+          "stability_program_usd": 43999.0,
+          "qa_and_tech_transfer_usd": 53777.0,
+          "total_usd": 537769.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 464439.0,
+          "formulation_and_fill_finish_usd": 208998.0,
+          "analytical_dev_and_qc_release_usd": 162554.0,
+          "stability_program_usd": 83599.0,
+          "qa_and_tech_transfer_usd": 102177.0,
+          "total_usd": 1021767.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "9c32b9ffde7237bf39dc261db7a59a1c577cf15ff792bfea8205fd5fa1a9de30"
+    }
+  }
+}

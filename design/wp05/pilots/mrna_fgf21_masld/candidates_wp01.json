@@ -1,0 +1,395 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+    "indication": "MASLD",
+    "human_target": "FGF21",
+    "modality": "mrna_linear",
+    "sequence_or_structure": "GAAUAAACUAGUAUUCUUCUGGUCCCCACAGACUCAGAGAGAACCCGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGACUGGUACUGCAUGCACGCAAUGCUAGCUGCCCCUUUCCCGUCCUGGGUACCCCGAGUCUCCCCCGACCUCGGGUCCCAGGUAUGCUCCCACCUCCACCUGCCCCACUCACCACCUCUGCUAGUUCCAGACACCUCCCAAGCACGCAGCAAUGCAGCUCAAAACGCUUAGCCUAGCCACACCCCCACGGGAAACAGCAGUGAUUAACCUUUAGCAAUAAACGAAAGUUUAACUAAGCUAUACUAACCCCAGGGUUGGUCAAUUUCGUGCCAGCCACACCGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCAUAUGACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Linear mRNA (hba1 5'-UTR, CleanCap AG Cap1, m1Psi, segmented A30-L10-A70) | capping=CleanCap_AG_Cap1_cotranscriptional | nucleoside=N1-methylpseudouridine (m1Psi)",
+      "backbone": "IVT therapeutic RNA construct",
+      "termini_or_cap": "m7GpppAmG",
+      "modifications": [
+        "capping:CleanCap_AG_Cap1_cotranscriptional",
+        "poly_a:segmented_a30_l10_a70",
+        "N1-methylpseudouridine (m1Psi)",
+        "m1Psi",
+        "Cap1"
+      ]
+    },
+    "mechanism": "Therapeutic protein expression of human FGF21 via mrna_linear (MASLD)",
+    "delivery": {
+      "system": "lnp",
+      "route": "IV or IM (delivery formulation pending_wp06)",
+      "target_tissue": "Human MASLD target tissue",
+      "formulation_notes": "Delivery optimization deferred to WP-06; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP05-FGF21-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "IV or IM (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human FGF21 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-RNA-FGF21-MRNA-CAP1-M1PSI",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#3ae02cacb1dec3a33b63d7fd76343135c234827f9f283bb715d219b9eb4bd9c1",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "3ae02cacb1dec3a33b63d7fd76343135c234827f9f283bb715d219b9eb4bd9c1",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 mrna_linear descriptor linked to constructs_wp05.json (construct_sha256=3ae02cacb1de)",
+        "model_card_ref": "MC-WP05-MRNA_FGF21-FGF21",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=3ae02cacb1dec3a33b63d7fd76343135c234827f9f283bb715d219b9eb4bd9c1; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:mrna_linear:FGF21:MASLD",
+      "sha256": "18dd0301b7db7d0c4a281ed3607cc1ba854d07c5975a8149b857a728a8e1fa02",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=3ae02cacb1dec3a33b63d7fd76343135c234827f9f283bb715d219b9eb4bd9c1; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+    "indication": "MASLD",
+    "human_target": "FGF21",
+    "modality": "circrna",
+    "sequence_or_structure": "GGACGAACUACCCCGAGACUUCGGUCUCGGGGAGAAACCCUUAAAACAGCCUGUGGGUUGAUCCCACCCACAGGCCCAUUGGGCGCUAGCACUCUGGUAUCACGGUACCUUUGUGCGCCUGUUUUAUACCCCCUCCCCCAACUGUAACUUAGAAGUAACACACACCGGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAGGGUUUCUCCCCGAGACCGAAGUCUCGGGGUAGUUCGUCC",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Circular RNA (Anabaena PIE back-splicing + CVB3 IRES + optimized CDS) | capping=none_required_covalently_closed_circle | nucleoside=native_nucleosides_m6A_tuned_for_PIE_splicing",
+      "backbone": "Covalently closed PIE circRNA",
+      "termini_or_cap": "circular",
+      "modifications": [
+        "capping:none_required_covalently_closed_circle",
+        "poly_a:none_required_circular_exonuclease_resistant",
+        "native_nucleosides_m6A_tuned_for_PIE_splicing",
+        "circRNA_PIE"
+      ]
+    },
+    "mechanism": "Therapeutic protein expression of human FGF21 via circrna (MASLD)",
+    "delivery": {
+      "system": "lnp",
+      "route": "IV or IM (delivery formulation pending_wp06)",
+      "target_tissue": "Human MASLD target tissue",
+      "formulation_notes": "Delivery optimization deferred to WP-06; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP05-FGF21-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "IV or IM (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human FGF21 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-RNA-FGF21-CIRCRNA-PIE-IRES",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#8dc206b1bd4dd805625553b843c71992f783a21ee69339d89d4446bd3ba449a0",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "8dc206b1bd4dd805625553b843c71992f783a21ee69339d89d4446bd3ba449a0",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 circrna descriptor linked to constructs_wp05.json (construct_sha256=8dc206b1bd4d)",
+        "model_card_ref": "MC-WP05-MRNA_FGF21-FGF21",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=8dc206b1bd4dd805625553b843c71992f783a21ee69339d89d4446bd3ba449a0; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:circrna:FGF21:MASLD",
+      "sha256": "2bb561cf53c9eca09e14d9db35748cfb1754801357d884c663ac03705d8fa05f",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=8dc206b1bd4dd805625553b843c71992f783a21ee69339d89d4446bd3ba449a0; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "RNA-FGF21-SARNA-SUBGENOMIC",
+    "indication": "MASLD",
+    "human_target": "FGF21",
+    "modality": "sarna",
+    "sequence_or_structure": "GGAAUGGCGCGCCUCUAGCUGACUAGCUAGACCUAAACAGACACCGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAGCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCCUUUGUUCCCUAAGUCCAACUACUAAACUGGGGGAUAUUAUGAAGGGCCUUGAGCAUCUGGAUUCUGCCUAAUAAAAAACAUUUAUUUUCAUUGCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCAUAUGACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Self-Amplifying RNA (therapeutic subgenomic expression descriptor + Cap1 + segmented polyA) | capping=enzymatic_Vaccinia_Cap1 | nucleoside=5mC_compatible_with_RdRp_and_Cap1",
+      "backbone": "IVT therapeutic RNA construct",
+      "termini_or_cap": "m7GpppNm",
+      "modifications": [
+        "capping:enzymatic_Vaccinia_Cap1",
+        "poly_a:segmented_a30_l10_a70",
+        "5mC_compatible_with_RdRp_and_Cap1",
+        "m1Psi",
+        "Cap1"
+      ]
+    },
+    "mechanism": "Therapeutic protein expression of human FGF21 via sarna (MASLD)",
+    "delivery": {
+      "system": "lnp",
+      "route": "IV or IM (delivery formulation pending_wp06)",
+      "target_tissue": "Human MASLD target tissue",
+      "formulation_notes": "Delivery optimization deferred to WP-06; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP05-FGF21-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "IV or IM (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human FGF21 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-RNA-FGF21-SARNA-SUBGENOMIC",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "type": "predicted",
+        "value": "designed_descriptor",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#bbd04d20c523e67b58c9be5bd9a3ff378f18ef35b5d87d434dfdd643f0f3f9c0",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "bbd04d20c523e67b58c9be5bd9a3ff378f18ef35b5d87d434dfdd643f0f3f9c0",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 sarna descriptor linked to constructs_wp05.json (construct_sha256=bbd04d20c523)",
+        "model_card_ref": "MC-WP05-MRNA_FGF21-FGF21",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": false,
+      "summary": "WP-05 descriptor linked by construct_sha256=bbd04d20c523e67b58c9be5bd9a3ff378f18ef35b5d87d434dfdd643f0f3f9c0; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Run WP-04 Gate G4 triage, mount full GRCh38 off-target reference, and hand off to WP-06 delivery",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:sarna:FGF21:MASLD",
+      "sha256": "7f59b12991fba4b9fa89270321d89b98c36367409d11fa4409866dcd4337d02e",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=bbd04d20c523e67b58c9be5bd9a3ff378f18ef35b5d87d434dfdd643f0f3f9c0; is_negative_control=False"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+    "indication": "MASLD",
+    "human_target": "FGF21",
+    "modality": "mrna_linear",
+    "sequence_or_structure": "UGUGUUGUGUUGUGUUGUGUUGUGUUGUGUAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "Negative Control: Uncapped unmodified U/GU-rich mRNA (expected G4 fail) | capping=uncapped | nucleoside=unmodified",
+      "backbone": "IVT therapeutic RNA construct",
+      "termini_or_cap": "5'-ppp",
+      "modifications": [
+        "capping:uncapped",
+        "poly_a:standard_a100",
+        "unmodified"
+      ]
+    },
+    "mechanism": "Therapeutic protein expression of human FGF21 via mrna_linear (MASLD)",
+    "delivery": {
+      "system": "lnp",
+      "route": "IV or IM (delivery formulation pending_wp06)",
+      "target_tissue": "Human MASLD target tissue",
+      "formulation_notes": "Delivery optimization deferred to WP-06; descriptor only."
+    },
+    "TPP": {
+      "id": "TPP-WP05-FGF21-MASLD",
+      "target_indication": "MASLD",
+      "route_of_administration": "IV or IM (delivery formulation pending_wp06)",
+      "dosing_frequency": "Modality-dependent therapeutic schedule (pending WP-06/WP-07)",
+      "potency_target": "Therapeutic functional modulation/expression of human FGF21 (pending G7 assay)",
+      "selectivity_target": "Zero <=2mm off-target hits; full GRCh38 scan required prior to G7",
+      "safety_margin_target": "Pass WP-04 innate immunity, stability & somatic safety rules; delivery pending_wp06",
+      "cmc_constraints": "Descriptor/PNT only; IVT/SPPS purification & QC specs deferred to WP-08"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP05-DESIGN-RNA-FGF21-MRNA-NEG-UNCAPPED",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "type": "predicted",
+        "value": "negative_control",
+        "unit": "wp05_design_descriptor",
+        "source": "wp05_construct_json#3b8761adc60f41137e0a00d2436555b921c680bc583d7998dd1a5b339c1073fe",
+        "tool": "craftbio-rna",
+        "tool_version": "1.0.0",
+        "sha256": "3b8761adc60f41137e0a00d2436555b921c680bc583d7998dd1a5b339c1073fe",
+        "date": "2026-12-25T12:45:00Z",
+        "interpretation": "WP-05 negative control retained for G3/G4 falsification (construct_sha256=3b8761adc60f)",
+        "model_card_ref": "MC-WP05-MRNA_FGF21-FGF21",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-05 RNA Design Pipeline",
+        "uncertainty_note": "In silico descriptor using Turner-2004 folding & positional rules; wet-lab potency/expression pending G7.",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "borderline",
+      "abstention_recommended": true,
+      "summary": "WP-05 descriptor linked by construct_sha256=3b8761adc60f41137e0a00d2436555b921c680bc583d7998dd1a5b339c1073fe; Turner-2004 secondary structure and WP-04 safety checks computed offline; cellular activity/PK and delivery pending WP-06/WP-07/G7.",
+      "missing_data": [
+        "Experimental cellular translation/knockdown/editing/SPR measurement (G7)",
+        "Full GRCh38 transcriptome/genome FASTA off-target scan (--grch38-fasta)",
+        "Delivery & formulation optimization (pending_wp06)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain as negative/discarded control in WP-01 ledger; do not advance",
+      "falsification_criterion": "Fail G4 if any WP-04 developability/safety endpoint fails or if back-translation/scope check breaks",
+      "target_gate": "G4",
+      "owner": "CraftBio Human RNA Design Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-05 RNA Design Pipeline",
+      "date": "2026-12-25T12:45:00Z",
+      "source": "craftbio-rna:wp05:mrna_linear:FGF21:MASLD",
+      "sha256": "5e2d14d5c847cf7971ec3b75df31c65b17c9961e0c67e1b9c85dbd5d2d6a5339",
+      "tool": "craftbio-rna",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "construct_sha256=3b8761adc60f41137e0a00d2436555b921c680bc583d7998dd1a5b339c1073fe; is_negative_control=True"
+  }
+]

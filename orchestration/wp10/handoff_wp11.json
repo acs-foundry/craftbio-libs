@@ -1,0 +1,20 @@
+{
+  "schema_version": "craftbio-wp10-to-wp11-handoff/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "campaign_id": "CAMP-CRAFTBIO-WP10-FIVE-PILOTS-R1",
+  "campaign_state_sha256": "f2e925e07c136f74a92a8d25af097b236074b51ff6f9e727e179874c6397cbf8",
+  "gates_ledger_final_chain_sha256": "a2d5d305359288cdfa8e51c605b601fe98fb00596600c88832f531536878062f",
+  "model_registry_sha256": "0adb643454189b376cc49abe1f55d8a076ddfb55a5c9e5a380995bb72973f739",
+  "drift_report_sha256": "5ddd54b22233907dbcbffe67bda84739c37bdc0ef28e8d800036154e68bce6c8",
+  "next_round_proposal_sha256": "ed874070844328e7c011c102630c1cd8265df794a7b8e104f508d44bf4891ffc",
+  "benchmark_history_entry_sha256": "92c15d6ead66356d2e28db5ebeeeafacbc0b98e920ec9152dcbe666d2ea36e6c",
+  "wp11_interoperability_agenda": [
+    "Consolidate responsibility matrix across PathCraft, GeneCraft, SeqCraft, BiomolCraft, DockCraft, ChemCraft, AdmetCraft, and craftbio-libs packages (craftbio_pnt..craftbio_orchestrator).",
+    "Unify handoff envelope schemas (v1.0/v1.1/v1.2) into a single typed evidence/handoff contract verified across Python and Rust.",
+    "Install craftbiod_registry_manifest.json into $CRAFT_DATA_DIR/registry.d/ inside private craftbio-daemon without violating private->public dependency direction.",
+    "Eliminate remaining adapter overlaps (e.g., SeqCraft vs BiomolCraft RNA scoring, GeneCraft vs AdmetCraft peptide exclusion guard) with contract tests."
+  ],
+  "handoff_sha256": "9e63b6f3678bedae1ef04f15f4927ab4fccc3e23c68fbcbe061e6390613dd35b"
+}

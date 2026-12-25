@@ -1,0 +1,10 @@
+candidate_id,modality,target_tissue,upstream_g4,g6_decision,route,dose_mg,interval_days,t_half_h,kp_target_tissue,peak_pd_pct,trough_pd_pct,safety_margin_x,top_driver,primary_species,mass_conserved
+EDIT-PNPLA3-CAS9-FE-01,somatic_crispr_cas9,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.368,59.16,39.76,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-BE-01,somatic_base_editing,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.367,56.84,38.21,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-PE-01,somatic_prime_editing,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.366,29.42,19.78,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-CAS9-FE-02,somatic_crispr_cas9,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.368,59.16,39.76,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-BE-02,somatic_base_editing,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.367,56.84,38.21,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-PE-02,somatic_prime_editing,liver,conditional_pass,conditional_pass,iv,21.0,180.0,16.234,13.366,29.42,19.78,3.33,clearance_CL,cynomolgus_monkey,True
+EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER,somatic_crispr_cas9,liver,fail,fail,iv,21.0,180.0,16.234,13.368,59.16,39.76,3.33,clearance_CL,cynomolgus_monkey,True
+OLIGO-PNPLA3-SIRNA_GALNAC-01,sirna_galnac,liver,conditional_pass,conditional_pass,sc,150.0,90.0,31.245,27.998,91.89,90.75,6.0,endosomal_escape_f_esc,cynomolgus_monkey,True
+OLIGO-PNPLA3-ASO_GAPMER-01,aso_gapmer,liver,conditional_pass,conditional_pass,sc,200.0,14.0,24.884,6.492,87.41,87.13,3.0,clearance_CL,cynomolgus_monkey,True

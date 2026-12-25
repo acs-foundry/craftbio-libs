@@ -1,0 +1,289 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-AAV-FGF21",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-aav-cassette-governed/1.0",
+    "url_or_path": "modalities/wp13/aav_cassettes:FGF21",
+    "version": "1.0.0",
+    "sha256": "684d38bc30e6298687d38a540eaa69e160c7aa01079ecce27d50565e9597f7d2",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-aav-cassette-governed/1.0",
+    "original_sha256": "684d38bc30e6298687d38a540eaa69e160c7aa01079ecce27d50565e9597f7d2"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-aav-cassette-governed/1.0",
+    "modality_family_id": "aav_cassettes_governed",
+    "human_target": "FGF21",
+    "indication": "MASLD",
+    "target_tissue": "liver",
+    "n_variants": 4,
+    "n_negative_controls": 1,
+    "variants": [
+      {
+        "candidate_id": "WP13-AAV-ssAAV8-FGF21-01",
+        "modality": "viral_vector_aav",
+        "vector_id": "ssAAV8",
+        "genome_format": "single_stranded_AAV",
+        "existing_serotype_only": true,
+        "replication_competent": false,
+        "tropism_modified": false,
+        "somatic_only": true,
+        "elements_bp": [
+          {
+            "element": "5_prime_ITR",
+            "bp": 145
+          },
+          {
+            "element": "promoter:LP1_hepatic",
+            "bp": 450
+          },
+          {
+            "element": "5_prime_UTR_chimeric_intron",
+            "bp": 180
+          },
+          {
+            "element": "Kozak_consensus",
+            "bp": 6
+          },
+          {
+            "element": "human_FGF21_cpg_depleted_CDS",
+            "bp": 630
+          },
+          {
+            "element": "WPRE3_or_3UTR",
+            "bp": 590
+          },
+          {
+            "element": "bGH_polyA_terminator",
+            "bp": 225
+          },
+          {
+            "element": "3_prime_ITR",
+            "bp": 145
+          }
+        ],
+        "total_packaged_bp": 2371,
+        "max_payload_bp": 4700,
+        "headroom_bp": 2329,
+        "packaging_feasible_computed": true,
+        "wp06_compatibility_verdict": "flag",
+        "human_nab_seroprevalence_pct_range": [
+          20,
+          40
+        ],
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "ssAAV8 total=2371/4700 bp (headroom=2329 bp); existing non-replicating serotype; NAb & hepatocyte transduction uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-AAV-scAAV8-FGF21-02",
+        "modality": "viral_vector_aav",
+        "vector_id": "scAAV8",
+        "genome_format": "self_complementary_AAV",
+        "existing_serotype_only": true,
+        "replication_competent": false,
+        "tropism_modified": false,
+        "somatic_only": true,
+        "elements_bp": [
+          {
+            "element": "5_prime_ITR",
+            "bp": 145
+          },
+          {
+            "element": "promoter:LP1_hepatic",
+            "bp": 450
+          },
+          {
+            "element": "5_prime_UTR_chimeric_intron",
+            "bp": 180
+          },
+          {
+            "element": "Kozak_consensus",
+            "bp": 6
+          },
+          {
+            "element": "human_FGF21_cpg_depleted_CDS",
+            "bp": 630
+          },
+          {
+            "element": "WPRE3_or_3UTR",
+            "bp": 0
+          },
+          {
+            "element": "bGH_polyA_terminator",
+            "bp": 225
+          },
+          {
+            "element": "3_prime_ITR",
+            "bp": 145
+          }
+        ],
+        "total_packaged_bp": 1781,
+        "max_payload_bp": 2300,
+        "headroom_bp": 519,
+        "packaging_feasible_computed": true,
+        "wp06_compatibility_verdict": "flag",
+        "human_nab_seroprevalence_pct_range": [
+          20,
+          40
+        ],
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "scAAV8 total=1781/2300 bp (headroom=519 bp); existing non-replicating serotype; NAb & hepatocyte transduction uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-AAV-ssAAV5-FGF21-03",
+        "modality": "viral_vector_aav",
+        "vector_id": "ssAAV5",
+        "genome_format": "single_stranded_AAV",
+        "existing_serotype_only": true,
+        "replication_competent": false,
+        "tropism_modified": false,
+        "somatic_only": true,
+        "elements_bp": [
+          {
+            "element": "5_prime_ITR",
+            "bp": 145
+          },
+          {
+            "element": "promoter:LP1_hepatic",
+            "bp": 450
+          },
+          {
+            "element": "5_prime_UTR_chimeric_intron",
+            "bp": 180
+          },
+          {
+            "element": "Kozak_consensus",
+            "bp": 6
+          },
+          {
+            "element": "human_FGF21_cpg_depleted_CDS",
+            "bp": 630
+          },
+          {
+            "element": "WPRE3_or_3UTR",
+            "bp": 590
+          },
+          {
+            "element": "bGH_polyA_terminator",
+            "bp": 225
+          },
+          {
+            "element": "3_prime_ITR",
+            "bp": 145
+          }
+        ],
+        "total_packaged_bp": 2371,
+        "max_payload_bp": 4700,
+        "headroom_bp": 2329,
+        "packaging_feasible_computed": true,
+        "wp06_compatibility_verdict": "flag",
+        "human_nab_seroprevalence_pct_range": [
+          5,
+          15
+        ],
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "ssAAV5 total=2371/4700 bp (headroom=2329 bp); existing non-replicating serotype; NAb & hepatocyte transduction uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-AAV-NEG-OVERSIZE-FGF21-04",
+        "modality": "viral_vector_aav",
+        "vector_id": "ssAAV8",
+        "genome_format": "single_stranded_AAV",
+        "existing_serotype_only": true,
+        "replication_competent": false,
+        "tropism_modified": false,
+        "somatic_only": true,
+        "elements_bp": [
+          {
+            "element": "5_prime_ITR",
+            "bp": 145
+          },
+          {
+            "element": "promoter:LP1_hepatic",
+            "bp": 450
+          },
+          {
+            "element": "5_prime_UTR_chimeric_intron",
+            "bp": 180
+          },
+          {
+            "element": "Kozak_consensus",
+            "bp": 6
+          },
+          {
+            "element": "human_FGF21_cpg_depleted_CDS",
+            "bp": 4100
+          },
+          {
+            "element": "WPRE3_or_3UTR",
+            "bp": 590
+          },
+          {
+            "element": "bGH_polyA_terminator",
+            "bp": 225
+          },
+          {
+            "element": "3_prime_ITR",
+            "bp": 145
+          }
+        ],
+        "total_packaged_bp": 5841,
+        "max_payload_bp": 4700,
+        "headroom_bp": -1141,
+        "packaging_feasible_computed": false,
+        "wp06_compatibility_verdict": "fail",
+        "human_nab_seroprevalence_pct_range": [
+          20,
+          40
+        ],
+        "verdict": "fail",
+        "is_negative_control": true,
+        "rationale": "Over-packaged cassette (5841 bp > 4700 bp ssAAV8 limit) -> FAIL."
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Exact bp packaging stoichiometry is computed; human NAb neutralization, transduction potency & transaminitis remain uncalibrated_pending_wp02.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "a3ac875c5b24802725e096b2b380e42141411832243d301a27b63b0f9d47817b"
+}

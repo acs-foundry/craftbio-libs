@@ -1,0 +1,96 @@
+{
+  "schema_version": "craftbio-wp09-to-wp10-handoff/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "portfolio_sha256": "c3cc9538bf29fd0d55bc58d25ec040b8571e0ea34e4a8503197ce3ce1c29b195",
+  "pilots": [
+    {
+      "pilot_slug": "peptide_glp1r_diabetes",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "lead_candidate_id": "PEP-GLP1R-012",
+      "lead_modality": "peptide_cyclic",
+      "g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending": 0,
+      "base_scenario_recommendation": "pivot_lead_from_cyclic_qd_to_lipopeptide_qw_before_g7",
+      "g9_summary_sha256": "c6204366abca7d1981a1618a367ca6eb0ac4f3dc4d5500e7e78e989f3274db3e",
+      "g9_ledger_final_chain_sha256": "2044991ccffe37a21cb6f04a39445855e94121c904b2870d6255d733feb570bf"
+    },
+    {
+      "pilot_slug": "nucleic_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "NUC-PNPLA3-007",
+      "lead_modality": "somatic_crispr_cas9",
+      "g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending": 1,
+      "base_scenario_recommendation": "prioritize_galnac_sirna_for_g7_and_attorney_fto",
+      "g9_summary_sha256": "26832668262f933f2a0530db9dbf99e9f35cbe9092195f9a2b94cd443b837bde",
+      "g9_ledger_final_chain_sha256": "d6286cbc7a3215a369f324ff5dd6c348c1c8b55496ba5da5a5adcbe185ea875d"
+    },
+    {
+      "pilot_slug": "mrna_fgf21_masld",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "lead_modality": "mrna_linear",
+      "g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending": 1,
+      "base_scenario_recommendation": "design_around_cleancap_pie_and_test_circrna_durability_in_g7_before_scaleup",
+      "g9_summary_sha256": "14e84f7f4b3a48f51634f62a0b102eda0d929e98f2f84f3a5da3ec2973203a1f",
+      "g9_ledger_final_chain_sha256": "e7becaae2c9f9c6926ee49e1ac596ad61293f96bf7dedd7fb8d7244cfc46da66"
+    },
+    {
+      "pilot_slug": "somatic_editing_pnpla3_masld",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "lead_candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "lead_modality": "somatic_crispr_cas9",
+      "g9_decision": "conditional_pass",
+      "fto_risk_label": "high",
+      "pending_wp09_still_pending": 1,
+      "base_scenario_recommendation": "conditional_g7_specificity_benchmark_after_ip_licensing_assessment",
+      "g9_summary_sha256": "07646536c8fb8904781983ee7d60a9292e1c3f1a5ac8a031b5731c931353d45c",
+      "g9_ledger_final_chain_sha256": "ce221f4976446be0f1e2e5a4d646e30298d0d76ed13a10d103186dba898b4a32"
+    },
+    {
+      "pilot_slug": "aptamer_vegfa_diabetes",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "lead_candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "lead_modality": "aptamer",
+      "g9_decision": "conditional_pass",
+      "fto_risk_label": "medium",
+      "pending_wp09_still_pending": 2,
+      "base_scenario_recommendation": "g7_pan_vegf_potency_and_vitreous_durability_gate_before_cmc_investment",
+      "g9_summary_sha256": "4380660e1a7df95e8b389798783e78039064274c1ce893ea6f6175d0b16f53d4",
+      "g9_ledger_final_chain_sha256": "b19daca7158f606c45e1ff294eb3e447c6d99a79f99b5d9456c19b6d909b4460"
+    }
+  ],
+  "open_questions_for_wp10_dbtl": [
+    "Which Gate G7 wet-lab assay yields highest expected information gain (VOI) to recalibrate WP-02/04/06/07 models currently marked uncalibrated_pending_wp02 (endosomal escape f_esc, hepatic Kp, IC50/EC50, dsRNA/cytokine reactogenicity)?",
+    "How should WP-10 Bayesian optimization / active-learning acquisition functions penalize high FTO encumbrance (CleanCap, PIE circRNA, SM-102/ALC-0315, CRISPR/BE/PE, US8129343) vs design-around routes?",
+    "How will WP-10 bind physical G7 assay results and CDISC/SEND tables into the WP-01 SHA-256 Campaign ledger to automatically re-evaluate G4/G6/G8/G9 gates?"
+  ],
+  "inherited_assumptions_and_blockers": [
+    "Zero unconditional pass decisions across G4, G6, G8, and G9; all 5 pilots remain conditional_pass pending Gate G7 experimental measurements.",
+    "CoA templates are 100% pending_measurement; CMC yields/budgets are order-of-magnitude in silico assumptions.",
+    "Preliminary FTO screening used curated offline public snapshots and NEVER replaces formal sequence/Markush legal FTO clearance by patent counsel.",
+    "Unresolved limits: pep_mhc1_immunogenicity=not_evaluated; off-target index on 47-gene prototype (full_grch38_verified=False); turner2004.py lacks pseudoknots & m1Psi parameters."
+  ],
+  "priority_missing_data_for_recalibration": [
+    "Paired experimental DLS/EE%/transfection datasets for LNP calibration (WP-06 -> WP-02).",
+    "Measured human/NHP PK Kp, ADA/NAb titers, and primary hepatocyte/islet EC50/IC50 for WP-07 recalibration.",
+    "Full GRCh38 transcriptome/genome FASTA mounted locally for full-scale off-target verification.",
+    "Live credentials/network run of EPO OPS (EPO_OPS_KEY/SECRET), SureChEMBL, ClinicalTrials.gov v2, and formal patent-attorney sequence search."
+  ],
+  "handoff_sha256": "39931b05aded3044fb05b268fd9f755adaef38619eafa4fde4bfafa7531bcaf5"
+}

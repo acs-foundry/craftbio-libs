@@ -1,0 +1,104 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-WP12-G5-SUMMARY-MRNA_FGF21_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "circrna",
+      "mrna_linear",
+      "sarna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-pilot-summary/1.0",
+    "url_or_path": "structure/wp12/pilots/mrna_fgf21_masld/g5_summary.json",
+    "version": "1.0.0",
+    "sha256": "e6d9bf7b79df90af4bab2e71e8cfc3791b45863ac73ba3cb728721e3752778f5",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "original_sha256": "e6d9bf7b79df90af4bab2e71e8cfc3791b45863ac73ba3cb728721e3752778f5"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "pilot_slug": "mrna_fgf21_masld",
+    "human_targets": [
+      "FGF21"
+    ],
+    "indications": [
+      "MASLD"
+    ],
+    "modalities": [
+      "circrna",
+      "mrna_linear",
+      "sarna"
+    ],
+    "n_candidates": 4,
+    "counts": {
+      "g5_pass": 0,
+      "g5_conditional_pass": 2,
+      "g5_fail": 2
+    },
+    "campaign_g5_decision": "conditional_pass",
+    "failed_candidate_ids": [
+      "RNA-FGF21-SARNA-SUBGENOMIC",
+      "RNA-FGF21-MRNA-NEG-UNCAPPED"
+    ],
+    "abstained_3d_candidate_ids": [
+      "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "RNA-FGF21-SARNA-SUBGENOMIC",
+      "RNA-FGF21-MRNA-NEG-UNCAPPED"
+    ],
+    "artifacts": {
+      "structural_assessment_sha256": "766fa9d7c843bb51832e60ad59622ca7310010f5c7a1927f2120217c1a3ff28a",
+      "complex_models_sha256": "10b8a554f3f49d86c37d60c315b9ed18c13797bd21ebad23694d0a2828bcdcff",
+      "membrane_proxy_sha256": "4ada010fd94cb48785d88b82e8e8ce345884a99e5b690674ae5fdac6f8bf8c92",
+      "accessibility_map_csv": "accessibility_map.csv",
+      "ledger_path": "wp12_ledger.jsonl",
+      "ledger_entries": 10,
+      "ledger_negatives_preserved": 4,
+      "ledger_final_chain_sha256": "639480b320dd824e2293f386f72d102fb420b85b758b7dcc47531077220b0697"
+    },
+    "g5_honesty_guarantees": {
+      "all_hypotheses_labeled_predicted": true,
+      "zero_measured_claims": true,
+      "zero_unconditional_pass": true,
+      "does_not_promote_g4_g6_g8_g9": true
+    }
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Pilot mrna_fgf21_masld Gate G5=conditional_pass (conditional_pass=2, fail=2, pass=0); all predicted.",
+    "applicability_domain_status": "out_of_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "d95c6ac21ec276b162a74915f6156f011e6a973284befcd4238e920053ded634"
+}

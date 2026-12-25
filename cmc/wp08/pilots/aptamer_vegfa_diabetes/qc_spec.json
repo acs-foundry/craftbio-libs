@@ -1,0 +1,650 @@
+{
+  "schema_version": "craftbio-wp08-pilot-qc-specs/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "descriptor_only": true,
+  "non_binding_not_regulatory_advice": true,
+  "specs_by_candidate": {
+    "APT-VEGFA-SL-FULL-01": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "desired_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature",
+          "reference": "FDA Oligonucleotide CMC literature / EMA reflection papers"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "desired_specification": "90.0-110.0% of label claim",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide analytical CMC practice"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "desired_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "evidence_type": "literature",
+          "reference": "Crooke / Sanghvi oligonucleotide analytical literature"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "desired_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "siRNA clinical CMC practice"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "desired_specification": "HMW <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide CMC practice"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "desired_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "PEGylated aptamer CMC practice (Pegaptanib/Avacincaptad class)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae"
+    },
+    "APT-VEGFA-SL-TRUNC-02": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "desired_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature",
+          "reference": "FDA Oligonucleotide CMC literature / EMA reflection papers"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "desired_specification": "90.0-110.0% of label claim",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide analytical CMC practice"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "desired_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "evidence_type": "literature",
+          "reference": "Crooke / Sanghvi oligonucleotide analytical literature"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "desired_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "siRNA clinical CMC practice"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "desired_specification": "HMW <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide CMC practice"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "desired_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "PEGylated aptamer CMC practice (Pegaptanib/Avacincaptad class)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae"
+    },
+    "APT-VEGFA-SL-STAB-03": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "desired_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature",
+          "reference": "FDA Oligonucleotide CMC literature / EMA reflection papers"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "desired_specification": "90.0-110.0% of label claim",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide analytical CMC practice"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "desired_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "evidence_type": "literature",
+          "reference": "Crooke / Sanghvi oligonucleotide analytical literature"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "desired_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "siRNA clinical CMC practice"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "desired_specification": "HMW <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide CMC practice"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "desired_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "PEGylated aptamer CMC practice (Pegaptanib/Avacincaptad class)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae"
+    },
+    "APT-VEGFA-G4-04": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "desired_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature",
+          "reference": "FDA Oligonucleotide CMC literature / EMA reflection papers"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "desired_specification": "90.0-110.0% of label claim",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide analytical CMC practice"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "desired_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "evidence_type": "literature",
+          "reference": "Crooke / Sanghvi oligonucleotide analytical literature"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "desired_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "siRNA clinical CMC practice"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "desired_specification": "HMW <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide CMC practice"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "desired_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "PEGylated aptamer CMC practice (Pegaptanib/Avacincaptad class)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae"
+    },
+    "APT-VEGFA-NEG-UNMOD-UNFOLDED": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "delivery_route_class": "unconjugated_reference",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "desired_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature",
+          "reference": "FDA Oligonucleotide CMC literature / EMA reflection papers"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "desired_specification": "90.0-110.0% of label claim",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide analytical CMC practice"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "desired_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "evidence_type": "literature",
+          "reference": "Crooke / Sanghvi oligonucleotide analytical literature"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "desired_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "siRNA clinical CMC practice"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "desired_specification": "HMW <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "Oligonucleotide CMC practice"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "desired_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "evidence_type": "assumption",
+          "reference": "PEGylated aptamer CMC practice (Pegaptanib/Avacincaptad class)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "d05636556ec46252b7ed14d5258346f2c0f5a32bd0bb85dd5f6fedad4014595e"
+    },
+    "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "delivery_route_class": "lnp_plus_governed_pdna_vector",
+      "n_analytical_tests": 13,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "Supercoiled (CCC) Plasmid / Minicircle Fraction",
+          "analytical_method": "AEX-HPLC / Capillary Gel Electrophoresis",
+          "desired_specification": ">= 90% supercoiled covalently closed circular DNA",
+          "evidence_type": "literature",
+          "reference": "FDA Plasmid DNA Vaccine/Gene Therapy CMC Guidance"
+        },
+        {
+          "attribute": "Residual E. coli gDNA, RNA & HCP",
+          "analytical_method": "qPCR, HPLC & ELISA",
+          "desired_specification": "gDNA <= 1%, RNA non-detectable, HCP <= 1%",
+          "evidence_type": "pending_wp09",
+          "reference": "Ph. Eur. 5.14 / FDA plasmid CMC guidance"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "desired_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "evidence_type": "literature",
+          "reference": "Schoenmaker Int J Pharm 2021; EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "desired_specification": ">= 85% encapsulated nucleic acid",
+          "evidence_type": "literature",
+          "reference": "EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "desired_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "evidence_type": "assumption",
+          "reference": "Sabnis Mol Ther 2018; Jayaraman 2012"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "desired_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "evidence_type": "literature",
+          "reference": "Packer et al., Nat Commun 2021 (RNA-lipid adducts)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "97900ed8968c38cff298189fe41cb36f5fa17acead14f7ab9ca6487cdf6e2ff3"
+    }
+  }
+}

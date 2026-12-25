@@ -1,0 +1,1180 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-COMPLEX-NUCLEIC_PNPLA3_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "aso_gapmer",
+      "sirna_galnac",
+      "somatic_crispr_cas9",
+      "somatic_prime_editing"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-complex-models/1.0",
+    "url_or_path": "structure/wp12/pilots/nucleic_pnpla3_masld/complex_models.json",
+    "version": "1.0.0",
+    "sha256": "f4add8f044973fc0421544ff3966fe1897bf2f6d73664c99aade9d84e433ccf1",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "original_sha256": "f4add8f044973fc0421544ff3966fe1897bf2f6d73664c99aade9d84e433ccf1"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "pilot_slug": "nucleic_pnpla3_masld",
+    "n_candidates": 12,
+    "complexes": [
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-007",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "partner_receptor": "SpCas9_RNP_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": true,
+            "detail": "DeltaG_open=0.0 kcal/mol (limit <= 4.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-007",
+          "partner_receptor": "SpCas9_RNP_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "c3a23743c135368a10a9c227591a1ed9eda37d55e29031dd2dc314b2c59d6774"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-007",
+          "modality": "somatic_crispr_cas9",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 3.7,
+          "mean_msf_proxy": 0.2183,
+          "end_fraying_msf_proxy": 0.2611,
+          "loop_mobility_msf_proxy": 0.2183,
+          "stem_or_core_msf_proxy": null,
+          "global_rigidity_index_0_1": 0.316,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.253,
+            0.379
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "3ed23180eaf98b41b68dbc79c5501d43bbc52a4aa23b4e1bd542d9897e33dd02"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs SpCas9_RNP_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "7f76b939486407617a0b08e9e6f4309c3f1b767cd625e653329a848b42ccd810"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-008",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "partner_receptor": "SpCas9_RNP_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": true,
+            "detail": "DeltaG_open=0.0 kcal/mol (limit <= 4.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-008",
+          "partner_receptor": "SpCas9_RNP_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "a897b9947f093041b8d871616254ae96646cd7923d7ffdd92f48fb7ea585298b"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-008",
+          "modality": "somatic_crispr_cas9",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 3.7,
+          "mean_msf_proxy": 0.2183,
+          "end_fraying_msf_proxy": 0.2611,
+          "loop_mobility_msf_proxy": 0.2183,
+          "stem_or_core_msf_proxy": null,
+          "global_rigidity_index_0_1": 0.316,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.253,
+            0.379
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "538cc15bde2593aab2e12785d2aedfbe08722175708b4a4d8505ead2d2be55b6"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs SpCas9_RNP_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "20a903047c2669f96cde8c11d1c35a0e51ddbea7e702470cf3f0e0148f577c6a"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-009",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "partner_receptor": "SpCas9_RNP_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": true,
+            "detail": "DeltaG_open=2.01 kcal/mol (limit <= 4.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-009",
+          "partner_receptor": "SpCas9_RNP_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "0562f606c783641afb76530c169430c0e5cfd1d0145ee0efbefb9dfef1516d44"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-009",
+          "modality": "somatic_crispr_cas9",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 4.6,
+          "mean_msf_proxy": 0.1881,
+          "end_fraying_msf_proxy": 0.2306,
+          "loop_mobility_msf_proxy": 0.1994,
+          "stem_or_core_msf_proxy": 0.1768,
+          "global_rigidity_index_0_1": 0.365,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.292,
+            0.438
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "eabeee926eff2f01466c9893ba47dfd87112435e68c44afe3c7013ff50691d5f"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs SpCas9_RNP_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "4b59435711ec15f1ee5c730e6e8ab03ec0ef715a088f3cfedb9dee29ba594acb"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-010",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "partner_receptor": "PE2_nCas9_RT_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": false,
+            "detail": "DeltaG_open=4.71 kcal/mol (limit <= 4.5)"
+          },
+          {
+            "check": "pegrna_pbs_rtt_anti_annealing",
+            "passed": false,
+            "detail": "PBS/RTT DeltaG_open=6.99 kcal/mol (limit <= 6.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-010",
+          "partner_receptor": "PE2_nCas9_RT_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "bdee5e585252d21eb871dda716106da183d40cc7cf0bb0183e16ad2687d0ee41"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-010",
+          "modality": "somatic_prime_editing",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 47,
+          "mean_contact_degree_13a": 6.98,
+          "mean_msf_proxy": 0.1372,
+          "end_fraying_msf_proxy": 0.2085,
+          "loop_mobility_msf_proxy": 0.1511,
+          "stem_or_core_msf_proxy": 0.1185,
+          "global_rigidity_index_0_1": 0.466,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.373,
+            0.559
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "e64fa012c875155f31d9dd2d92ff257fad733d176020e0543267444f1c6e5e36"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs PE2_nCas9_RT_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "3db5e602569b2753e72527710d08a62c6b8f4a71bccca55764d9b10f75cbb41f"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-011",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "partner_receptor": "PE2_nCas9_RT_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": false,
+            "detail": "DeltaG_open=7.8 kcal/mol (limit <= 4.5)"
+          },
+          {
+            "check": "pegrna_pbs_rtt_anti_annealing",
+            "passed": false,
+            "detail": "PBS/RTT DeltaG_open=9.61 kcal/mol (limit <= 6.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-011",
+          "partner_receptor": "PE2_nCas9_RT_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "ef1cbbbc09895102ca037e7d8ddaae418eb161b321ec1922c32ae1b73257cb42"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-011",
+          "modality": "somatic_prime_editing",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 47,
+          "mean_contact_degree_13a": 6.89,
+          "mean_msf_proxy": 0.139,
+          "end_fraying_msf_proxy": 0.2198,
+          "loop_mobility_msf_proxy": 0.1515,
+          "stem_or_core_msf_proxy": 0.1247,
+          "global_rigidity_index_0_1": 0.463,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.37,
+            0.556
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "298fff81b037165c2b68bc2f116dd8e94f92dc86b734b9b4ed9182fc8641bc76"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs PE2_nCas9_RT_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "c8686fdf88ca3e9904a499df440c6dda6c15f2087bc03faccea519879700c060"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-012",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "partner_receptor": "PE2_nCas9_RT_human_locus",
+        "complex_class": "guide_cas_rloop_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "somatic_only_guard",
+            "passed": true,
+            "detail": "somatic_only=True enforced"
+          },
+          {
+            "check": "spacer_length_19_21nt",
+            "passed": true,
+            "detail": "spacer_len=20 nt"
+          },
+          {
+            "check": "pam_compatibility",
+            "passed": true,
+            "detail": "pam=NGG"
+          },
+          {
+            "check": "pam_proximal_seed_steric_access",
+            "passed": false,
+            "detail": "DeltaG_open=4.74 kcal/mol (limit <= 4.5)"
+          },
+          {
+            "check": "pegrna_pbs_rtt_anti_annealing",
+            "passed": false,
+            "detail": "PBS/RTT DeltaG_open=11.69 kcal/mol (limit <= 6.5)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-012",
+          "partner_receptor": "PE2_nCas9_RT_human_locus",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "9d765e81da18f781d0497b41d224710a2225fea94b69e22b02e0d599554e0cb7"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-012",
+          "modality": "somatic_prime_editing",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 47,
+          "mean_contact_degree_13a": 7.23,
+          "mean_msf_proxy": 0.1298,
+          "end_fraying_msf_proxy": 0.1822,
+          "loop_mobility_msf_proxy": 0.1268,
+          "stem_or_core_msf_proxy": 0.1318,
+          "global_rigidity_index_0_1": 0.475,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.38,
+            0.57
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "04a6c83ce5e97789f962dba951d1c433a5f09acc5edf0b26139934eda057f399"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "guide_cas_rloop_complex_proxy vs PE2_nCas9_RT_human_locus: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "0d81a32c80cff82a7a931acfb795d1a2b0a4c6d76ada418eeb19477991841bcd"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-001",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+        "complex_class": "ago2_risc_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "ago2_mid_domain_5prime_U_or_A",
+            "passed": true,
+            "detail": "5'-nt=A (AGO2 MID loop favors U/A)"
+          },
+          {
+            "check": "thermodynamic_5p_3p_asymmetry",
+            "passed": false,
+            "detail": "DeltaDeltaG(5'-3')=-3.75 kcal/mol"
+          },
+          {
+            "check": "seed_nt2_8_accessibility",
+            "passed": true,
+            "detail": "DeltaG_open=0.8 kcal/mol"
+          },
+          {
+            "check": "piwi_cleavage_nt9_11_access",
+            "passed": true,
+            "detail": "DeltaG_open=0.0 kcal/mol"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-001",
+          "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "64747a26cb8f9fb4433b62a185c8a0a3a0371299a4a8d8cf609fca458b998780"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-001",
+          "modality": "sirna_galnac",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 21,
+          "mean_contact_degree_13a": 5.43,
+          "mean_msf_proxy": 0.178,
+          "end_fraying_msf_proxy": 0.2611,
+          "loop_mobility_msf_proxy": 0.1766,
+          "stem_or_core_msf_proxy": 0.1802,
+          "global_rigidity_index_0_1": 0.404,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.323,
+            0.485
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "fb33a2efe3f7a54ee663238602610f5d9fdac9d9adcd852a291eaae32a3b36c8"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "ago2_risc_complex_proxy vs Human_AGO2_RISC_mRNA_complex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "690ecf436cf59d046b58f98928eef207c0d4aff171513f8e9f29ea116ba60be6"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-004",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+        "complex_class": "rnase_h1_aso_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "gapmer_length_16_22nt",
+            "passed": true,
+            "detail": "len=20 nt"
+          },
+          {
+            "check": "heteroduplex_gc_40_65pct",
+            "passed": true,
+            "detail": "GC=50.0%"
+          },
+          {
+            "check": "central_dna_gap_unstructured",
+            "passed": true,
+            "detail": "DeltaG_open=0.8 kcal/mol (limit <= 4.0)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-004",
+          "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "bd6beae5f650e50d32902527c28e8b0d6e32bdc5d595d20a549e523a13c02610"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-004",
+          "modality": "aso_gapmer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 5.5,
+          "mean_msf_proxy": 0.176,
+          "end_fraying_msf_proxy": 0.2472,
+          "loop_mobility_msf_proxy": 0.1594,
+          "stem_or_core_msf_proxy": 0.2011,
+          "global_rigidity_index_0_1": 0.407,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.326,
+            0.488
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "95ea86ca82e7f99c65ce4d4a4ad52520a56824e6159d34cba7ee50fd54ff2b0c"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rnase_h1_aso_complex_proxy vs Human_RNase_H1_ASO_mRNA_heteroduplex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "a816432fe4bd7d7f978f31b62ad395049dcba754a278402bd853fa55a976c7b7"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-002",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+        "complex_class": "ago2_risc_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "ago2_mid_domain_5prime_U_or_A",
+            "passed": true,
+            "detail": "5'-nt=A (AGO2 MID loop favors U/A)"
+          },
+          {
+            "check": "thermodynamic_5p_3p_asymmetry",
+            "passed": true,
+            "detail": "DeltaDeltaG(5'-3')=1.07 kcal/mol"
+          },
+          {
+            "check": "seed_nt2_8_accessibility",
+            "passed": true,
+            "detail": "DeltaG_open=2.81 kcal/mol"
+          },
+          {
+            "check": "piwi_cleavage_nt9_11_access",
+            "passed": true,
+            "detail": "DeltaG_open=2.81 kcal/mol"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-002",
+          "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "71147e3204569ea6ee5d05e2b111854bf773631240e7df3fdcf572e879ccd159"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-002",
+          "modality": "sirna_galnac",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 21,
+          "mean_contact_degree_13a": 5.52,
+          "mean_msf_proxy": 0.1708,
+          "end_fraying_msf_proxy": 0.2294,
+          "loop_mobility_msf_proxy": 0.1678,
+          "stem_or_core_msf_proxy": 0.1755,
+          "global_rigidity_index_0_1": 0.408,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.326,
+            0.49
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "e8b539cc8cc24ac6cc16e2c81bf8764e2f2f1cf35c713415def0a398b31911e3"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "ago2_risc_complex_proxy vs Human_AGO2_RISC_mRNA_complex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "2961a1cbe0cc9ce2fbc6e208406877eacfa96d964eaadf24b833c10b796fe005"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-003",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+        "complex_class": "ago2_risc_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "ago2_mid_domain_5prime_U_or_A",
+            "passed": true,
+            "detail": "5'-nt=A (AGO2 MID loop favors U/A)"
+          },
+          {
+            "check": "thermodynamic_5p_3p_asymmetry",
+            "passed": false,
+            "detail": "DeltaDeltaG(5'-3')=-3.2 kcal/mol"
+          },
+          {
+            "check": "seed_nt2_8_accessibility",
+            "passed": true,
+            "detail": "DeltaG_open=0.21 kcal/mol"
+          },
+          {
+            "check": "piwi_cleavage_nt9_11_access",
+            "passed": true,
+            "detail": "DeltaG_open=0.21 kcal/mol"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-003",
+          "partner_receptor": "Human_AGO2_RISC_mRNA_complex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "69e6264585603ddd95f44ab8e806695b6d9a8fe97d52dc71c40d5b1926a2c622"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-003",
+          "modality": "sirna_galnac",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 21,
+          "mean_contact_degree_13a": 4.95,
+          "mean_msf_proxy": 0.1873,
+          "end_fraying_msf_proxy": 0.2611,
+          "loop_mobility_msf_proxy": 0.1915,
+          "stem_or_core_msf_proxy": 0.1766,
+          "global_rigidity_index_0_1": 0.382,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.306,
+            0.458
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "c1c68d5a277f34fea2b4f9a8d784374c7889f4cae3cbed9475b1af2b9c991142"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "ago2_risc_complex_proxy vs Human_AGO2_RISC_mRNA_complex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "1d763f0f509be20d27d75188f12e63d0423023edd5c685d4d48318575304664b"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-005",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+        "complex_class": "rnase_h1_aso_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "gapmer_length_16_22nt",
+            "passed": true,
+            "detail": "len=20 nt"
+          },
+          {
+            "check": "heteroduplex_gc_40_65pct",
+            "passed": true,
+            "detail": "GC=60.0%"
+          },
+          {
+            "check": "central_dna_gap_unstructured",
+            "passed": true,
+            "detail": "DeltaG_open=0.64 kcal/mol (limit <= 4.0)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-005",
+          "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "aa2420e901012c110e252d77c7f470f2942b530fd8774aab0885d813762b4600"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-005",
+          "modality": "aso_gapmer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 6.2,
+          "mean_msf_proxy": 0.1643,
+          "end_fraying_msf_proxy": 0.2377,
+          "loop_mobility_msf_proxy": 0.1383,
+          "stem_or_core_msf_proxy": 0.2033,
+          "global_rigidity_index_0_1": 0.437,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.35,
+            0.524
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "51aaf7b0a8eb6dc88c6314c32e5db462b62a752481aa1d462e139580a67ec9de"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rnase_h1_aso_complex_proxy vs Human_RNase_H1_ASO_mRNA_heteroduplex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "f7dab04905916dbdbbabca17b057caeab709ff87fefa36b75456f4c8fc7196a6"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "NUC-PNPLA3-006",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+        "complex_class": "rnase_h1_aso_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "gapmer_length_16_22nt",
+            "passed": true,
+            "detail": "len=20 nt"
+          },
+          {
+            "check": "heteroduplex_gc_40_65pct",
+            "passed": true,
+            "detail": "GC=60.0%"
+          },
+          {
+            "check": "central_dna_gap_unstructured",
+            "passed": true,
+            "detail": "DeltaG_open=2.05 kcal/mol (limit <= 4.0)"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "NUC-PNPLA3-006",
+          "partner_receptor": "Human_RNase_H1_ASO_mRNA_heteroduplex",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "bd660f30ef637c5677c35439b5afdae05701c02b36b25def9dd0db78d177ddf6"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "NUC-PNPLA3-006",
+          "modality": "aso_gapmer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 20,
+          "mean_contact_degree_13a": 4.6,
+          "mean_msf_proxy": 0.1902,
+          "end_fraying_msf_proxy": 0.2333,
+          "loop_mobility_msf_proxy": 0.1926,
+          "stem_or_core_msf_proxy": 0.1866,
+          "global_rigidity_index_0_1": 0.365,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.292,
+            0.438
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "14b84b972effd4c95ae337754947a7396768d1c508323d9646f250e4b7ee2c70"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rnase_h1_aso_complex_proxy vs Human_RNase_H1_ASO_mRNA_heteroduplex: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "f1634886fe374639d127820c9f50538905ba46079b94a5ae04c5337a8f380340"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 heuristic protein-nucleic/receptor complex & GNM flexibility proxies for nucleic_pnpla3_masld; Boltz-2/Chai-1 co-fold is_stub=True.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "2835a8d34f914d91c26f90fb9a260dd8b0fb3dd5df0d32ab9ee566784a980ffa"
+}

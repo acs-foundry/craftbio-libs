@@ -1,0 +1,141 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "protocol_pnt",
+  "envelope_id": "ENV-WP13-SHEET-APTAMERS",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamers"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-design-sheet/1.0",
+    "url_or_path": "modalities/wp13/design_sheets/aptamers.json",
+    "version": "1.0.0",
+    "sha256": "86bed1f1927998674e55fa384c5a207c6e1df1db65afed595ce236ff5977ecd1",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-design-sheet/1.0",
+    "original_sha256": "86bed1f1927998674e55fa384c5a207c6e1df1db65afed595ce236ff5977ecd1"
+  },
+  "evidence_type": "assumption",
+  "payload": {
+    "schema_version": "craftbio-wp13-design-sheet/1.0",
+    "modality_family_id": "aptamers",
+    "title": "Structured Nucleic Acid Aptamers (SELEX Libraries, Truncation, G4 & Stabilization)",
+    "extends": [
+      "craftbio_rna.aptamer_cassette_designer",
+      "craftbio_struct.rna_3d",
+      "craftbio_struct.accessibility"
+    ],
+    "therapeutic_fit": {
+      "diabetes": "Extracellular blockade of soluble/surface targets (e.g. VEGFA in diabetic retinopathy/nephropathy, glucagon/GIPR modulation).",
+      "MASLD": "Extracellular profibrotic/inflammatory ligand neutralization (e.g. TGFB1, CCL2, PCSK9).",
+      "cancer": "High-affinity extracellular receptor/cytokine antagonism or targeted conjugate ligand (e.g. EGFR, VEGFA, PD-L1)."
+    },
+    "subtypes": [
+      "initial_selex_library_N30_N40 (seeded diversity-controlled pools)",
+      "stem_loop_rational_truncation (<=30 nt SPPS-friendly minimal motif)",
+      "parallel_g_quadruplex_aptamer (K+-stabilized G4 core + flanking stem)",
+      "stabilized_2F_2OMe_3invdT_PEG40k (nuclease- and renal-clearance-protected descriptor)"
+    ],
+    "design_rules_and_constraints": [
+      "Pre-organized secondary fold (Turner-2004 MFE <= -4.0 kcal/mol) or canonical G4 motif required (unfolded coils rejected at G5).",
+      "Rational truncation preserves apical recognition loop while trimming flanking primer arms for phosphoramidite yield.",
+      "Nuclease stabilization via 2'-F pyrimidines, 2'-OMe purines, terminal PS, and 3'-inverted dT; renal shielding via 5'-PEG40k descriptor.",
+      "Heuristic non-specific polyanion/G-tract cross-reactivity watch flag; binding affinity ALWAYS labeled `predicted` / `uncalibrated_pending_wp02`."
+    ],
+    "inputs_outputs_and_schema": {
+      "inputs": [
+        "WP-01 allowlisted human_target & indication",
+        "Scaffold family (N30/N40/stem-loop/G4)",
+        "Stabilization chemistry",
+        "Seed"
+      ],
+      "outputs": [
+        "Ranked library & truncated variants",
+        "Turner-2004 MFE + G4 + 3D CG epitope SASA",
+        "WP-04 innate & serum stability checks"
+      ],
+      "contract_schema": "craftbio-contract/1.0"
+    },
+    "reused_engines": [
+      "craftbio_rna.aptamer_cassette_designer",
+      "craftbio_rna.turner2004",
+      "craftbio_develop.nucleic_endpoints",
+      "craftbio_struct.rna_3d",
+      "craftbio_struct.accessibility"
+    ],
+    "parameters_and_seeds": {
+      "default_seed": 20261225,
+      "n30_len": 30,
+      "n40_len": 40,
+      "max_spps_len_nt": 45
+    },
+    "ad_uncertainty_abstention": {
+      "applicability_domain": "2D Turner-2004 & CG 3D do not parameterize K+/Mg2+ G4 ion coordination, 2'-F/2'-OMe sugar pucker, or protein-aptamer Kd.",
+      "abstention_policy": "Tag all affinity scores `uncalibrated_pending_wp02`; external Boltz-2/Chai-1 co-folding stays explicit `is_stub=True`.",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "safety_and_scope_controls": [
+      "WP-01 allowlist + ComplianceGate; extracellular target only unless coupled to validated delivery.",
+      "Flag TLR7/8/9 activation and anti-PEG hypersensitivity risk; zero synthesis orders."
+    ],
+    "delivery_cmc_pk_handoff": {
+      "delivery_wp06": "5'-PEG40k conjugate (pegaptanib/avacincaptad class) avoiding rapid renal filtration of 8-14 kDa oligos.",
+      "pkpd_wp07": "Extracellular TMDD + PEG-shielded clearance (t1/2 calibrated class in WP-07; target Kd uncalibrated).",
+      "cmc_wp08": "Phosphoramidite SPPS + post-synthetic PEGylation; full-length IP-RP-HPLC purity, G4 CD fold QC (pending_measurement)."
+    },
+    "datasets_and_licenses": [
+      "Public aptamer structural literature (pegaptanib/VEGFA precedent) + CraftBio WP-13 synthetic_labeled_v1 benchmark (MIT OR Apache-2.0)."
+    ],
+    "limitations": [
+      "No experimental SELEX enrichment or SPR/BLI Kd dataset mounted for WP-02 affinity calibration.",
+      "3D aptamer-protein complex docking unavailable locally (co-fold stub only)."
+    ],
+    "experimental_validation_plan": [
+      "G7-1: Circular dichroism (CD) & UV thermal melt (Tm) +/- K+/Mg2+ confirming stem-loop/G4 fold.",
+      "G7-2: SPR/BLI Kd against recombinant human target protein + scrambled-sequence specificity control + human serum nuclease t1/2."
+    ],
+    "date": "2026-12-25T21:00:00Z",
+    "sheet_sha256": "9f2449466d25c8a1bcfcbb84b34e0d0183941e11fbb62842138b7931e10668e3"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 structured modality design sheet for aptamers; real experimental benchmarks remain not_evaluated.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "5ec456f6907ef0cefff54306232142ecedebab8d4d02de1599486d7707a89efb"
+}

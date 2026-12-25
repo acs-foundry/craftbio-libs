@@ -1,0 +1,17 @@
+candidate_id,modality,target_tissue,upstream_g4,g6_decision,route,dose_mg,interval_days,t_half_h,kp_target_tissue,peak_pd_pct,trough_pd_pct,safety_margin_x,top_driver,primary_species,mass_conserved
+PEP-GLP1R-012,peptide_cyclic,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,3.492,0.7,99.23,93.69,10.0,clearance_CL,rat,True
+PEP-GLP1R-006,peptide_n_methylated,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,2.22,0.7,99.05,79.01,10.0,clearance_CL,rat,True
+PEP-GLP1R-008,peptide_d_amino,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,2.423,0.7,99.08,83.53,10.0,clearance_CL,rat,True
+PEP-GLP1R-009,peptide_d_amino,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,2.423,0.7,99.08,83.53,10.0,clearance_CL,rat,True
+PEP-GLP1R-007,peptide_n_methylated,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,1.671,0.7,98.92,55.67,10.0,clearance_CL,rat,True
+PEP-GLP1R-013,peptide_stapled,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,2.558,0.7,99.11,85.81,10.0,clearance_CL,rat,True
+PEP-GLP1R-016,peptide_lipopeptide,pancreas,conditional_pass,conditional_pass,sc,1.0,7.0,81.646,0.55,91.97,83.69,15.0,clearance_CL,cynomolgus_monkey,True
+PEP-GLP1R-011,peptide_linear,pancreas,conditional_pass,fail,sc,5.0,1.0,0.252,0.651,95.61,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-015,peptide_lipopeptide,pancreas,conditional_pass,conditional_pass,sc,1.0,7.0,81.646,0.55,91.97,83.69,15.0,clearance_CL,cynomolgus_monkey,True
+PEP-GLP1R-010,peptide_linear,pancreas,conditional_pass,fail,sc,5.0,1.0,0.252,0.651,95.61,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-002,peptide_linear,pancreas,conditional_pass,fail,sc,5.0,1.0,0.252,0.651,95.61,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-001,peptide_linear,pancreas,conditional_pass,fail,sc,5.0,1.0,0.252,0.651,95.61,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-003,peptide_linear,pancreas,conditional_pass,fail,sc,5.0,1.0,0.252,0.651,95.61,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-014,peptide_stapled,pancreas,conditional_pass,conditional_pass,sc,10.0,1.0,2.247,0.7,99.05,79.69,10.0,clearance_CL,rat,True
+PEP-GLP1R-005,peptide_linear,pancreas,fail,fail,sc,5.0,1.0,0.154,0.651,93.93,0.0,10.0,clearance_CL,rat,True
+PEP-GLP1R-004,peptide_linear,pancreas,fail,fail,sc,5.0,1.0,0.154,0.651,93.93,0.0,10.0,clearance_CL,rat,True

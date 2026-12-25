@@ -1,0 +1,675 @@
+{
+  "schema_version": "craftbio-wp08-pilot-supplier-budget/1.0",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "transactional_data_absent": true,
+  "lead_candidate_id": "NUC-PNPLA3-007",
+  "lead_candidate_budget": {
+    "schema_version": "craftbio-wp08-budget-estimate/1.0",
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+    "calibration_status": "uncalibrated_pending_wp02",
+    "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+    "currency": "USD",
+    "reference_year": 2026,
+    "stage": "preclinical_tox_and_phase1_cmc",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "selected_route_id": "ivt_rna_plus_lnp_formulation",
+    "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+    "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+    "scenarios": {
+      "min": {
+        "api_synthesis_or_upstream_usd": 265887.0,
+        "formulation_and_fill_finish_usd": 119649.0,
+        "analytical_dev_and_qc_release_usd": 93060.0,
+        "stability_program_usd": 47860.0,
+        "qa_and_tech_transfer_usd": 58495.0,
+        "total_usd": 584951.0
+      },
+      "base": {
+        "api_synthesis_or_upstream_usd": 379839.0,
+        "formulation_and_fill_finish_usd": 170928.0,
+        "analytical_dev_and_qc_release_usd": 132944.0,
+        "stability_program_usd": 68371.0,
+        "qa_and_tech_transfer_usd": 83565.0,
+        "total_usd": 835647.0
+      },
+      "high": {
+        "api_synthesis_or_upstream_usd": 664718.0,
+        "formulation_and_fill_finish_usd": 299123.0,
+        "analytical_dev_and_qc_release_usd": 232651.0,
+        "stability_program_usd": 119649.0,
+        "qa_and_tech_transfer_usd": 146238.0,
+        "total_usd": 1462379.0
+      }
+    },
+    "assumptions": [
+      "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+      "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+      "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+    ],
+    "budget_sha256": "eb413467aa433bf107f56586f8958d14587e8e7355c89d3e2c9fdf2f88ba5f1e"
+  },
+  "budgets_by_candidate": {
+    "NUC-PNPLA3-007": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "eb413467aa433bf107f56586f8958d14587e8e7355c89d3e2c9fdf2f88ba5f1e"
+    },
+    "NUC-PNPLA3-008": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "eb413467aa433bf107f56586f8958d14587e8e7355c89d3e2c9fdf2f88ba5f1e"
+    },
+    "NUC-PNPLA3-009": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "eb413467aa433bf107f56586f8958d14587e8e7355c89d3e2c9fdf2f88ba5f1e"
+    },
+    "NUC-PNPLA3-010": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "c975203a36745b8b257bc56fcfb038b12c2f72896b1ef7722d629b7bbc076a98"
+    },
+    "NUC-PNPLA3-011": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "c975203a36745b8b257bc56fcfb038b12c2f72896b1ef7722d629b7bbc076a98"
+    },
+    "NUC-PNPLA3-012": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265887.0,
+          "formulation_and_fill_finish_usd": 119649.0,
+          "analytical_dev_and_qc_release_usd": 93060.0,
+          "stability_program_usd": 47860.0,
+          "qa_and_tech_transfer_usd": 58495.0,
+          "total_usd": 584951.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 379839.0,
+          "formulation_and_fill_finish_usd": 170928.0,
+          "analytical_dev_and_qc_release_usd": 132944.0,
+          "stability_program_usd": 68371.0,
+          "qa_and_tech_transfer_usd": 83565.0,
+          "total_usd": 835647.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 664718.0,
+          "formulation_and_fill_finish_usd": 299123.0,
+          "analytical_dev_and_qc_release_usd": 232651.0,
+          "stability_program_usd": 119649.0,
+          "qa_and_tech_transfer_usd": 146238.0,
+          "total_usd": 1462379.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "c975203a36745b8b257bc56fcfb038b12c2f72896b1ef7722d629b7bbc076a98"
+    },
+    "NUC-PNPLA3-001": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 131312.0,
+          "formulation_and_fill_finish_usd": 32828.0,
+          "analytical_dev_and_qc_release_usd": 45959.0,
+          "stability_program_usd": 23636.0,
+          "qa_and_tech_transfer_usd": 28889.0,
+          "total_usd": 262624.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 202019.0,
+          "formulation_and_fill_finish_usd": 50505.0,
+          "analytical_dev_and_qc_release_usd": 70707.0,
+          "stability_program_usd": 36363.0,
+          "qa_and_tech_transfer_usd": 44444.0,
+          "total_usd": 404038.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 343433.0,
+          "formulation_and_fill_finish_usd": 85858.0,
+          "analytical_dev_and_qc_release_usd": 120202.0,
+          "stability_program_usd": 61818.0,
+          "qa_and_tech_transfer_usd": 75555.0,
+          "total_usd": 686866.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "2dbe3222373a22099dbfb0fc8d046fb47f45b2eb54846150fb671c7892049b6e"
+    },
+    "NUC-PNPLA3-004": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 254639.0,
+          "formulation_and_fill_finish_usd": 63660.0,
+          "analytical_dev_and_qc_release_usd": 89124.0,
+          "stability_program_usd": 45835.0,
+          "qa_and_tech_transfer_usd": 56021.0,
+          "total_usd": 509279.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 391752.0,
+          "formulation_and_fill_finish_usd": 97938.0,
+          "analytical_dev_and_qc_release_usd": 137113.0,
+          "stability_program_usd": 70515.0,
+          "qa_and_tech_transfer_usd": 86185.0,
+          "total_usd": 783503.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 665979.0,
+          "formulation_and_fill_finish_usd": 166495.0,
+          "analytical_dev_and_qc_release_usd": 233093.0,
+          "stability_program_usd": 119876.0,
+          "qa_and_tech_transfer_usd": 146515.0,
+          "total_usd": 1331958.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "9cd52a5ade8d5b44bf83fa68c0082072c9e1d2ea20efdfb8816ed1d4c6d810d4"
+    },
+    "NUC-PNPLA3-002": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 131312.0,
+          "formulation_and_fill_finish_usd": 32828.0,
+          "analytical_dev_and_qc_release_usd": 45959.0,
+          "stability_program_usd": 23636.0,
+          "qa_and_tech_transfer_usd": 28889.0,
+          "total_usd": 262624.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 202019.0,
+          "formulation_and_fill_finish_usd": 50505.0,
+          "analytical_dev_and_qc_release_usd": 70707.0,
+          "stability_program_usd": 36363.0,
+          "qa_and_tech_transfer_usd": 44444.0,
+          "total_usd": 404038.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 343433.0,
+          "formulation_and_fill_finish_usd": 85858.0,
+          "analytical_dev_and_qc_release_usd": 120202.0,
+          "stability_program_usd": 61818.0,
+          "qa_and_tech_transfer_usd": 75555.0,
+          "total_usd": 686866.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "2dbe3222373a22099dbfb0fc8d046fb47f45b2eb54846150fb671c7892049b6e"
+    },
+    "NUC-PNPLA3-003": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 131312.0,
+          "formulation_and_fill_finish_usd": 32828.0,
+          "analytical_dev_and_qc_release_usd": 45959.0,
+          "stability_program_usd": 23636.0,
+          "qa_and_tech_transfer_usd": 28889.0,
+          "total_usd": 262624.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 202019.0,
+          "formulation_and_fill_finish_usd": 50505.0,
+          "analytical_dev_and_qc_release_usd": 70707.0,
+          "stability_program_usd": 36363.0,
+          "qa_and_tech_transfer_usd": 44444.0,
+          "total_usd": 404038.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 343433.0,
+          "formulation_and_fill_finish_usd": 85858.0,
+          "analytical_dev_and_qc_release_usd": 120202.0,
+          "stability_program_usd": 61818.0,
+          "qa_and_tech_transfer_usd": 75555.0,
+          "total_usd": 686866.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "2dbe3222373a22099dbfb0fc8d046fb47f45b2eb54846150fb671c7892049b6e"
+    },
+    "NUC-PNPLA3-005": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 254639.0,
+          "formulation_and_fill_finish_usd": 63660.0,
+          "analytical_dev_and_qc_release_usd": 89124.0,
+          "stability_program_usd": 45835.0,
+          "qa_and_tech_transfer_usd": 56021.0,
+          "total_usd": 509279.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 391752.0,
+          "formulation_and_fill_finish_usd": 97938.0,
+          "analytical_dev_and_qc_release_usd": 137113.0,
+          "stability_program_usd": 70515.0,
+          "qa_and_tech_transfer_usd": 86185.0,
+          "total_usd": 783503.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 665979.0,
+          "formulation_and_fill_finish_usd": 166495.0,
+          "analytical_dev_and_qc_release_usd": 233093.0,
+          "stability_program_usd": 119876.0,
+          "qa_and_tech_transfer_usd": 146515.0,
+          "total_usd": 1331958.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "9cd52a5ade8d5b44bf83fa68c0082072c9e1d2ea20efdfb8816ed1d4c6d810d4"
+    },
+    "NUC-PNPLA3-006": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "primary_supplier_category": "Oligo_Phosphoramidite_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 254639.0,
+          "formulation_and_fill_finish_usd": 63660.0,
+          "analytical_dev_and_qc_release_usd": 89124.0,
+          "stability_program_usd": 45835.0,
+          "qa_and_tech_transfer_usd": 56021.0,
+          "total_usd": 509279.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 391752.0,
+          "formulation_and_fill_finish_usd": 97938.0,
+          "analytical_dev_and_qc_release_usd": 137113.0,
+          "stability_program_usd": 70515.0,
+          "qa_and_tech_transfer_usd": 86185.0,
+          "total_usd": 783503.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 665979.0,
+          "formulation_and_fill_finish_usd": 166495.0,
+          "analytical_dev_and_qc_release_usd": 233093.0,
+          "stability_program_usd": 119876.0,
+          "qa_and_tech_transfer_usd": 146515.0,
+          "total_usd": 1331958.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "9cd52a5ade8d5b44bf83fa68c0082072c9e1d2ea20efdfb8816ed1d4c6d810d4"
+    }
+  }
+}

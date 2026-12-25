@@ -1,0 +1,674 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-MEMBRANE-PEPTIDE_GLP1R_DIABETES",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_cyclic",
+      "peptide_d_amino",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "peptide_n_methylated",
+      "peptide_stapled"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-membrane-proxy/1.0",
+    "url_or_path": "structure/wp12/pilots/peptide_glp1r_diabetes/membrane_proxy.json",
+    "version": "1.0.0",
+    "sha256": "aaf07791c781c28ea1b5b8da8a28e4a082fb9a9d031e19c730c46c6ee59efca0",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "original_sha256": "aaf07791c781c28ea1b5b8da8a28e4a082fb9a9d031e19c730c46c6ee59efca0"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "pilot_slug": "peptide_glp1r_diabetes",
+    "n_candidates": 16,
+    "membranes": [
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-012",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_cyclic",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 8,
+          "mean_hydrophobicity_H": 0.1087,
+          "alpha_helical_hydrophobic_moment_muH": 0.181,
+          "net_charge_pH_7_4": -0.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": true
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.156,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Eisenberg <H>=0.1087, muH=0.181, net_q=-0.9 (computed) -> insertion_proxy=0.156 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "22a1ad32e107992dc13e6cb69c46d10d6fb0ecd29f089d00e73569348637c260"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-006",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_n_methylated",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.105,
+          "alpha_helical_hydrophobic_moment_muH": 0.1944,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.105, muH=0.1944, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "980ae5d55635c066b9ab32929cb211af3ed9def04fd7c557b88fa0be0a030db5"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-008",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_d_amino",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.105,
+          "alpha_helical_hydrophobic_moment_muH": 0.1944,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.105, muH=0.1944, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "f260865835f6d499adebf043ff34627663a0b224afece8eb7258bd16c3480a8d"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-009",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_d_amino",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.105,
+          "alpha_helical_hydrophobic_moment_muH": 0.1944,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.105, muH=0.1944, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "b7f7ec783ee20441261da7ba3f34bc324bedaf0d1c2b35b867933f804828c026"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-007",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_n_methylated",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.105,
+          "alpha_helical_hydrophobic_moment_muH": 0.1944,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.105, muH=0.1944, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "8d609f527d06ae95d3d2569e1f74addec2d6574546376b48e01be0381951b668"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-013",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_stapled",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.199,
+          "alpha_helical_hydrophobic_moment_muH": 0.1081,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": true
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.277,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Eisenberg <H>=0.199, muH=0.1081, net_q=-1.9 (computed) -> insertion_proxy=0.277 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "a2deebf9fdc648020b05ecf363a53d5bd9ecdfa2c64760021d3f09b1b0c6ee3e"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-016",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_lipopeptide",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 11,
+          "mean_hydrophobicity_H": 0.1518,
+          "alpha_helical_hydrophobic_moment_muH": 0.1838,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": true,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.448,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Eisenberg <H>=0.1518, muH=0.1838, net_q=-1.9 (computed) -> insertion_proxy=0.448 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "fcb113d3fb6015b8e27e0c1334fd41dbf393b83b4c9ee6fa366193779ee7e51b"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-011",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 8,
+          "mean_hydrophobicity_H": 0.1087,
+          "alpha_helical_hydrophobic_moment_muH": 0.181,
+          "net_charge_pH_7_4": -0.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.156,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.1087, muH=0.181, net_q=-0.9 (computed) -> insertion_proxy=0.156 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "17efca613a9fa1b0d5ddb4f0ba4c90c0f009816ca560e9e7a1a769ed446564fd"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-015",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_lipopeptide",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 11,
+          "mean_hydrophobicity_H": 0.1518,
+          "alpha_helical_hydrophobic_moment_muH": 0.1838,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": true,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.448,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Eisenberg <H>=0.1518, muH=0.1838, net_q=-1.9 (computed) -> insertion_proxy=0.448 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "0f2f73de6e55f91b75a1bddd968b995020ba24547b73f9b31859ebbf780aff5b"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-010",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 9,
+          "mean_hydrophobicity_H": -0.0033,
+          "alpha_helical_hydrophobic_moment_muH": 0.1016,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.105,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=-0.0033, muH=0.1016, net_q=-1.9 (computed) -> insertion_proxy=0.105 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "b093e5256da64af423cfe1e633f6970005b795fa5ea9e601b20feaa701dc9282"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-002",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.119,
+          "alpha_helical_hydrophobic_moment_muH": 0.1854,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.119, muH=0.1854, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "8f8559229f687c7d2bcb63593dcbc028edcf0ec76706d0cd5f1ba89989240169"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-001",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.105,
+          "alpha_helical_hydrophobic_moment_muH": 0.1944,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.16,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.105, muH=0.1944, net_q=-1.9 (computed) -> insertion_proxy=0.16 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "3306eb1958b36dcfb4ce2aadf8144c6c7b2ae4221da0f9c32804dd6377de4b47"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-003",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.048,
+          "alpha_helical_hydrophobic_moment_muH": 0.1466,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.131,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.048, muH=0.1466, net_q=-1.9 (computed) -> insertion_proxy=0.131 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "36ed5da5d2a61825c6d3eb72ab8f10a0862859613beb8c5037da933baf441c07"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-014",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_stapled",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.048,
+          "alpha_helical_hydrophobic_moment_muH": 0.1466,
+          "net_charge_pH_7_4": -1.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": true
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.251,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Eisenberg <H>=0.048, muH=0.1466, net_q=-1.9 (computed) -> insertion_proxy=0.251 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "163d667327153fcf3a60d7efabf17e54a7f2c1595a424408275814167a9f19f8"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-005",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.26,
+          "alpha_helical_hydrophobic_moment_muH": 0.3362,
+          "net_charge_pH_7_4": -0.9,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.241,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.26, muH=0.3362, net_q=-0.9 (computed) -> insertion_proxy=0.241 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "36839027c19e52b9c2d8efe79913f7b2e01346dc2ef01a52ecfe5a281b64aada"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "PEP-GLP1R-004",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_linear",
+        "membrane_class": "peptide_membrane_interaction",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "computed_eisenberg_metrics": {
+          "evidence_type": "computed",
+          "canonical_length_aa": 10,
+          "mean_hydrophobicity_H": 0.226,
+          "alpha_helical_hydrophobic_moment_muH": 0.0799,
+          "net_charge_pH_7_4": -2.0,
+          "lipidated_tail_present": false,
+          "stapled_or_cyclic": false
+        },
+        "predicted_membrane_interaction": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_insertion_proxy_0_1": 0.155,
+          "amphipathic_hemolysis_watch_flag": false,
+          "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+        },
+        "uncertainty": {
+          "level": "moderate",
+          "summary": "Eisenberg <H>=0.226, muH=0.0799, net_q=-2.0 (computed) -> insertion_proxy=0.155 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+        ],
+        "membrane_sha256": "ec018d7de09706319019116f011be2a5874d3b71fade94ee58d3e0571a1ec2b9"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 endosomal membrane / LNP Henderson-Hasselbalch / peptide Eisenberg muH / governed vector surface proxies for peptide_glp1r_diabetes; uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "6c022a6d904241891afb7b06d639514679870f0c18572d95ed5a67ad64900c92"
+}

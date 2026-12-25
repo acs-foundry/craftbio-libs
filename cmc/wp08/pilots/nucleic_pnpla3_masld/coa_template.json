@@ -1,0 +1,1556 @@
+{
+  "schema_version": "craftbio-wp08-pilot-coa-templates/1.0",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "template_status": "pending_measurement",
+  "no_simulated_results": true,
+  "templates_by_candidate": {
+    "NUC-PNPLA3-007": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-007",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "4e1ff4e69fed882085584e5c8001b22bda83acdd4fc72272acad8ee2ccf46df9"
+    },
+    "NUC-PNPLA3-008": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-008",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "69b66fde7dfe4e9953d1bbf7ac68b1d85e0db167b70cf14c37d2f7f41f14df39"
+    },
+    "NUC-PNPLA3-009": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-009",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "43276cb02f351a36c7abd5780e21b78f240161a10c88571da9fa327549327d17",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "9b559e374290b94bd8934229e196940f97ec03a287c774c3f91b4313945c9e71"
+    },
+    "NUC-PNPLA3-010": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-010",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "a51748f49002fb6a6872ea23a50839cb78de443d59fa5267e0462e0e32c04ed3"
+    },
+    "NUC-PNPLA3-011": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-011",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "a19999c1e5f3105eb6cbb764b20a2284e5fb84e2f9fa3df7a6b7c227b532b0a7"
+    },
+    "NUC-PNPLA3-012": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-012",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "427fdcc3677af4b497b792ca107aa664a3817a67a1db78a84fb6189c533e5068",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "target_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "target_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "target_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "target_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "ce9e3226e142667618093a6d622cfe56ce21d45551df6e1eb4819637aca9236b"
+    },
+    "NUC-PNPLA3-001": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-001",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "8b47c721b6883e6c43fdc399d1444e2dfd7e4a6afc903281204e7bda7486d0fe",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "324da55f300f12065801268631cffda3fd20e37483f8a1f54b05d4b6c6fb2da5"
+    },
+    "NUC-PNPLA3-004": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-004",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "069f36467050cf7c02170c0b5b3f3bbbd7d365e1571a5ab6baecca332f4471f7",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "c36aa98275f4c9bc01b0b6453f3a0544f4923caa3672e2f22e3373b7e273945c"
+    },
+    "NUC-PNPLA3-002": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-002",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "8b47c721b6883e6c43fdc399d1444e2dfd7e4a6afc903281204e7bda7486d0fe",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "cc1a1cafbfa98061a7c1afb6ba226f87339c57f3a42b70968ec29aafce7bb3c9"
+    },
+    "NUC-PNPLA3-003": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-003",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "8b47c721b6883e6c43fdc399d1444e2dfd7e4a6afc903281204e7bda7486d0fe",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "910e443a415482c77b7a84aa2ce6b693dcb250be844cf5b0570381b2607ee1ba"
+    },
+    "NUC-PNPLA3-005": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-005",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "069f36467050cf7c02170c0b5b3f3bbbd7d365e1571a5ab6baecca332f4471f7",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "6f2ce7fd254e70469a2dd2e1b371e95b5024f31ac57b861059303c48bfe72e01"
+    },
+    "NUC-PNPLA3-006": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "NUC-PNPLA3-006",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "069f36467050cf7c02170c0b5b3f3bbbd7d365e1571a5ab6baecca332f4471f7",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "300d2622ec33c3042cee3866ec93b3a56f537a1e638d3c15f73433ff001d1035"
+    }
+  }
+}

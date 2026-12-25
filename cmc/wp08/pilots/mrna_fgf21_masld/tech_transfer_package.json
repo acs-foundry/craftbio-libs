@@ -1,0 +1,456 @@
+{
+  "schema_version": "craftbio-wp08-pilot-tech-transfer/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "descriptor_only": true,
+  "operational_wet_sop_omitted": true,
+  "packages_by_candidate": {
+    "RNA-FGF21-MRNA-CAP1-M1PSI": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "selected_route_name": "Linearized pDNA -> T7 IVT (Cap1/m1Psi mRNA) -> dsRNA Removal -> Microfluidic LNP",
+      "unit_operations": [
+        "GMP linearized plasmid DNA template preparation & QC",
+        "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+        "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+        "TFF diafiltration into acidic citrate/acetate buffer",
+        "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Linearized pDNA purity",
+        "Crude IVT integrity & capping",
+        "Post-purification dsRNA level",
+        "Pre-filtration DLS size/PDI & RiboGreen EE%"
+      ],
+      "release_criteria_ref": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5",
+      "stability_plan_ref": "34d8173d631c3e93a74f52b7466b733ba24375ba4b710b9e7f2dcae044d2b558",
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "e00866bd05790e6d3e7833b2e71bba0c9ce97fe5c1eb34e8f216129d4ae90804"
+    },
+    "RNA-FGF21-CIRCRNA-PIE-IRES": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "selected_route_name": "Linearized pDNA -> T7 IVT -> PIE Circularization -> HPLC dsRNA Removal -> Microfluidic LNP",
+      "unit_operations": [
+        "GMP linearized plasmid DNA template preparation & QC",
+        "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+        "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+        "TFF diafiltration into acidic citrate/acetate buffer",
+        "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Linearized pDNA purity",
+        "Crude IVT integrity & capping",
+        "Post-purification dsRNA level",
+        "Pre-filtration DLS size/PDI & RiboGreen EE%"
+      ],
+      "release_criteria_ref": "806a5fdc6239e91eb00fb4c378a31b3c447ac2d84ece8abbf2c89aba1c176b22",
+      "stability_plan_ref": "47ec8d31726e557742012b5f370f0be1b39165eb6f4eed9b87cf928dbf948f3f",
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "4e2cfcd39257cc9f2de0130c7c23b4046937b16a219c696b0443dab94aadfc1d"
+    },
+    "RNA-FGF21-SARNA-SUBGENOMIC": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "selected_route_name": "Linearized pDNA -> T7 IVT (saRNA replicon) -> dsRNA Removal -> Microfluidic LNP",
+      "unit_operations": [
+        "GMP linearized plasmid DNA template preparation & QC",
+        "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+        "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+        "TFF diafiltration into acidic citrate/acetate buffer",
+        "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Linearized pDNA purity",
+        "Crude IVT integrity & capping",
+        "Post-purification dsRNA level",
+        "Pre-filtration DLS size/PDI & RiboGreen EE%"
+      ],
+      "release_criteria_ref": "46198a4b01c584fd7497d74b19f7b86522cd9911181a358f3c66c76711a7805a",
+      "stability_plan_ref": "05a9df71165c0d2ca2014acefe51ce630ef6e2fd6ae5be6859616e338098f0db",
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "237ba0971db2b5f7baeebd512c0b543fe5e5e8442baa1ac694915cac5b1bfe49"
+    },
+    "RNA-FGF21-MRNA-NEG-UNCAPPED": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "selected_route_name": "Linearized pDNA -> T7 IVT (Cap1/m1Psi mRNA) -> dsRNA Removal -> Microfluidic LNP",
+      "unit_operations": [
+        "GMP linearized plasmid DNA template preparation & QC",
+        "T7 RNA polymerase IVT (with CleanCap AG Cap1 + m1Psi, or PIE circularization for circRNA)",
+        "DNase I digestion & oligo-dT / cellulose / RP-HPLC dsRNA removal",
+        "TFF diafiltration into acidic citrate/acetate buffer",
+        "Microfluidic LNP encapsulation (ionizable:DSPC:Chol:PEG-lipid), TFF ethanol removal & 0.22 um filtration"
+      ],
+      "cpps": [
+        {
+          "cpp": "IVT Mg2+/NTP/Cap1 molar ratio & temperature",
+          "target_control": "Inline pH/temp control + IPC CGE",
+          "impacted_cqa": "Cap1%, integrity & dsRNA load"
+        },
+        {
+          "cpp": "dsRNA purification binding/elution load",
+          "target_control": "dsRNA dot-blot/ELISA IPC",
+          "impacted_cqa": "Innate immune safety (MDA5/PKR)"
+        },
+        {
+          "cpp": "Microfluidic FRR, TFR, mixing pH & N/P ratio",
+          "target_control": "Calibrated pumps + inline DLS IPC",
+          "impacted_cqa": "LNP size 60-100 nm, PDI <=0.15, EE >=85%"
+        },
+        {
+          "cpp": "TFF ethanol diafiltration diavolumes",
+          "target_control": "Conductivity/pH & GC-HS IPC",
+          "impacted_cqa": "Residual ethanol & colloidal stability"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "RNA Integrity (Full-Length %)",
+          "method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "target": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Linearized pDNA purity",
+        "Crude IVT integrity & capping",
+        "Post-purification dsRNA level",
+        "Pre-filtration DLS size/PDI & RiboGreen EE%"
+      ],
+      "release_criteria_ref": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5",
+      "stability_plan_ref": "34d8173d631c3e93a74f52b7466b733ba24375ba4b710b9e7f2dcae044d2b558",
+      "risks": [
+        "Aldehyde impurities in ionizable lipids form covalent RNA adducts during storage",
+        "Co-encapsulation ratio drift (editor mRNA : sgRNA/pegRNA) requires dual-assay release QC",
+        "GMP Cap1 reagent (CleanCap AG), m1Psi NTPs & GMP ionizable lipid supply",
+        "dsRNA clearance without shear-degrading long saRNA or Cas9/PE editor mRNAs (>4.5 kb)",
+        "PIE circularization purity & separation of nicked linear RNA for circRNA"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "e00866bd05790e6d3e7833b2e71bba0c9ce97fe5c1eb34e8f216129d4ae90804"
+    }
+  }
+}

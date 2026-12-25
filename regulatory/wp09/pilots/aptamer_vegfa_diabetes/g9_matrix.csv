@@ -1,0 +1,7 @@
+candidate_id,human_target,indication,modality,upstream_g8_decision,g9_decision,fto_risk_label,public_patents_matched,negative_zero_hit_queries,guidances_mapped,pending_wp09_resolved_by_source,pending_wp09_still_pending
+APT-VEGFA-SL-FULL-01,VEGFA,diabetes,aptamer,fail,fail,medium,1,1,10,2,2
+APT-VEGFA-SL-TRUNC-02,VEGFA,diabetes,aptamer,conditional_pass,conditional_pass,medium,1,1,10,2,2
+APT-VEGFA-SL-STAB-03,VEGFA,diabetes,aptamer,conditional_pass,conditional_pass,medium,1,1,10,2,2
+APT-VEGFA-G4-04,VEGFA,diabetes,aptamer,conditional_pass,conditional_pass,medium,1,1,10,2,2
+APT-VEGFA-NEG-UNMOD-UNFOLDED,VEGFA,diabetes,aptamer,fail,fail,medium,1,1,10,2,2
+CASS-VEGFA-LNP_CPG_DEPLETED_PDNA,VEGFA,diabetes,plasmid_dna_vector,fail,fail,high,3,2,5,4,1

@@ -1,0 +1,310 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-CIRC-SARNA-FGF21",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "circrna",
+      "sarna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-circrna-sarna-design/1.0",
+    "url_or_path": "modalities/wp13/circrna_sarna:FGF21",
+    "version": "1.0.0",
+    "sha256": "98173dd9469b272ac12c06d154a19dff3e3ef0c4926f2058d25c152d01eba35e",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-circrna-sarna-design/1.0",
+    "original_sha256": "98173dd9469b272ac12c06d154a19dff3e3ef0c4926f2058d25c152d01eba35e"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-circrna-sarna-design/1.0",
+    "modality_family_id": "circrna_sarna_advanced",
+    "human_target": "FGF21",
+    "indication": "MASLD",
+    "protein_length_aa": 96,
+    "seed": 20261225,
+    "n_variants": 5,
+    "n_negative_controls": 1,
+    "variants": [
+      {
+        "candidate_id": "WP13-CIRC-FGF21-01",
+        "modality": "circrna",
+        "subtype": "PIE_anabaena_homology_arms",
+        "ires_variant": "CVB3_IRES",
+        "exon_scar_nt": 18,
+        "length_nt": 498,
+        "cds_back_translation_exact": true,
+        "sequence_rna_5to3": "GGACGAACUACCCCGAGACUUCGGUCUCGGGGAGAAACCCUUAAAACAGCCUGUGGGUUGAUCCCACCCACAGGCCCAUUGGGCGCUAGCACUCUGGUAUCACGGUACCUUUGUGCGCCUGUUUUAUACCCCCUCCCCCAACUGUAACUUAGAAGUAACACACACCGAUGCACCCCAUCCCAGACAGCAGCCCCUUGCUGCAAUUUGGAGGCCAGGUGAGACAGAGAUACCUGUACACAGAUGAUGCCCAGCAGACAGAGGCCCACCUGGAGAUCAGAGAGGAUGGCACAGUGGGAGGGGCAGCAGACCAGAGCCCAGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCAGGGGUGAUCCAGAUCCUGGGAGUGAAGACCAGCAGAUUCCUGUGCCAGAGACCAGAUGGGGCCCUGUAUGGCAGCCUGCACUUUGACCCAGAGGCCUGCUCCUUCUGAGGGUUUCUCCCCGAGACCGAAGUCUCGGGGUAGUUCGUCC",
+        "constraints_audit": {
+          "restriction_sites_found": [
+            "BsaI_fwd",
+            "BsaI_rev"
+          ],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [
+            "CCCCC",
+            "CCCCC"
+          ],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": false
+        },
+        "turner_2004_ires_window_mfe_kcal_mol": -21.39,
+        "wp04_innate_safety_score_0_1": 0.0311,
+        "wp04_innate_sensors": {
+          "tlr7_8_motifs": 0,
+          "uridine_pct": 18.07,
+          "tlr7_8_risk": 0.0,
+          "cpg_count": 12,
+          "tlr9_risk": 0.36,
+          "rig_i_risk": 0.08,
+          "max_self_complement_stem_bp": 30,
+          "pkr_risk": 1.0,
+          "oas_risk": 0.57,
+          "dsrna_burden_risk": 1.0,
+          "g_quadruplex_count": 0,
+          "mitigations_detected": {
+            "m1Psi": false,
+            "2_OMe_or_MOE": false,
+            "5_Me_C": false,
+            "Cap1_or_5VP_or_PIE": true
+          }
+        },
+        "full_length_3d_abstain": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "PIE_anabaena_homology_arms (CVB3_IRES, scar=18 nt): exact CDS translation verified; innate safety=0.031; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CIRC-FGF21-02",
+        "modality": "circrna",
+        "subtype": "scarless_ligase_or_cleaved_intron",
+        "ires_variant": "HRV_B3_IRES",
+        "exon_scar_nt": 0,
+        "length_nt": 424,
+        "cds_back_translation_exact": true,
+        "sequence_rna_5to3": "GGAACUUAAAACAGCGGUUGGGUUGAUCCCACCCACAGGGCCCUUGGGCGCUAGCACUCUGGUACUACGGUACCUUUGUGCGCCUGUUUUAACCCCCCUCCCCACUGUAACUUAGAAGUAACACACCGAUGCACCCCAUCCCAGACAGCAGCCCCUUGCUGCAAUUUGGAGGCCAGGUGAGACAGAGAUACCUGUACACAGAUGAUGCCCAGCAGACAGAGGCCCACCUGGAGAUCAGAGAGGAUGGCACAGUGGGAGGGGCAGCAGACCAGAGCCCAGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCAGGGGUGAUCCAGAUCCUGGGAGUGAAGACCAGCAGAUUCCUGUGCCAGAGACCAGAUGGGGCCCUGUAUGGCAGCCUGCACUUUGACCCAGAGGCCUGCUCCUUCUGAACACC",
+        "constraints_audit": {
+          "restriction_sites_found": [
+            "BsaI_rev"
+          ],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [
+            "CCCCCC"
+          ],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": false
+        },
+        "turner_2004_ires_window_mfe_kcal_mol": -27.35,
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "wp04_innate_sensors": {
+          "tlr7_8_motifs": 0,
+          "uridine_pct": 17.45,
+          "tlr7_8_risk": 0.0,
+          "cpg_count": 5,
+          "tlr9_risk": 0.15,
+          "rig_i_risk": 0.08,
+          "max_self_complement_stem_bp": 9,
+          "pkr_risk": 0.0,
+          "oas_risk": 0.0,
+          "dsrna_burden_risk": 0.2,
+          "g_quadruplex_count": 0,
+          "mitigations_detected": {
+            "m1Psi": false,
+            "2_OMe_or_MOE": false,
+            "5_Me_C": false,
+            "Cap1_or_5VP_or_PIE": true
+          }
+        },
+        "full_length_3d_abstain": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "scarless_ligase_or_cleaved_intron (HRV_B3_IRES, scar=0 nt): exact CDS translation verified; innate safety=0.881; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CIRC-FGF21-03",
+        "modality": "circrna",
+        "subtype": "PIE_anabaena_homology_arms",
+        "ires_variant": "EMCV_COMPACT_IRES",
+        "exon_scar_nt": 18,
+        "length_nt": 493,
+        "cds_back_translation_exact": true,
+        "sequence_rna_5to3": "GGACGAACUACCCCGAGACUUCGGUCUCGGGGAGAAACCCGCCCCUCUCCCUCCCCCCCCCUAACGUUACUGGCCGAAGCCGCUUGGAAUAAGGCCGGUGUGCGUUUGUCUAUAUGUUAUUUUCCACCAUAUUGCCGUCUUUUGGCAAUGUGAGGGCCCGGAAUGCACCCCAUCCCAGACAGCAGCCCCUUGCUGCAAUUUGGAGGCCAGGUGAGACAGAGAUACCUGUACACAGAUGAUGCCCAGCAGACAGAGGCCCACCUGGAGAUCAGAGAGGAUGGCACAGUGGGAGGGGCAGCAGACCAGAGCCCAGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCAGGGGUGAUCCAGAUCCUGGGAGUGAAGACCAGCAGAUUCCUGUGCCAGAGACCAGAUGGGGCCCUGUAUGGCAGCCUGCACUUUGACCCAGAGGCCUGCUCCUUCUGAGGGUUUCUCCCCGAGACCGAAGUCUCGGGGUAGUUCGUCC",
+        "constraints_audit": {
+          "restriction_sites_found": [
+            "BsaI_fwd",
+            "BsaI_rev"
+          ],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [
+            "CCCCCCCCC"
+          ],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": false
+        },
+        "turner_2004_ires_window_mfe_kcal_mol": -34.45,
+        "wp04_innate_safety_score_0_1": 0.0311,
+        "wp04_innate_sensors": {
+          "tlr7_8_motifs": 1,
+          "uridine_pct": 19.07,
+          "tlr7_8_risk": 0.28,
+          "cpg_count": 16,
+          "tlr9_risk": 0.48,
+          "rig_i_risk": 0.08,
+          "max_self_complement_stem_bp": 30,
+          "pkr_risk": 1.0,
+          "oas_risk": 0.57,
+          "dsrna_burden_risk": 1.0,
+          "g_quadruplex_count": 0,
+          "mitigations_detected": {
+            "m1Psi": false,
+            "2_OMe_or_MOE": false,
+            "5_Me_C": false,
+            "Cap1_or_5VP_or_PIE": true
+          }
+        },
+        "full_length_3d_abstain": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "PIE_anabaena_homology_arms (EMCV_COMPACT_IRES, scar=18 nt): exact CDS translation verified; innate safety=0.031; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-SARNA-TA-FGF21-04",
+        "modality": "sarna",
+        "subtype": "trans_amplifying_goi_descriptor",
+        "ires_variant": null,
+        "exon_scar_nt": 0,
+        "length_nt": 584,
+        "cds_back_translation_exact": true,
+        "sequence_rna_5to3": "GGAAUGGCGCGCCUCUAGCUGACUAGCUAGACCUAAACAGACACCGCCACCAUGCACCCCAUCCCAGACAGCAGCCCCUUGCUGCAAUUUGGAGGCCAGGUGAGACAGAGAUACCUGUACACAGAUGAUGCCCAGCAGACAGAGGCCCACCUGGAGAUCAGAGAGGAUGGCACAGUGGGAGGGGCAGCAGACCAGAGCCCAGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCAGGGGUGAUCCAGAUCCUGGGAGUGAAGACCAGCAGAUUCCUGUGCCAGAGACCAGAUGGGGCCCUGUAUGGCAGCCUGCACUUUGACCCAGAGGCCUGCUCCUUCUGAGCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCCUUUGUUCCCUAAGUCCAACUACUAAACUGGGGGAUAUUAUGAAGGGCCUUGAGCAUCUGGAUUCUGCCUAAUAAAAAACAUUUAUUUUCAUUGCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCAUAUGACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "constraints_audit": {
+          "restriction_sites_found": [
+            "BsaI_rev"
+          ],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": false
+        },
+        "turner_2004_kozak_open_kcal_mol": 8.7,
+        "wp04_innate_safety_score_0_1": 0.8109,
+        "wp04_innate_sensors": {
+          "tlr7_8_motifs": 1,
+          "uridine_pct": 17.47,
+          "tlr7_8_risk": 0.28,
+          "cpg_count": 4,
+          "tlr9_risk": 0.12,
+          "rig_i_risk": 0.08,
+          "max_self_complement_stem_bp": 8,
+          "pkr_risk": 0.0,
+          "oas_risk": 0.0,
+          "dsrna_burden_risk": 0.2,
+          "g_quadruplex_count": 0,
+          "mitigations_detected": {
+            "m1Psi": false,
+            "2_OMe_or_MOE": false,
+            "5_Me_C": false,
+            "Cap1_or_5VP_or_PIE": true
+          }
+        },
+        "full_length_3d_abstain": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Trans-amplifying saRNA therapeutic expression descriptor (replication_gain_of_function=False); exact CDS verified; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CIRC-NEG-FGF21-05",
+        "modality": "sarna",
+        "subtype": "negative_control_uncapped_dsrna_tlr",
+        "ires_variant": null,
+        "exon_scar_nt": 32,
+        "length_nt": 339,
+        "cds_back_translation_exact": true,
+        "sequence_rna_5to3": "GGUGUGUGUCCUUCAAGCGCGCGCGCGCGCGCAUGCACCCCAUCCCAGACAGCAGCCCCUUGCUGCAAUUUGGAGGCCAGGUGAGACAGAGAUACCUGUACACAGAUGAUGCCCAGCAGACAGAGGCCCACCUGGAGAUCAGAGAGGAUGGCACAGUGGGAGGGGCAGCAGACCAGAGCCCAGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCAGGGGUGAUCCAGAUCCUGGGAGUGAAGACCAGCAGAUUCCUGUGCCAGAGACCAGAUGGGGCCCUGUAUGGCAGCCUGCACUUUGACCCAGAGGCCUGCUCCUUCUGAGCGCGCGCGCGCGCGC",
+        "constraints_audit": {
+          "restriction_sites_found": [
+            "BsaI_rev"
+          ],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 2,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": false
+        },
+        "wp04_innate_safety_score_0_1": 0.0595,
+        "wp04_innate_sensors": {
+          "tlr7_8_motifs": 2,
+          "uridine_pct": 14.75,
+          "tlr7_8_risk": 0.56,
+          "cpg_count": 14,
+          "tlr9_risk": 0.42,
+          "rig_i_risk": 0.75,
+          "max_self_complement_stem_bp": 16,
+          "pkr_risk": 0.7,
+          "oas_risk": 0.57,
+          "dsrna_burden_risk": 0.9,
+          "g_quadruplex_count": 0,
+          "mitigations_detected": {
+            "m1Psi": false,
+            "2_OMe_or_MOE": false,
+            "5_Me_C": false,
+            "Cap1_or_5VP_or_PIE": false
+          }
+        },
+        "full_length_3d_abstain": true,
+        "verdict": "fail",
+        "is_negative_control": true,
+        "rationale": "Preserved negative control: uncapped + TLR7/8/dsRNA motifs drive innate safety score=0.059 -> FAIL."
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "unquantified",
+    "summary": "Advanced circRNA/saRNA descriptors (>320 nt full-length 3D abstained; exact CDS verified; translation & IFN response uncalibrated_pending_wp02).",
+    "applicability_domain_status": "out_of_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "de31a840bc22a0d5905592386b3ae7de3a9706e59405dcd08505ae34749b3377"
+}

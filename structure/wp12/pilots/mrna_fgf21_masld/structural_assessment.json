@@ -1,0 +1,1475 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-STRUCT-MRNA_FGF21_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "circrna",
+      "mrna_linear",
+      "sarna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-structural-assessment/1.0",
+    "url_or_path": "structure/wp12/pilots/mrna_fgf21_masld/structural_assessment.json",
+    "version": "1.0.0",
+    "sha256": "4930cadded8524f6faa1983ad3fd93d0e99bb1a42a35208dfd22b09a85b5770a",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-structural-assessment/1.0",
+    "original_sha256": "4930cadded8524f6faa1983ad3fd93d0e99bb1a42a35208dfd22b09a85b5770a"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-structural-assessment/1.0",
+    "pilot_slug": "mrna_fgf21_masld",
+    "n_candidates": 4,
+    "counts": {
+      "g5_pass": 0,
+      "g5_conditional_pass": 2,
+      "g5_fail": 2
+    },
+    "campaign_g5_decision": "conditional_pass",
+    "candidates": [
+      {
+        "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+        "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "gate": "G5",
+        "g5_decision": "conditional_pass",
+        "g5_status": "evaluated_conditional_predicted_only",
+        "hypothesis_is_predicted_not_measured": true,
+        "unconditional_pass_blocked": true,
+        "upstream_g4_decision": "conditional_pass",
+        "g4_after_g5_non_promotion_check": "conditional_pass",
+        "hard_fail_reasons": [],
+        "flags": [
+          "Full-length 3D abstained (len=732 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only.",
+          "Accessibility flag(s) in ['5prime_kozak_aug_initiation_window']; requires experimental cleavage/binding confirmation.",
+          "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+          "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+        ],
+        "criterion_breakdown": [
+          {
+            "criterion": "structure_3d",
+            "verdict": "abstain_windowed",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Full-length 3D abstained (len=732 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only."
+          },
+          {
+            "criterion": "site_accessibility",
+            "verdict": "flag",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Accessibility flag(s) in ['5prime_kozak_aug_initiation_window']; requires experimental cleavage/binding confirmation."
+          },
+          {
+            "criterion": "complex_dynamics",
+            "verdict": "flag",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": false,
+            "cofold_is_stub": true,
+            "reason": "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+          },
+          {
+            "criterion": "membrane_endosome",
+            "verdict": "conditional_ok",
+            "evidence_type": "predicted",
+            "ad_status": "in_domain",
+            "abstain": false,
+            "reason": "Membrane proxy (lnp_endosomal_membrane) within heuristic band; uncalibrated_pending_wp02."
+          }
+        ],
+        "rationale": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 4 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+        "structure_3d": {
+          "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+          "method_version": "1.0.0",
+          "full_length_nt": 732,
+          "full_length_3d_abstain": true,
+          "windowed_domain_proxy_only": true,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "unparameterized_modifications": [
+            "m1psi",
+            "ps",
+            "pseudouridine"
+          ],
+          "energy_scales_separated": {
+            "turner_2004_kcal_mol": {
+              "engine": "craftbio_rna.turner2004",
+              "scope": "bounded_windows_only",
+              "window_mfe_kcal_mol": {
+                "5prime_leader_kozak_or_pie": -38.16,
+                "central_cds_or_ires_core": -35.88,
+                "3prime_utr_or_junction": 0.0
+              }
+            },
+            "biomolcraft_inhouse_2d": {
+              "scale": "biomolcraft_inhouse_2d",
+              "available": true,
+              "abstain": true,
+              "ad_status": "out_of_domain",
+              "reason": "Length 732 nt exceeds BiomolCraft 320 nt 2D applicability domain."
+            },
+            "coarse_grained_3d_descriptor": {
+              "engine": "craftbio_struct.rna_3d",
+              "status": "abstained_full_length_windowed_proxy",
+              "note": "Coarse-grained geometric descriptor only; NOT an all-atom 3D energy."
+            }
+          },
+          "windows": [
+            {
+              "window_id": "5prime_leader_kozak_or_pie",
+              "start_1based": 1,
+              "end_1based": 120,
+              "biological_role": "5'-UTR / Kozak translation initiation or PIE/IRES leader accessibility",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -38.16,
+              "dot_bracket": ".............(((((((((((......))).)))).)))).((((..((..(((((....((((((..(((((.....)))))...)))).))...)))))))..))))........",
+              "paired_fraction_pct": 55.0,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 38.188,
+                "end_to_end_distance_a": 157.875,
+                "min_nonbonded_c4_distance_a": 4.536,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 62.32
+              }
+            },
+            {
+              "window_id": "central_cds_or_ires_core",
+              "start_1based": 307,
+              "end_1based": 426,
+              "biological_role": "Central structured domain proxy (mrna_linear)",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -35.88,
+              "dot_bracket": "(((...((((((((....)))))..))).....))).((((((.(((......))).))))))...............((((((...((((((((......))).))))).))))))...",
+              "paired_fraction_pct": 56.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 30.74,
+                "end_to_end_distance_a": 110.258,
+                "min_nonbonded_c4_distance_a": 3.617,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 63.55
+              }
+            },
+            {
+              "window_id": "3prime_utr_or_junction",
+              "start_1based": 613,
+              "end_1based": 732,
+              "biological_role": "3'-UTR / poly(A) junction / circularization junction stability proxy",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": 0.0,
+              "dot_bracket": "........................................................................................................................",
+              "paired_fraction_pct": 0.0,
+              "g4_motif_count": 0,
+              "topology_class": "single_stranded_helix",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 97.744,
+                "end_to_end_distance_a": 334.541,
+                "min_nonbonded_c4_distance_a": 11.137,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 46.0
+              }
+            }
+          ],
+          "pdb_sha256": null,
+          "uncertainty": {
+            "level": "unquantified",
+            "summary": "Full-length 3D folding abstained (732 nt > 320 nt AD limit); only local <=120 nt functional windows modeled without long-range tertiary contacts, Mg2+, or m1Psi DeltaG.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Construct length 732 nt exceeds full-length 3D AD limit (320 nt); full-length 3D abstained.",
+            "Evaluated 3 bounded <= 120 nt functional windows (windowed_domain_proxy_only=True).",
+            "Long-range (>120 nt) tertiary/base-pair contacts, pseudoknots, and Mg2+ folding are NOT modeled.",
+            "Unparameterized modified chemistries/motifs detected: ['m1psi', 'ps', 'pseudouridine']."
+          ],
+          "descriptor_sha256": "c69ba64061f00125816c44d923bdf8e3ff7579398639cc9a599af6963dfe2704"
+        },
+        "accessibility": {
+          "schema_version": "craftbio-wp12-site-accessibility/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "energy_scale": "turner_2004_kcal_mol",
+          "mean_3d_sasa_proxy_0_1": null,
+          "strand_asymmetry_turner2004": null,
+          "functional_windows": [
+            {
+              "energy_scale": "turner_2004_kcal_mol",
+              "start_1based": 38,
+              "end_1based": 67,
+              "window_len_nt": 30,
+              "mfe_full_kcal_mol": -38.16,
+              "mfe_site_open_kcal_mol": -24.39,
+              "delta_g_open_kcal_mol": 13.77,
+              "pairs_disrupted": 20,
+              "unpaired_fraction_0_1": 0.333,
+              "region_id": "5prime_kozak_aug_initiation_window",
+              "mean_sasa_proxy_0_1": null,
+              "aug_position_1based": 53,
+              "verdict": "flagged_occluded_start_codon"
+            }
+          ],
+          "any_window_flagged": true,
+          "grch38_locus_overlaps": [],
+          "per_nucleotide_sasa_count": 0,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "uncertainty": {
+            "level": "high",
+            "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+          },
+          "site_map_sha256": "54db004503e70956dcde32e7d9eee1bbd767617b77916deed79b2e6fca3c1c75"
+        },
+        "complex_model": {
+          "schema_version": "craftbio-wp12-complex-model/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "geometric_checks": [
+            {
+              "check": "lnp_np_charge_complexation_4_to_8",
+              "passed": true,
+              "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+            },
+            {
+              "check": "5prime_kozak_or_ires_ribosome_access",
+              "passed": false,
+              "detail": "5' initiation DeltaG_open=13.77 kcal/mol (limit <= 8.5)"
+            },
+            {
+              "check": "full_length_3d_abstain_acknowledged",
+              "passed": false,
+              "detail": "Length 732 nt > 320 nt; windowed domain proxy only"
+            }
+          ],
+          "cofold_external_adapter": {
+            "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+            "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+            "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+            "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+            "is_stub": true,
+            "status": "connector_stub",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "seed": 20261225,
+            "predicted_iptm": null,
+            "predicted_plddt": null,
+            "predicted_delta_g_kcal_mol": null,
+            "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+            "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+            "stub_sha256": "c5c9b3061d3e7157ff107ef199613d074601bddcf23d24b1d4df0be091b8922a"
+          },
+          "dynamics_flexibility_proxy": {
+            "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+            "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+            "modality": "mrna_linear",
+            "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+            "method_version": "1.0.0",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "replaces_atomistic_md": false,
+            "seed": 20261225,
+            "node_count": 0,
+            "global_rigidity_index_0_1": 0.372,
+            "end_fraying_flexibility_0_1": 0.814,
+            "loop_mobility_index_0_1": 0.628,
+            "g4_rigidity_bonus": 0.0,
+            "sensitivity_range_rigidity_pm20pct": [
+              0.298,
+              0.446
+            ],
+            "biomolcraft_anm": {
+              "invoked": false,
+              "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+            },
+            "limitations": [
+              "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+            ],
+            "dynamics_sha256": "608e9f67c247ee34a6d9cee8cea22b1e95cdb54f6b9de3968072171058da7540"
+          },
+          "seed": 20261225,
+          "uncertainty": {
+            "level": "high",
+            "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+            "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+            "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+          ],
+          "complex_sha256": "13e12f8cafe9e73611361dd679e9fcba5cb502f732bc17860414e1d8171114bd"
+        },
+        "membrane_proxy": {
+          "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "membrane_class": "lnp_endosomal_membrane",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "conditional_proxy_ok",
+          "composition_inputs": {
+            "ionizable_lipid": "SM-102",
+            "apparent_pka": 6.68,
+            "helper_lipid": "DSPC",
+            "sterol": "cholesterol",
+            "peg_lipid": "DMG-PEG2000",
+            "np_ratio": 6.0,
+            "ionizable_mol_pct": 50.0,
+            "peg_mol_pct": 1.5
+          },
+          "computed_henderson_hasselbalch": {
+            "evidence_type": "computed",
+            "f_protonated_pH_7_4": 0.16,
+            "f_protonated_pH_6_0_early_endosome": 0.8272,
+            "f_protonated_pH_5_5_late_endosome": 0.938,
+            "delta_f_protonation_switch_7p4_to_5p5": 0.778
+          },
+          "predicted_endosomal_disruption_proxy": {
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "membrane_disruption_index_0_1": 0.608,
+            "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+            "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+            "physiological_pH74_cationic_risk_flag": false,
+            "claims_calibrated_f_esc": false,
+            "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+          },
+          "uncertainty": {
+            "level": "high",
+            "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+            "applicability_domain_status": "in_domain"
+          },
+          "limitations": [
+            "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+            "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+          ],
+          "membrane_sha256": "279327225345c51436ba4bd4df2106d8c307ad90870bbd8189e5094de8358106"
+        },
+        "seed": 20261225,
+        "evaluated_at": "2026-12-25T20:00:00Z",
+        "assessment_sha256": "e62f61c1145e637cb9e6eee5e5214cf8fa2f9f64453a9fb4817b07cb3988c940"
+      },
+      {
+        "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+        "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "circrna",
+        "gate": "G5",
+        "g5_decision": "conditional_pass",
+        "g5_status": "evaluated_conditional_predicted_only",
+        "hypothesis_is_predicted_not_measured": true,
+        "unconditional_pass_blocked": true,
+        "upstream_g4_decision": "conditional_pass",
+        "g4_after_g5_non_promotion_check": "conditional_pass",
+        "hard_fail_reasons": [],
+        "flags": [
+          "Full-length 3D abstained (len=504 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only.",
+          "Heuristic complex proxy (soft_flags=['full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+          "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+        ],
+        "criterion_breakdown": [
+          {
+            "criterion": "structure_3d",
+            "verdict": "abstain_windowed",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Full-length 3D abstained (len=504 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only."
+          },
+          {
+            "criterion": "site_accessibility",
+            "verdict": "conditional_ok",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "All 1 functional window(s) within heuristic Turner-2004 DeltaG_open & 3D SASA thresholds."
+          },
+          {
+            "criterion": "complex_dynamics",
+            "verdict": "flag",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": false,
+            "cofold_is_stub": true,
+            "reason": "Heuristic complex proxy (soft_flags=['full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+          },
+          {
+            "criterion": "membrane_endosome",
+            "verdict": "conditional_ok",
+            "evidence_type": "predicted",
+            "ad_status": "in_domain",
+            "abstain": false,
+            "reason": "Membrane proxy (lnp_endosomal_membrane) within heuristic band; uncalibrated_pending_wp02."
+          }
+        ],
+        "rationale": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 3 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+        "structure_3d": {
+          "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "circrna",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+          "method_version": "1.0.0",
+          "full_length_nt": 504,
+          "full_length_3d_abstain": true,
+          "windowed_domain_proxy_only": true,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "unparameterized_modifications": [
+            "circrna"
+          ],
+          "energy_scales_separated": {
+            "turner_2004_kcal_mol": {
+              "engine": "craftbio_rna.turner2004",
+              "scope": "bounded_windows_only",
+              "window_mfe_kcal_mol": {
+                "5prime_leader_kozak_or_pie": -51.47,
+                "central_cds_or_ires_core": -51.88,
+                "3prime_utr_or_junction": -45.85
+              }
+            },
+            "biomolcraft_inhouse_2d": {
+              "scale": "biomolcraft_inhouse_2d",
+              "abstain": true,
+              "ad_status": "out_of_domain",
+              "reason": "Length 504 nt > 320 nt BiomolCraft AD limit."
+            },
+            "coarse_grained_3d_descriptor": {
+              "engine": "craftbio_struct.rna_3d",
+              "status": "abstained_full_length_windowed_proxy",
+              "note": "Coarse-grained geometric descriptor only; NOT an all-atom 3D energy."
+            }
+          },
+          "windows": [
+            {
+              "window_id": "5prime_leader_kozak_or_pie",
+              "start_1based": 1,
+              "end_1based": 120,
+              "biological_role": "5'-UTR / Kozak translation initiation or PIE/IRES leader accessibility",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -51.47,
+              "dot_bracket": "((.....((.(((((((((....)))))))))))....))........((((((((((.(...).)))))))))).....((((((..(((....(((((....)))))..)))))))))",
+              "paired_fraction_pct": 63.33,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 34.246,
+                "end_to_end_distance_a": 69.546,
+                "min_nonbonded_c4_distance_a": 3.651,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 65.5
+              }
+            },
+            {
+              "window_id": "central_cds_or_ires_core",
+              "start_1based": 193,
+              "end_1based": 312,
+              "biological_role": "Central structured domain proxy (circrna)",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -51.88,
+              "dot_bracket": "((.(((((.((((((..(((((...(((((((.(((..((((..((((....((....))....))))))))..))))))))))....)))))..).)))))..).)))).)).......",
+              "paired_fraction_pct": 63.33,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 36.477,
+                "end_to_end_distance_a": 129.166,
+                "min_nonbonded_c4_distance_a": 3.654,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 64.82
+              }
+            },
+            {
+              "window_id": "3prime_utr_or_junction",
+              "start_1based": 385,
+              "end_1based": 504,
+              "biological_role": "3'-UTR / poly(A) junction / circularization junction stability proxy",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -45.85,
+              "dot_bracket": "...((.((((.((((((.((.(((((...)).))))))))))).)))).)).....((((((((((......))))..).))))).(((((((((((....))))))))).)).......",
+              "paired_fraction_pct": 66.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 38.208,
+                "end_to_end_distance_a": 145.781,
+                "min_nonbonded_c4_distance_a": 3.735,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 65.93
+              }
+            }
+          ],
+          "pdb_sha256": null,
+          "uncertainty": {
+            "level": "unquantified",
+            "summary": "Full-length 3D folding abstained (504 nt > 320 nt AD limit); only local <=120 nt functional windows modeled without long-range tertiary contacts, Mg2+, or m1Psi DeltaG.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Construct length 504 nt exceeds full-length 3D AD limit (320 nt); full-length 3D abstained.",
+            "Evaluated 3 bounded <= 120 nt functional windows (windowed_domain_proxy_only=True).",
+            "Long-range (>120 nt) tertiary/base-pair contacts, pseudoknots, and Mg2+ folding are NOT modeled.",
+            "Unparameterized modified chemistries/motifs detected: ['circrna']."
+          ],
+          "descriptor_sha256": "ca28470b0e3ee8c0b01bd907581680b79b5bd0e2264b63f720a392cba471bf7f"
+        },
+        "accessibility": {
+          "schema_version": "craftbio-wp12-site-accessibility/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "circrna",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "energy_scale": "turner_2004_kcal_mol",
+          "mean_3d_sasa_proxy_0_1": null,
+          "strand_asymmetry_turner2004": null,
+          "functional_windows": [
+            {
+              "energy_scale": "turner_2004_kcal_mol",
+              "start_1based": 31,
+              "end_1based": 60,
+              "window_len_nt": 30,
+              "mfe_full_kcal_mol": -51.47,
+              "mfe_site_open_kcal_mol": -26.88,
+              "delta_g_open_kcal_mol": 24.59,
+              "pairs_disrupted": 17,
+              "unpaired_fraction_0_1": 0.433,
+              "region_id": "circrna_pie_ires_structured_domain",
+              "mean_sasa_proxy_0_1": null,
+              "verdict": "favorable_proxy",
+              "note": "Structured IRES/PIE domain expected for cap-independent circRNA translation; local fold preserved."
+            }
+          ],
+          "any_window_flagged": false,
+          "grch38_locus_overlaps": [],
+          "per_nucleotide_sasa_count": 0,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "uncertainty": {
+            "level": "high",
+            "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+          },
+          "site_map_sha256": "f0b7acf21ba859ff666d7b6c7c381e814f7f7164ad84df1b0b177ac5544cf0cc"
+        },
+        "complex_model": {
+          "schema_version": "craftbio-wp12-complex-model/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "circrna",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "geometric_checks": [
+            {
+              "check": "lnp_np_charge_complexation_4_to_8",
+              "passed": true,
+              "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+            },
+            {
+              "check": "5prime_kozak_or_ires_ribosome_access",
+              "passed": true,
+              "detail": "5' initiation DeltaG_open=0.0 kcal/mol (limit <= 8.5)"
+            },
+            {
+              "check": "full_length_3d_abstain_acknowledged",
+              "passed": false,
+              "detail": "Length 504 nt > 320 nt; windowed domain proxy only"
+            }
+          ],
+          "cofold_external_adapter": {
+            "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+            "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+            "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+            "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+            "is_stub": true,
+            "status": "connector_stub",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "seed": 20261225,
+            "predicted_iptm": null,
+            "predicted_plddt": null,
+            "predicted_delta_g_kcal_mol": null,
+            "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+            "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+            "stub_sha256": "7f70fcc869409c3cf7c90833f5c25be10e242c489b34acd4991003b76c0e9a38"
+          },
+          "dynamics_flexibility_proxy": {
+            "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+            "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+            "modality": "circrna",
+            "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+            "method_version": "1.0.0",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "replaces_atomistic_md": false,
+            "seed": 20261225,
+            "node_count": 0,
+            "global_rigidity_index_0_1": 0.644,
+            "end_fraying_flexibility_0_1": 0.678,
+            "loop_mobility_index_0_1": 0.356,
+            "g4_rigidity_bonus": 0.0,
+            "sensitivity_range_rigidity_pm20pct": [
+              0.515,
+              0.773
+            ],
+            "biomolcraft_anm": {
+              "invoked": false,
+              "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+            },
+            "limitations": [
+              "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+            ],
+            "dynamics_sha256": "09692362c55bb05cd651f809b1a69a10a0c35d1bb62f4615cc73ebc353d74258"
+          },
+          "seed": 20261225,
+          "uncertainty": {
+            "level": "high",
+            "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+            "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+            "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+          ],
+          "complex_sha256": "4f49b71bb7ac6c777caf746c64966b743d7e65156e2cf6141f14e86fb8e2b81c"
+        },
+        "membrane_proxy": {
+          "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "circrna",
+          "membrane_class": "lnp_endosomal_membrane",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "conditional_proxy_ok",
+          "composition_inputs": {
+            "ionizable_lipid": "SM-102",
+            "apparent_pka": 6.68,
+            "helper_lipid": "DSPC",
+            "sterol": "cholesterol",
+            "peg_lipid": "DMG-PEG2000",
+            "np_ratio": 6.0,
+            "ionizable_mol_pct": 50.0,
+            "peg_mol_pct": 1.5
+          },
+          "computed_henderson_hasselbalch": {
+            "evidence_type": "computed",
+            "f_protonated_pH_7_4": 0.16,
+            "f_protonated_pH_6_0_early_endosome": 0.8272,
+            "f_protonated_pH_5_5_late_endosome": 0.938,
+            "delta_f_protonation_switch_7p4_to_5p5": 0.778
+          },
+          "predicted_endosomal_disruption_proxy": {
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "membrane_disruption_index_0_1": 0.608,
+            "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+            "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+            "physiological_pH74_cationic_risk_flag": false,
+            "claims_calibrated_f_esc": false,
+            "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+          },
+          "uncertainty": {
+            "level": "high",
+            "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+            "applicability_domain_status": "in_domain"
+          },
+          "limitations": [
+            "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+            "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+          ],
+          "membrane_sha256": "771e76e054ea7f509bfd2760601e880ad391d2ef598f2736159bc7213ba68fb8"
+        },
+        "seed": 20261225,
+        "evaluated_at": "2026-12-25T20:00:00Z",
+        "assessment_sha256": "5f53a825accdc21b86910897035c2dc6910acaea47e19dad68b048560e495858"
+      },
+      {
+        "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+        "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "sarna",
+        "gate": "G5",
+        "g5_decision": "fail",
+        "g5_status": "evaluated_fail",
+        "hypothesis_is_predicted_not_measured": true,
+        "unconditional_pass_blocked": true,
+        "upstream_g4_decision": "conditional_pass",
+        "g4_after_g5_non_promotion_check": "conditional_pass",
+        "hard_fail_reasons": [
+          "Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=43.59 kcal/mol > 14.0 threshold)."
+        ],
+        "flags": [
+          "Full-length 3D abstained (len=584 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only.",
+          "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+          "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+        ],
+        "criterion_breakdown": [
+          {
+            "criterion": "structure_3d",
+            "verdict": "abstain_windowed",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Full-length 3D abstained (len=584 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only."
+          },
+          {
+            "criterion": "site_accessibility",
+            "verdict": "fail",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=43.59 kcal/mol > 14.0 threshold)."
+          },
+          {
+            "criterion": "complex_dynamics",
+            "verdict": "flag",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": false,
+            "cofold_is_stub": true,
+            "reason": "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+          },
+          {
+            "criterion": "membrane_endosome",
+            "verdict": "conditional_ok",
+            "evidence_type": "predicted",
+            "ad_status": "in_domain",
+            "abstain": false,
+            "reason": "Membrane proxy (lnp_endosomal_membrane) within heuristic band; uncalibrated_pending_wp02."
+          }
+        ],
+        "rationale": "G5 FAIL (1 blocking issue(s)): Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=43.59 kcal/mol > 14.0 threshold).",
+        "structure_3d": {
+          "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "sarna",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+          "method_version": "1.0.0",
+          "full_length_nt": 584,
+          "full_length_3d_abstain": true,
+          "windowed_domain_proxy_only": true,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "unparameterized_modifications": [
+            "m1psi",
+            "ps"
+          ],
+          "energy_scales_separated": {
+            "turner_2004_kcal_mol": {
+              "engine": "craftbio_rna.turner2004",
+              "scope": "bounded_windows_only",
+              "window_mfe_kcal_mol": {
+                "5prime_leader_kozak_or_pie": -43.59,
+                "central_cds_or_ires_core": -42.03,
+                "3prime_utr_or_junction": -0.72
+              }
+            },
+            "biomolcraft_inhouse_2d": {
+              "scale": "biomolcraft_inhouse_2d",
+              "abstain": true,
+              "ad_status": "out_of_domain",
+              "reason": "Length 584 nt > 320 nt BiomolCraft AD limit."
+            },
+            "coarse_grained_3d_descriptor": {
+              "engine": "craftbio_struct.rna_3d",
+              "status": "abstained_full_length_windowed_proxy",
+              "note": "Coarse-grained geometric descriptor only; NOT an all-atom 3D energy."
+            }
+          },
+          "windows": [
+            {
+              "window_id": "5prime_leader_kozak_or_pie",
+              "start_1based": 1,
+              "end_1based": 120,
+              "biological_role": "5'-UTR / Kozak translation initiation or PIE/IRES leader accessibility",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -43.59,
+              "dot_bracket": ".............(((((((....))))))).....((((..(((((..((..(((((....((((((..(((((.....)))))...)))).))...)))))))..)))))..))))..",
+              "paired_fraction_pct": 56.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 36.654,
+                "end_to_end_distance_a": 144.421,
+                "min_nonbonded_c4_distance_a": 4.536,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 63.12
+              }
+            },
+            {
+              "window_id": "central_cds_or_ires_core",
+              "start_1based": 233,
+              "end_1based": 352,
+              "biological_role": "Central structured domain proxy (sarna)",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -42.03,
+              "dot_bracket": "..((((.(.((.(((.((((((..(((((....((.((((.((((((.((.(((((...)).))))))))))).)))).)).)))))..))).))).........))))).).))))...",
+              "paired_fraction_pct": 66.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 35.377,
+                "end_to_end_distance_a": 129.73,
+                "min_nonbonded_c4_distance_a": 3.681,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 65.35
+              }
+            },
+            {
+              "window_id": "3prime_utr_or_junction",
+              "start_1based": 465,
+              "end_1based": 584,
+              "biological_role": "3'-UTR / poly(A) junction / circularization junction stability proxy",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -0.72,
+              "dot_bracket": "...(((((((..............................))).))))........................................................................",
+              "paired_fraction_pct": 11.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 79.997,
+                "end_to_end_distance_a": 270.424,
+                "min_nonbonded_c4_distance_a": 3.599,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 50.78
+              }
+            }
+          ],
+          "pdb_sha256": null,
+          "uncertainty": {
+            "level": "unquantified",
+            "summary": "Full-length 3D folding abstained (584 nt > 320 nt AD limit); only local <=120 nt functional windows modeled without long-range tertiary contacts, Mg2+, or m1Psi DeltaG.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Construct length 584 nt exceeds full-length 3D AD limit (320 nt); full-length 3D abstained.",
+            "Evaluated 3 bounded <= 120 nt functional windows (windowed_domain_proxy_only=True).",
+            "Long-range (>120 nt) tertiary/base-pair contacts, pseudoknots, and Mg2+ folding are NOT modeled.",
+            "Unparameterized modified chemistries/motifs detected: ['m1psi', 'ps']."
+          ],
+          "descriptor_sha256": "0b0730fa8d1440080d7936544dfa4ddde18e10746258c37ff1ec41726e7a46f4"
+        },
+        "accessibility": {
+          "schema_version": "craftbio-wp12-site-accessibility/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "sarna",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "energy_scale": "turner_2004_kcal_mol",
+          "mean_3d_sasa_proxy_0_1": null,
+          "strand_asymmetry_turner2004": null,
+          "functional_windows": [
+            {
+              "energy_scale": "turner_2004_kcal_mol",
+              "start_1based": 1,
+              "end_1based": 18,
+              "window_len_nt": 18,
+              "mfe_full_kcal_mol": -43.59,
+              "mfe_site_open_kcal_mol": 0.0,
+              "delta_g_open_kcal_mol": 43.59,
+              "pairs_disrupted": 5,
+              "unpaired_fraction_0_1": 0.722,
+              "region_id": "5prime_kozak_aug_initiation_window",
+              "mean_sasa_proxy_0_1": null,
+              "aug_position_1based": 4,
+              "verdict": "flagged_occluded_start_codon"
+            }
+          ],
+          "any_window_flagged": true,
+          "grch38_locus_overlaps": [],
+          "per_nucleotide_sasa_count": 0,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "uncertainty": {
+            "level": "high",
+            "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+          },
+          "site_map_sha256": "4a76d7f628c38730e6cc2a135244c1dda21011bb19d7e62edf293c40673859b9"
+        },
+        "complex_model": {
+          "schema_version": "craftbio-wp12-complex-model/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "sarna",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "geometric_checks": [
+            {
+              "check": "lnp_np_charge_complexation_4_to_8",
+              "passed": true,
+              "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+            },
+            {
+              "check": "5prime_kozak_or_ires_ribosome_access",
+              "passed": false,
+              "detail": "5' initiation DeltaG_open=43.59 kcal/mol (limit <= 8.5)"
+            },
+            {
+              "check": "full_length_3d_abstain_acknowledged",
+              "passed": false,
+              "detail": "Length 584 nt > 320 nt; windowed domain proxy only"
+            }
+          ],
+          "cofold_external_adapter": {
+            "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+            "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+            "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+            "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+            "is_stub": true,
+            "status": "connector_stub",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "seed": 20261225,
+            "predicted_iptm": null,
+            "predicted_plddt": null,
+            "predicted_delta_g_kcal_mol": null,
+            "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+            "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+            "stub_sha256": "28c4fdd5ee2a224c40b07f72dd1809711b83cdb82079cc98ed71fe01c55ddb39"
+          },
+          "dynamics_flexibility_proxy": {
+            "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+            "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+            "modality": "sarna",
+            "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+            "method_version": "1.0.0",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "replaces_atomistic_md": false,
+            "seed": 20261225,
+            "node_count": 0,
+            "global_rigidity_index_0_1": 0.45,
+            "end_fraying_flexibility_0_1": 0.775,
+            "loop_mobility_index_0_1": 0.55,
+            "g4_rigidity_bonus": 0.0,
+            "sensitivity_range_rigidity_pm20pct": [
+              0.36,
+              0.54
+            ],
+            "biomolcraft_anm": {
+              "invoked": false,
+              "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+            },
+            "limitations": [
+              "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+            ],
+            "dynamics_sha256": "0d211673bcac609f95f6235b24d37423fd8e645655c0553f993faa73f5e7c3d8"
+          },
+          "seed": 20261225,
+          "uncertainty": {
+            "level": "high",
+            "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+            "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+            "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+          ],
+          "complex_sha256": "919931d842676f337bcdd1eef15776943bcc3a2df4f5fbe476ac4f3800a57f15"
+        },
+        "membrane_proxy": {
+          "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "sarna",
+          "membrane_class": "lnp_endosomal_membrane",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "conditional_proxy_ok",
+          "composition_inputs": {
+            "ionizable_lipid": "SM-102",
+            "apparent_pka": 6.68,
+            "helper_lipid": "DSPC",
+            "sterol": "cholesterol",
+            "peg_lipid": "DMG-PEG2000",
+            "np_ratio": 6.0,
+            "ionizable_mol_pct": 50.0,
+            "peg_mol_pct": 1.5
+          },
+          "computed_henderson_hasselbalch": {
+            "evidence_type": "computed",
+            "f_protonated_pH_7_4": 0.16,
+            "f_protonated_pH_6_0_early_endosome": 0.8272,
+            "f_protonated_pH_5_5_late_endosome": 0.938,
+            "delta_f_protonation_switch_7p4_to_5p5": 0.778
+          },
+          "predicted_endosomal_disruption_proxy": {
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "membrane_disruption_index_0_1": 0.608,
+            "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+            "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+            "physiological_pH74_cationic_risk_flag": false,
+            "claims_calibrated_f_esc": false,
+            "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+          },
+          "uncertainty": {
+            "level": "high",
+            "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+            "applicability_domain_status": "in_domain"
+          },
+          "limitations": [
+            "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+            "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+          ],
+          "membrane_sha256": "0d491830e2cb707e0a66de9a98fbc544f970a7202865e6f7c19d9224fb529086"
+        },
+        "seed": 20261225,
+        "evaluated_at": "2026-12-25T20:00:00Z",
+        "assessment_sha256": "6c679f44dcf2006be6349775992fa02fd5f8df1de20e2ed0e78b0a2e4929591c"
+      },
+      {
+        "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+        "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "gate": "G5",
+        "g5_decision": "fail",
+        "g5_status": "evaluated_fail",
+        "hypothesis_is_predicted_not_measured": true,
+        "unconditional_pass_blocked": true,
+        "upstream_g4_decision": "fail",
+        "g4_after_g5_non_promotion_check": "fail",
+        "hard_fail_reasons": [
+          "Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=18.46 kcal/mol > 14.0 threshold)."
+        ],
+        "flags": [
+          "Full-length 3D abstained (len=421 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only.",
+          "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+          "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+        ],
+        "criterion_breakdown": [
+          {
+            "criterion": "structure_3d",
+            "verdict": "abstain_windowed",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Full-length 3D abstained (len=421 nt > 320 nt AD); evaluated bounded <=120 nt functional windows only."
+          },
+          {
+            "criterion": "site_accessibility",
+            "verdict": "fail",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": true,
+            "reason": "Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=18.46 kcal/mol > 14.0 threshold)."
+          },
+          {
+            "criterion": "complex_dynamics",
+            "verdict": "flag",
+            "evidence_type": "predicted",
+            "ad_status": "out_of_domain",
+            "abstain": false,
+            "cofold_is_stub": true,
+            "reason": "Heuristic complex proxy (soft_flags=['5prime_kozak_or_ires_ribosome_access', 'full_length_3d_abstain_acknowledged']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+          },
+          {
+            "criterion": "membrane_endosome",
+            "verdict": "conditional_ok",
+            "evidence_type": "predicted",
+            "ad_status": "in_domain",
+            "abstain": false,
+            "reason": "Membrane proxy (lnp_endosomal_membrane) within heuristic band; uncalibrated_pending_wp02."
+          }
+        ],
+        "rationale": "G5 FAIL (1 blocking issue(s)): Severe secondary-structure occlusion in 5prime_kozak_aug_initiation_window (DeltaG_open=18.46 kcal/mol > 14.0 threshold).",
+        "structure_3d": {
+          "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+          "method_version": "1.0.0",
+          "full_length_nt": 421,
+          "full_length_3d_abstain": true,
+          "windowed_domain_proxy_only": true,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "unparameterized_modifications": [],
+          "energy_scales_separated": {
+            "turner_2004_kcal_mol": {
+              "engine": "craftbio_rna.turner2004",
+              "scope": "bounded_windows_only",
+              "window_mfe_kcal_mol": {
+                "5prime_leader_kozak_or_pie": -41.65,
+                "central_cds_or_ires_core": -36.64,
+                "3prime_utr_or_junction": -1.41
+              }
+            },
+            "biomolcraft_inhouse_2d": {
+              "scale": "biomolcraft_inhouse_2d",
+              "abstain": true,
+              "ad_status": "out_of_domain",
+              "reason": "Length 421 nt > 320 nt BiomolCraft AD limit."
+            },
+            "coarse_grained_3d_descriptor": {
+              "engine": "craftbio_struct.rna_3d",
+              "status": "abstained_full_length_windowed_proxy",
+              "note": "Coarse-grained geometric descriptor only; NOT an all-atom 3D energy."
+            }
+          },
+          "windows": [
+            {
+              "window_id": "5prime_leader_kozak_or_pie",
+              "start_1based": 1,
+              "end_1based": 120,
+              "biological_role": "5'-UTR / Kozak translation initiation or PIE/IRES leader accessibility",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -41.65,
+              "dot_bracket": ".(((((((...((((.(.((..((((((...((((((....((((((..(((((.....)))))...)))).))...))))))))))))..)))...))))..)))))))..........",
+              "paired_fraction_pct": 61.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 36.818,
+                "end_to_end_distance_a": 141.339,
+                "min_nonbonded_c4_distance_a": 3.657,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 64.02
+              }
+            },
+            {
+              "window_id": "central_cds_or_ires_core",
+              "start_1based": 151,
+              "end_1based": 270,
+              "biological_role": "Central structured domain proxy (mrna_linear)",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -36.64,
+              "dot_bracket": "......(.(((.(((((.(.((((........(((((.((((...((..(.((((.(.(.(..((......)).).).).)))).)..))..)))).)))))))).).).)))))))).)",
+              "paired_fraction_pct": 58.33,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 33.613,
+                "end_to_end_distance_a": 18.484,
+                "min_nonbonded_c4_distance_a": 3.631,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 63.27
+              }
+            },
+            {
+              "window_id": "3prime_utr_or_junction",
+              "start_1based": 302,
+              "end_1based": 421,
+              "biological_role": "3'-UTR / poly(A) junction / circularization junction stability proxy",
+              "length_nt": 120,
+              "turner_2004_kcal_mol": -1.41,
+              "dot_bracket": "..((((......))))........................................................................................................",
+              "paired_fraction_pct": 6.67,
+              "g4_motif_count": 0,
+              "topology_class": "a_form_stem_loop_descriptor",
+              "geometry": {
+                "n_nucleotides": 120,
+                "radius_of_gyration_a": 95.476,
+                "end_to_end_distance_a": 316.124,
+                "min_nonbonded_c4_distance_a": 5.179,
+                "coarse_clash_count_lt_2p5a": 0,
+                "mean_confidence_0_100": 48.17
+              }
+            }
+          ],
+          "pdb_sha256": null,
+          "uncertainty": {
+            "level": "unquantified",
+            "summary": "Full-length 3D folding abstained (421 nt > 320 nt AD limit); only local <=120 nt functional windows modeled without long-range tertiary contacts, Mg2+, or m1Psi DeltaG.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Construct length 421 nt exceeds full-length 3D AD limit (320 nt); full-length 3D abstained.",
+            "Evaluated 3 bounded <= 120 nt functional windows (windowed_domain_proxy_only=True).",
+            "Long-range (>120 nt) tertiary/base-pair contacts, pseudoknots, and Mg2+ folding are NOT modeled."
+          ],
+          "descriptor_sha256": "3db67f7b5eac25438fc26e772b85d0bf7f8f5165c9216e3f2209da23cf5a7dbd"
+        },
+        "accessibility": {
+          "schema_version": "craftbio-wp12-site-accessibility/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "energy_scale": "turner_2004_kcal_mol",
+          "mean_3d_sasa_proxy_0_1": null,
+          "strand_asymmetry_turner2004": null,
+          "functional_windows": [
+            {
+              "energy_scale": "turner_2004_kcal_mol",
+              "start_1based": 16,
+              "end_1based": 45,
+              "window_len_nt": 30,
+              "mfe_full_kcal_mol": -41.65,
+              "mfe_site_open_kcal_mol": -23.19,
+              "delta_g_open_kcal_mol": 18.46,
+              "pairs_disrupted": 19,
+              "unpaired_fraction_0_1": 0.367,
+              "region_id": "5prime_kozak_aug_initiation_window",
+              "mean_sasa_proxy_0_1": null,
+              "aug_position_1based": 31,
+              "verdict": "flagged_occluded_start_codon"
+            }
+          ],
+          "any_window_flagged": true,
+          "grch38_locus_overlaps": [],
+          "per_nucleotide_sasa_count": 0,
+          "ad_status": "out_of_domain",
+          "abstain": true,
+          "uncertainty": {
+            "level": "high",
+            "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+          },
+          "site_map_sha256": "985a661667e9b7b6731e89883396523544680eb2b196cfb8651356b039a65a20"
+        },
+        "complex_model": {
+          "schema_version": "craftbio-wp12-complex-model/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "geometric_checks": [
+            {
+              "check": "lnp_np_charge_complexation_4_to_8",
+              "passed": true,
+              "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+            },
+            {
+              "check": "5prime_kozak_or_ires_ribosome_access",
+              "passed": false,
+              "detail": "5' initiation DeltaG_open=18.46 kcal/mol (limit <= 8.5)"
+            },
+            {
+              "check": "full_length_3d_abstain_acknowledged",
+              "passed": false,
+              "detail": "Length 421 nt > 320 nt; windowed domain proxy only"
+            }
+          ],
+          "cofold_external_adapter": {
+            "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+            "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+            "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+            "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+            "is_stub": true,
+            "status": "connector_stub",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "seed": 20261225,
+            "predicted_iptm": null,
+            "predicted_plddt": null,
+            "predicted_delta_g_kcal_mol": null,
+            "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+            "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+            "stub_sha256": "05ee6efd06bba8d11dc852fb2dbee668366b88ef4dc7929f86b858f969a6c8e8"
+          },
+          "dynamics_flexibility_proxy": {
+            "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+            "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+            "modality": "mrna_linear",
+            "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+            "method_version": "1.0.0",
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "replaces_atomistic_md": false,
+            "seed": 20261225,
+            "node_count": 0,
+            "global_rigidity_index_0_1": 0.422,
+            "end_fraying_flexibility_0_1": 0.789,
+            "loop_mobility_index_0_1": 0.578,
+            "g4_rigidity_bonus": 0.0,
+            "sensitivity_range_rigidity_pm20pct": [
+              0.338,
+              0.506
+            ],
+            "biomolcraft_anm": {
+              "invoked": false,
+              "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+            },
+            "limitations": [
+              "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+            ],
+            "dynamics_sha256": "9bd1c41352cd88756ededbc056337fdb1d1af5a13d00a78a78cf955e74b551d3"
+          },
+          "seed": 20261225,
+          "uncertainty": {
+            "level": "high",
+            "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+            "applicability_domain_status": "out_of_domain"
+          },
+          "limitations": [
+            "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+            "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+            "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+          ],
+          "complex_sha256": "e00585e7f3a29e60bf78704c654bf6a065b81f14b038f14eb47e0011c90d3229"
+        },
+        "membrane_proxy": {
+          "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "membrane_class": "lnp_endosomal_membrane",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "conditional_proxy_ok",
+          "composition_inputs": {
+            "ionizable_lipid": "SM-102",
+            "apparent_pka": 6.68,
+            "helper_lipid": "DSPC",
+            "sterol": "cholesterol",
+            "peg_lipid": "DMG-PEG2000",
+            "np_ratio": 6.0,
+            "ionizable_mol_pct": 50.0,
+            "peg_mol_pct": 1.5
+          },
+          "computed_henderson_hasselbalch": {
+            "evidence_type": "computed",
+            "f_protonated_pH_7_4": 0.16,
+            "f_protonated_pH_6_0_early_endosome": 0.8272,
+            "f_protonated_pH_5_5_late_endosome": 0.938,
+            "delta_f_protonation_switch_7p4_to_5p5": 0.778
+          },
+          "predicted_endosomal_disruption_proxy": {
+            "evidence_type": "predicted",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "membrane_disruption_index_0_1": 0.608,
+            "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+            "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+            "physiological_pH74_cationic_risk_flag": false,
+            "claims_calibrated_f_esc": false,
+            "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+          },
+          "uncertainty": {
+            "level": "high",
+            "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+            "applicability_domain_status": "in_domain"
+          },
+          "limitations": [
+            "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+            "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+          ],
+          "membrane_sha256": "6e159a30b201fd0fd4afe1c4ddfac876401ebcf239a66608f073f4d86f3d71e8"
+        },
+        "seed": 20261225,
+        "evaluated_at": "2026-12-25T20:00:00Z",
+        "assessment_sha256": "413fe6569e650166e45563333d42131fa2ec29812614e8ae52c40c1efb45ef4e"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 coarse-grained 3D & site-accessibility structural assessment for mrna_fgf21_masld (n=4); predicted only, never measured.",
+    "applicability_domain_status": "out_of_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "766fa9d7c843bb51832e60ad59622ca7310010f5c7a1927f2120217c1a3ff28a"
+}

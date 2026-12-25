@@ -1,0 +1,5 @@
+candidate_id,modality,target_tissue,upstream_g4,g6_decision,route,dose_mg,interval_days,t_half_h,kp_target_tissue,peak_pd_pct,trough_pd_pct,safety_margin_x,top_driver,primary_species,mass_conserved
+RNA-FGF21-MRNA-CAP1-M1PSI,mrna_linear,liver,conditional_pass,conditional_pass,iv,14.0,14.0,18.662,13.478,94.82,73.97,5.0,clearance_CL,cynomolgus_monkey,True
+RNA-FGF21-CIRCRNA-PIE-IRES,circrna,liver,conditional_pass,conditional_pass,iv,14.0,14.0,18.662,13.521,94.96,94.67,5.0,clearance_CL,cynomolgus_monkey,True
+RNA-FGF21-SARNA-SUBGENOMIC,sarna,liver,conditional_pass,conditional_pass,iv,14.0,14.0,18.662,13.413,94.97,94.9,5.0,clearance_CL,cynomolgus_monkey,True
+RNA-FGF21-MRNA-NEG-UNCAPPED,mrna_linear,liver,fail,fail,iv,14.0,14.0,18.662,13.579,94.91,82.88,5.0,clearance_CL,cynomolgus_monkey,True

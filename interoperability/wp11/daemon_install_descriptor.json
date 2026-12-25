@@ -1,0 +1,46 @@
+{
+  "schema_version": "craftbio-wp11-daemon-install-descriptor/1.0",
+  "descriptor_only": true,
+  "dry_run": true,
+  "confirm_install": false,
+  "action_taken": "dry_run_no_writes",
+  "private_repo_untouched": true,
+  "dependency_direction": "private -> public (runtime discovery via registry.d; zero compile/import dependency)",
+  "tool_id": "craftbio-campaign",
+  "source_manifest": "craftbiod_registry_manifest.json",
+  "source_sha256": "1bc8ab59aaa78135d647db1ff27446b18cea3541d26d813e3dec433f5de2e023",
+  "target_registry_dir": "/home/acs/Datos/CraftBio/registry.d",
+  "target_manifest_filename": "craftbio-campaign.json",
+  "required_file_mode": "0644",
+  "current_user": "acs",
+  "written_sha256": null,
+  "tool_manifest_valid": true,
+  "capabilities_exposed_readonly": [
+    "campaign.status",
+    "campaign.gates",
+    "campaign.models",
+    "campaign.drift",
+    "campaign.next_round"
+  ],
+  "mcp_consumption_contract": {
+    "local_stdio_server_cmd": "craftbio-campaign mcp",
+    "read_only": true,
+    "allows_external_network": false,
+    "zero_pii_enforced": true,
+    "tools": [
+      "campaign_status",
+      "campaign_gates",
+      "model_registry",
+      "drift_alerts",
+      "next_round_proposal"
+    ],
+    "resources": [
+      "craftbio://campaign/state",
+      "craftbio://campaign/gates",
+      "craftbio://campaign/models",
+      "craftbio://campaign/drift",
+      "craftbio://campaign/next-round"
+    ]
+  },
+  "descriptor_sha256": "e43fd1e2dfac2cd490272ad95b12a4aa336849fc1cf82815ccaa0a20a797ba0e"
+}

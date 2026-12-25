@@ -1,0 +1,102 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-WP12-G5-SUMMARY-PEPTIDE_GLP1R_DIABETES",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_cyclic",
+      "peptide_d_amino",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "peptide_n_methylated",
+      "peptide_stapled"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-pilot-summary/1.0",
+    "url_or_path": "structure/wp12/pilots/peptide_glp1r_diabetes/g5_summary.json",
+    "version": "1.0.0",
+    "sha256": "37e48249d01d7d17e43cccc64f5152313fbf6b9573a9fba75c6143257e930fed",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "original_sha256": "37e48249d01d7d17e43cccc64f5152313fbf6b9573a9fba75c6143257e930fed"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "pilot_slug": "peptide_glp1r_diabetes",
+    "human_targets": [
+      "GLP1R"
+    ],
+    "indications": [
+      "diabetes"
+    ],
+    "modalities": [
+      "peptide_cyclic",
+      "peptide_d_amino",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "peptide_n_methylated",
+      "peptide_stapled"
+    ],
+    "n_candidates": 16,
+    "counts": {
+      "g5_pass": 0,
+      "g5_conditional_pass": 16,
+      "g5_fail": 0
+    },
+    "campaign_g5_decision": "conditional_pass",
+    "failed_candidate_ids": [],
+    "abstained_3d_candidate_ids": [],
+    "artifacts": {
+      "structural_assessment_sha256": "5840706b7cccbeec28d219086e58a7d7b326c32ea073d881fe1f6a1798ca442c",
+      "complex_models_sha256": "452c72ca354cc25fd249076644fbbb8352134ac51d9f92806186fd1327887a1d",
+      "membrane_proxy_sha256": "6c022a6d904241891afb7b06d639514679870f0c18572d95ed5a67ad64900c92",
+      "accessibility_map_csv": "accessibility_map.csv",
+      "ledger_path": "wp12_ledger.jsonl",
+      "ledger_entries": 34,
+      "ledger_negatives_preserved": 0,
+      "ledger_final_chain_sha256": "475f4640e89bdbf6be2af3324b1b7c0c571787ad847cb156430a7cc22614ec13"
+    },
+    "g5_honesty_guarantees": {
+      "all_hypotheses_labeled_predicted": true,
+      "zero_measured_claims": true,
+      "zero_unconditional_pass": true,
+      "does_not_promote_g4_g6_g8_g9": true
+    }
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Pilot peptide_glp1r_diabetes Gate G5=conditional_pass (conditional_pass=16, fail=0, pass=0); all predicted.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "92d9b67e68116551380e0ab6532facb0d686a746ef1d0eade30fb94c19c5b4b1"
+}

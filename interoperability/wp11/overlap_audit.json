@@ -1,0 +1,116 @@
+{
+  "schema_version": "craftbio-wp11-overlap-audit/1.0",
+  "audited_at": "2026-12-25T18:00:00Z",
+  "n_overlaps_detected": 8,
+  "all_resolved_with_canonical_owner": true,
+  "excluded_models_intact": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "overlaps": [
+    {
+      "overlap_id": "OLAP-01",
+      "area": "siRNA / ASO Oligonucleotide Design & Scoring",
+      "conflicting_components": [
+        "SeqCraft (seqcraft-cli)",
+        "BiomolCraft (biomolcraft-cli design-oligo)",
+        "craftbio_discover",
+        "craftbio_rna"
+      ],
+      "canonical_owner": "SeqCraft (sequence/guide selection) + craftbio_rna (positional chemistry & constructs)",
+      "resolution": "wrapper",
+      "adapter_in_wp11": "craftbio_interop.adapters (delegates primary sequence design to SeqCraft, 2D/G4/TLR audit to BiomolCraft, positional chemical patterning to craftbio_rna)",
+      "rationale": "Avoids divergent off-target or chemical rules while keeping BiomolCraft focused on 3D/2D biophysical audits."
+    },
+    {
+      "overlap_id": "OLAP-02",
+      "area": "RNA 2D Secondary Structure & MFE Folding Energy Scales",
+      "conflicting_components": [
+        "craftbio_rna.turner2004 (Turner-2004 kcal/mol)",
+        "BiomolCraft (rna-fold in-house 2D stacking scale, 320-nt AD)"
+      ],
+      "canonical_owner": "craftbio_rna.turner2004 (for Turner-2004 kcal/mol) & BiomolCraft (for G4/TLR/LNP visual audit)",
+      "resolution": "wrapper",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalRnaFoldingAdapter",
+      "rationale": "Explicitly tags `energy_scale` ('turner_2004_kcal_mol' vs 'biomolcraft_inhouse_2d') so numeric values are never mixed."
+    },
+    {
+      "overlap_id": "OLAP-03",
+      "area": "Peptide HLA-DRB1 MHC-II Immunogenicity (TepitoPe)",
+      "conflicting_components": [
+        "BiomolCraft (antibody TepitoPe algorithm)",
+        "craftbio_develop (literal Python port for peptides)"
+      ],
+      "canonical_owner": "BiomolCraft (source algorithm); craftbio_develop maintained as verified parity wrapper",
+      "resolution": "wrapper",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalTepitoPeAdapter",
+      "rationale": "Retains offline peptide MHC-II scoring without modifying private BiomolCraft while enforcing unit/threshold parity and provenance."
+    },
+    {
+      "overlap_id": "OLAP-04",
+      "area": "WP-02 Failed Peptide Predictor Exclusion Guards (AdmetCraft QSAR & SeqCraft Solubility)",
+      "conflicting_components": [
+        "craftbio_develop.registry",
+        "craftbio_pkpd.admet_adapter",
+        "craftbio_orchestrator.model_registry"
+      ],
+      "canonical_owner": "craftbio_develop.registry.guard_against_excluded_model",
+      "resolution": "canonical_consolidation",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalExclusionAdapter",
+      "rationale": "Single canonical exclusion guard ensures AdmetCraft QSAR & SeqCraft solubility remain permanently blocked on peptides (AdmetCraft allowed only for MW<=900 Da lipids/linkers)."
+    },
+    {
+      "overlap_id": "OLAP-05",
+      "area": "Sequence Screening & ComplianceGate",
+      "conflicting_components": [
+        "GeneCraft (gene-core::evaluate_compliance)",
+        "craftbio_cmc.guardrails (Python parity mirror)"
+      ],
+      "canonical_owner": "GeneCraft (gene-core)",
+      "resolution": "wrapper",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalComplianceAdapter",
+      "rationale": "Preserves fast offline ComplianceGate enforcement in Python aligned with GeneCraft CompliancePolicy::default() without weakening any block rule."
+    },
+    {
+      "overlap_id": "OLAP-06",
+      "area": "Mechanistic PBPK / QSS-TMDD Modeling",
+      "conflicting_components": [
+        "AdmetCraft (pk-dose small-molecule IVIVE)",
+        "BiomolCraft (ADC biophysics)",
+        "craftbio_pkpd (7-compartment macromolecular PBPK/TMDD)"
+      ],
+      "canonical_owner": "AdmetCraft (small molecules MW<=900 Da) vs craftbio_pkpd (peptides, oligos, LNP-RNA, somatic editors, AAV)",
+      "resolution": "strict_domain_partition",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalExclusionAdapter + craftbio_pkpd.admet_adapter",
+      "rationale": "Clean molecular-weight & modality partition eliminates small-molecule PBPK misuse on macromolecules."
+    },
+    {
+      "overlap_id": "OLAP-07",
+      "area": "PathCraft Target-Modality Prioritization Without WP-02 Calibration",
+      "conflicting_components": [
+        "PathCraft (pathcraft-cli analyze)",
+        "craftbio_discover"
+      ],
+      "canonical_owner": "PathCraft (causal KG inference)",
+      "resolution": "wrapper",
+      "adapter_in_wp11": "craftbio_interop.adapters.CanonicalPathCraftAdapter",
+      "rationale": "Wraps every PathCraft target-modality signal in Contract v1 with mandatory `calibration_status='uncalibrated_pending_wp02'`."
+    },
+    {
+      "overlap_id": "OLAP-08",
+      "area": "Bespoke Handoff Envelopes & Repeated Guardrail/Disclaimer Fields (WP-06..WP-10)",
+      "conflicting_components": [
+        "craftbio_delivery",
+        "craftbio_pkpd",
+        "craftbio_cmc",
+        "craftbio_regulatory",
+        "craftbio_orchestrator"
+      ],
+      "canonical_owner": "craftbio_interop (schemas/contract/v1/contract_envelope.schema.json + Rust PntEntityKind::ContractEnvelope)",
+      "resolution": "deprecated_compatible_with_mappers",
+      "adapter_in_wp11": "craftbio_interop.contract.migrate_to_contract_envelope",
+      "rationale": "Non-destructive mappers unify all bespoke handoffs and WP-01..WP-10 entities into craftbio-contract/1.0 while preserving original hashes and 100% backward compatibility."
+    }
+  ],
+  "audit_sha256": "d9e9194e98f1719c4869f081092923e28df559c9f0a67ab82d26eb2d7e86f28a"
+}

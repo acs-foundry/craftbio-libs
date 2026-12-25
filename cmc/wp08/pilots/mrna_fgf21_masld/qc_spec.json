@@ -1,0 +1,520 @@
+{
+  "schema_version": "craftbio-wp08-pilot-qc-specs/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "descriptor_only": true,
+  "non_binding_not_regulatory_advice": true,
+  "specs_by_candidate": {
+    "RNA-FGF21-MRNA-CAP1-M1PSI": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "n_analytical_tests": 16,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "desired_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024); EMA EPARs"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "desired_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "evidence_type": "literature",
+          "reference": "Kariko / USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "desired_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "desired_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "evidence_type": "assumption",
+          "reference": "mRNA CMC characterization literature"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "desired_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "evidence_type": "pending_wp09",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "desired_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "evidence_type": "literature",
+          "reference": "Schoenmaker Int J Pharm 2021; EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "desired_specification": ">= 85% encapsulated nucleic acid",
+          "evidence_type": "literature",
+          "reference": "EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "desired_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "evidence_type": "assumption",
+          "reference": "Sabnis Mol Ther 2018; Jayaraman 2012"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "desired_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "evidence_type": "literature",
+          "reference": "Packer et al., Nat Commun 2021 (RNA-lipid adducts)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5"
+    },
+    "RNA-FGF21-CIRCRNA-PIE-IRES": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "delivery_route_class": "lnp_formulation",
+      "n_analytical_tests": 16,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "desired_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024); EMA EPARs"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "desired_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "evidence_type": "literature",
+          "reference": "Kariko / USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "Circularization Efficiency & Nicked Linear RNA",
+          "analytical_method": "RNase R resistance + CGE",
+          "desired_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "desired_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "evidence_type": "assumption",
+          "reference": "mRNA CMC characterization literature"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "desired_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "evidence_type": "pending_wp09",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "desired_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "evidence_type": "literature",
+          "reference": "Schoenmaker Int J Pharm 2021; EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "desired_specification": ">= 85% encapsulated nucleic acid",
+          "evidence_type": "literature",
+          "reference": "EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "desired_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "evidence_type": "assumption",
+          "reference": "Sabnis Mol Ther 2018; Jayaraman 2012"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "desired_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "evidence_type": "literature",
+          "reference": "Packer et al., Nat Commun 2021 (RNA-lipid adducts)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "806a5fdc6239e91eb00fb4c378a31b3c447ac2d84ece8abbf2c89aba1c176b22"
+    },
+    "RNA-FGF21-SARNA-SUBGENOMIC": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "delivery_route_class": "lnp_formulation",
+      "n_analytical_tests": 16,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "desired_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024); EMA EPARs"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "desired_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "evidence_type": "literature",
+          "reference": "Kariko / USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "desired_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "desired_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "evidence_type": "assumption",
+          "reference": "mRNA CMC characterization literature"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "desired_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "evidence_type": "pending_wp09",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "desired_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "evidence_type": "literature",
+          "reference": "Schoenmaker Int J Pharm 2021; EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "desired_specification": ">= 85% encapsulated nucleic acid",
+          "evidence_type": "literature",
+          "reference": "EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "desired_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "evidence_type": "assumption",
+          "reference": "Sabnis Mol Ther 2018; Jayaraman 2012"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "desired_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "evidence_type": "literature",
+          "reference": "Packer et al., Nat Commun 2021 (RNA-lipid adducts)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "46198a4b01c584fd7497d74b19f7b86522cd9911181a358f3c66c76711a7805a"
+    },
+    "RNA-FGF21-MRNA-NEG-UNCAPPED": {
+      "schema_version": "craftbio-wp08-qc-spec/1.0",
+      "descriptor_only": true,
+      "non_binding_not_regulatory_advice": true,
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "n_analytical_tests": 16,
+      "tests": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "desired_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature",
+          "reference": "ICH Q6A (1999) / ICH Q6B (1999) general identity principles"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "desired_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption",
+          "reference": "USP <790> (2024) general visual inspection concept"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "desired_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption",
+          "reference": "USP <921> (2023) Water Determination"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "desired_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09",
+          "reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "desired_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "desired_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <71> (2024) Sterility Tests / USP <61>"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "desired_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09",
+          "reference": "USP <788> (2024) Particulate Matter in Injections"
+        },
+        {
+          "attribute": "RNA Integrity (Full-Length %)",
+          "analytical_method": "Capillary Gel Electrophoresis (CGE / Fragment Analyzer)",
+          "desired_specification": ">= 75-85% intact full-length transcript (lower target threshold flagged for >4.5 kb saRNA/editor mRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024); EMA EPARs"
+        },
+        {
+          "attribute": "Double-Stranded RNA (dsRNA) Impurity",
+          "analytical_method": "Anti-dsRNA J2 ELISA / Immuno-dot blot",
+          "desired_specification": "<= 0.1-0.5% w/w (or <0.05 ng/ug target for repeat systemic IV)",
+          "evidence_type": "literature",
+          "reference": "Kariko / USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "5'-Capping Efficiency (Cap1 vs Cap0/uncapped)",
+          "analytical_method": "RNase H cleavage LC-MS",
+          "desired_specification": ">= 90% Cap1 (mRNA/saRNA) or >= 80% closed circle (circRNA)",
+          "evidence_type": "literature",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "Poly(A) Tail Length Distribution (if linear mRNA/saRNA)",
+          "analytical_method": "RNase T1 digestion LC-MS / CGE",
+          "desired_specification": "Matches designed segmented A30-L10-A70 within +/- 10 nt",
+          "evidence_type": "assumption",
+          "reference": "mRNA CMC characterization literature"
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "analytical_method": "qPCR (pDNA) & ELISA (T7 RNAP)",
+          "desired_specification": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "evidence_type": "pending_wp09",
+          "reference": "USP Draft mRNA Analytical Procedures (2023/2024)"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "desired_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "evidence_type": "literature",
+          "reference": "Schoenmaker Int J Pharm 2021; EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "desired_specification": ">= 85% encapsulated nucleic acid",
+          "evidence_type": "literature",
+          "reference": "EMA Comirnaty/Spikevax EPARs"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "desired_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "evidence_type": "assumption",
+          "reference": "Sabnis Mol Ther 2018; Jayaraman 2012"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "desired_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "evidence_type": "literature",
+          "reference": "Packer et al., Nat Commun 2021 (RNA-lipid adducts)"
+        }
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "qc_spec_sha256": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5"
+    }
+  }
+}

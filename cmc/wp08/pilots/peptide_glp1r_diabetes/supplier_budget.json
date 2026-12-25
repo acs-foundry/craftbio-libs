@@ -1,0 +1,879 @@
+{
+  "schema_version": "craftbio-wp08-pilot-supplier-budget/1.0",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "transactional_data_absent": true,
+  "lead_candidate_id": "PEP-GLP1R-012",
+  "lead_candidate_budget": {
+    "schema_version": "craftbio-wp08-budget-estimate/1.0",
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+    "calibration_status": "uncalibrated_pending_wp02",
+    "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+    "currency": "USD",
+    "reference_year": 2026,
+    "stage": "preclinical_tox_and_phase1_cmc",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_cyclic",
+    "selected_route_id": "spps_fmoc_peptide",
+    "primary_supplier_category": "SPPS_Peptide_CDMO",
+    "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+    "scenarios": {
+      "min": {
+        "api_synthesis_or_upstream_usd": 221053.0,
+        "formulation_and_fill_finish_usd": 55263.0,
+        "analytical_dev_and_qc_release_usd": 77369.0,
+        "stability_program_usd": 39790.0,
+        "qa_and_tech_transfer_usd": 48632.0,
+        "total_usd": 442107.0
+      },
+      "base": {
+        "api_synthesis_or_upstream_usd": 340082.0,
+        "formulation_and_fill_finish_usd": 85020.0,
+        "analytical_dev_and_qc_release_usd": 119029.0,
+        "stability_program_usd": 61215.0,
+        "qa_and_tech_transfer_usd": 74818.0,
+        "total_usd": 680164.0
+      },
+      "high": {
+        "api_synthesis_or_upstream_usd": 561136.0,
+        "formulation_and_fill_finish_usd": 140284.0,
+        "analytical_dev_and_qc_release_usd": 196398.0,
+        "stability_program_usd": 101004.0,
+        "qa_and_tech_transfer_usd": 123450.0,
+        "total_usd": 1122272.0
+      }
+    },
+    "assumptions": [
+      "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+      "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+      "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+    ],
+    "budget_sha256": "1957a4799c0d972ae9bac0a62b31d94a9fc2ded4bd2e38f48ee3418eb7a2ea02"
+  },
+  "budgets_by_candidate": {
+    "PEP-GLP1R-012": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 221053.0,
+          "formulation_and_fill_finish_usd": 55263.0,
+          "analytical_dev_and_qc_release_usd": 77369.0,
+          "stability_program_usd": 39790.0,
+          "qa_and_tech_transfer_usd": 48632.0,
+          "total_usd": 442107.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 340082.0,
+          "formulation_and_fill_finish_usd": 85020.0,
+          "analytical_dev_and_qc_release_usd": 119029.0,
+          "stability_program_usd": 61215.0,
+          "qa_and_tech_transfer_usd": 74818.0,
+          "total_usd": 680164.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 561136.0,
+          "formulation_and_fill_finish_usd": 140284.0,
+          "analytical_dev_and_qc_release_usd": 196398.0,
+          "stability_program_usd": 101004.0,
+          "qa_and_tech_transfer_usd": 123450.0,
+          "total_usd": 1122272.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "1957a4799c0d972ae9bac0a62b31d94a9fc2ded4bd2e38f48ee3418eb7a2ea02"
+    },
+    "PEP-GLP1R-006": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 214546.0,
+          "formulation_and_fill_finish_usd": 53636.0,
+          "analytical_dev_and_qc_release_usd": 75091.0,
+          "stability_program_usd": 38618.0,
+          "qa_and_tech_transfer_usd": 47200.0,
+          "total_usd": 429091.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 330071.0,
+          "formulation_and_fill_finish_usd": 82518.0,
+          "analytical_dev_and_qc_release_usd": 115525.0,
+          "stability_program_usd": 59413.0,
+          "qa_and_tech_transfer_usd": 72616.0,
+          "total_usd": 660143.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 544616.0,
+          "formulation_and_fill_finish_usd": 136154.0,
+          "analytical_dev_and_qc_release_usd": 190616.0,
+          "stability_program_usd": 98031.0,
+          "qa_and_tech_transfer_usd": 119816.0,
+          "total_usd": 1089233.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "0ef2072c530ec4b93053a4226d120226e879f774f8e886576625228e58841577"
+    },
+    "PEP-GLP1R-008": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 187438.0,
+          "formulation_and_fill_finish_usd": 46860.0,
+          "analytical_dev_and_qc_release_usd": 65603.0,
+          "stability_program_usd": 33739.0,
+          "qa_and_tech_transfer_usd": 41236.0,
+          "total_usd": 374876.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 288367.0,
+          "formulation_and_fill_finish_usd": 72092.0,
+          "analytical_dev_and_qc_release_usd": 100928.0,
+          "stability_program_usd": 51906.0,
+          "qa_and_tech_transfer_usd": 63441.0,
+          "total_usd": 576734.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 475805.0,
+          "formulation_and_fill_finish_usd": 118951.0,
+          "analytical_dev_and_qc_release_usd": 166532.0,
+          "stability_program_usd": 85645.0,
+          "qa_and_tech_transfer_usd": 104677.0,
+          "total_usd": 951610.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "47f1217eeb05cae89d87aa1ecd96682a3119813b08a167258ebaad90498d3b06"
+    },
+    "PEP-GLP1R-009": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 187438.0,
+          "formulation_and_fill_finish_usd": 46860.0,
+          "analytical_dev_and_qc_release_usd": 65603.0,
+          "stability_program_usd": 33739.0,
+          "qa_and_tech_transfer_usd": 41236.0,
+          "total_usd": 374876.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 288367.0,
+          "formulation_and_fill_finish_usd": 72092.0,
+          "analytical_dev_and_qc_release_usd": 100928.0,
+          "stability_program_usd": 51906.0,
+          "qa_and_tech_transfer_usd": 63441.0,
+          "total_usd": 576734.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 475805.0,
+          "formulation_and_fill_finish_usd": 118951.0,
+          "analytical_dev_and_qc_release_usd": 166532.0,
+          "stability_program_usd": 85645.0,
+          "qa_and_tech_transfer_usd": 104677.0,
+          "total_usd": 951610.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "47f1217eeb05cae89d87aa1ecd96682a3119813b08a167258ebaad90498d3b06"
+    },
+    "PEP-GLP1R-007": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 214546.0,
+          "formulation_and_fill_finish_usd": 53636.0,
+          "analytical_dev_and_qc_release_usd": 75091.0,
+          "stability_program_usd": 38618.0,
+          "qa_and_tech_transfer_usd": 47200.0,
+          "total_usd": 429091.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 330071.0,
+          "formulation_and_fill_finish_usd": 82518.0,
+          "analytical_dev_and_qc_release_usd": 115525.0,
+          "stability_program_usd": 59413.0,
+          "qa_and_tech_transfer_usd": 72616.0,
+          "total_usd": 660143.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 544616.0,
+          "formulation_and_fill_finish_usd": 136154.0,
+          "analytical_dev_and_qc_release_usd": 190616.0,
+          "stability_program_usd": 98031.0,
+          "qa_and_tech_transfer_usd": 119816.0,
+          "total_usd": 1089233.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "0ef2072c530ec4b93053a4226d120226e879f774f8e886576625228e58841577"
+    },
+    "PEP-GLP1R-013": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265432.0,
+          "formulation_and_fill_finish_usd": 66358.0,
+          "analytical_dev_and_qc_release_usd": 92901.0,
+          "stability_program_usd": 47778.0,
+          "qa_and_tech_transfer_usd": 58395.0,
+          "total_usd": 530864.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 408357.0,
+          "formulation_and_fill_finish_usd": 102089.0,
+          "analytical_dev_and_qc_release_usd": 142925.0,
+          "stability_program_usd": 73504.0,
+          "qa_and_tech_transfer_usd": 89839.0,
+          "total_usd": 816714.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 673789.0,
+          "formulation_and_fill_finish_usd": 168447.0,
+          "analytical_dev_and_qc_release_usd": 235826.0,
+          "stability_program_usd": 121282.0,
+          "qa_and_tech_transfer_usd": 148234.0,
+          "total_usd": 1347578.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "4464cfc42da79ac2301c91a08405e4ca90838922063ea14c71957d24d682805f"
+    },
+    "PEP-GLP1R-016": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 57805.0,
+          "formulation_and_fill_finish_usd": 14451.0,
+          "analytical_dev_and_qc_release_usd": 20232.0,
+          "stability_program_usd": 10405.0,
+          "qa_and_tech_transfer_usd": 12717.0,
+          "total_usd": 115610.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 88931.0,
+          "formulation_and_fill_finish_usd": 22233.0,
+          "analytical_dev_and_qc_release_usd": 31126.0,
+          "stability_program_usd": 16008.0,
+          "qa_and_tech_transfer_usd": 19565.0,
+          "total_usd": 177863.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 146737.0,
+          "formulation_and_fill_finish_usd": 36684.0,
+          "analytical_dev_and_qc_release_usd": 51358.0,
+          "stability_program_usd": 26413.0,
+          "qa_and_tech_transfer_usd": 32282.0,
+          "total_usd": 293474.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "52ad126c306b00c75e137798fb8c380c04c43d3b296b930c8eb7a384e3243397"
+    },
+    "PEP-GLP1R-011": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 118081.0,
+          "formulation_and_fill_finish_usd": 29520.0,
+          "analytical_dev_and_qc_release_usd": 41328.0,
+          "stability_program_usd": 21255.0,
+          "qa_and_tech_transfer_usd": 25978.0,
+          "total_usd": 236162.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 181663.0,
+          "formulation_and_fill_finish_usd": 45416.0,
+          "analytical_dev_and_qc_release_usd": 63582.0,
+          "stability_program_usd": 32699.0,
+          "qa_and_tech_transfer_usd": 39966.0,
+          "total_usd": 363326.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 299744.0,
+          "formulation_and_fill_finish_usd": 74936.0,
+          "analytical_dev_and_qc_release_usd": 104910.0,
+          "stability_program_usd": 53954.0,
+          "qa_and_tech_transfer_usd": 65944.0,
+          "total_usd": 599488.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "1848d20f052622ed2be06359a92cbdbcb7908a5dfd9bf8275906539d5bfc1d37"
+    },
+    "PEP-GLP1R-015": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 57805.0,
+          "formulation_and_fill_finish_usd": 14451.0,
+          "analytical_dev_and_qc_release_usd": 20232.0,
+          "stability_program_usd": 10405.0,
+          "qa_and_tech_transfer_usd": 12717.0,
+          "total_usd": 115610.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 88931.0,
+          "formulation_and_fill_finish_usd": 22233.0,
+          "analytical_dev_and_qc_release_usd": 31126.0,
+          "stability_program_usd": 16008.0,
+          "qa_and_tech_transfer_usd": 19565.0,
+          "total_usd": 177863.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 146737.0,
+          "formulation_and_fill_finish_usd": 36684.0,
+          "analytical_dev_and_qc_release_usd": 51358.0,
+          "stability_program_usd": 26413.0,
+          "qa_and_tech_transfer_usd": 32282.0,
+          "total_usd": 293474.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "52ad126c306b00c75e137798fb8c380c04c43d3b296b930c8eb7a384e3243397"
+    },
+    "PEP-GLP1R-010": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 119692.0,
+          "formulation_and_fill_finish_usd": 29923.0,
+          "analytical_dev_and_qc_release_usd": 41892.0,
+          "stability_program_usd": 21545.0,
+          "qa_and_tech_transfer_usd": 26332.0,
+          "total_usd": 239384.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 184141.0,
+          "formulation_and_fill_finish_usd": 46035.0,
+          "analytical_dev_and_qc_release_usd": 64449.0,
+          "stability_program_usd": 33145.0,
+          "qa_and_tech_transfer_usd": 40511.0,
+          "total_usd": 368281.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 303833.0,
+          "formulation_and_fill_finish_usd": 75958.0,
+          "analytical_dev_and_qc_release_usd": 106342.0,
+          "stability_program_usd": 54690.0,
+          "qa_and_tech_transfer_usd": 66843.0,
+          "total_usd": 607666.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "e173734086eecff7c5e495e470f2d06293b412eb35a4c406eb6facd02c19bd24"
+    },
+    "PEP-GLP1R-002": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 121344.0,
+          "formulation_and_fill_finish_usd": 30336.0,
+          "analytical_dev_and_qc_release_usd": 42470.0,
+          "stability_program_usd": 21842.0,
+          "qa_and_tech_transfer_usd": 26696.0,
+          "total_usd": 242688.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 186683.0,
+          "formulation_and_fill_finish_usd": 46671.0,
+          "analytical_dev_and_qc_release_usd": 65339.0,
+          "stability_program_usd": 33603.0,
+          "qa_and_tech_transfer_usd": 41070.0,
+          "total_usd": 373366.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 308028.0,
+          "formulation_and_fill_finish_usd": 77007.0,
+          "analytical_dev_and_qc_release_usd": 107810.0,
+          "stability_program_usd": 55445.0,
+          "qa_and_tech_transfer_usd": 67766.0,
+          "total_usd": 616056.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8eb75db7b6eadbc4da894cdf9b51d76d8d1913348da84530a3439ca46216b3cc"
+    },
+    "PEP-GLP1R-001": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 121344.0,
+          "formulation_and_fill_finish_usd": 30336.0,
+          "analytical_dev_and_qc_release_usd": 42470.0,
+          "stability_program_usd": 21842.0,
+          "qa_and_tech_transfer_usd": 26696.0,
+          "total_usd": 242688.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 186683.0,
+          "formulation_and_fill_finish_usd": 46671.0,
+          "analytical_dev_and_qc_release_usd": 65339.0,
+          "stability_program_usd": 33603.0,
+          "qa_and_tech_transfer_usd": 41070.0,
+          "total_usd": 373366.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 308028.0,
+          "formulation_and_fill_finish_usd": 77007.0,
+          "analytical_dev_and_qc_release_usd": 107810.0,
+          "stability_program_usd": 55445.0,
+          "qa_and_tech_transfer_usd": 67766.0,
+          "total_usd": 616056.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8eb75db7b6eadbc4da894cdf9b51d76d8d1913348da84530a3439ca46216b3cc"
+    },
+    "PEP-GLP1R-003": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 121344.0,
+          "formulation_and_fill_finish_usd": 30336.0,
+          "analytical_dev_and_qc_release_usd": 42470.0,
+          "stability_program_usd": 21842.0,
+          "qa_and_tech_transfer_usd": 26696.0,
+          "total_usd": 242688.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 186683.0,
+          "formulation_and_fill_finish_usd": 46671.0,
+          "analytical_dev_and_qc_release_usd": 65339.0,
+          "stability_program_usd": 33603.0,
+          "qa_and_tech_transfer_usd": 41070.0,
+          "total_usd": 373366.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 308028.0,
+          "formulation_and_fill_finish_usd": 77007.0,
+          "analytical_dev_and_qc_release_usd": 107810.0,
+          "stability_program_usd": 55445.0,
+          "qa_and_tech_transfer_usd": 67766.0,
+          "total_usd": 616056.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8eb75db7b6eadbc4da894cdf9b51d76d8d1913348da84530a3439ca46216b3cc"
+    },
+    "PEP-GLP1R-014": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 265432.0,
+          "formulation_and_fill_finish_usd": 66358.0,
+          "analytical_dev_and_qc_release_usd": 92901.0,
+          "stability_program_usd": 47778.0,
+          "qa_and_tech_transfer_usd": 58395.0,
+          "total_usd": 530864.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 408357.0,
+          "formulation_and_fill_finish_usd": 102089.0,
+          "analytical_dev_and_qc_release_usd": 142925.0,
+          "stability_program_usd": 73504.0,
+          "qa_and_tech_transfer_usd": 89839.0,
+          "total_usd": 816714.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 673789.0,
+          "formulation_and_fill_finish_usd": 168447.0,
+          "analytical_dev_and_qc_release_usd": 235826.0,
+          "stability_program_usd": 121282.0,
+          "qa_and_tech_transfer_usd": 148234.0,
+          "total_usd": 1347578.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "4464cfc42da79ac2301c91a08405e4ca90838922063ea14c71957d24d682805f"
+    },
+    "PEP-GLP1R-005": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 121344.0,
+          "formulation_and_fill_finish_usd": 30336.0,
+          "analytical_dev_and_qc_release_usd": 42470.0,
+          "stability_program_usd": 21842.0,
+          "qa_and_tech_transfer_usd": 26696.0,
+          "total_usd": 242688.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 186683.0,
+          "formulation_and_fill_finish_usd": 46671.0,
+          "analytical_dev_and_qc_release_usd": 65339.0,
+          "stability_program_usd": 33603.0,
+          "qa_and_tech_transfer_usd": 41070.0,
+          "total_usd": 373366.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 308028.0,
+          "formulation_and_fill_finish_usd": 77007.0,
+          "analytical_dev_and_qc_release_usd": 107810.0,
+          "stability_program_usd": 55445.0,
+          "qa_and_tech_transfer_usd": 67766.0,
+          "total_usd": 616056.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8eb75db7b6eadbc4da894cdf9b51d76d8d1913348da84530a3439ca46216b3cc"
+    },
+    "PEP-GLP1R-004": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "selected_route_id": "spps_fmoc_peptide",
+      "primary_supplier_category": "SPPS_Peptide_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 121344.0,
+          "formulation_and_fill_finish_usd": 30336.0,
+          "analytical_dev_and_qc_release_usd": 42470.0,
+          "stability_program_usd": 21842.0,
+          "qa_and_tech_transfer_usd": 26696.0,
+          "total_usd": 242688.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 186683.0,
+          "formulation_and_fill_finish_usd": 46671.0,
+          "analytical_dev_and_qc_release_usd": 65339.0,
+          "stability_program_usd": 33603.0,
+          "qa_and_tech_transfer_usd": 41070.0,
+          "total_usd": 373366.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 308028.0,
+          "formulation_and_fill_finish_usd": 77007.0,
+          "analytical_dev_and_qc_release_usd": 107810.0,
+          "stability_program_usd": 55445.0,
+          "qa_and_tech_transfer_usd": 67766.0,
+          "total_usd": 616056.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8eb75db7b6eadbc4da894cdf9b51d76d8d1913348da84530a3439ca46216b3cc"
+    }
+  }
+}

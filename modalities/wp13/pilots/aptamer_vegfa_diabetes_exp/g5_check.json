@@ -1,0 +1,383 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-G5-WP13-APT-N36-VEGFA-01",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-candidate-assessment/1.0",
+    "url_or_path": "structure/wp12/candidate:WP13-APT-N36-VEGFA-01",
+    "version": "1.0.0",
+    "sha256": "1d75219e61b6e617732fb488f069c715edcb2b9bb0d2ec6ee0595bb92bcbc13d",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "original_sha256": "1d75219e61b6e617732fb488f069c715edcb2b9bb0d2ec6ee0595bb92bcbc13d"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "candidate_id": "WP13-APT-N36-VEGFA-01",
+    "human_target": "VEGFA",
+    "indication": "diabetes",
+    "modality": "aptamer",
+    "gate": "G5",
+    "g5_decision": "conditional_pass",
+    "g5_status": "evaluated_conditional_predicted_only",
+    "hypothesis_is_predicted_not_measured": true,
+    "unconditional_pass_blocked": true,
+    "upstream_g4_decision": null,
+    "g4_after_g5_non_promotion_check": null,
+    "hard_fail_reasons": [],
+    "flags": [
+      "Coarse-grained 3D built with 0 clashes, but unparameterized modifications [\"2'-f\", \"2'-ome\", 'inverted_dt'] place model in borderline AD.",
+      "Accessibility flag(s) in ['aptamer_target_binding_epitope']; requires experimental cleavage/binding confirmation.",
+      "Heuristic complex proxy (soft_flags=['recognition_epitope_surface_exposure']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+      "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+    ],
+    "criterion_breakdown": [
+      {
+        "criterion": "structure_3d",
+        "verdict": "flag",
+        "evidence_type": "predicted",
+        "ad_status": "borderline",
+        "abstain": false,
+        "reason": "Coarse-grained 3D built with 0 clashes, but unparameterized modifications [\"2'-f\", \"2'-ome\", 'inverted_dt'] place model in borderline AD."
+      },
+      {
+        "criterion": "site_accessibility",
+        "verdict": "flag",
+        "evidence_type": "predicted",
+        "ad_status": "borderline",
+        "abstain": false,
+        "reason": "Accessibility flag(s) in ['aptamer_target_binding_epitope']; requires experimental cleavage/binding confirmation."
+      },
+      {
+        "criterion": "complex_dynamics",
+        "verdict": "flag",
+        "evidence_type": "predicted",
+        "ad_status": "borderline",
+        "abstain": false,
+        "cofold_is_stub": true,
+        "reason": "Heuristic complex proxy (soft_flags=['recognition_epitope_surface_exposure']); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+      },
+      {
+        "criterion": "membrane_endosome",
+        "verdict": "conditional_ok",
+        "evidence_type": "assumption",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "Membrane proxy (extracellular_peg_aptamer_no_escape_required) within heuristic band; uncalibrated_pending_wp02."
+      }
+    ],
+    "rationale": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 4 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "structure_3d": {
+      "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+      "construct_id": "WP13-APT-N36-VEGFA-01",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "modality": "aptamer",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+      "method_version": "1.0.0",
+      "full_length_nt": 36,
+      "full_length_3d_abstain": false,
+      "windowed_domain_proxy_only": false,
+      "ad_status": "borderline",
+      "abstain": false,
+      "topology_class": "a_form_stem_loop_descriptor",
+      "unparameterized_modifications": [
+        "2'-f",
+        "2'-ome",
+        "inverted_dt"
+      ],
+      "turner_2004_canonical_envelope_sha256": "d4de3db733b8aefff5bf4925c2338917923ef0e303ef72400b6c6848c893da89",
+      "energy_scales_separated": {
+        "turner_2004_kcal_mol": {
+          "engine": "craftbio_rna.turner2004",
+          "mfe_kcal_mol": -17.13,
+          "dot_bracket": "(((((((..((((.((.....)).)))).)))))))",
+          "paired_fraction_pct": 72.22,
+          "max_stem_bp": 7,
+          "hairpin_count": 1,
+          "g_quadruplex_motifs": []
+        },
+        "biomolcraft_inhouse_2d": {
+          "scale": "biomolcraft_inhouse_2d",
+          "available": true,
+          "probed": false,
+          "note": "BiomolCraft 2D scale kept strictly separate from Turner-2004 kcal/mol and 3D coarse-grained geometry."
+        },
+        "coarse_grained_3d_descriptor": {
+          "engine": "craftbio_struct.rna_3d",
+          "representation": "3-bead/nt PDB (P, C4', N9/N1)",
+          "adjusted_confidence_0_100": 49.33,
+          "geometry": {
+            "n_nucleotides": 36,
+            "radius_of_gyration_a": 15.149,
+            "end_to_end_distance_a": 17.194,
+            "min_nonbonded_c4_distance_a": 5.731,
+            "coarse_clash_count_lt_2p5a": 0,
+            "mean_confidence_0_100": 67.33
+          },
+          "note": "Geometric descriptor only; NEVER conflated with Turner-2004 kcal/mol or BiomolCraft 2D stacking scale."
+        }
+      },
+      "base_pairs_1based": [
+        [
+          1,
+          36
+        ],
+        [
+          2,
+          35
+        ],
+        [
+          3,
+          34
+        ],
+        [
+          4,
+          33
+        ],
+        [
+          5,
+          32
+        ],
+        [
+          6,
+          31
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "pdb_sha256": "71ca3f9edb2dfd2ab4c142c5aed6521bed0380df80106bf72e9f80f9c0d169e8",
+      "uncertainty": {
+        "level": "high",
+        "summary": "Coarse-grained 3D RNA descriptor (a_form_stem_loop_descriptor, Rg=15.149 A, clashes=0, adj_conf=49.33/100); predicted only, uncalibrated_pending_wp02.",
+        "applicability_domain_status": "borderline"
+      },
+      "limitations": [
+        "Coarse-grained 3-bead/nt (P, C4', N_base) geometric descriptor guided by Turner-2004 2D pairings; NOT all-atom de novo tertiary prediction (FARFAR2/AlphaFold3/Boltz-2).",
+        "Pseudoknots and explicit Mg2+/K+ tertiary coordination are NOT modeled.",
+        "Unparameterized chemical modifications/motifs (2'-f, 2'-ome, inverted_dt) are not parameterized in Turner-2004 or coarse-grained coordinates -> ad_status='borderline'."
+      ],
+      "descriptor_sha256": "5c3d019902d3a0c77eb6cbaabb37a153be823c81eab578d8dcf891720b9beee1"
+    },
+    "accessibility": {
+      "schema_version": "craftbio-wp12-site-accessibility/1.0",
+      "construct_id": "WP13-APT-N36-VEGFA-01",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "modality": "aptamer",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "energy_scale": "turner_2004_kcal_mol",
+      "mean_3d_sasa_proxy_0_1": 0.446,
+      "strand_asymmetry_turner2004": null,
+      "functional_windows": [
+        {
+          "energy_scale": "turner_2004_kcal_mol",
+          "start_1based": 17,
+          "end_1based": 21,
+          "window_len_nt": 5,
+          "mfe_full_kcal_mol": -17.13,
+          "mfe_site_open_kcal_mol": -17.13,
+          "delta_g_open_kcal_mol": 0.0,
+          "pairs_disrupted": 0,
+          "unpaired_fraction_0_1": 1.0,
+          "region_id": "aptamer_target_binding_epitope",
+          "mean_sasa_proxy_0_1": 0.375,
+          "verdict": "flagged_buried_epitope"
+        }
+      ],
+      "any_window_flagged": true,
+      "grch38_locus_overlaps": [],
+      "per_nucleotide_sasa_count": 36,
+      "ad_status": "borderline",
+      "abstain": false,
+      "uncertainty": {
+        "level": "moderate",
+        "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+      },
+      "site_map_sha256": "31118bf0fd35ac0e9a2b5425de41a188f908fbdc6a037697ae81e714cb77dd6a"
+    },
+    "complex_model": {
+      "schema_version": "craftbio-wp12-complex-model/1.0",
+      "construct_id": "WP13-APT-N36-VEGFA-01",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "modality": "aptamer",
+      "partner_receptor": "Human_VEGFA_extracellular_epitope",
+      "complex_class": "aptamer_target_epitope_complex_proxy",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "verdict": "flag",
+      "geometric_checks": [
+        {
+          "check": "preorganized_fold_or_g4_core",
+          "passed": true,
+          "detail": "Turner MFE=-17.13 kcal/mol, G4=False"
+        },
+        {
+          "check": "recognition_epitope_surface_exposure",
+          "passed": false,
+          "detail": "epitope SASA proxy=0.375"
+        },
+        {
+          "check": "anionic_backbone_basic_target_complementarity",
+          "passed": true,
+          "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+        }
+      ],
+      "cofold_external_adapter": {
+        "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+        "construct_id": "WP13-APT-N36-VEGFA-01",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+        "is_stub": true,
+        "status": "connector_stub",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "seed": 20261225,
+        "predicted_iptm": null,
+        "predicted_plddt": null,
+        "predicted_delta_g_kcal_mol": null,
+        "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+        "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+        "stub_sha256": "784151440850cc137d228d9ad71d54c867a2437a64b2ca4c05c7055cc17e7206"
+      },
+      "dynamics_flexibility_proxy": {
+        "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+        "construct_id": "WP13-APT-N36-VEGFA-01",
+        "modality": "aptamer",
+        "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+        "method_version": "1.0.0",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "replaces_atomistic_md": false,
+        "seed": 20261225,
+        "node_count": 36,
+        "mean_contact_degree_13a": 6.33,
+        "mean_msf_proxy": 0.1453,
+        "end_fraying_msf_proxy": 0.2155,
+        "loop_mobility_msf_proxy": 0.1424,
+        "stem_or_core_msf_proxy": 0.1464,
+        "global_rigidity_index_0_1": 0.442,
+        "g4_rigidity_bonus": 0.0,
+        "sensitivity_range_rigidity_pm20pct": [
+          0.354,
+          0.53
+        ],
+        "biomolcraft_anm": {
+          "invoked": false
+        },
+        "limitations": [
+          "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+        ],
+        "dynamics_sha256": "502df03d628c0ffcfc5db75995c517bffb6316839968e1f7071637c1d0afa83b"
+      },
+      "seed": 20261225,
+      "uncertainty": {
+        "level": "high",
+        "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+        "applicability_domain_status": "borderline"
+      },
+      "limitations": [
+        "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+        "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+        "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+      ],
+      "complex_sha256": "96b814875afbc9851e9088e0a4e11624152507229fe1356ae3c0bbf60857a0d8"
+    },
+    "membrane_proxy": {
+      "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+      "construct_id": "WP13-APT-N36-VEGFA-01",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "modality": "aptamer",
+      "membrane_class": "extracellular_peg_aptamer_no_escape_required",
+      "evidence_type": "assumption",
+      "calibration_status": "not_applicable",
+      "ad_status": "in_domain",
+      "abstain": false,
+      "verdict": "conditional_proxy_ok",
+      "note": "Extracellular VEGFA target; membrane permeation and endosomal escape are NOT required for mechanism of action.",
+      "uncertainty": {
+        "level": "low",
+        "summary": "Extracellular receptor blockade assumption; anti-PEG local tolerability remains subject to G7.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Does not evaluate PEG40k local tissue viscosity or anti-PEG hypersensitivity."
+      ],
+      "membrane_sha256": "02c8847caef6c92b2f89af5d31419f5bcac40f1887f0224624723689f0c393f3"
+    },
+    "seed": 20261225,
+    "evaluated_at": "2026-12-25T21:00:00Z",
+    "assessment_sha256": "db1af919558bc78fff638d0befe92d243e1ad9b10746a696fb80384cc532db56"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 4 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "1efd4227f266a0acf91041b6846a2788d30eb1e3cc9fd233e7a4c7fc345ded77"
+}

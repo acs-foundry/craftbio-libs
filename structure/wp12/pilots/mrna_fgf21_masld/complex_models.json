@@ -1,0 +1,407 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-COMPLEX-MRNA_FGF21_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "circrna",
+      "mrna_linear",
+      "sarna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-complex-models/1.0",
+    "url_or_path": "structure/wp12/pilots/mrna_fgf21_masld/complex_models.json",
+    "version": "1.0.0",
+    "sha256": "995942faae55d95848d03b2ab4da25e88ca6ede6935525b0e162203860672d6f",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "original_sha256": "995942faae55d95848d03b2ab4da25e88ca6ede6935525b0e162203860672d6f"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "pilot_slug": "mrna_fgf21_masld",
+    "n_candidates": 4,
+    "complexes": [
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+        "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "lnp_np_charge_complexation_4_to_8",
+            "passed": true,
+            "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+          },
+          {
+            "check": "5prime_kozak_or_ires_ribosome_access",
+            "passed": false,
+            "detail": "5' initiation DeltaG_open=13.77 kcal/mol (limit <= 8.5)"
+          },
+          {
+            "check": "full_length_3d_abstain_acknowledged",
+            "passed": false,
+            "detail": "Length 732 nt > 320 nt; windowed domain proxy only"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "c5c9b3061d3e7157ff107ef199613d074601bddcf23d24b1d4df0be091b8922a"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+          "modality": "mrna_linear",
+          "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 0,
+          "global_rigidity_index_0_1": 0.372,
+          "end_fraying_flexibility_0_1": 0.814,
+          "loop_mobility_index_0_1": 0.628,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.298,
+            0.446
+          ],
+          "biomolcraft_anm": {
+            "invoked": false,
+            "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+          },
+          "limitations": [
+            "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+          ],
+          "dynamics_sha256": "608e9f67c247ee34a6d9cee8cea22b1e95cdb54f6b9de3968072171058da7540"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "out_of_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "13e12f8cafe9e73611361dd679e9fcba5cb502f732bc17860414e1d8171114bd"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "circrna",
+        "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+        "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "lnp_np_charge_complexation_4_to_8",
+            "passed": true,
+            "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+          },
+          {
+            "check": "5prime_kozak_or_ires_ribosome_access",
+            "passed": true,
+            "detail": "5' initiation DeltaG_open=0.0 kcal/mol (limit <= 8.5)"
+          },
+          {
+            "check": "full_length_3d_abstain_acknowledged",
+            "passed": false,
+            "detail": "Length 504 nt > 320 nt; windowed domain proxy only"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "7f70fcc869409c3cf7c90833f5c25be10e242c489b34acd4991003b76c0e9a38"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+          "modality": "circrna",
+          "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 0,
+          "global_rigidity_index_0_1": 0.644,
+          "end_fraying_flexibility_0_1": 0.678,
+          "loop_mobility_index_0_1": 0.356,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.515,
+            0.773
+          ],
+          "biomolcraft_anm": {
+            "invoked": false,
+            "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+          },
+          "limitations": [
+            "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+          ],
+          "dynamics_sha256": "09692362c55bb05cd651f809b1a69a10a0c35d1bb62f4615cc73ebc353d74258"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "out_of_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "4f49b71bb7ac6c777caf746c64966b743d7e65156e2cf6141f14e86fb8e2b81c"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "sarna",
+        "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+        "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "lnp_np_charge_complexation_4_to_8",
+            "passed": true,
+            "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+          },
+          {
+            "check": "5prime_kozak_or_ires_ribosome_access",
+            "passed": false,
+            "detail": "5' initiation DeltaG_open=43.59 kcal/mol (limit <= 8.5)"
+          },
+          {
+            "check": "full_length_3d_abstain_acknowledged",
+            "passed": false,
+            "detail": "Length 584 nt > 320 nt; windowed domain proxy only"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "28c4fdd5ee2a224c40b07f72dd1809711b83cdb82079cc98ed71fe01c55ddb39"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+          "modality": "sarna",
+          "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 0,
+          "global_rigidity_index_0_1": 0.45,
+          "end_fraying_flexibility_0_1": 0.775,
+          "loop_mobility_index_0_1": 0.55,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.36,
+            0.54
+          ],
+          "biomolcraft_anm": {
+            "invoked": false,
+            "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+          },
+          "limitations": [
+            "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+          ],
+          "dynamics_sha256": "0d211673bcac609f95f6235b24d37423fd8e645655c0553f993faa73f5e7c3d8"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "out_of_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "919931d842676f337bcdd1eef15776943bcc3a2df4f5fbe476ac4f3800a57f15"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+        "complex_class": "rna_lnp_and_ribosome_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "lnp_np_charge_complexation_4_to_8",
+            "passed": true,
+            "detail": "N/P=6.0 (phosphate:amine stoichiometry)"
+          },
+          {
+            "check": "5prime_kozak_or_ires_ribosome_access",
+            "passed": false,
+            "detail": "5' initiation DeltaG_open=18.46 kcal/mol (limit <= 8.5)"
+          },
+          {
+            "check": "full_length_3d_abstain_acknowledged",
+            "passed": false,
+            "detail": "Length 421 nt > 320 nt; windowed domain proxy only"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "partner_receptor": "Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "05ee6efd06bba8d11dc852fb2dbee668366b88ef4dc7929f86b858f969a6c8e8"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "modality": "mrna_linear",
+          "method": "windowed_secondary_structure_rigidity_proxy (full-length 3D abstained)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 0,
+          "global_rigidity_index_0_1": 0.422,
+          "end_fraying_flexibility_0_1": 0.789,
+          "loop_mobility_index_0_1": 0.578,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.338,
+            0.506
+          ],
+          "biomolcraft_anm": {
+            "invoked": false,
+            "reason": "Full-length 3D abstained (>320 nt or non-polymer descriptor)."
+          },
+          "limitations": [
+            "Windowed local rigidity proxy only; does NOT replace explicit-solvent atomistic MD (Mg2+/K+ ions, ribosome/LNP interactions)."
+          ],
+          "dynamics_sha256": "9bd1c41352cd88756ededbc056337fdb1d1af5a13d00a78a78cf955e74b551d3"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "rna_lnp_and_ribosome_complex_proxy vs Human_43S_Ribosome_Initiation_and_LNP_Ionizable_Lipid: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "out_of_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "e00585e7f3a29e60bf78704c654bf6a065b81f14b038f14eb47e0011c90d3229"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 heuristic protein-nucleic/receptor complex & GNM flexibility proxies for mrna_fgf21_masld; Boltz-2/Chai-1 co-fold is_stub=True.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "10b8a554f3f49d86c37d60c315b9ed18c13797bd21ebad23694d0a2828bcdcff"
+}

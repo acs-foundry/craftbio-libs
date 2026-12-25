@@ -1,0 +1,99 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-HANDOFF-WP12-TO-WP13",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "circrna",
+      "mrna_linear",
+      "peptide_cyclic",
+      "plasmid_dna_vector",
+      "sarna",
+      "sirna_galnac",
+      "somatic_adar",
+      "somatic_cas12_cas13",
+      "somatic_crispr_cas9"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-to-wp13-payload/1.0",
+    "url_or_path": "structure/wp12/handoff_wp13.json",
+    "version": "1.0.0",
+    "sha256": "ebe74338fe985dd1e86f2dbad085b54657aa0080bdcc36a5402e9669beae0f38",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-to-wp13-payload/1.0",
+    "original_sha256": "ebe74338fe985dd1e86f2dbad085b54657aa0080bdcc36a5402e9669beae0f38"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-to-wp13-payload/1.0",
+    "capabilities_matrix_sha256": "e04d394c795939adfe529bc2ab6c34bc65cb62fbec242548d19da72a14cecba7",
+    "pilots_index_content_sha256": "e2c58270d96b225f217f27a479782ec5000c59875ee9679f014dfcb88a0ef39f",
+    "reference_motifs_all_passed": true,
+    "orchestrator_g5_decision": "conditional_pass",
+    "totals": {
+      "total_candidates": 47,
+      "g5_pass": 0,
+      "g5_conditional_pass": 43,
+      "g5_fail": 4
+    },
+    "pilot_ledger_final_chains": {
+      "peptide_glp1r_diabetes": "475f4640e89bdbf6be2af3324b1b7c0c571787ad847cb156430a7cc22614ec13",
+      "nucleic_pnpla3_masld": "f0c5e3258dae33cecc7cadab6ec13778c9342d86ce4658fb81b6aacdd3e5471d",
+      "mrna_fgf21_masld": "639480b320dd824e2293f386f72d102fb420b85b758b7dcc47531077220b0697",
+      "somatic_editing_pnpla3_masld": "16bc27601937c7df283f8159f023fa848ee070c5941325de41df1b0954d0f5b2",
+      "aptamer_vegfa_diabetes": "adf534cb2b395dbec7fa26303c1fb8e7ac0f18bbae5a524cf42025f4fc873a2d"
+    },
+    "confirmed_structural_gaps": [
+      "No local Boltz-2/Chai-1/AlphaFold3 co-folding weights installed (`is_stub=True`).",
+      "No ViennaRNA/RNAComposer/FARFAR2 or explicit-solvent lipid-bilayer/Mg2+ RNA MD run in offline suite.",
+      "Turner-2004 lacks pseudoknots (e.g. tevopreQ1) and m1Psi/2'-OMe/2'-F/LNA nearest-neighbor DeltaG parameters.",
+      "BiomolCraft `build --kind rna` produces unminimized A-form duplexes with clashes and `gbsa` assigns 0.0 net charge to RNA (documented in non-applied extension proposal).",
+      "Endosomal escape fraction f_esc and binding affinities remain uncalibrated_pending_wp02 pending G7 wet assays."
+    ],
+    "wp13_modality_expansion_agenda": [
+      "Expand dedicated design sheets and WP-02 anti-leakage benchmarks for advanced circRNA/saRNA, aptamers, governed AAV cassettes, ADAR/Cas13 RNA editors, conjugated peptides, and combinatorial libraries under WP-01 allowlist & `craftbio-contract/1.0`.",
+      "Keep strict three-scale energy separation, somatic-only/non-replicating vector governance, and Gate G5 honesty (predicted != measured)."
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 structural RNA, complex & membrane validation complete across 5 pilots (47 candidates, 0 unconditional pass); ready for WP-13 modality expansion.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "af3cb485af41066242534215c56b436ad9d39a607143b54a455edba2bea8ad4d"
+}

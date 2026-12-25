@@ -1,0 +1,3597 @@
+{
+  "schema_version": "craftbio-wp07-pilot-dossiers/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 4,
+    "g6_pass": 0,
+    "g6_conditional_pass": 3,
+    "g6_fail": 1
+  },
+  "dossiers": [
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "target_tissue": "liver",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "2852c9e0a8cf4ed5bd3abbb4e8cd327e8e16e79d01f7987e23b435b3ce1bedeb",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_interspecies_scaling, pkpd_immunogenicity_pk_impact); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "flag": [
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              9.331,
+              18.662,
+              37.324
+            ],
+            "plasma_auc_p5_p50_p95": [
+              28.578,
+              56.275,
+              111.923
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=5.6e-15); predicted t1/2=18.662 h, Kp_liver=13.478 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "974190c346d4996254ad20b778cd58fcb377df1fcc0c73fc1826f538f4754bf0",
+          "details": {
+            "t_half_systemic_h": 18.662,
+            "cmax_plasma_nm": 18.8616,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 13.478,
+            "mass_balance_max_rel_err": 5.554109553226486e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.823,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              19.74,
+              73.97,
+              93.67
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mechanistic PD sustained (peak=94.82%, trough=73.97%, mech=lnp_mrna_protein_translation; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "a9cfef955718d026f19fe63c160b698ccd6551d6c495829ed959c21e4590599b",
+          "details": {
+            "pd_mechanism": "lnp_mrna_protein_translation",
+            "peak_effect_pct": 94.82,
+            "trough_effect_pct": 73.97,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              19.74,
+              73.97,
+              93.67
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Projected regimen (14.0 mg IV q14.0d) achieves trough=73.97% with 5.0x class margin (uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "0705c704d42fdaeb2d1c4185367edd6cd4b391665a18f93813426deb0ded7710",
+          "details": {
+            "dose_mg": 14.0,
+            "route": "iv",
+            "interval_days": 14.0,
+            "safety_margin_ratio": 5.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.56,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.88,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.88); Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ff53fe50d53d0e102adc4b8fbb3318baa9abfe1cf6639adca577c61e89aca730",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "humanized_liver_mouse_FRG",
+            "cl_exponent": 0.88
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.66,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Repeat-dose LNP carries anti-PEG ABC / complement (CARPA) PK attenuation risk.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "191f24a3d12540e02f7c541108478df63028e554979acf16602fa26e51dfb2a1",
+          "details": {
+            "upstream_innate_verdict": "abstain",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "target_tissue": "liver",
+        "pd_mechanism": "lnp_mrna_protein_translation",
+        "pd_biomarker": "Therapeutic human protein expression & pathway engagement (%)",
+        "regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 58.848,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 237.9,
+          "fu_plasma": 0.05,
+          "f_sc": 1.0,
+          "ka_sc_h": 0.0,
+          "cl_renal_l_h": 0.005,
+          "cl_hepatic_prot_l_h": 1.1,
+          "cl_total_l_h": 1.105,
+          "vdss_l": 29.751,
+          "kp_organs": {
+            "liver": 14.0,
+            "pancreas": 0.15,
+            "tumor": 0.25,
+            "kidney": 0.2,
+            "peripheral": 0.25
+          },
+          "f_endosomal_escape": 0.025,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.2,
+          "max_safe_dose_mg_class_ceiling": 70.0,
+          "sources": "Sabnis Mol Ther 2018; Moderna/BioNTech hepatic mRNA-LNP clinical PK/PD literature"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 176.544767,
+          "final_accounted_nmol": 176.544767,
+          "max_relative_error": 5.554109553226486e-15,
+          "final_relative_error": 4.507683115662075e-15,
+          "mass_conserved": true,
+          "n_rk4_steps": 1332,
+          "dt_h": 0.756757
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 18.662,
+          "t_half_systemic_days": 0.778,
+          "cmax_plasma_nm": 18.8616,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 56.275,
+          "auc_last_interval_target_tissue_nm_h": 758.474,
+          "target_tissue_to_plasma_auc_ratio": 13.478,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 176.5448,
+            "unabsorbed_sc": 0.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.82,
+          "trough_effect_last_interval_pct": 73.97,
+          "safety_margin_ratio_vs_class_ceiling": 5.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 18.8616,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 3.77,
+            "plasma_nm": 1.4639,
+            "target_tissue_nm": 22.1703,
+            "pd_effect_pct": 75.55
+          },
+          {
+            "time_h": 7.54,
+            "plasma_nm": 1.2422,
+            "target_tissue_nm": 19.7781,
+            "pd_effect_pct": 90.49
+          },
+          {
+            "time_h": 11.31,
+            "plasma_nm": 1.0943,
+            "target_tissue_nm": 17.4406,
+            "pd_effect_pct": 93.08
+          },
+          {
+            "time_h": 15.09,
+            "plasma_nm": 0.9647,
+            "target_tissue_nm": 15.3759,
+            "pd_effect_pct": 93.91
+          },
+          {
+            "time_h": 18.86,
+            "plasma_nm": 0.8505,
+            "target_tissue_nm": 13.5555,
+            "pd_effect_pct": 94.28
+          },
+          {
+            "time_h": 22.63,
+            "plasma_nm": 0.7498,
+            "target_tissue_nm": 11.9507,
+            "pd_effect_pct": 94.47
+          },
+          {
+            "time_h": 26.4,
+            "plasma_nm": 0.661,
+            "target_tissue_nm": 10.5358,
+            "pd_effect_pct": 94.58
+          },
+          {
+            "time_h": 30.17,
+            "plasma_nm": 0.5828,
+            "target_tissue_nm": 9.2885,
+            "pd_effect_pct": 94.66
+          },
+          {
+            "time_h": 33.94,
+            "plasma_nm": 0.5138,
+            "target_tissue_nm": 8.1888,
+            "pd_effect_pct": 94.7
+          },
+          {
+            "time_h": 37.71,
+            "plasma_nm": 0.453,
+            "target_tissue_nm": 7.2194,
+            "pd_effect_pct": 94.74
+          },
+          {
+            "time_h": 41.49,
+            "plasma_nm": 0.3993,
+            "target_tissue_nm": 6.3646,
+            "pd_effect_pct": 94.76
+          },
+          {
+            "time_h": 45.26,
+            "plasma_nm": 0.3521,
+            "target_tissue_nm": 5.6111,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 49.03,
+            "plasma_nm": 0.3104,
+            "target_tissue_nm": 4.9468,
+            "pd_effect_pct": 94.79
+          },
+          {
+            "time_h": 52.8,
+            "plasma_nm": 0.2736,
+            "target_tissue_nm": 4.3612,
+            "pd_effect_pct": 94.8
+          },
+          {
+            "time_h": 56.57,
+            "plasma_nm": 0.2412,
+            "target_tissue_nm": 3.8449,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 60.34,
+            "plasma_nm": 0.2127,
+            "target_tissue_nm": 3.3897,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 64.11,
+            "plasma_nm": 0.1875,
+            "target_tissue_nm": 2.9884,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 67.89,
+            "plasma_nm": 0.1653,
+            "target_tissue_nm": 2.6346,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 71.66,
+            "plasma_nm": 0.1457,
+            "target_tissue_nm": 2.3227,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 292.0,
+            "plasma_nm": 0.0001,
+            "target_tissue_nm": 0.0014,
+            "pd_effect_pct": 85.95
+          },
+          {
+            "time_h": 339.09,
+            "plasma_nm": 1.5575,
+            "target_tissue_nm": 22.3973,
+            "pd_effect_pct": 82.26
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 1.272,
+            "target_tissue_nm": 20.2317,
+            "pd_effect_pct": 90.69
+          },
+          {
+            "time_h": 346.63,
+            "plasma_nm": 1.1197,
+            "target_tissue_nm": 17.8449,
+            "pd_effect_pct": 93.05
+          },
+          {
+            "time_h": 350.4,
+            "plasma_nm": 0.9871,
+            "target_tissue_nm": 15.7324,
+            "pd_effect_pct": 93.89
+          },
+          {
+            "time_h": 354.17,
+            "plasma_nm": 0.8702,
+            "target_tissue_nm": 13.8698,
+            "pd_effect_pct": 94.26
+          },
+          {
+            "time_h": 357.94,
+            "plasma_nm": 0.7672,
+            "target_tissue_nm": 12.2278,
+            "pd_effect_pct": 94.46
+          },
+          {
+            "time_h": 361.71,
+            "plasma_nm": 0.6764,
+            "target_tissue_nm": 10.7801,
+            "pd_effect_pct": 94.58
+          },
+          {
+            "time_h": 365.49,
+            "plasma_nm": 0.5963,
+            "target_tissue_nm": 9.5039,
+            "pd_effect_pct": 94.65
+          },
+          {
+            "time_h": 369.26,
+            "plasma_nm": 0.5257,
+            "target_tissue_nm": 8.3787,
+            "pd_effect_pct": 94.7
+          },
+          {
+            "time_h": 373.03,
+            "plasma_nm": 0.4635,
+            "target_tissue_nm": 7.3867,
+            "pd_effect_pct": 94.73
+          },
+          {
+            "time_h": 376.8,
+            "plasma_nm": 0.4086,
+            "target_tissue_nm": 6.5122,
+            "pd_effect_pct": 94.76
+          },
+          {
+            "time_h": 380.57,
+            "plasma_nm": 0.3602,
+            "target_tissue_nm": 5.7412,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 384.34,
+            "plasma_nm": 0.3176,
+            "target_tissue_nm": 5.0615,
+            "pd_effect_pct": 94.79
+          },
+          {
+            "time_h": 388.11,
+            "plasma_nm": 0.28,
+            "target_tissue_nm": 4.4623,
+            "pd_effect_pct": 94.8
+          },
+          {
+            "time_h": 391.89,
+            "plasma_nm": 0.2468,
+            "target_tissue_nm": 3.934,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 395.66,
+            "plasma_nm": 0.2176,
+            "target_tissue_nm": 3.4683,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 399.43,
+            "plasma_nm": 0.1918,
+            "target_tissue_nm": 3.0576,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 403.2,
+            "plasma_nm": 0.1691,
+            "target_tissue_nm": 2.6957,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 406.97,
+            "plasma_nm": 0.1491,
+            "target_tissue_nm": 2.3765,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 584.0,
+            "plasma_nm": 0.0004,
+            "target_tissue_nm": 0.0062,
+            "pd_effect_pct": 91.38
+          },
+          {
+            "time_h": 674.4,
+            "plasma_nm": 1.7184,
+            "target_tissue_nm": 22.3163,
+            "pd_effect_pct": 79.61
+          },
+          {
+            "time_h": 678.17,
+            "plasma_nm": 1.3036,
+            "target_tissue_nm": 20.6899,
+            "pd_effect_pct": 89.85
+          },
+          {
+            "time_h": 681.94,
+            "plasma_nm": 1.1456,
+            "target_tissue_nm": 18.2581,
+            "pd_effect_pct": 92.8
+          },
+          {
+            "time_h": 685.71,
+            "plasma_nm": 1.0099,
+            "target_tissue_nm": 16.0968,
+            "pd_effect_pct": 93.78
+          },
+          {
+            "time_h": 689.49,
+            "plasma_nm": 0.8904,
+            "target_tissue_nm": 14.1911,
+            "pd_effect_pct": 94.21
+          },
+          {
+            "time_h": 693.26,
+            "plasma_nm": 0.785,
+            "target_tissue_nm": 12.511,
+            "pd_effect_pct": 94.43
+          },
+          {
+            "time_h": 697.03,
+            "plasma_nm": 0.692,
+            "target_tissue_nm": 11.0298,
+            "pd_effect_pct": 94.56
+          },
+          {
+            "time_h": 700.8,
+            "plasma_nm": 0.6101,
+            "target_tissue_nm": 9.724,
+            "pd_effect_pct": 94.64
+          },
+          {
+            "time_h": 704.57,
+            "plasma_nm": 0.5379,
+            "target_tissue_nm": 8.5728,
+            "pd_effect_pct": 94.69
+          },
+          {
+            "time_h": 708.34,
+            "plasma_nm": 0.4742,
+            "target_tissue_nm": 7.5578,
+            "pd_effect_pct": 94.73
+          },
+          {
+            "time_h": 712.11,
+            "plasma_nm": 0.4181,
+            "target_tissue_nm": 6.6631,
+            "pd_effect_pct": 94.76
+          },
+          {
+            "time_h": 715.89,
+            "plasma_nm": 0.3686,
+            "target_tissue_nm": 5.8742,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 719.66,
+            "plasma_nm": 0.3249,
+            "target_tissue_nm": 5.1788,
+            "pd_effect_pct": 94.79
+          },
+          {
+            "time_h": 723.43,
+            "plasma_nm": 0.2865,
+            "target_tissue_nm": 4.5657,
+            "pd_effect_pct": 94.8
+          },
+          {
+            "time_h": 727.2,
+            "plasma_nm": 0.2525,
+            "target_tissue_nm": 4.0251,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 730.97,
+            "plasma_nm": 0.2226,
+            "target_tissue_nm": 3.5486,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 734.74,
+            "plasma_nm": 0.1963,
+            "target_tissue_nm": 3.1285,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 738.51,
+            "plasma_nm": 0.173,
+            "target_tissue_nm": 2.7581,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 742.29,
+            "plasma_nm": 0.1526,
+            "target_tissue_nm": 2.4316,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 876.0,
+            "plasma_nm": 0.0018,
+            "target_tissue_nm": 0.0271,
+            "pd_effect_pct": 93.55
+          },
+          {
+            "time_h": 1008.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 73.97
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "e4d21a58d722370b14f25176340035fd0b4053c5bf0ed291a411e52536b52d73"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "target_tissue": "liver",
+        "nominal": {
+          "t_half_h": 18.662,
+          "plasma_auc_nm_h": 56.275,
+          "trough_pd_pct": 73.97
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            9.331,
+            18.662,
+            37.324
+          ],
+          "plasma_auc_nm_h": [
+            28.578,
+            56.275,
+            111.923
+          ],
+          "trough_pd_pct": [
+            19.74,
+            73.97,
+            93.67
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              46.58,
+              91.71
+            ],
+            "trough_pd_swing_pp": 45.13,
+            "plasma_auc_range_nm_h": [
+              28.578,
+              111.923
+            ],
+            "t_half_h_range": [
+              9.331,
+              37.324
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              57.47,
+              84.54
+            ],
+            "trough_pd_swing_pp": 27.07,
+            "plasma_auc_range_nm_h": [
+              56.275,
+              56.275
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              57.47,
+              84.54
+            ],
+            "trough_pd_swing_pp": 27.07,
+            "plasma_auc_range_nm_h": [
+              56.275,
+              56.275
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "756907a92ed8a7856d03d65ac7efa76b524c4fca96299b85713c665e7c776cde"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "allometric_exponents": {
+          "cl_exponent": 0.88,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.98,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 14.0,
+          "dose_mg_kg": 0.2,
+          "cl_l_h": 1.105,
+          "vd_l": 29.751
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "humanized_liver_mouse_FRG",
+          "translation_confidence_0_1": 0.56,
+          "caveats": [
+            "Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+            "Somatic genome editors require human-sequence conservation (or humanized locus / primary human hepatocytes) to assess on-/off-target editing."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00102,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00046,
+              0.00226
+            ],
+            "predicted_vd_l": 0.0125,
+            "predicted_t_half_h": 8.438,
+            "auc_matched_dose_mg": 0.013,
+            "auc_matched_dose_mg_kg": 0.5184
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00776,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00442,
+              0.01363
+            ],
+            "predicted_vd_l": 0.1189,
+            "predicted_t_half_h": 10.623,
+            "auc_matched_dose_mg": 0.0983,
+            "auc_matched_dose_mg_kg": 0.3933
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.07915,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.05866,
+              0.1068
+            ],
+            "predicted_vd_l": 1.5794,
+            "predicted_t_half_h": 13.831,
+            "auc_matched_dose_mg": 1.0028,
+            "auc_matched_dose_mg_kg": 0.2865
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 1.105,
+            "predicted_cl_uncertainty_range_l_h": [
+              1.105,
+              1.105
+            ],
+            "predicted_vd_l": 29.751,
+            "predicted_t_half_h": 18.662,
+            "auc_matched_dose_mg": 14.0,
+            "auc_matched_dose_mg_kg": 0.2
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "7413626c9ec41ca189190d5e581799b980f35ab7fe23de2c42d717a50c9167eb"
+      },
+      "admetcraft_small_mol_component_check": {
+        "evaluated": true,
+        "tool": "admetcraft-cli",
+        "tool_version": "admetcraft-cli 1.4.0 (admetcraft_tdc_v1.json 1.1.0)",
+        "component_name": "SM102_biodegradable_ester_head",
+        "component_role": "ionizable_lipid",
+        "parent_modality": "mrna_linear",
+        "smiles": "CCCCCCCCCCC(=O)OCCCCCN(CCO)CCCCCC(=O)OC",
+        "molecular_weight_da": 443.67,
+        "consensus_logp": 4.76,
+        "tpsa_a2": 76.07,
+        "metabolite_bioactivation_alerts": 0,
+        "tox21_max_probability": 0.091,
+        "qsar_ad_counts": {},
+        "ad_status": "in_domain",
+        "abstain": false,
+        "note": "Small-molecule ionizable_lipid within AdmetCraft domain (MW=443.7 Da); NOT applied to parent macromolecule PK.",
+        "peptide_pk_exclusion_enforced": true,
+        "provenance_sha256": "d4d9379142583ae54ec140a5d370d3766fa121d049ef8f01246aea3bacaf7cf4"
+      },
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 9.3 h.",
+        "Run primary human target-cell 4PL potency assay (Therapeutic human protein expression & pathway engagement (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_liver=13.478."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 58.848,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "projected_annual_api_mg_per_patient": 364.98,
+        "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 18.662,
+          "target_tissue": "liver",
+          "delivery_route_class": "lnp_formulation",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+          "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "3857eae196e908d53bd36337e1a7bd404f4dd4aaf2176386d2cc4a569a185375"
+      },
+      "dossier_sha256": "70d53abeeb8c005a6859f55b2b2369baaeb00996abf39b2fda22eda624147b31"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "target_tissue": "liver",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "b892b047d6057ca951412ccb1487e965f27275e7c036c116976696b16163136d",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_interspecies_scaling, pkpd_immunogenicity_pk_impact); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "flag": [
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              9.331,
+              18.662,
+              37.324
+            ],
+            "plasma_auc_p5_p50_p95": [
+              41.541,
+              81.47,
+              164.715
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=1.0e-14); predicted t1/2=18.662 h, Kp_liver=13.521 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "16dba67664ea094b1e0d99e8aaa0bfccaf744f3a2f0f54ac4a3cbca9e7695f89",
+          "details": {
+            "t_half_systemic_h": 18.662,
+            "cmax_plasma_nm": 27.3943,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 13.521,
+            "mass_balance_max_rel_err": 9.976020010071806e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.92,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              91.6,
+              94.67,
+              94.97
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mechanistic PD sustained (peak=94.96%, trough=94.67%, mech=lnp_mrna_protein_translation; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "562738fc40e2f04fb1bdcd99f5c2f314e29fda6eff332d2b9397e05de788d9b2",
+          "details": {
+            "pd_mechanism": "lnp_mrna_protein_translation",
+            "peak_effect_pct": 94.96,
+            "trough_effect_pct": 94.67,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              91.6,
+              94.67,
+              94.97
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Projected regimen (14.0 mg IV q14.0d) achieves trough=94.67% with 5.0x class margin (uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "5fb39da7f911a0c70d603f21629cf0005999c7c61953ac33574704dcb75ca0a9",
+          "details": {
+            "dose_mg": 14.0,
+            "route": "iv",
+            "interval_days": 14.0,
+            "safety_margin_ratio": 5.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.56,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.88,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.88); Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ba1d529f82e8195b6170994423db5a370b1448e0e263cdf22bfe8d8e036b8d82",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "humanized_liver_mouse_FRG",
+            "cl_exponent": 0.88
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "circrna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.66,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Repeat-dose LNP carries anti-PEG ABC / complement (CARPA) PK attenuation risk.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b1577a44c8e835a3e25366cd8db0f25600c0d30aae5fedc383530c66a58efb7c",
+          "details": {
+            "upstream_innate_verdict": "abstain",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "circrna",
+        "target_tissue": "liver",
+        "pd_mechanism": "lnp_mrna_protein_translation",
+        "pd_biomarker": "Therapeutic human protein expression & pathway engagement (%)",
+        "regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 85.47,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 163.8,
+          "fu_plasma": 0.05,
+          "f_sc": 1.0,
+          "ka_sc_h": 0.0,
+          "cl_renal_l_h": 0.005,
+          "cl_hepatic_prot_l_h": 1.1,
+          "cl_total_l_h": 1.105,
+          "vdss_l": 29.751,
+          "kp_organs": {
+            "liver": 14.0,
+            "pancreas": 0.15,
+            "tumor": 0.25,
+            "kidney": 0.2,
+            "peripheral": 0.25
+          },
+          "f_endosomal_escape": 0.025,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.2,
+          "max_safe_dose_mg_class_ceiling": 70.0,
+          "sources": "Sabnis Mol Ther 2018; Moderna/BioNTech hepatic mRNA-LNP clinical PK/PD literature"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 256.410256,
+          "final_accounted_nmol": 256.410256,
+          "max_relative_error": 9.976020010071806e-15,
+          "final_relative_error": 9.089262675843202e-15,
+          "mass_conserved": true,
+          "n_rk4_steps": 1332,
+          "dt_h": 0.756757
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 18.662,
+          "t_half_systemic_days": 0.778,
+          "cmax_plasma_nm": 27.3943,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 81.47,
+          "auc_last_interval_target_tissue_nm_h": 1101.592,
+          "target_tissue_to_plasma_auc_ratio": 13.521,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 256.4103,
+            "unabsorbed_sc": 0.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.96,
+          "trough_effect_last_interval_pct": 94.67,
+          "safety_margin_ratio_vs_class_ceiling": 5.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 27.3943,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 3.77,
+            "plasma_nm": 2.1261,
+            "target_tissue_nm": 32.1997,
+            "pd_effect_pct": 82.03
+          },
+          {
+            "time_h": 7.54,
+            "plasma_nm": 1.8041,
+            "target_tissue_nm": 28.7254,
+            "pd_effect_pct": 92.29
+          },
+          {
+            "time_h": 11.31,
+            "plasma_nm": 1.5893,
+            "target_tissue_nm": 25.3304,
+            "pd_effect_pct": 93.91
+          },
+          {
+            "time_h": 15.09,
+            "plasma_nm": 1.4011,
+            "target_tissue_nm": 22.3316,
+            "pd_effect_pct": 94.41
+          },
+          {
+            "time_h": 18.86,
+            "plasma_nm": 1.2352,
+            "target_tissue_nm": 19.6878,
+            "pd_effect_pct": 94.62
+          },
+          {
+            "time_h": 22.63,
+            "plasma_nm": 1.089,
+            "target_tissue_nm": 17.3569,
+            "pd_effect_pct": 94.74
+          },
+          {
+            "time_h": 26.4,
+            "plasma_nm": 0.9601,
+            "target_tissue_nm": 15.3021,
+            "pd_effect_pct": 94.8
+          },
+          {
+            "time_h": 30.17,
+            "plasma_nm": 0.8464,
+            "target_tissue_nm": 13.4904,
+            "pd_effect_pct": 94.84
+          },
+          {
+            "time_h": 33.94,
+            "plasma_nm": 0.7462,
+            "target_tissue_nm": 11.8933,
+            "pd_effect_pct": 94.87
+          },
+          {
+            "time_h": 37.71,
+            "plasma_nm": 0.6579,
+            "target_tissue_nm": 10.4852,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 41.49,
+            "plasma_nm": 0.58,
+            "target_tissue_nm": 9.2439,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 45.26,
+            "plasma_nm": 0.5113,
+            "target_tissue_nm": 8.1495,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 49.03,
+            "plasma_nm": 0.4508,
+            "target_tissue_nm": 7.1847,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 52.8,
+            "plasma_nm": 0.3974,
+            "target_tissue_nm": 6.3341,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 56.57,
+            "plasma_nm": 0.3504,
+            "target_tissue_nm": 5.5842,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 60.34,
+            "plasma_nm": 0.3089,
+            "target_tissue_nm": 4.9231,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 64.11,
+            "plasma_nm": 0.2723,
+            "target_tissue_nm": 4.3402,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 67.89,
+            "plasma_nm": 0.2401,
+            "target_tissue_nm": 3.8264,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 71.66,
+            "plasma_nm": 0.2117,
+            "target_tissue_nm": 3.3734,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 292.0,
+            "plasma_nm": 0.0002,
+            "target_tissue_nm": 0.002,
+            "pd_effect_pct": 94.79
+          },
+          {
+            "time_h": 339.09,
+            "plasma_nm": 2.2621,
+            "target_tissue_nm": 32.5295,
+            "pd_effect_pct": 94.65
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 1.8475,
+            "target_tissue_nm": 29.3842,
+            "pd_effect_pct": 94.69
+          },
+          {
+            "time_h": 346.63,
+            "plasma_nm": 1.6262,
+            "target_tissue_nm": 25.9176,
+            "pd_effect_pct": 94.73
+          },
+          {
+            "time_h": 350.4,
+            "plasma_nm": 1.4336,
+            "target_tissue_nm": 22.8495,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 354.17,
+            "plasma_nm": 1.2639,
+            "target_tissue_nm": 20.1443,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 357.94,
+            "plasma_nm": 1.1143,
+            "target_tissue_nm": 17.7594,
+            "pd_effect_pct": 94.85
+          },
+          {
+            "time_h": 361.71,
+            "plasma_nm": 0.9823,
+            "target_tissue_nm": 15.6569,
+            "pd_effect_pct": 94.87
+          },
+          {
+            "time_h": 365.49,
+            "plasma_nm": 0.866,
+            "target_tissue_nm": 13.8032,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 369.26,
+            "plasma_nm": 0.7635,
+            "target_tissue_nm": 12.1691,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 373.03,
+            "plasma_nm": 0.6731,
+            "target_tissue_nm": 10.7284,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 376.8,
+            "plasma_nm": 0.5934,
+            "target_tissue_nm": 9.4582,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 380.57,
+            "plasma_nm": 0.5232,
+            "target_tissue_nm": 8.3385,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 384.34,
+            "plasma_nm": 0.4612,
+            "target_tissue_nm": 7.3513,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 388.11,
+            "plasma_nm": 0.4066,
+            "target_tissue_nm": 6.481,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 391.89,
+            "plasma_nm": 0.3585,
+            "target_tissue_nm": 5.7137,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 395.66,
+            "plasma_nm": 0.316,
+            "target_tissue_nm": 5.0372,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 399.43,
+            "plasma_nm": 0.2786,
+            "target_tissue_nm": 4.4409,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 403.2,
+            "plasma_nm": 0.2456,
+            "target_tissue_nm": 3.9151,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 406.97,
+            "plasma_nm": 0.2166,
+            "target_tissue_nm": 3.4516,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 584.0,
+            "plasma_nm": 0.0006,
+            "target_tissue_nm": 0.009,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 674.4,
+            "plasma_nm": 2.4958,
+            "target_tissue_nm": 32.4117,
+            "pd_effect_pct": 94.66
+          },
+          {
+            "time_h": 678.17,
+            "plasma_nm": 1.8934,
+            "target_tissue_nm": 30.0497,
+            "pd_effect_pct": 94.69
+          },
+          {
+            "time_h": 681.94,
+            "plasma_nm": 1.6639,
+            "target_tissue_nm": 26.5177,
+            "pd_effect_pct": 94.73
+          },
+          {
+            "time_h": 685.71,
+            "plasma_nm": 1.4668,
+            "target_tissue_nm": 23.3787,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 689.49,
+            "plasma_nm": 1.2932,
+            "target_tissue_nm": 20.6109,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 693.26,
+            "plasma_nm": 1.1401,
+            "target_tissue_nm": 18.1708,
+            "pd_effect_pct": 94.85
+          },
+          {
+            "time_h": 697.03,
+            "plasma_nm": 1.0051,
+            "target_tissue_nm": 16.0195,
+            "pd_effect_pct": 94.87
+          },
+          {
+            "time_h": 700.8,
+            "plasma_nm": 0.8861,
+            "target_tissue_nm": 14.123,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 704.57,
+            "plasma_nm": 0.7812,
+            "target_tissue_nm": 12.4509,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 708.34,
+            "plasma_nm": 0.6887,
+            "target_tissue_nm": 10.9769,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 712.11,
+            "plasma_nm": 0.6072,
+            "target_tissue_nm": 9.6773,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 715.89,
+            "plasma_nm": 0.5353,
+            "target_tissue_nm": 8.5316,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 719.66,
+            "plasma_nm": 0.4719,
+            "target_tissue_nm": 7.5215,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 723.43,
+            "plasma_nm": 0.416,
+            "target_tissue_nm": 6.6311,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 727.2,
+            "plasma_nm": 0.3668,
+            "target_tissue_nm": 5.846,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 730.97,
+            "plasma_nm": 0.3234,
+            "target_tissue_nm": 5.1539,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 734.74,
+            "plasma_nm": 0.2851,
+            "target_tissue_nm": 4.5437,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 738.51,
+            "plasma_nm": 0.2513,
+            "target_tissue_nm": 4.0058,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 742.29,
+            "plasma_nm": 0.2216,
+            "target_tissue_nm": 3.5315,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 876.0,
+            "plasma_nm": 0.0025,
+            "target_tissue_nm": 0.0395,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 1008.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 94.67
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "7622ff6cb6c3f399154661021d1c0bf30d4e7adffa25a7577e8a8ae022b692f3"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "circrna",
+        "target_tissue": "liver",
+        "nominal": {
+          "t_half_h": 18.662,
+          "plasma_auc_nm_h": 81.47,
+          "trough_pd_pct": 94.67
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            9.331,
+            18.662,
+            37.324
+          ],
+          "plasma_auc_nm_h": [
+            41.541,
+            81.47,
+            164.715
+          ],
+          "trough_pd_pct": [
+            91.6,
+            94.67,
+            94.97
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.1,
+              94.9
+            ],
+            "trough_pd_swing_pp": 0.8,
+            "plasma_auc_range_nm_h": [
+              41.541,
+              164.715
+            ],
+            "t_half_h_range": [
+              9.331,
+              37.324
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.24,
+              94.86
+            ],
+            "trough_pd_swing_pp": 0.62,
+            "plasma_auc_range_nm_h": [
+              81.47,
+              81.47
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.24,
+              94.86
+            ],
+            "trough_pd_swing_pp": 0.62,
+            "plasma_auc_range_nm_h": [
+              81.47,
+              81.47
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "17510525f9d04ba51b023717387075858602991f68218fbc9b7e8985724104c5"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "circrna",
+        "allometric_exponents": {
+          "cl_exponent": 0.88,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.98,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 14.0,
+          "dose_mg_kg": 0.2,
+          "cl_l_h": 1.105,
+          "vd_l": 29.751
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "humanized_liver_mouse_FRG",
+          "translation_confidence_0_1": 0.56,
+          "caveats": [
+            "Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+            "Somatic genome editors require human-sequence conservation (or humanized locus / primary human hepatocytes) to assess on-/off-target editing."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00102,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00046,
+              0.00226
+            ],
+            "predicted_vd_l": 0.0125,
+            "predicted_t_half_h": 8.438,
+            "auc_matched_dose_mg": 0.013,
+            "auc_matched_dose_mg_kg": 0.5184
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00776,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00442,
+              0.01363
+            ],
+            "predicted_vd_l": 0.1189,
+            "predicted_t_half_h": 10.623,
+            "auc_matched_dose_mg": 0.0983,
+            "auc_matched_dose_mg_kg": 0.3933
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.07915,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.05866,
+              0.1068
+            ],
+            "predicted_vd_l": 1.5794,
+            "predicted_t_half_h": 13.831,
+            "auc_matched_dose_mg": 1.0028,
+            "auc_matched_dose_mg_kg": 0.2865
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 1.105,
+            "predicted_cl_uncertainty_range_l_h": [
+              1.105,
+              1.105
+            ],
+            "predicted_vd_l": 29.751,
+            "predicted_t_half_h": 18.662,
+            "auc_matched_dose_mg": 14.0,
+            "auc_matched_dose_mg_kg": 0.2
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "95140feec86924677fcf416efd03f39df38314798c2ed2423a642ce3e1500edd"
+      },
+      "admetcraft_small_mol_component_check": {
+        "evaluated": true,
+        "tool": "admetcraft-cli",
+        "tool_version": "admetcraft-cli 1.4.0 (admetcraft_tdc_v1.json 1.1.0)",
+        "component_name": "SM102_biodegradable_ester_head",
+        "component_role": "ionizable_lipid",
+        "parent_modality": "circrna",
+        "smiles": "CCCCCCCCCCC(=O)OCCCCCN(CCO)CCCCCC(=O)OC",
+        "molecular_weight_da": 443.67,
+        "consensus_logp": 4.76,
+        "tpsa_a2": 76.07,
+        "metabolite_bioactivation_alerts": 0,
+        "tox21_max_probability": 0.091,
+        "qsar_ad_counts": {},
+        "ad_status": "in_domain",
+        "abstain": false,
+        "note": "Small-molecule ionizable_lipid within AdmetCraft domain (MW=443.7 Da); NOT applied to parent macromolecule PK.",
+        "peptide_pk_exclusion_enforced": true,
+        "provenance_sha256": "a3e179d5fbbf6837f27c8b1ee2051403c8d8a7afe2b6a4a2575881c392b143bd"
+      },
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 9.3 h.",
+        "Run primary human target-cell 4PL potency assay (Therapeutic human protein expression & pathway engagement (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_liver=13.521."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "circrna",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 85.47,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "projected_annual_api_mg_per_patient": 364.98,
+        "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 18.662,
+          "target_tissue": "liver",
+          "delivery_route_class": "lnp_formulation",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+          "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "7d8495ac3793959eeb3e0ba3d1f1199e181976833a467ee426c7d6f19752d115"
+      },
+      "dossier_sha256": "4c06307cdc6e6700636300448251e83f6c5f92642b7ce491d2296db2a9a30d38"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "target_tissue": "liver",
+      "upstream_g4_decision": "conditional_pass",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "a203b1a28def25c8af65fea4411d6f39bf7b04d16d0a479ff691eb949ef22f92",
+      "g6_decision": "conditional_pass",
+      "g6_reasons": [
+        "Zero hard G4/G6 failures, but unconditional G6 pass blocked by: upstream delivery_criterion=wp06_conditional_uncalibrated; flagged PK/PD endpoints (pkpd_interspecies_scaling, pkpd_immunogenicity_pk_impact); uncalibrated/conditional PK/PD endpoints (pkpd_exposure_response_margin, pkpd_immunogenicity_pk_impact, pkpd_interspecies_scaling, pkpd_systemic_pk_pbpk, pkpd_tmdd_and_duration)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "flag": [
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              9.331,
+              18.662,
+              37.324
+            ],
+            "plasma_auc_p5_p50_p95": [
+              35.865,
+              70.87,
+              142.212
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=8.0e-15); predicted t1/2=18.662 h, Kp_liver=13.413 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "bb77f744f04a99ed5883d657088079a4a2c46997cdf897d917da28ce4cf492b0",
+          "details": {
+            "t_half_systemic_h": 18.662,
+            "cmax_plasma_nm": 23.6416,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 13.413,
+            "mass_balance_max_rel_err": 7.96322161650529e-15
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.92,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              94.06,
+              94.9,
+              94.99
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mechanistic PD sustained (peak=94.97%, trough=94.9%, mech=lnp_mrna_protein_translation; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "20d0ec5f9bffd65510809df62017c4e1ff71bc1fc224237b5525621e2817bd17",
+          "details": {
+            "pd_mechanism": "lnp_mrna_protein_translation",
+            "peak_effect_pct": 94.97,
+            "trough_effect_pct": 94.9,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              94.06,
+              94.9,
+              94.99
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Projected regimen (14.0 mg IV q14.0d) achieves trough=94.9% with 5.0x class margin (uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "6d41a51e3ccda93b73bfd5da48a3d9465a2ec6e7afb28a74de5d2c6bd091d114",
+          "details": {
+            "dose_mg": 14.0,
+            "route": "iv",
+            "interval_days": 14.0,
+            "safety_margin_ratio": 5.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.56,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.88,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.88); Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "70c8b3c087c30770c88dbdf7de24c06e31d3cb87ff42189b89c09903ca2a47a0",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "humanized_liver_mouse_FRG",
+            "cl_exponent": 0.88
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "sarna",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.66,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Repeat-dose LNP carries anti-PEG ABC / complement (CARPA) PK attenuation risk.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "526ae458588eacc4ac8a709b76833329ff36bbf5422ec29250fabe2ccc764659",
+          "details": {
+            "upstream_innate_verdict": "abstain",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "sarna",
+        "target_tissue": "liver",
+        "pd_mechanism": "lnp_mrna_protein_translation",
+        "pd_biomarker": "Therapeutic human protein expression & pathway engagement (%)",
+        "regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 73.762,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 189.8,
+          "fu_plasma": 0.05,
+          "f_sc": 1.0,
+          "ka_sc_h": 0.0,
+          "cl_renal_l_h": 0.005,
+          "cl_hepatic_prot_l_h": 1.1,
+          "cl_total_l_h": 1.105,
+          "vdss_l": 29.751,
+          "kp_organs": {
+            "liver": 14.0,
+            "pancreas": 0.15,
+            "tumor": 0.25,
+            "kidney": 0.2,
+            "peripheral": 0.25
+          },
+          "f_endosomal_escape": 0.025,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.2,
+          "max_safe_dose_mg_class_ceiling": 70.0,
+          "sources": "Sabnis Mol Ther 2018; Moderna/BioNTech hepatic mRNA-LNP clinical PK/PD literature"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 221.285564,
+          "final_accounted_nmol": 221.285564,
+          "max_relative_error": 7.96322161650529e-15,
+          "final_relative_error": 5.908196683213603e-15,
+          "mass_conserved": true,
+          "n_rk4_steps": 1332,
+          "dt_h": 0.756757
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 18.662,
+          "t_half_systemic_days": 0.778,
+          "cmax_plasma_nm": 23.6416,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 70.87,
+          "auc_last_interval_target_tissue_nm_h": 950.56,
+          "target_tissue_to_plasma_auc_ratio": 13.413,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 221.2856,
+            "unabsorbed_sc": 0.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.97,
+          "trough_effect_last_interval_pct": 94.9,
+          "safety_margin_ratio_vs_class_ceiling": 5.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 23.6416,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 3.77,
+            "plasma_nm": 1.8349,
+            "target_tissue_nm": 27.7888,
+            "pd_effect_pct": 80.01
+          },
+          {
+            "time_h": 7.54,
+            "plasma_nm": 1.557,
+            "target_tissue_nm": 24.7904,
+            "pd_effect_pct": 91.83
+          },
+          {
+            "time_h": 11.31,
+            "plasma_nm": 1.3716,
+            "target_tissue_nm": 21.8605,
+            "pd_effect_pct": 93.72
+          },
+          {
+            "time_h": 15.09,
+            "plasma_nm": 1.2092,
+            "target_tissue_nm": 19.2725,
+            "pd_effect_pct": 94.31
+          },
+          {
+            "time_h": 18.86,
+            "plasma_nm": 1.066,
+            "target_tissue_nm": 16.9908,
+            "pd_effect_pct": 94.57
+          },
+          {
+            "time_h": 22.63,
+            "plasma_nm": 0.9398,
+            "target_tissue_nm": 14.9793,
+            "pd_effect_pct": 94.7
+          },
+          {
+            "time_h": 26.4,
+            "plasma_nm": 0.8286,
+            "target_tissue_nm": 13.2059,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 30.17,
+            "plasma_nm": 0.7305,
+            "target_tissue_nm": 11.6424,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 33.94,
+            "plasma_nm": 0.644,
+            "target_tissue_nm": 10.2641,
+            "pd_effect_pct": 94.86
+          },
+          {
+            "time_h": 37.71,
+            "plasma_nm": 0.5677,
+            "target_tissue_nm": 9.0489,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 41.49,
+            "plasma_nm": 0.5005,
+            "target_tissue_nm": 7.9776,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 45.26,
+            "plasma_nm": 0.4413,
+            "target_tissue_nm": 7.0331,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 49.03,
+            "plasma_nm": 0.389,
+            "target_tissue_nm": 6.2005,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 52.8,
+            "plasma_nm": 0.343,
+            "target_tissue_nm": 5.4664,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 56.57,
+            "plasma_nm": 0.3024,
+            "target_tissue_nm": 4.8192,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 60.34,
+            "plasma_nm": 0.2666,
+            "target_tissue_nm": 4.2487,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 64.11,
+            "plasma_nm": 0.235,
+            "target_tissue_nm": 3.7457,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 67.89,
+            "plasma_nm": 0.2072,
+            "target_tissue_nm": 3.3022,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 71.66,
+            "plasma_nm": 0.1827,
+            "target_tissue_nm": 2.9113,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 292.0,
+            "plasma_nm": 0.0001,
+            "target_tissue_nm": 0.0018,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 339.09,
+            "plasma_nm": 1.9522,
+            "target_tissue_nm": 28.0734,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 1.5944,
+            "target_tissue_nm": 25.359,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 346.63,
+            "plasma_nm": 1.4034,
+            "target_tissue_nm": 22.3673,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 350.4,
+            "plasma_nm": 1.2372,
+            "target_tissue_nm": 19.7194,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 354.17,
+            "plasma_nm": 1.0908,
+            "target_tissue_nm": 17.3848,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 357.94,
+            "plasma_nm": 0.9616,
+            "target_tissue_nm": 15.3266,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 361.71,
+            "plasma_nm": 0.8478,
+            "target_tissue_nm": 13.5121,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 365.49,
+            "plasma_nm": 0.7474,
+            "target_tissue_nm": 11.9124,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 369.26,
+            "plasma_nm": 0.6589,
+            "target_tissue_nm": 10.5021,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 373.03,
+            "plasma_nm": 0.5809,
+            "target_tissue_nm": 9.2587,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 376.8,
+            "plasma_nm": 0.5121,
+            "target_tissue_nm": 8.1626,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 380.57,
+            "plasma_nm": 0.4515,
+            "target_tissue_nm": 7.1962,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 384.34,
+            "plasma_nm": 0.398,
+            "target_tissue_nm": 6.3443,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 388.11,
+            "plasma_nm": 0.3509,
+            "target_tissue_nm": 5.5932,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 391.89,
+            "plasma_nm": 0.3094,
+            "target_tissue_nm": 4.931,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 395.66,
+            "plasma_nm": 0.2728,
+            "target_tissue_nm": 4.3472,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 399.43,
+            "plasma_nm": 0.2405,
+            "target_tissue_nm": 3.8325,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 403.2,
+            "plasma_nm": 0.212,
+            "target_tissue_nm": 3.3788,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 406.97,
+            "plasma_nm": 0.1869,
+            "target_tissue_nm": 2.9788,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 584.0,
+            "plasma_nm": 0.0006,
+            "target_tissue_nm": 0.0077,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 674.4,
+            "plasma_nm": 2.1539,
+            "target_tissue_nm": 27.9718,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 678.17,
+            "plasma_nm": 1.634,
+            "target_tissue_nm": 25.9333,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 681.94,
+            "plasma_nm": 1.436,
+            "target_tissue_nm": 22.8851,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 685.71,
+            "plasma_nm": 1.2659,
+            "target_tissue_nm": 20.1761,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 689.49,
+            "plasma_nm": 1.116,
+            "target_tissue_nm": 17.7875,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 693.26,
+            "plasma_nm": 0.9839,
+            "target_tissue_nm": 15.6816,
+            "pd_effect_pct": 94.92
+          },
+          {
+            "time_h": 697.03,
+            "plasma_nm": 0.8674,
+            "target_tissue_nm": 13.8251,
+            "pd_effect_pct": 94.93
+          },
+          {
+            "time_h": 700.8,
+            "plasma_nm": 0.7647,
+            "target_tissue_nm": 12.1883,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 704.57,
+            "plasma_nm": 0.6742,
+            "target_tissue_nm": 10.7453,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 708.34,
+            "plasma_nm": 0.5944,
+            "target_tissue_nm": 9.4732,
+            "pd_effect_pct": 94.94
+          },
+          {
+            "time_h": 712.11,
+            "plasma_nm": 0.524,
+            "target_tissue_nm": 8.3516,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 715.89,
+            "plasma_nm": 0.462,
+            "target_tissue_nm": 7.3629,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 719.66,
+            "plasma_nm": 0.4073,
+            "target_tissue_nm": 6.4912,
+            "pd_effect_pct": 94.95
+          },
+          {
+            "time_h": 723.43,
+            "plasma_nm": 0.3591,
+            "target_tissue_nm": 5.7227,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 727.2,
+            "plasma_nm": 0.3165,
+            "target_tissue_nm": 5.0452,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 730.97,
+            "plasma_nm": 0.2791,
+            "target_tissue_nm": 4.4479,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 734.74,
+            "plasma_nm": 0.246,
+            "target_tissue_nm": 3.9213,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 738.51,
+            "plasma_nm": 0.2169,
+            "target_tissue_nm": 3.4571,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 742.29,
+            "plasma_nm": 0.1912,
+            "target_tissue_nm": 3.0478,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 876.0,
+            "plasma_nm": 0.0022,
+            "target_tissue_nm": 0.0339,
+            "pd_effect_pct": 94.96
+          },
+          {
+            "time_h": 1008.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 94.9
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "f5792f59a93f870f4d4f25a1a11214d35a13622a564dd846b16832731e6fc66d"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "sarna",
+        "target_tissue": "liver",
+        "nominal": {
+          "t_half_h": 18.662,
+          "plasma_auc_nm_h": 70.87,
+          "trough_pd_pct": 94.9
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            9.331,
+            18.662,
+            37.324
+          ],
+          "plasma_auc_nm_h": [
+            35.865,
+            70.87,
+            142.212
+          ],
+          "trough_pd_pct": [
+            94.06,
+            94.9,
+            94.99
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.76,
+              94.97
+            ],
+            "trough_pd_swing_pp": 0.21,
+            "plasma_auc_range_nm_h": [
+              35.865,
+              142.212
+            ],
+            "t_half_h_range": [
+              9.331,
+              37.324
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.78,
+              94.96
+            ],
+            "trough_pd_swing_pp": 0.18,
+            "plasma_auc_range_nm_h": [
+              70.87,
+              70.87
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              94.78,
+              94.96
+            ],
+            "trough_pd_swing_pp": 0.18,
+            "plasma_auc_range_nm_h": [
+              70.87,
+              70.87
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "76da94c242a7ba0049cb5be0d797af256495337a86b32ee80cdb66cb95b33a47"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "sarna",
+        "allometric_exponents": {
+          "cl_exponent": 0.88,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.98,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 14.0,
+          "dose_mg_kg": 0.2,
+          "cl_l_h": 1.105,
+          "vd_l": 29.751
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "humanized_liver_mouse_FRG",
+          "translation_confidence_0_1": 0.56,
+          "caveats": [
+            "Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+            "Somatic genome editors require human-sequence conservation (or humanized locus / primary human hepatocytes) to assess on-/off-target editing."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00102,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00046,
+              0.00226
+            ],
+            "predicted_vd_l": 0.0125,
+            "predicted_t_half_h": 8.438,
+            "auc_matched_dose_mg": 0.013,
+            "auc_matched_dose_mg_kg": 0.5184
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00776,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00442,
+              0.01363
+            ],
+            "predicted_vd_l": 0.1189,
+            "predicted_t_half_h": 10.623,
+            "auc_matched_dose_mg": 0.0983,
+            "auc_matched_dose_mg_kg": 0.3933
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.07915,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.05866,
+              0.1068
+            ],
+            "predicted_vd_l": 1.5794,
+            "predicted_t_half_h": 13.831,
+            "auc_matched_dose_mg": 1.0028,
+            "auc_matched_dose_mg_kg": 0.2865
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 1.105,
+            "predicted_cl_uncertainty_range_l_h": [
+              1.105,
+              1.105
+            ],
+            "predicted_vd_l": 29.751,
+            "predicted_t_half_h": 18.662,
+            "auc_matched_dose_mg": 14.0,
+            "auc_matched_dose_mg_kg": 0.2
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "de8881f9945ab3b3d70d99a30c51492faca5621a3a773367a33de033ddc48d71"
+      },
+      "admetcraft_small_mol_component_check": {
+        "evaluated": true,
+        "tool": "admetcraft-cli",
+        "tool_version": "admetcraft-cli 1.4.0 (admetcraft_tdc_v1.json 1.1.0)",
+        "component_name": "SM102_biodegradable_ester_head",
+        "component_role": "ionizable_lipid",
+        "parent_modality": "sarna",
+        "smiles": "CCCCCCCCCCC(=O)OCCCCCN(CCO)CCCCCC(=O)OC",
+        "molecular_weight_da": 443.67,
+        "consensus_logp": 4.76,
+        "tpsa_a2": 76.07,
+        "metabolite_bioactivation_alerts": 0,
+        "tox21_max_probability": 0.091,
+        "qsar_ad_counts": {},
+        "ad_status": "in_domain",
+        "abstain": false,
+        "note": "Small-molecule ionizable_lipid within AdmetCraft domain (MW=443.7 Da); NOT applied to parent macromolecule PK.",
+        "peptide_pk_exclusion_enforced": true,
+        "provenance_sha256": "3839f0393233e4a7688ac58e02d8d01740ce8ae030f76ccffb32f4b1a0f4d479"
+      },
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 9.3 h.",
+        "Run primary human target-cell 4PL potency assay (Therapeutic human protein expression & pathway engagement (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_liver=13.413."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "sarna",
+        "g6_decision": "conditional_pass",
+        "projected_clinical_regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 73.762,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "projected_annual_api_mg_per_patient": 364.98,
+        "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 18.662,
+          "target_tissue": "liver",
+          "delivery_route_class": "lnp_formulation",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+          "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "f5a860f22c8cab89eeb9907beafd61571f6f2c3f7a7fa33537964225e8afe1ff"
+      },
+      "dossier_sha256": "e890f61eb4ec3d3e6e758afe0e9dca9f9de0d8cf3c2a86de3b74eb5cdb3b390e"
+    },
+    {
+      "schema_version": "craftbio-wp07-candidate-pkpd-dossier/1.0",
+      "descriptor_only": true,
+      "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "target_tissue": "liver",
+      "upstream_g4_decision": "fail",
+      "upstream_delivery_criterion": "wp06_conditional_uncalibrated",
+      "upstream_wp06_handoff_sha256": "0627a9f34612d73f16615c8b7a1dfc1b13f8e24bc0db7450d6ef572ab51b16e2",
+      "g6_decision": "fail",
+      "g6_reasons": [
+        "Inherited hard failure from upstream WP-04/WP-06 Gate G4 (fail)"
+      ],
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "flag": [
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_conditional_endpoints": [
+        "pkpd_exposure_response_margin",
+        "pkpd_immunogenicity_pk_impact",
+        "pkpd_interspecies_scaling",
+        "pkpd_systemic_pk_pbpk",
+        "pkpd_tmdd_and_duration"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "pkpd_systemic_pk_pbpk",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.78,
+          "unit": "pk_exposure_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "rk4_mass_balance_plus_oat_uncertainty_envelope",
+            "t_half_h_p5_p50_p95": [
+              9.331,
+              18.662,
+              37.324
+            ],
+            "plasma_auc_p5_p50_p95": [
+              49.723,
+              97.133,
+              192.521
+            ],
+            "summary": "ODE mass balance exact (<1e-6); t1/2 benchmarked conditionally on small literature cohort, WP-06 inputs uncalibrated_pending_wp02."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mass conserved (err=1.4e-14); predicted t1/2=18.662 h, Kp_liver=13.579 (conditional calibration; WP-06 inputs uncalibrated)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "d306d41c9c72e110664caa5141b789023673994394bb1c270155aaadc47104c6",
+          "details": {
+            "t_half_systemic_h": 18.662,
+            "cmax_plasma_nm": 32.7951,
+            "ctrough_plasma_nm": 0.0,
+            "kp_target_tissue": 13.579,
+            "mass_balance_max_rel_err": 1.3888572831482244e-14
+          }
+        },
+        {
+          "endpoint_id": "pkpd_tmdd_and_duration",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.877,
+          "unit": "pd_duration_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "oat_sensitivity_envelope_uncalibrated",
+            "trough_pd_pct_p5_p50_p95": [
+              32.06,
+              82.88,
+              94.31
+            ],
+            "top_driver": "clearance_CL",
+            "summary": "Cellular EC50/IC50, endosomal escape f_esc, and target turnover are uncalibrated_pending_wp02 assumptions."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mechanistic PD sustained (peak=94.91%, trough=82.88%, mech=lnp_mrna_protein_translation; uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "46058a2f3b5f046ed17463e2717036b59b711e3859baa843e30c6d9bb5e8b5a8",
+          "details": {
+            "pd_mechanism": "lnp_mrna_protein_translation",
+            "peak_effect_pct": 94.91,
+            "trough_effect_pct": 82.88,
+            "top_sensitivity_driver": "clearance_CL"
+          }
+        },
+        {
+          "endpoint_id": "pkpd_exposure_response_margin",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.76,
+          "unit": "exposure_margin_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "hill_emax_propagated_uncertainty",
+            "trough_pd_pct_p5_p50_p95": [
+              32.06,
+              82.88,
+              94.31
+            ],
+            "summary": "Class-level dose ceiling is NOT a GLP NOAEL; requires 4PL potency & tox assays (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Projected regimen (14.0 mg IV q14.0d) achieves trough=82.88% with 5.0x class margin (uncalibrated_pending_wp02)",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "c8b61db5a687f46ab10392ad91a1ac0b6a9bf39f16fa2fb5a005fbe63f4467f3",
+          "details": {
+            "dose_mg": 14.0,
+            "route": "iv",
+            "interval_days": 14.0,
+            "safety_margin_ratio": 5.0
+          }
+        },
+        {
+          "endpoint_id": "pkpd_interspecies_scaling",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.56,
+          "unit": "translation_confidence_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "allometric_exponent_range_pm_0.10",
+            "cl_exponent": 0.88,
+            "summary": "Allometric scaling assumes preserved receptor/sequence pharmacology; species divergence caveats apply."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Primary preclinical species=cynomolgus_monkey (b_CL=0.88); Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ff53fe50d53d0e102adc4b8fbb3318baa9abfe1cf6639adca577c61e89aca730",
+          "details": {
+            "primary_species": "cynomolgus_monkey",
+            "secondary_species": "humanized_liver_mouse_FRG",
+            "cl_exponent": 0.88
+          }
+        },
+        {
+          "endpoint_id": "pkpd_immunogenicity_pk_impact",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "FGF21",
+          "value": 0.66,
+          "unit": "immuno_pk_resilience_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "coupled_wp04_wp06_immunogenicity_risk_propagation",
+            "summary": "Clinical ADA/anti-PEG/NAb titers cannot be calibrated offline (uncalibrated_pending_wp02)."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Repeat-dose LNP carries anti-PEG ABC / complement (CARPA) PK attenuation risk.",
+          "tool": "craftbio-pkpd",
+          "tool_version": "wp07-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "191f24a3d12540e02f7c541108478df63028e554979acf16602fa26e51dfb2a1",
+          "details": {
+            "upstream_innate_verdict": "abstain",
+            "upstream_mhc2_verdict": null,
+            "upstream_mhc1_not_evaluated": false
+          }
+        }
+      ],
+      "pbpk_simulation": {
+        "schema_version": "craftbio-wp07-pbpk-pd/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "target_tissue": "liver",
+        "pd_mechanism": "lnp_mrna_protein_translation",
+        "pd_biomarker": "Therapeutic human protein expression & pathway engagement (%)",
+        "regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 102.32,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "parameters": {
+          "evidence_type": "assumption",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "mw_kda": 136.825,
+          "fu_plasma": 0.05,
+          "f_sc": 1.0,
+          "ka_sc_h": 0.0,
+          "cl_renal_l_h": 0.005,
+          "cl_hepatic_prot_l_h": 1.1,
+          "cl_total_l_h": 1.105,
+          "vdss_l": 29.751,
+          "kp_organs": {
+            "liver": 14.0,
+            "pancreas": 0.15,
+            "tumor": 0.25,
+            "kidney": 0.2,
+            "peripheral": 0.25
+          },
+          "f_endosomal_escape": 0.025,
+          "pd_ec50_nm": 1.5,
+          "pd_emax_pct": 95.0,
+          "pd_hill": 1.2,
+          "max_safe_dose_mg_class_ceiling": 70.0,
+          "sources": "Sabnis Mol Ther 2018; Moderna/BioNTech hepatic mRNA-LNP clinical PK/PD literature"
+        },
+        "mass_balance_audit": {
+          "evidence_type": "computed",
+          "total_input_nmol": 306.961447,
+          "final_accounted_nmol": 306.961447,
+          "max_relative_error": 1.3888572831482244e-14,
+          "final_relative_error": 1.2221944091704374e-14,
+          "mass_conserved": true,
+          "n_rk4_steps": 1332,
+          "dt_h": 0.756757
+        },
+        "pk_summary": {
+          "evidence_type": "predicted",
+          "t_half_systemic_h": 18.662,
+          "t_half_systemic_days": 0.778,
+          "cmax_plasma_nm": 32.7951,
+          "ctrough_plasma_nm": 0.0,
+          "auc_last_interval_plasma_nm_h": 97.133,
+          "auc_last_interval_target_tissue_nm_h": 1318.934,
+          "target_tissue_to_plasma_auc_ratio": 13.579,
+          "final_organ_amounts_nmol": {
+            "depot_sc": 0.0,
+            "plasma": 0.0,
+            "liver": 0.0,
+            "pancreas": 0.0,
+            "tumor": 0.0,
+            "kidney": 0.0,
+            "peripheral": 0.0,
+            "eliminated_cumulative": 306.9614,
+            "unabsorbed_sc": 0.0
+          }
+        },
+        "pd_summary": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "peak_effect_pct": 94.91,
+          "trough_effect_last_interval_pct": 82.88,
+          "safety_margin_ratio_vs_class_ceiling": 5.0
+        },
+        "trajectory_sampled": [
+          {
+            "time_h": 0.0,
+            "plasma_nm": 32.795,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 0.0
+          },
+          {
+            "time_h": 3.77,
+            "plasma_nm": 2.5453,
+            "target_tissue_nm": 38.5479,
+            "pd_effect_pct": 83.88
+          },
+          {
+            "time_h": 7.54,
+            "plasma_nm": 2.1598,
+            "target_tissue_nm": 34.3886,
+            "pd_effect_pct": 92.62
+          },
+          {
+            "time_h": 11.31,
+            "plasma_nm": 1.9026,
+            "target_tissue_nm": 30.3243,
+            "pd_effect_pct": 94.0
+          },
+          {
+            "time_h": 15.09,
+            "plasma_nm": 1.6774,
+            "target_tissue_nm": 26.7343,
+            "pd_effect_pct": 94.44
+          },
+          {
+            "time_h": 18.86,
+            "plasma_nm": 1.4788,
+            "target_tissue_nm": 23.5692,
+            "pd_effect_pct": 94.63
+          },
+          {
+            "time_h": 22.63,
+            "plasma_nm": 1.3037,
+            "target_tissue_nm": 20.7789,
+            "pd_effect_pct": 94.73
+          },
+          {
+            "time_h": 26.4,
+            "plasma_nm": 1.1494,
+            "target_tissue_nm": 18.3188,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 30.17,
+            "plasma_nm": 1.0133,
+            "target_tissue_nm": 16.1501,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 33.94,
+            "plasma_nm": 0.8933,
+            "target_tissue_nm": 14.2381,
+            "pd_effect_pct": 94.85
+          },
+          {
+            "time_h": 37.71,
+            "plasma_nm": 0.7876,
+            "target_tissue_nm": 12.5524,
+            "pd_effect_pct": 94.86
+          },
+          {
+            "time_h": 41.49,
+            "plasma_nm": 0.6943,
+            "target_tissue_nm": 11.0663,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 45.26,
+            "plasma_nm": 0.6121,
+            "target_tissue_nm": 9.7562,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 49.03,
+            "plasma_nm": 0.5397,
+            "target_tissue_nm": 8.6011,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 52.8,
+            "plasma_nm": 0.4758,
+            "target_tissue_nm": 7.5828,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 56.57,
+            "plasma_nm": 0.4194,
+            "target_tissue_nm": 6.6851,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 60.34,
+            "plasma_nm": 0.3698,
+            "target_tissue_nm": 5.8937,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 64.11,
+            "plasma_nm": 0.326,
+            "target_tissue_nm": 5.1959,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 67.89,
+            "plasma_nm": 0.2874,
+            "target_tissue_nm": 4.5808,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 71.66,
+            "plasma_nm": 0.2534,
+            "target_tissue_nm": 4.0384,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 292.0,
+            "plasma_nm": 0.0002,
+            "target_tissue_nm": 0.0024,
+            "pd_effect_pct": 90.11
+          },
+          {
+            "time_h": 339.09,
+            "plasma_nm": 2.7081,
+            "target_tissue_nm": 38.9427,
+            "pd_effect_pct": 87.99
+          },
+          {
+            "time_h": 342.86,
+            "plasma_nm": 2.2117,
+            "target_tissue_nm": 35.1773,
+            "pd_effect_pct": 92.73
+          },
+          {
+            "time_h": 346.63,
+            "plasma_nm": 1.9468,
+            "target_tissue_nm": 31.0273,
+            "pd_effect_pct": 93.99
+          },
+          {
+            "time_h": 350.4,
+            "plasma_nm": 1.7163,
+            "target_tissue_nm": 27.3542,
+            "pd_effect_pct": 94.42
+          },
+          {
+            "time_h": 354.17,
+            "plasma_nm": 1.5131,
+            "target_tissue_nm": 24.1157,
+            "pd_effect_pct": 94.62
+          },
+          {
+            "time_h": 357.94,
+            "plasma_nm": 1.3339,
+            "target_tissue_nm": 21.2607,
+            "pd_effect_pct": 94.72
+          },
+          {
+            "time_h": 361.71,
+            "plasma_nm": 1.176,
+            "target_tissue_nm": 18.7436,
+            "pd_effect_pct": 94.78
+          },
+          {
+            "time_h": 365.49,
+            "plasma_nm": 1.0368,
+            "target_tissue_nm": 16.5246,
+            "pd_effect_pct": 94.82
+          },
+          {
+            "time_h": 369.26,
+            "plasma_nm": 0.914,
+            "target_tissue_nm": 14.5682,
+            "pd_effect_pct": 94.85
+          },
+          {
+            "time_h": 373.03,
+            "plasma_nm": 0.8058,
+            "target_tissue_nm": 12.8435,
+            "pd_effect_pct": 94.86
+          },
+          {
+            "time_h": 376.8,
+            "plasma_nm": 0.7104,
+            "target_tissue_nm": 11.3229,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 380.57,
+            "plasma_nm": 0.6263,
+            "target_tissue_nm": 9.9824,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 384.34,
+            "plasma_nm": 0.5522,
+            "target_tissue_nm": 8.8006,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 388.11,
+            "plasma_nm": 0.4868,
+            "target_tissue_nm": 7.7587,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 391.89,
+            "plasma_nm": 0.4292,
+            "target_tissue_nm": 6.8401,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 395.66,
+            "plasma_nm": 0.3784,
+            "target_tissue_nm": 6.0303,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 399.43,
+            "plasma_nm": 0.3336,
+            "target_tissue_nm": 5.3164,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 403.2,
+            "plasma_nm": 0.2941,
+            "target_tissue_nm": 4.687,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 406.97,
+            "plasma_nm": 0.2593,
+            "target_tissue_nm": 4.1321,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 584.0,
+            "plasma_nm": 0.0008,
+            "target_tissue_nm": 0.0107,
+            "pd_effect_pct": 93.1
+          },
+          {
+            "time_h": 674.4,
+            "plasma_nm": 2.9878,
+            "target_tissue_nm": 38.8017,
+            "pd_effect_pct": 86.39
+          },
+          {
+            "time_h": 678.17,
+            "plasma_nm": 2.2667,
+            "target_tissue_nm": 35.9739,
+            "pd_effect_pct": 92.28
+          },
+          {
+            "time_h": 681.94,
+            "plasma_nm": 1.9919,
+            "target_tissue_nm": 31.7456,
+            "pd_effect_pct": 93.85
+          },
+          {
+            "time_h": 685.71,
+            "plasma_nm": 1.756,
+            "target_tissue_nm": 27.9878,
+            "pd_effect_pct": 94.37
+          },
+          {
+            "time_h": 689.49,
+            "plasma_nm": 1.5481,
+            "target_tissue_nm": 24.6743,
+            "pd_effect_pct": 94.59
+          },
+          {
+            "time_h": 693.26,
+            "plasma_nm": 1.3648,
+            "target_tissue_nm": 21.7531,
+            "pd_effect_pct": 94.71
+          },
+          {
+            "time_h": 697.03,
+            "plasma_nm": 1.2032,
+            "target_tissue_nm": 19.1778,
+            "pd_effect_pct": 94.77
+          },
+          {
+            "time_h": 700.8,
+            "plasma_nm": 1.0608,
+            "target_tissue_nm": 16.9073,
+            "pd_effect_pct": 94.81
+          },
+          {
+            "time_h": 704.57,
+            "plasma_nm": 0.9352,
+            "target_tissue_nm": 14.9056,
+            "pd_effect_pct": 94.84
+          },
+          {
+            "time_h": 708.34,
+            "plasma_nm": 0.8245,
+            "target_tissue_nm": 13.1409,
+            "pd_effect_pct": 94.86
+          },
+          {
+            "time_h": 712.11,
+            "plasma_nm": 0.7269,
+            "target_tissue_nm": 11.5852,
+            "pd_effect_pct": 94.87
+          },
+          {
+            "time_h": 715.89,
+            "plasma_nm": 0.6408,
+            "target_tissue_nm": 10.2136,
+            "pd_effect_pct": 94.88
+          },
+          {
+            "time_h": 719.66,
+            "plasma_nm": 0.565,
+            "target_tissue_nm": 9.0044,
+            "pd_effect_pct": 94.89
+          },
+          {
+            "time_h": 723.43,
+            "plasma_nm": 0.4981,
+            "target_tissue_nm": 7.9384,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 727.2,
+            "plasma_nm": 0.4391,
+            "target_tissue_nm": 6.9986,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 730.97,
+            "plasma_nm": 0.3871,
+            "target_tissue_nm": 6.17,
+            "pd_effect_pct": 94.9
+          },
+          {
+            "time_h": 734.74,
+            "plasma_nm": 0.3413,
+            "target_tissue_nm": 5.4395,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 738.51,
+            "plasma_nm": 0.3009,
+            "target_tissue_nm": 4.7955,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 742.29,
+            "plasma_nm": 0.2653,
+            "target_tissue_nm": 4.2278,
+            "pd_effect_pct": 94.91
+          },
+          {
+            "time_h": 876.0,
+            "plasma_nm": 0.0037,
+            "target_tissue_nm": 0.0472,
+            "pd_effect_pct": 94.25
+          },
+          {
+            "time_h": 1008.0,
+            "plasma_nm": 0.0,
+            "target_tissue_nm": 0.0,
+            "pd_effect_pct": 82.88
+          }
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "simulation_sha256": "d192881cd5a3c72e1bf43aad15809ccfa6703d855a6e41f3984b436eff86d0bd"
+      },
+      "sensitivity_and_uncertainty": {
+        "schema_version": "craftbio-wp07-sensitivity/1.0",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "target_tissue": "liver",
+        "nominal": {
+          "t_half_h": 18.662,
+          "plasma_auc_nm_h": 97.133,
+          "trough_pd_pct": 82.88
+        },
+        "uncertainty_envelope_p5_p50_p95": {
+          "t_half_h": [
+            9.331,
+            18.662,
+            37.324
+          ],
+          "plasma_auc_nm_h": [
+            49.723,
+            97.133,
+            192.521
+          ],
+          "trough_pd_pct": [
+            32.06,
+            82.88,
+            94.31
+          ]
+        },
+        "top_sensitivity_driver": "clearance_CL",
+        "oat_sensitivity": [
+          {
+            "parameter": "clearance_CL",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              61.88,
+              93.28
+            ],
+            "trough_pd_swing_pp": 31.4,
+            "plasma_auc_range_nm_h": [
+              49.723,
+              192.521
+            ],
+            "t_half_h_range": [
+              9.331,
+              37.324
+            ]
+          },
+          {
+            "parameter": "endosomal_escape_f_esc",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              71.1,
+              89.31
+            ],
+            "trough_pd_swing_pp": 18.21,
+            "plasma_auc_range_nm_h": [
+              97.133,
+              97.133
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          },
+          {
+            "parameter": "potency_EC50_IC50",
+            "perturbation": "0.5x to 2.0x nominal",
+            "trough_pd_pct_range": [
+              71.1,
+              89.31
+            ],
+            "trough_pd_swing_pp": 18.21,
+            "plasma_auc_range_nm_h": [
+              97.133,
+              97.133
+            ],
+            "t_half_h_range": [
+              18.662,
+              18.662
+            ]
+          }
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "sensitivity_sha256": "73714167d0a3137a953fb8e4481755f0cb3894bc0301cda5758e28beb5512d22"
+      },
+      "interspecies_scaling": {
+        "schema_version": "craftbio-wp07-interspecies-scaling/1.0",
+        "descriptor_only": true,
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "allometric_exponents": {
+          "cl_exponent": 0.88,
+          "cl_exponent_uncertainty": "+/- 0.10",
+          "vd_exponent": 0.98,
+          "equations": {
+            "cl_species": "CL_human * (W_species / 70)^b_CL",
+            "vd_species": "Vd_human * (W_species / 70)^b_Vd",
+            "auc_matched_dose_mg": "Dose_human * (CL_species / CL_human)"
+          }
+        },
+        "human_reference": {
+          "body_weight_kg": 70.0,
+          "dose_mg": 14.0,
+          "dose_mg_kg": 0.2,
+          "cl_l_h": 1.105,
+          "vd_l": 29.751
+        },
+        "recommended_preclinical_species": {
+          "primary": "cynomolgus_monkey",
+          "secondary": "humanized_liver_mouse_FRG",
+          "translation_confidence_0_1": 0.56,
+          "caveats": [
+            "Mouse LNP hepatic potency and innate TLR/complement (CARPA) sensitivity diverge markedly from NHP/human; NHP required for dose & safety scaling.",
+            "Somatic genome editors require human-sequence conservation (or humanized locus / primary human hepatocytes) to assess on-/off-target editing."
+          ]
+        },
+        "species_projections": {
+          "mouse": {
+            "body_weight_kg": 0.025,
+            "predicted_cl_l_h": 0.00102,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00046,
+              0.00226
+            ],
+            "predicted_vd_l": 0.0125,
+            "predicted_t_half_h": 8.438,
+            "auc_matched_dose_mg": 0.013,
+            "auc_matched_dose_mg_kg": 0.5184
+          },
+          "rat": {
+            "body_weight_kg": 0.25,
+            "predicted_cl_l_h": 0.00776,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.00442,
+              0.01363
+            ],
+            "predicted_vd_l": 0.1189,
+            "predicted_t_half_h": 10.623,
+            "auc_matched_dose_mg": 0.0983,
+            "auc_matched_dose_mg_kg": 0.3933
+          },
+          "cynomolgus_monkey": {
+            "body_weight_kg": 3.5,
+            "predicted_cl_l_h": 0.07915,
+            "predicted_cl_uncertainty_range_l_h": [
+              0.05866,
+              0.1068
+            ],
+            "predicted_vd_l": 1.5794,
+            "predicted_t_half_h": 13.831,
+            "auc_matched_dose_mg": 1.0028,
+            "auc_matched_dose_mg_kg": 0.2865
+          },
+          "human": {
+            "body_weight_kg": 70.0,
+            "predicted_cl_l_h": 1.105,
+            "predicted_cl_uncertainty_range_l_h": [
+              1.105,
+              1.105
+            ],
+            "predicted_vd_l": 29.751,
+            "predicted_t_half_h": 18.662,
+            "auc_matched_dose_mg": 14.0,
+            "auc_matched_dose_mg_kg": 0.2
+          }
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "scaling_sha256": "7413626c9ec41ca189190d5e581799b980f35ab7fe23de2c42d717a50c9167eb"
+      },
+      "admetcraft_small_mol_component_check": {
+        "evaluated": true,
+        "tool": "admetcraft-cli",
+        "tool_version": "admetcraft-cli 1.4.0 (admetcraft_tdc_v1.json 1.1.0)",
+        "component_name": "SM102_biodegradable_ester_head",
+        "component_role": "ionizable_lipid",
+        "parent_modality": "mrna_linear",
+        "smiles": "CCCCCCCCCCC(=O)OCCCCCN(CCO)CCCCCC(=O)OC",
+        "molecular_weight_da": 443.67,
+        "consensus_logp": 4.76,
+        "tpsa_a2": 76.07,
+        "metabolite_bioactivation_alerts": 0,
+        "tox21_max_probability": 0.091,
+        "qsar_ad_counts": {},
+        "ad_status": "in_domain",
+        "abstain": false,
+        "note": "Small-molecule ionizable_lipid within AdmetCraft domain (MW=443.7 Da); NOT applied to parent macromolecule PK.",
+        "peptide_pk_exclusion_enforced": true,
+        "provenance_sha256": "d4d9379142583ae54ec140a5d370d3766fa121d049ef8f01246aea3bacaf7cf4"
+      },
+      "experimental_validation_plan": [
+        "Measure human plasma/serum stability t1/2 (LC-MS) & protein binding fu; target t1/2 >= 9.3 h.",
+        "Run primary human target-cell 4PL potency assay (Therapeutic human protein expression & pathway engagement (%); omics-analyst la_dose_response) to replace assumed EC50/IC50=1.5 nM.",
+        "Execute single- and repeat-dose PK/PD study in cynomolgus_monkey (NCA via omics-analyst la_pk_nca; anonymized local tables only).",
+        "Verify top sensitivity driver (clearance_CL) and tissue distribution ratio Kp_liver=13.579."
+      ],
+      "wp08_cmc_handoff": {
+        "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+        "indication": "MASLD",
+        "human_target": "FGF21",
+        "modality": "mrna_linear",
+        "g6_decision": "fail",
+        "projected_clinical_regimen": {
+          "route": "iv",
+          "dose_mg": 14.0,
+          "dose_nmol": 102.32,
+          "interval_h": 336.0,
+          "interval_days": 14.0,
+          "n_doses": 3,
+          "total_duration_h": 1008.0
+        },
+        "projected_annual_api_mg_per_patient": 364.98,
+        "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+        "pk_stability_requirements": {
+          "target_plasma_t_half_h": 18.662,
+          "target_tissue": "liver",
+          "delivery_route_class": "lnp_formulation",
+          "repeat_dosing_feasible": true
+        },
+        "feedback_to_wp04_wp06_falsification_triggers": [
+          "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+          "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+          "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+        ],
+        "calibration_status": "uncalibrated_pending_wp02",
+        "handoff_sha256": "59cb7b95a6c75bc4497b8fcfa5358921ecf217b06ce1d47c322ec9ea7afddc88"
+      },
+      "dossier_sha256": "4e28b94461df51f004a4691d14f63405164afdaaa8ad5cc6d4cb14c3b03fd2d6"
+    }
+  ]
+}

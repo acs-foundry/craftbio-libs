@@ -1,0 +1,7 @@
+candidate_id,modality,target_tissue,upstream_g4,g6_decision,route,dose_mg,interval_days,t_half_h,kp_target_tissue,peak_pd_pct,trough_pd_pct,safety_margin_x,top_driver,primary_species,mass_conserved
+APT-VEGFA-SL-FULL-01,aptamer,pancreas,fail,fail,sc,30.0,7.0,17.224,0.55,94.57,6.66,10.0,clearance_CL,cynomolgus_monkey,True
+APT-VEGFA-SL-TRUNC-02,aptamer,pancreas,conditional_pass,conditional_pass,sc,30.0,7.0,17.224,0.55,94.57,6.66,10.0,clearance_CL,cynomolgus_monkey,True
+APT-VEGFA-SL-STAB-03,aptamer,pancreas,conditional_pass,conditional_pass,sc,30.0,7.0,17.224,0.55,94.57,6.66,10.0,clearance_CL,cynomolgus_monkey,True
+APT-VEGFA-G4-04,aptamer,pancreas,conditional_pass,conditional_pass,sc,30.0,7.0,17.224,0.55,94.57,6.66,10.0,clearance_CL,cynomolgus_monkey,True
+APT-VEGFA-NEG-UNMOD-UNFOLDED,aptamer,pancreas,fail,fail,sc,30.0,7.0,0.219,0.556,90.4,0.0,10.0,clearance_CL,cynomolgus_monkey,True
+CASS-VEGFA-LNP_CPG_DEPLETED_PDNA,plasmid_dna_vector,pancreas,fail,fail,iv,25.0,28.0,8.315,0.142,0.13,0.03,2.4,clearance_CL,cynomolgus_monkey,True

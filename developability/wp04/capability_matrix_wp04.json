@@ -1,0 +1,69 @@
+{
+  "schema_version": "craftbio-wp02-capability-matrix/1.0",
+  "version": "1.0.0",
+  "audited_utc": "2026-12-25T12:20:00Z",
+  "scope": {
+    "indications": ["diabetes", "MASLD", "cancer"],
+    "species": "Homo sapiens",
+    "in_silico_only": true,
+    "descriptor_only": true
+  },
+  "entries": [
+    {
+      "app": "WP04-MHC-I",
+      "version": "unavailable",
+      "modality": "peptide",
+      "endpoint": "pep_mhc1_immunogenicity",
+      "status": "no_evaluable",
+      "gaps": ["No local NetMHCpan/MHCflurry weights installed offline; explicitly not_evaluated and blocks unconditional G4 pass."]
+    },
+    {
+      "app": "WP04-PK-Rules",
+      "version": "wp04-1.0.0",
+      "modality": "peptide",
+      "endpoint": "pep_renal_albumin_tmdd_pk",
+      "status": "pendiente",
+      "gaps": ["Biophysical filtration/albumin/TMDD rules only (evidence_type=assumption, uncalibrated_pending_wp02); full PBPK/TMDD deferred to WP-07."]
+    },
+    {
+      "app": "WP04-Formulation",
+      "version": "wp04-1.0.0",
+      "modality": "peptide",
+      "endpoint": "pep_aggregation_formulation",
+      "status": "pendiente",
+      "gaps": ["Deterministic GRAVY/pI/liability rules without experimental DLS/ThT calibration dataset; SeqCraft linear solubility excluded (WP-02 FAIL)."]
+    },
+    {
+      "app": "WP04-GRCh38-Index",
+      "version": "wp04-1.0.0",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_grch38_offtarget_specificity",
+      "status": "pendiente",
+      "gaps": ["Measured 7-mer inverted index prototype over 47 human targets (44.5k q/s); full Ensembl GRCh38 transcriptome/genome FASTA not installed locally."]
+    },
+    {
+      "app": "WP04-Nucleic-Tox",
+      "version": "wp04-1.0.0",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_genotoxicity_reactogenicity",
+      "status": "pendiente",
+      "gaps": ["Class-level DSB/integration/LNP/PS safety rules without experimental tox calibration; LNP delivery criterion pending_wp06."]
+    },
+    {
+      "app": "AdmetCraft (EXCLUDED)",
+      "version": "1.4.0",
+      "modality": "peptide",
+      "endpoint": "small_mol_qsar_bioavailability_and_halflife",
+      "status": "no_evaluable",
+      "gaps": ["Hard-excluded from WP-04 peptide developability due to confirmed WP-02 domain-shift failure (bioavailability AUC=0.375; half_life_obach 50% CI90 coverage, 0% OOD abstention)."]
+    },
+    {
+      "app": "SeqCraft (EXCLUDED)",
+      "version": "1.1.0",
+      "modality": "peptide",
+      "endpoint": "linear_soluble_expression_biophysics",
+      "status": "no_evaluable",
+      "gaps": ["Hard-excluded from WP-04 peptide developability due to confirmed WP-02 failure on modified peptides (ECE=0.335, F1=0.471)."]
+    }
+  ]
+}

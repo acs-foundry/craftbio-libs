@@ -1,0 +1,1506 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-012",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_cyclic",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S}$PEPTIDE1,PEPTIDE1,1:R1-8:R2$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft cyclization peptide analog (head-to-tail cyclo(1-8))",
+      "backbone": "Macrocyclic peptide",
+      "modifications": [
+        "mode:cyclization",
+        "mutation:head-to-tail cyclo(1-8)"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-012",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.8964,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "cdcf49d4529eb911c8cb6194855c513984a6131552929d452027bca0e5a6494e",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #1: Selected rank #1 (score=0.8964, diversity_novelty=0.938, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.8964 (novelty=0.938) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.8964 (novelty=0.938) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "5b1c96be399c2abfed9af36dcb2475114c47e31249c69ad50d71ab91bdb870fb",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.938; reason=Selected rank #1 (score=0.8964, diversity_novelty=0.938, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-006",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_n_methylated",
+    "sequence_or_structure": "PEPTIDE1{[meH].[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft n_methyl peptide analog (His -> NMe-His)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:n_methyl",
+        "mutation:His -> NMe-His"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-006",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5676,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "606c2479e5c4c8a9333b043646076079f02867b69e8a5b597ceb64f918a09c55",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #2: Selected rank #2 (score=0.5676, diversity_novelty=0.500, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5676 (novelty=0.500) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5676 (novelty=0.500) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "ec9d4e734d4bb1dd8b6d6762cb9ae623b3591cd32263fc09ca0a8c25d5c8974c",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.500; reason=Selected rank #2 (score=0.5676, diversity_novelty=0.500, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-008",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_d_amino",
+    "sequence_or_structure": "PEPTIDE1{[dH].[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft d_amino peptide analog (His -> D-His)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:d_amino",
+        "mutation:His -> D-His"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-008",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5653,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "030812773a5fbb992507587448fad6cbad729930b8532ce041195fadacd9b59b",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #3: Selected rank #3 (score=0.5653, diversity_novelty=0.292, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5653 (novelty=0.292) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5653 (novelty=0.292) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "45af0df9068331cfffc02d48b040d3a78891dc304cd3bfd67b4c5391ec550a24",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.292; reason=Selected rank #3 (score=0.5653, diversity_novelty=0.292, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-009",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_d_amino",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.[dT].F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft d_amino peptide analog (Thr -> D-Thr)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:d_amino",
+        "mutation:Thr -> D-Thr"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-009",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5653,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "b8e8c31e628e1494e772f8806f6a1bbb9808ad88a9fdb0fcaddbdc662fd6cfe4",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #4: Selected rank #4 (score=0.5653, diversity_novelty=0.360, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5653 (novelty=0.360) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5653 (novelty=0.360) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "80ba90ee50dae7970ae0f63251967fc15461dd702933904da5d80b139479d6c9",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.360; reason=Selected rank #4 (score=0.5653, diversity_novelty=0.360, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-007",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_n_methylated",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.[meT].F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft n_methyl peptide analog (Thr -> NMe-Thr)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:n_methyl",
+        "mutation:Thr -> NMe-Thr"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-007",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5652,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "afe8eeae7950fd95039384763af956ef1487515d149b68206620ba58df06f5ee",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "SELECTED rank #5: Selected rank #5 (score=0.5652, diversity_novelty=0.292, all modality safety/developability filters passed)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5652 (novelty=0.292) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5652 (novelty=0.292) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance to WP-04 modality-specific developability, MHC/innate-immunity, and GRCh38 off-target triage",
+      "falsification_criterion": "Fail G4 if candidate shows unflagged off-target hit, high immunogenicity, or fails experimental assay",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "3403715894343d595591935d07abc5e51bfd4477adabfc5588d9e6cd3aeb09ef",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=[]; novelty=0.292; reason=Selected rank #5 (score=0.5652, diversity_novelty=0.292, all modality safety/developability filters passed)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-013",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_stapled",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.[S5].T.F.T.[S5].D.V.[am]}$PEPTIDE1,PEPTIDE1,4:R3-8:R3\"RCM\"$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft staple peptide analog (S5(4)–S5(8) RCM i,i+4)",
+      "backbone": "Macrocyclic peptide",
+      "modifications": [
+        "mode:staple",
+        "mutation:S5(4)–S5(8) RCM i,i+4"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-013",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5641,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "b01c288e8b945afeaca02679a5a979334c47ec84d0e31112de09f80f41b6a942",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.5641) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5641 (novelty=0.500) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5641 (novelty=0.500) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "537abf66a4cc676df5f28d09761e661b5aeb660edda3c4213071375db9c25047",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.500; reason=Passed filters (score=0.5641) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-016",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_lipopeptide",
+    "sequence_or_structure": "PEPTIDE1{[C12].H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft lipidation peptide analog (N-term C12 lauroylation)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:lipidation",
+        "mutation:N-term C12 lauroylation"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "albumin_binding_acylation",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-016",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.5026,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "d5e29579e380417c401273ace8ff87c8c485d97dba419107415c94ca9c3b6c80",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.5026) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.5026 (novelty=0.261) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.5026 (novelty=0.261) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "17d3a95e05a126248790d3ec9d49ace44c507fdee13fd9e94359712b86944a45",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.261; reason=Passed filters (score=0.5026) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-011",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft truncation peptide analog (C-term -2 truncation)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:truncation",
+        "mutation:C-term -2 truncation"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-011",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.49,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "41f6ead4cfaff71107cc203d730cea6760729328b207f57312199d7d49e0f759",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4900) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4900 (novelty=0.348) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4900 (novelty=0.348) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "abda318e09d4abe8bb9363d433ff54f639b961513f3a4914ea6fb8f63c8771cd",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.348; reason=Passed filters (score=0.4900) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-015",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_lipopeptide",
+    "sequence_or_structure": "PEPTIDE1{[C16].H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft lipidation peptide analog (N-term C16 palmitoylation)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:lipidation",
+        "mutation:N-term C16 palmitoylation"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "albumin_binding_acylation",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-015",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4795,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "72514e064db70a11618ace01156852f8e43b14c72b9bd57b7b695457b23d68dd",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4795) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4795 (novelty=0.261) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4795 (novelty=0.261) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "cea09993e76212713b05b4448930819336ea6c71113a3be1bc768862eddf37d8",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.261; reason=Passed filters (score=0.4795) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-010",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.D.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft truncation peptide analog (C-term -1 truncation)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:truncation",
+        "mutation:C-term -1 truncation"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-010",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4657,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "04dc410edc0c3b513a006765d28e69076f7c807882d5f3e4b839e15fed5f53d1",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4657) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4657 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4657 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "066dbc84bca29e41f5e76c484e758aa29d680158c6daabbd98af989235fd7e27",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.375; reason=Passed filters (score=0.4657) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-002",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.A.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft ala peptide analog (Gly -> Ala)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:ala",
+        "mutation:Gly -> Ala"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-002",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4565,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "77a412cca2b696c969cdb673bf6b491ad66c3cd6f81e21191c810e6548d9b713",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4565) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4565 (novelty=0.304) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4565 (novelty=0.304) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "18f6f9fad364e16e4a32af4a0315c99c4acae7497f094ec6311760ce9818a151",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.304; reason=Passed filters (score=0.4565) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-001",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft parent peptide analog (parent_seed)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:parent",
+        "mutation:parent_seed"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-001",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4551,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "9d4b9786343701c592c28c2c609cf71d2a22b7af3e7a7e60285a5b99a2b0ed82",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Discarded for shortlist diversity (3-mer Jaccard=0.82 > threshold 0.78 vs higher-ranked selected candidate)",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4551 (novelty=0.182) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4551 (novelty=0.182) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "b85a21a2675c14cefeb8c2e121d23b712218398c3a089c46b2031294c2f9e920",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['parent_reference_baseline', 'low_diversity_near_duplicate']; novelty=0.182; reason=Discarded for shortlist diversity (3-mer Jaccard=0.82 > threshold 0.78 vs higher-ranked selected candidate)"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-003",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.A.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft ala peptide analog (Phe -> Ala)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:ala",
+        "mutation:Phe -> Ala"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-003",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4551,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "b185180abf284580b392249a9784961cd25e171387230c0b1b83c0b1e0e401ed",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4551) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4551 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4551 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "9044d7b61752fb87e0c87d594a8e4ae33a1cdb1cdbcfd15fbf3e949e8b22661a",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.375; reason=Passed filters (score=0.4551) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-014",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_stapled",
+    "sequence_or_structure": "PEPTIDE1{H.[S5].E.G.T.[S5].T.S.D.V.[am]}$PEPTIDE1,PEPTIDE1,2:R3-6:R3\"RCM\"$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft staple peptide analog (S5(2)–S5(6) RCM i,i+4)",
+      "backbone": "Macrocyclic peptide",
+      "modifications": [
+        "mode:staple",
+        "mutation:S5(2)–S5(6) RCM i,i+4"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-014",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4536,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "81492439f43225ea8984ca2356110a703f959eb4708709e6ff7e84a8536fc3ea",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4536) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4536 (novelty=0.694) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4536 (novelty=0.694) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "d2f70e70e479e075181e8b32ff4cfe22a4e9f2e5a7c68fdaefcc4c63b8ca97c7",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.694; reason=Passed filters (score=0.4536) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-005",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{H.[Aib].W.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft trp peptide analog (Pos 3: Glu -> Trp)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:trp",
+        "mutation:Pos 3: Glu -> Trp"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-005",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4327,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "cdd01dc983a9149d2915a0504a53ac5a956049cacb397caad5eb44ab75da65fa",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4327) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4327 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4327 (novelty=0.375) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "06aa922d0660f8023b32812afdc55a61db6696abb3f2a7c92596191576331769",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.375; reason=Passed filters (score=0.4327) but ranked below shortlist top_k=5"
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "PEP-GLP1R-004",
+    "indication": "diabetes",
+    "human_target": "GLP1R",
+    "modality": "peptide_linear",
+    "sequence_or_structure": "PEPTIDE1{W.[Aib].E.G.T.F.T.S.D.V.[am]}$$$$",
+    "sequence_representation": "helm",
+    "modifications_chemistry": {
+      "summary": "WP-03 GeneCraft trp peptide analog (Pos 1: His -> Trp)",
+      "backbone": "Linear / modified peptide backbone",
+      "modifications": [
+        "mode:trp",
+        "mutation:Pos 1: His -> Trp"
+      ]
+    },
+    "mechanism": "GLP-1R class-B GPCR incretin agonist core with Aib8 DPP-4 proteolytic shielding",
+    "delivery": {
+      "system": "free_peptide",
+      "route": "Subcutaneous (SC) or oral bRo5 macrocycle",
+      "target_tissue": "Human GLP1R target compartment (diabetes)"
+    },
+    "TPP": {
+      "id": "TPP-WP03-PEP-GLP1R-DIABETES",
+      "target_indication": "diabetes",
+      "route_of_administration": "Subcutaneous (SC) weekly or oral bRo5 macrocycle",
+      "dosing_frequency": "QW (SC) or QD (oral macrocycle)",
+      "potency_target": "Functional EC50/IC50 <= 10 nM on human GLP1R (pending experimental assay)",
+      "selectivity_target": ">= 100x over off-target human paralogs",
+      "safety_margin_target": "No confident OutOfDomain toxicity alerts; protease-shielded core",
+      "cmc_constraints": "SPPS-feasible <= 35 residues or macrocycle descriptor only (no synthesis placed)"
+    },
+    "stage": "stage_3",
+    "gate_ref": "G3",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-WP03-PEP-GLP1R-004",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "type": "predicted",
+        "value": 0.4282,
+        "unit": "wp03_composite_triage_score_0_1",
+        "source": "wp03_discovery_shortlist:peptide:GLP1R:diabetes",
+        "tool": "genecraft-cli",
+        "tool_version": "genecraft-cli 0.4.2",
+        "sha256": "96e9a4396c2e76460653208267d0e048397dd7dfc09e9d054bb4cb051b5e3bdd",
+        "date": "2026-12-25T12:00:00Z",
+        "interpretation": "DISCARDED (negative preserved): Passed filters (score=0.4282) but ranked below shortlist top_k=5",
+        "model_card_ref": "MC-WP03-PEP-GLP1R",
+        "gate_ref": "G3",
+        "is_negative_result": true,
+        "provenance_author": "CraftBio WP-03 Discovery Pipeline",
+        "uncertainty_note": "Score=0.4282 (novelty=0.304) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+        "synthetic_pilot": true
+      }
+    ],
+    "uncertainty": {
+      "level": "high",
+      "applicability_domain_status": "unknown",
+      "abstention_recommended": true,
+      "summary": "Score=0.4282 (novelty=0.304) uses deterministic GeneCraft protease/bRo5 heuristics (WP-02 conditional_pass without native AD; AdmetCraft small-mol QSAR flagged OutOfDomain/abstain).",
+      "missing_data": [
+        "Target binding affinity (Kd/EC50) not predicted (GeneCraft/DockCraft co-fold unavailable offline)",
+        "MHC-II peptide immunogenicity not exposed via CLI (deferred to WP-04)",
+        "Experimental proteolytic half-life & permeability (deferred to G4-G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Retain in WP-01 negative ledger as discarded design-space control; do not advance to G4",
+      "falsification_criterion": "Re-evaluate only if chemistry redesign removes recorded filter liability",
+      "target_gate": "G4",
+      "owner": "CraftBio Human Discovery Lead"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "synthetic",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio WP-03 Discovery Pipeline",
+      "date": "2026-12-25T12:00:00Z",
+      "source": "Lau et al. J Med Chem 2015; Perkovic et al. NEJM 2024 (PMID:38785209)",
+      "sha256": "1a7e5d7b502346d1d19028b2b0aa43c41b0cb2434930ed2ceba23b8fbb6522ec",
+      "tool": "craftbio-discover",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": true,
+    "notes": "flags=['below_top_k_cutoff']; novelty=0.304; reason=Passed filters (score=0.4282) but ranked below shortlist top_k=5"
+  }
+]

@@ -1,0 +1,564 @@
+{
+  "schema_version": "craftbio-wp05-constructs-bundle/1.0",
+  "batch_name": "mrna_fgf21",
+  "indication": "MASLD",
+  "human_target": "FGF21",
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "designs": [
+    {
+      "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "variant_name": "Linear mRNA (hba1 5'-UTR, CleanCap AG Cap1, m1Psi, segmented A30-L10-A70)",
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GAAUAAACUAGUAUUCUUCUGGUCCCCACAGACUCAGAGAGAACCCGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGACUGGUACUGCAUGCACGCAAUGCUAGCUGCCCCUUUCCCGUCCUGGGUACCCCGAGUCUCCCCCGACCUCGGGUCCCAGGUAUGCUCCCACCUCCACCUGCCCCACUCACCACCUCUGCUAGUUCCAGACACCUCCCAAGCACGCAGCAAUGCAGCUCAAAACGCUUAGCCUAGCCACACCCCCACGGGAAACAGCAGUGAUUAACCUUUAGCAAUAAACGAAAGUUUAACUAAGCUAUACUAACCCCAGGGUUGGUCAAUUUCGUGCCAGCCACACCGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCAUAUGACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "total_length_nt": 732,
+      "protein_aa": "MHPIPDSSPLLQFGGQVRQRYLYTDDAQQTEAHLEIREDGTVGGAADQSPESLLQLKALKPGVIQILGVKTSRFLCQRPDGALYGSLHFDPEACSF",
+      "translation_verified": true,
+      "annotations": [
+        {
+          "feature": "5utr_hba1",
+          "start_1based": 1,
+          "end_1based": 46,
+          "length_nt": 46,
+          "rationale": "Open human alpha-globin 5'-UTR promoting 43S ribosome scanning"
+        },
+        {
+          "feature": "kozak",
+          "start_1based": 47,
+          "end_1based": 52,
+          "length_nt": 6,
+          "rationale": "Canonical mammalian Kozak consensus upstream of AUG"
+        },
+        {
+          "feature": "cds_optimized",
+          "start_1based": 53,
+          "end_1based": 343,
+          "length_nt": 291,
+          "rationale": "Human codon-optimized FGF21 CDS (CAI=0.9663, U%=12.71, exact back-translation verified)"
+        },
+        {
+          "feature": "3utr_aes_mtrnr1",
+          "start_1based": 344,
+          "end_1based": 622,
+          "length_nt": 279,
+          "rationale": "Tandem AES-mtRNR1 stabilizing 3'-UTR extending cytoplasmic mRNA half-life"
+        },
+        {
+          "feature": "polya_segmented",
+          "start_1based": 623,
+          "end_1based": 732,
+          "length_nt": 110,
+          "rationale": "Segmented poly(A) (A30-L10-A70) reducing plasmid DNA recombination"
+        }
+      ],
+      "capping": {
+        "type": "CleanCap_AG_Cap1_cotranscriptional",
+        "cap_structure": "m7GpppAmG",
+        "rig_i_evasion": true
+      },
+      "poly_a": {
+        "type": "segmented_a30_l10_a70",
+        "length_nt": 110,
+        "plasmid_recombination_risk": "low"
+      },
+      "nucleoside_chemistry": {
+        "modification": "N1-methylpseudouridine (m1Psi)",
+        "substitution_pct": 100,
+        "tlr7_8_silencing": true
+      },
+      "turner2004_leader_fold": {
+        "folded_len": 120,
+        "mfe_kcal_mol": -38.16,
+        "dot_bracket": ".............(((((((((((......))).)))).)))).((((..((..(((((....((((((..(((((.....)))))...)))).))...)))))))..))))........",
+        "max_stem_bp": 5,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "turner2004_sliding_profile": {
+        "length_nt": 732,
+        "window_nt": 40,
+        "n_windows": 35,
+        "first_30nt_mfe_kcal_mol": -2.03,
+        "mean_window_mfe_kcal_mol": -5.81,
+        "min_window_mfe_kcal_mol": -15.7,
+        "max_stem_bp": 7,
+        "mean_unpaired_pct": 62.14,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; sliding window)"
+      },
+      "cds_optimization": {
+        "cai_human": 0.9663,
+        "gc_percent": 69.76,
+        "uridine_percent": 12.71,
+        "constraints_audit": {
+          "restriction_sites_found": [],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": true
+        }
+      },
+      "explainable_scores": {
+        "codon_optimization_and_translation": {
+          "cai_human": 0.9663,
+          "translation_verified": true,
+          "has_kozak_or_ires": true,
+          "verdict": "pass",
+          "threshold": "CAI >= 0.80 & exact back-translation == True"
+        },
+        "turner2004_5prime_accessibility": {
+          "first_30nt_mfe_kcal_mol": -2.03,
+          "leader_mfe_kcal_mol": -38.16,
+          "mean_unpaired_pct": 62.14,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)",
+          "verdict": "pass",
+          "threshold": "Turner-2004 first-30nt MFE >= -10.0 kcal/mol"
+        },
+        "sequence_constraints_and_dsrna": {
+          "cds_uridine_pct": 12.71,
+          "max_local_stem_bp": 7,
+          "g_quadruplex_count": 0,
+          "cds_constraints_clean": true,
+          "verdict": "pass",
+          "threshold": "Clean CDS motifs, modified nucleoside/Cap1, max stem < 14 bp"
+        },
+        "ivt_manufacturing_feasibility": {
+          "total_length_nt": 732,
+          "capping_strategy": "CleanCap_AG_Cap1_cotranscriptional",
+          "poly_a_strategy": "segmented_a30_l10_a70",
+          "purification_required": "Cellulose or RP-HPLC dsRNA removal + capillary electrophoresis integrity QC",
+          "risk_flags": [],
+          "verdict": "pass",
+          "threshold": "Zero critical IVT/capping/dsRNA flags"
+        }
+      },
+      "ivt_feasibility_notes": [
+        "T7 RNA polymerase IVT with 100% m1Psi-TP + CleanCap AG (Cap1) co-transcriptional capping.",
+        "Cellulose or RP-HPLC dsRNA depletion mandatory prior to LNP encapsulation (WP-06/WP-08)."
+      ],
+      "delivery_status": "pending_wp06",
+      "source_citation": "UniProtKB Q9NSA1 (Homo sapiens FGF21); Kharitonenkov et al. Endocrinology 2007",
+      "synthetic_pilot": true,
+      "construct_sha256": "3ae02cacb1dec3a33b63d7fd76343135c234827f9f283bb715d219b9eb4bd9c1"
+    },
+    {
+      "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "variant_name": "Circular RNA (Anabaena PIE back-splicing + CVB3 IRES + optimized CDS)",
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGACGAACUACCCCGAGACUUCGGUCUCGGGGAGAAACCCUUAAAACAGCCUGUGGGUUGAUCCCACCCACAGGCCCAUUGGGCGCUAGCACUCUGGUAUCACGGUACCUUUGUGCGCCUGUUUUAUACCCCCUCCCCCAACUGUAACUUAGAAGUAACACACACCGGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAGGGUUUCUCCCCGAGACCGAAGUCUCGGGGUAGUUCGUCC",
+      "total_length_nt": 504,
+      "protein_aa": "MHPIPDSSPLLQFGGQVRQRYLYTDDAQQTEAHLEIREDGTVGGAADQSPESLLQLKALKPGVIQILGVKTSRFLCQRPDGALYGSLHFDPEACSF",
+      "translation_verified": true,
+      "annotations": [
+        {
+          "feature": "pie_5prime_homology_arm",
+          "start_1based": 1,
+          "end_1based": 40,
+          "length_nt": 40,
+          "rationale": "5' permuted intron-exon (PIE) homology/spacer arm enabling autocatalytic back-splicing"
+        },
+        {
+          "feature": "cvb3_ires",
+          "start_1based": 41,
+          "end_1based": 167,
+          "length_nt": 127,
+          "rationale": "Cap-independent CVB3-class IRES recruiting eIF4G/40S ribosome without 5'-Cap"
+        },
+        {
+          "feature": "kozak",
+          "start_1based": 168,
+          "end_1based": 173,
+          "length_nt": 6,
+          "rationale": "Initiation context adjacent to CDS AUG"
+        },
+        {
+          "feature": "cds_optimized",
+          "start_1based": 174,
+          "end_1based": 464,
+          "length_nt": 291,
+          "rationale": "Human codon-optimized FGF21 CDS (exact back-translation verified)"
+        },
+        {
+          "feature": "pie_3prime_homology_arm",
+          "start_1based": 465,
+          "end_1based": 504,
+          "length_nt": 40,
+          "rationale": "3' PIE complementary arm closing covalent circular junction"
+        }
+      ],
+      "capping": {
+        "type": "none_required_covalently_closed_circle",
+        "cap_structure": "circular",
+        "rig_i_evasion": true
+      },
+      "poly_a": {
+        "type": "none_required_circular_exonuclease_resistant",
+        "length_nt": 0,
+        "plasmid_recombination_risk": "none"
+      },
+      "nucleoside_chemistry": {
+        "modification": "native_nucleosides_m6A_tuned_for_PIE_splicing",
+        "substitution_pct": 0,
+        "tlr7_8_silencing": false
+      },
+      "turner2004_leader_fold": {
+        "folded_len": 120,
+        "mfe_kcal_mol": -51.47,
+        "dot_bracket": "((.....((.(((((((((....)))))))))))....))........((((((((((.(...).)))))))))).....((((((..(((....(((((....)))))..)))))))))",
+        "max_stem_bp": 10,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "turner2004_sliding_profile": {
+        "length_nt": 504,
+        "window_nt": 40,
+        "n_windows": 24,
+        "first_30nt_mfe_kcal_mol": -12.04,
+        "mean_window_mfe_kcal_mol": -9.04,
+        "min_window_mfe_kcal_mol": -19.41,
+        "max_stem_bp": 10,
+        "mean_unpaired_pct": 50.0,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; sliding window)"
+      },
+      "cds_optimization": {
+        "cai_human": 0.9663,
+        "gc_percent": 69.76,
+        "uridine_percent": 12.71,
+        "constraints_audit": {
+          "restriction_sites_found": [],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": true
+        }
+      },
+      "explainable_scores": {
+        "codon_optimization_and_translation": {
+          "cai_human": 0.9663,
+          "translation_verified": true,
+          "has_kozak_or_ires": true,
+          "verdict": "pass",
+          "threshold": "CAI >= 0.80 & exact back-translation == True"
+        },
+        "turner2004_5prime_accessibility": {
+          "first_30nt_mfe_kcal_mol": -12.04,
+          "leader_mfe_kcal_mol": -51.47,
+          "mean_unpaired_pct": 50.0,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)",
+          "verdict": "flag",
+          "threshold": "Turner-2004 first-30nt MFE >= -10.0 kcal/mol"
+        },
+        "sequence_constraints_and_dsrna": {
+          "cds_uridine_pct": 12.71,
+          "max_local_stem_bp": 10,
+          "g_quadruplex_count": 0,
+          "cds_constraints_clean": true,
+          "verdict": "pass",
+          "threshold": "Clean CDS motifs, modified nucleoside/Cap1, max stem < 14 bp"
+        },
+        "ivt_manufacturing_feasibility": {
+          "total_length_nt": 504,
+          "capping_strategy": "none_required_covalently_closed_circle",
+          "poly_a_strategy": "none_required_circular_exonuclease_resistant",
+          "purification_required": "Cellulose or RP-HPLC dsRNA removal + capillary electrophoresis integrity QC",
+          "risk_flags": [
+            "circrna_requires_pie_splicing_efficiency_and_rnase_r_enrichment_qc",
+            "tight_5prime_30nt_structure_may_impede_ribosome_scanning"
+          ],
+          "verdict": "flag",
+          "threshold": "Zero critical IVT/capping/dsRNA flags"
+        }
+      },
+      "ivt_feasibility_notes": [
+        "Note: 100% m1Psi inhibits group-I intron PIE self-splicing; requires post-splicing RNase R + HPLC purification to remove linear precursor and nicked RNA (WP-08).",
+        "Exonuclease-resistant closed circle extends intracellular duration vs linear mRNA."
+      ],
+      "delivery_status": "pending_wp06",
+      "source_citation": "UniProtKB Q9NSA1 (Homo sapiens FGF21); Kharitonenkov et al. Endocrinology 2007",
+      "synthetic_pilot": true,
+      "construct_sha256": "8dc206b1bd4dd805625553b843c71992f783a21ee69339d89d4446bd3ba449a0"
+    },
+    {
+      "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "variant_name": "Self-Amplifying RNA (therapeutic subgenomic expression descriptor + Cap1 + segmented polyA)",
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGAAUGGCGCGCCUCUAGCUGACUAGCUAGACCUAAACAGACACCGCCACCAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAGCUCGCUUUCUUGCUGUCCAAUUUCUAUUAAAGGUUCCUUUGUUCCCUAAGUCCAACUACUAAACUGGGGGAUAUUAUGAAGGGCCUUGAGCAUCUGGAUUCUGCCUAAUAAAAAACAUUUAUUUUCAUUGCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCAUAUGACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "total_length_nt": 584,
+      "protein_aa": "MHPIPDSSPLLQFGGQVRQRYLYTDDAQQTEAHLEIREDGTVGGAADQSPESLLQLKALKPGVIQILGVKTSRFLCQRPDGALYGSLHFDPEACSF",
+      "translation_verified": true,
+      "annotations": [
+        {
+          "feature": "sarna_subgenomic_junction",
+          "start_1based": 1,
+          "end_1based": 45,
+          "length_nt": 45,
+          "rationale": "Descriptor-only subgenomic leader annotation (standard non-tropism-modified therapeutic backbone)"
+        },
+        {
+          "feature": "kozak",
+          "start_1based": 46,
+          "end_1based": 51,
+          "length_nt": 6,
+          "rationale": "Mammalian Kozak initiation context"
+        },
+        {
+          "feature": "cds_optimized",
+          "start_1based": 52,
+          "end_1based": 342,
+          "length_nt": 291,
+          "rationale": "Human codon-optimized FGF21 CDS (exact back-translation verified)"
+        },
+        {
+          "feature": "3utr_hbb",
+          "start_1based": 343,
+          "end_1based": 474,
+          "length_nt": 132,
+          "rationale": "Compact stabilizing 3'-UTR"
+        },
+        {
+          "feature": "polya_segmented",
+          "start_1based": 475,
+          "end_1based": 584,
+          "length_nt": 110,
+          "rationale": "Segmented poly(A) tail"
+        }
+      ],
+      "capping": {
+        "type": "enzymatic_Vaccinia_Cap1",
+        "cap_structure": "m7GpppNm",
+        "rig_i_evasion": true
+      },
+      "poly_a": {
+        "type": "segmented_a30_l10_a70",
+        "length_nt": 110,
+        "plasmid_recombination_risk": "low"
+      },
+      "nucleoside_chemistry": {
+        "modification": "5mC_compatible_with_RdRp_and_Cap1",
+        "substitution_pct": 100,
+        "tlr7_8_silencing": true
+      },
+      "turner2004_leader_fold": {
+        "folded_len": 120,
+        "mfe_kcal_mol": -43.59,
+        "dot_bracket": ".............(((((((....))))))).....((((..(((((..((..(((((....((((((..(((((.....)))))...)))).))...)))))))..)))))..))))..",
+        "max_stem_bp": 7,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "turner2004_sliding_profile": {
+        "length_nt": 584,
+        "window_nt": 40,
+        "n_windows": 28,
+        "first_30nt_mfe_kcal_mol": -4.89,
+        "mean_window_mfe_kcal_mol": -5.36,
+        "min_window_mfe_kcal_mol": -15.7,
+        "max_stem_bp": 9,
+        "mean_unpaired_pct": 65.18,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; sliding window)"
+      },
+      "cds_optimization": {
+        "cai_human": 0.9663,
+        "gc_percent": 69.76,
+        "uridine_percent": 12.71,
+        "constraints_audit": {
+          "restriction_sites_found": [],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": true
+        }
+      },
+      "explainable_scores": {
+        "codon_optimization_and_translation": {
+          "cai_human": 0.9663,
+          "translation_verified": true,
+          "has_kozak_or_ires": true,
+          "verdict": "pass",
+          "threshold": "CAI >= 0.80 & exact back-translation == True"
+        },
+        "turner2004_5prime_accessibility": {
+          "first_30nt_mfe_kcal_mol": -4.89,
+          "leader_mfe_kcal_mol": -43.59,
+          "mean_unpaired_pct": 65.18,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)",
+          "verdict": "pass",
+          "threshold": "Turner-2004 first-30nt MFE >= -10.0 kcal/mol"
+        },
+        "sequence_constraints_and_dsrna": {
+          "cds_uridine_pct": 12.71,
+          "max_local_stem_bp": 9,
+          "g_quadruplex_count": 0,
+          "cds_constraints_clean": true,
+          "verdict": "pass",
+          "threshold": "Clean CDS motifs, modified nucleoside/Cap1, max stem < 14 bp"
+        },
+        "ivt_manufacturing_feasibility": {
+          "total_length_nt": 584,
+          "capping_strategy": "enzymatic_Vaccinia_Cap1",
+          "poly_a_strategy": "segmented_a30_l10_a70",
+          "purification_required": "Cellulose or RP-HPLC dsRNA removal + capillary electrophoresis integrity QC",
+          "risk_flags": [
+            "sarna_full_replicon_length_approx_9_to_11kb_high_dsrna_purification_required"
+          ],
+          "verdict": "flag",
+          "threshold": "Zero critical IVT/capping/dsRNA flags"
+        }
+      },
+      "ivt_feasibility_notes": [
+        "SCOPE-GUARD: Descriptor only; no viral tropism or replication gain-of-function modification.",
+        "Full saRNA replicon (~9-11 kb) exhibits lower IVT yield, higher shear sensitivity, and transient dsRNA intermediates requiring innate-immune management (WP-06/WP-08)."
+      ],
+      "delivery_status": "pending_wp06",
+      "source_citation": "UniProtKB Q9NSA1 (Homo sapiens FGF21); Kharitonenkov et al. Endocrinology 2007",
+      "synthetic_pilot": true,
+      "construct_sha256": "bbd04d20c523e67b58c9be5bd9a3ff378f18ef35b5d87d434dfdd643f0f3f9c0"
+    },
+    {
+      "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "variant_name": "Negative Control: Uncapped unmodified U/GU-rich mRNA (expected G4 fail)",
+      "is_negative_control": true,
+      "sequence_rna_5to3": "UGUGUUGUGUUGUGUUGUGUUGUGUUGUGUAUGCACCCCAUCCCCGACAGCAGCCCCUUGCUGCAAUUCGGCGGCCAGGUGCGGCAGCGGUACCUGUACACCGACGACGCCCAGCAGACCGAGGCCCACCUGGAGAUCCGGGAGGACGGCACCGUGGGCGGCGCCGCCGACCAGAGCCCCGAGAGCCUGCUGCAACUGAAGGCCCUGAAGCCCGGCGUGAUCCAGAUCCUGGGCGUGAAGACCAGCCGGUUCCUGUGCCAGCGGCCCGACGGCGCCCUGUACGGCAGCCUGCACUUCGACCCCGAGGCCUGCUCCUUCUGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "total_length_nt": 421,
+      "protein_aa": "MHPIPDSSPLLQFGGQVRQRYLYTDDAQQTEAHLEIREDGTVGGAADQSPESLLQLKALKPGVIQILGVKTSRFLCQRPDGALYGSLHFDPEACSF",
+      "translation_verified": true,
+      "annotations": [
+        {
+          "feature": "5utr_immunogenic_neg",
+          "start_1based": 1,
+          "end_1based": 30,
+          "length_nt": 30,
+          "rationale": "Intentionally immunostimulatory UGUGU-rich negative control leader"
+        },
+        {
+          "feature": "cds_optimized",
+          "start_1based": 31,
+          "end_1based": 321,
+          "length_nt": 291,
+          "rationale": "Same verified CDS paired with unsafe capping/chemistry for G4 contrast"
+        },
+        {
+          "feature": "polya_standard",
+          "start_1based": 322,
+          "end_1based": 421,
+          "length_nt": 100,
+          "rationale": "Monolithic A100 poly(A) control"
+        }
+      ],
+      "capping": {
+        "type": "uncapped",
+        "cap_structure": "5'-ppp",
+        "rig_i_evasion": false
+      },
+      "poly_a": {
+        "type": "standard_a100",
+        "length_nt": 100,
+        "plasmid_recombination_risk": "moderate"
+      },
+      "nucleoside_chemistry": {
+        "modification": "unmodified",
+        "substitution_pct": 0,
+        "tlr7_8_silencing": false
+      },
+      "turner2004_leader_fold": {
+        "folded_len": 120,
+        "mfe_kcal_mol": -41.65,
+        "dot_bracket": ".(((((((...((((.(.((..((((((...((((((....((((((..(((((.....)))))...)))).))...))))))))))))..)))...))))..)))))))..........",
+        "max_stem_bp": 7,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "turner2004_sliding_profile": {
+        "length_nt": 421,
+        "window_nt": 40,
+        "n_windows": 20,
+        "first_30nt_mfe_kcal_mol": 0.0,
+        "mean_window_mfe_kcal_mol": -5.98,
+        "min_window_mfe_kcal_mol": -14.0,
+        "max_stem_bp": 7,
+        "mean_unpaired_pct": 62.0,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; sliding window)"
+      },
+      "cds_optimization": {
+        "cai_human": 0.9663,
+        "gc_percent": 69.76,
+        "uridine_percent": 12.71,
+        "constraints_audit": {
+          "restriction_sites_found": [],
+          "cryptic_splice_motifs_found": [],
+          "are_instability_count": 0,
+          "tlr7_8_motifs_count": 0,
+          "homopolymers_ge_5nt": [],
+          "tandem_repeats_ge_10nt": [],
+          "g_quadruplex_count": 0,
+          "clean_constraints": true
+        }
+      },
+      "explainable_scores": {
+        "codon_optimization_and_translation": {
+          "cai_human": 0.9663,
+          "translation_verified": true,
+          "has_kozak_or_ires": false,
+          "verdict": "pass",
+          "threshold": "CAI >= 0.80 & exact back-translation == True"
+        },
+        "turner2004_5prime_accessibility": {
+          "first_30nt_mfe_kcal_mol": 0.0,
+          "leader_mfe_kcal_mol": -41.65,
+          "mean_unpaired_pct": 62.0,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)",
+          "verdict": "pass",
+          "threshold": "Turner-2004 first-30nt MFE >= -10.0 kcal/mol"
+        },
+        "sequence_constraints_and_dsrna": {
+          "cds_uridine_pct": 12.71,
+          "max_local_stem_bp": 7,
+          "g_quadruplex_count": 0,
+          "cds_constraints_clean": true,
+          "verdict": "fail",
+          "threshold": "Clean CDS motifs, modified nucleoside/Cap1, max stem < 14 bp"
+        },
+        "ivt_manufacturing_feasibility": {
+          "total_length_nt": 421,
+          "capping_strategy": "uncapped",
+          "poly_a_strategy": "standard_a100",
+          "purification_required": "Cellulose or RP-HPLC dsRNA removal + capillary electrophoresis integrity QC",
+          "risk_flags": [
+            "cap0_or_uncapped_elevated_rig_i_ifit1_innate_risk",
+            "unmodified_uridine_elevated_tlr7_8_and_dsrna_immunogenicity"
+          ],
+          "verdict": "fail",
+          "threshold": "Zero critical IVT/capping/dsRNA flags"
+        }
+      },
+      "ivt_feasibility_notes": [
+        "Negative control expected to FAIL WP-04 Gate G4 on innate immunogenicity & serum stability."
+      ],
+      "delivery_status": "pending_wp06",
+      "source_citation": "UniProtKB Q9NSA1 (Homo sapiens FGF21); Kharitonenkov et al. Endocrinology 2007",
+      "synthetic_pilot": true,
+      "construct_sha256": "3b8761adc60f41137e0a00d2436555b921c680bc583d7998dd1a5b339c1073fe"
+    }
+  ],
+  "bundle_sha256": "1410a36fd4d5887cbb3538e314fc91da1d498c6a2f094f61b098ff2c8924826c"
+}

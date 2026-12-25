@@ -1,0 +1,96 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-WP12-G5-SUMMARY-APTAMER_VEGFA_DIABETES",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "plasmid_dna_vector"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-pilot-summary/1.0",
+    "url_or_path": "structure/wp12/pilots/aptamer_vegfa_diabetes/g5_summary.json",
+    "version": "1.0.0",
+    "sha256": "e967a2fe89bb2610dcc49c3060cf3ba9678e92e408ed676df77e1330007d8860",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "original_sha256": "e967a2fe89bb2610dcc49c3060cf3ba9678e92e408ed676df77e1330007d8860"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "pilot_slug": "aptamer_vegfa_diabetes",
+    "human_targets": [
+      "VEGFA"
+    ],
+    "indications": [
+      "diabetes"
+    ],
+    "modalities": [
+      "aptamer",
+      "plasmid_dna_vector"
+    ],
+    "n_candidates": 6,
+    "counts": {
+      "g5_pass": 0,
+      "g5_conditional_pass": 5,
+      "g5_fail": 1
+    },
+    "campaign_g5_decision": "conditional_pass",
+    "failed_candidate_ids": [
+      "APT-VEGFA-NEG-UNMOD-UNFOLDED"
+    ],
+    "abstained_3d_candidate_ids": [],
+    "artifacts": {
+      "structural_assessment_sha256": "29ce9dd2db9643d8e71b1466c2c92f6f6bcebba3e34cfbfd11d8ad5e6861b270",
+      "complex_models_sha256": "9e36a19e5bf38f61dc6ef1714bc87a2046e9130a69e356f8fe39cd2ff0e28e46",
+      "membrane_proxy_sha256": "266246373c05425ce98c87dd8e33ac4d58c0bc9663f56e14a692f7565207f7ec",
+      "accessibility_map_csv": "accessibility_map.csv",
+      "ledger_path": "wp12_ledger.jsonl",
+      "ledger_entries": 14,
+      "ledger_negatives_preserved": 2,
+      "ledger_final_chain_sha256": "adf534cb2b395dbec7fa26303c1fb8e7ac0f18bbae5a524cf42025f4fc873a2d"
+    },
+    "g5_honesty_guarantees": {
+      "all_hypotheses_labeled_predicted": true,
+      "zero_measured_claims": true,
+      "zero_unconditional_pass": true,
+      "does_not_promote_g4_g6_g8_g9": true
+    }
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Pilot aptamer_vegfa_diabetes Gate G5=conditional_pass (conditional_pass=5, fail=1, pass=0); all predicted.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "daaf41a20be1f50d993f64fa74a03691027ff493b3b4becaedddd6b89b6daf65"
+}

@@ -1,0 +1,803 @@
+{
+  "schema_version": "craftbio-wp06-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "title": "somatic_editing_pnpla3_masld (PNPLA3 / MASLD)",
+  "n_candidates": 9,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_crispr_cas9",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 1495.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 96.0,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "4eda87de16cd3bd2564763ed94025bef2fde60e9f2f33f3c4ea444276eb39a83"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-BE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 5200
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_base_editing",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 1690.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 96.7,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "cf788629b107f359c276c6bb05d18c49f0356a1090c0fc3a687d94a404d732b9"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-PE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 6400
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_prime_editing",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 2080.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 97.9,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "2f3d4d7e11496e2c282ac68054ccfad020d3d4ba85789e34ecef5cb328b3cd79"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_crispr_cas9",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 1495.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 96.0,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "96bf7a859f3d82e6c01d2c9b4651d7a4f66e5dd9bdad56cc10b7e9dd3b47f4ed"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-BE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 5200
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_base_editing",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 1690.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 96.7,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "94cac518b718f4205cd44cbfb5dfbb373b75b9db119f6c06b10df9e500e6e567"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-PE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 6400
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_prime_editing",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 2080.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 97.9,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "148e95357136557c884919235ef49a6b70a38c49401085b0ec9333885fe0b21b"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "somatic_crispr_cas9",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": 1495.0,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 96.0,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "favorable_proxy",
+        "renal_filtration_risk_class": "shielded_by_nanoparticle_size",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "IVT_or_SPPS_cargo_plus_microfluidic_LNP_encapsulation",
+        "preliminary_cqas": [
+          "Hydrodynamic diameter 60-100 nm; PDI <= 0.15",
+          "Encapsulation efficiency >= 85% (RiboGreen)",
+          "Lipid identity/molar ratio within +/-5% nominal (HPLC-CAD/ELSD)",
+          "Residual ethanol below ICH Q3C limits; sterile 0.22 um filtration recovery; endotoxin <5 EU/kg",
+          "Cryoprotected frozen/lyophilized stability descriptor (Tris-sucrose pH 7.4)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Select T-junction vs staggered herringbone vs impingement-jet microfluidic mixer scale-up path",
+          "Define ionizable lipid excipient GMP grade & peroxide/aldehyde impurity limits (RNA-lipid adduct prevention)",
+          "Define dsRNA HPLC/cellulose removal & capping efficiency release specs (if mRNA/saRNA)"
+        ]
+      },
+      "handoff_sha256": "ccb21103c9a98b13a61c52163e09bd78a94e3f3582a1869287474cd7d8980deb"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "galnac_conjugate",
+      "target_tissue": "liver",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "galnac",
+          "attachment_site": "3_prime_sense",
+          "linker": "L96_triantennary_prolinol",
+          "valency": 3,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "GalNAc achieves high hepatocyte endocytosis via ASGPR recycling (~500k copies/cell), but cytosolic endosomal escape (~1-2% fraction) remains the dominant PD bottleneck."
+      ],
+      "risks": [],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "sirna_galnac",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "galnac_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "triantennary_high_proxy",
+        "endosomal_escape_class": "rate_limiting_endosomal_bottleneck_proxy",
+        "renal_filtration_risk_class": "moderate_hepatic_vs_renal_partition",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_galnac_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "f33bd46e86e9c14480aa4cb97ca1a60ca61cab57587a304a3846a3ff86156e24"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "liver",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "PS-backbone ASO achieves moderate hepatic uptake without GalNAc, but GalNAc conjugation is typically required for low-dose hepatic MASLD efficacy."
+      ],
+      "risks": [
+        "Unconjugated gymnotic PS-ASO has 5-10x lower hepatocyte potency than GalNAc-ASO and higher renal proximal-tubule accumulation."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aso_gapmer",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "rate_limiting_endosomal_bottleneck_proxy",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "c37c9e234801a5c9664aa83a1f2347c1231c20c2a03b4443f000386f09be1dc0"
+    }
+  ],
+  "bundle_sha256": "a8b0e6584b8d674cbf6977c3eed951349ebdcb11314e42a30afc19a33efedffd"
+}

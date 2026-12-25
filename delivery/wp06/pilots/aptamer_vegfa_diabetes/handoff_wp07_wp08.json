@@ -1,0 +1,504 @@
+{
+  "schema_version": "craftbio-wp06-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "title": "aptamer_vegfa_diabetes (VEGFA / diabetes)",
+  "n_candidates": 6,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "peg_aptamer",
+          "attachment_site": "5_prime_aptamer",
+          "linker": "PEG40k_branched_amide",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "PEGylated nuclease-stabilized aptamer (pegaptanib/avacincaptad class) acts extracellularly without requiring endosomal escape."
+      ],
+      "risks": [
+        "40 kDa PEGylation prevents rapid renal clearance of ~8-14 kDa aptamer, but anti-PEG immunogenicity & local/intravitreal viscosity require CMC/PK confirmation.",
+        "Cargo failed WP-04 innate immunogenicity; endosomal TLR7/8 activation risk amplified during receptor-mediated endocytosis."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_peg_aptamer_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "49b138a4489b95d39bb381fd257a643ad88c957bbd4e7c9dc732d0b38b2d33a6"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "peg_aptamer",
+          "attachment_site": "5_prime_aptamer",
+          "linker": "PEG40k_branched_amide",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "PEGylated nuclease-stabilized aptamer (pegaptanib/avacincaptad class) acts extracellularly without requiring endosomal escape."
+      ],
+      "risks": [
+        "40 kDa PEGylation prevents rapid renal clearance of ~8-14 kDa aptamer, but anti-PEG immunogenicity & local/intravitreal viscosity require CMC/PK confirmation."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_peg_aptamer_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "8239a344f5686339d9a7aea0db8563dfe084105fb204b3e106ab60c9807aae0f"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "peg_aptamer",
+          "attachment_site": "5_prime_aptamer",
+          "linker": "PEG40k_branched_amide",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "PEGylated nuclease-stabilized aptamer (pegaptanib/avacincaptad class) acts extracellularly without requiring endosomal escape."
+      ],
+      "risks": [
+        "40 kDa PEGylation prevents rapid renal clearance of ~8-14 kDa aptamer, but anti-PEG immunogenicity & local/intravitreal viscosity require CMC/PK confirmation."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_peg_aptamer_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "2105dde6a47cd1b35f23e8a71ef4321d2fc3313bdf8b02cce9e13d493903eeab"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision_with_delivery": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "peg_aptamer",
+          "attachment_site": "5_prime_aptamer",
+          "linker": "PEG40k_branched_amide",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [
+        "PEGylated nuclease-stabilized aptamer (pegaptanib/avacincaptad class) acts extracellularly without requiring endosomal escape."
+      ],
+      "risks": [
+        "40 kDa PEGylation prevents rapid renal clearance of ~8-14 kDa aptamer, but anti-PEG immunogenicity & local/intravitreal viscosity require CMC/PK confirmation."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "shielded_by_albumin_or_40kDa_PEG",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_peg_aptamer_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "6b7872fac9f456e8a0527dddf80db42fb25f3e04627d16fb967962a5039708a0"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_fail",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "composition": {
+        "conjugate": {
+          "conjugate_class": "unconjugated_reference",
+          "attachment_site": "none",
+          "linker": "none",
+          "valency": null,
+          "lipid_moiety": null,
+          "antibody_spec": null
+        }
+      },
+      "assumptions": [],
+      "risks": [
+        "Cargo failed WP-04 innate immunogenicity; endosomal TLR7/8 activation risk amplified during receptor-mediated endocytosis.",
+        "Cargo failed WP-04 serum stability; non-encapsulated conjugate cannot shield unprotected backbone from plasma nucleases/proteases.",
+        "Unconjugated 'aptamer' lacks protective carrier or targeting ligand for in vivo delivery."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Measured cellular uptake, endosomal escape/potency (EC50/IC50), and renal vs hepatic clearance",
+        "Measured human serum stability (LC-MS t1/2) & plasma protein binding fraction (fu)",
+        "Measured receptor/albumin binding affinity (SPR/BLI or equilibrium dialysis)"
+      ],
+      "experimental_measurements_required": [
+        "Conjugate identity, purity & site-of-conjugation verification (HRMS / RP-HPLC / IEX-HPLC)",
+        "Primary human cell functional assay (knockdown IC50 / receptor EC50) & human serum stability t1/2",
+        "Receptor/HSA binding (ASGPR SPR for GalNAc; HSA dialysis for lipopeptide; antigen BLI for AOC)"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "unconjugated_reference",
+        "route_of_administration": "Subcutaneous (SC) or IV (delivery formulation pending_wp06)",
+        "payload_mw_kda": null,
+        "apparent_pka": null,
+        "np_ratio": null,
+        "predicted_size_nm": null,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "extracellular_target_no_escape_required",
+        "renal_filtration_risk_class": "rapid_renal_clearance_unconjugated_risk",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "SPPS_or_phosphoramidite_synthesis_plus_unconjugated_reference_conjugation",
+        "preliminary_cqas": [
+          "Full-length product purity >= 85-90% (IP-RP-HPLC / UPLC-MS)",
+          "Conjugation stoichiometry & site fidelity (exact mass; single-species OAR/DAR if AOC)",
+          "Residual coupling reagents, heavy metals, solvents & endotoxin (<5 EU/kg)",
+          "Aggregation / high-molecular-weight species (SEC-HPLC) & injection viscosity (if SC)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Define phosphoramidite / SPPS solid-support vs post-synthetic conjugation route",
+          "Specify diastereomer / PS stereochemistry control & impurity profiling thresholds"
+        ]
+      },
+      "handoff_sha256": "8df964e368269d0e6fd6573b23d999424e003f08b5da740986657bdd0f54ea8b"
+    },
+    {
+      "schema_version": "craftbio-wp06-handoff-wp07-wp08/1.0",
+      "descriptor_only": true,
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "g4_decision_with_delivery": "fail",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_plus_governed_pdna_vector",
+      "target_tissue": "pancreas",
+      "composition": {
+        "lnp": {
+          "ionizable_lipid": "SM-102",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "lipid_to_payload_mass_ratio_ww": 22.77,
+          "buffer": "acetate_pH4.5",
+          "payload_type": "pdna",
+          "payload_nt_length": 1438
+        },
+        "governed_vector": {
+          "vector_id": "lnp_cpg_depleted_pdna",
+          "vector_class": "plasmid_dna_vector",
+          "genome_format": "non_viral_cpg_depleted_plasmid_or_minicircle_in_LNP",
+          "cassette_total_bp": 1438,
+          "max_payload_bp": 8000,
+          "utilization_pct": 18.0,
+          "governance_guards": {
+            "somatic_only": true,
+            "existing_serotype_or_backbone_only": true,
+            "replication_modified": false,
+            "tropism_modified": false,
+            "de_novo_capsid_designed": false
+          }
+        }
+      },
+      "assumptions": [
+        "Exact stoichiometry assumes 1 anionic phosphate charge per nucleotide and nominal lipid MW.",
+        "Hydrodynamic diameter, PDI, EE%, zeta, endosomal escape, and tropism are uncalibrated_pending_wp02 proxies.",
+        "Standard 4-component C14-PEG LNP assumes ApoE-LDLR hepatic uptake; extrahepatic pancreas/tumor delivery is low/unverified.",
+        "Vector selection is strictly restricted to existing non-replicating serotypes/backbones (no replication or tropism engineering)."
+      ],
+      "risks": [
+        "Low/moderate public tropism of existing lnp_cpg_depleted_pdna for human 'pancreas' (fit=0.35); Constrained by both extrahepatic LNP barrier and nuclear entry.",
+        "Non-viral LNP-pDNA avoids viral NAb and is repeat-dosable, but nuclear entry in non-dividing cells and cGAS-STING sensing require validation.",
+        "Tissue tropism barrier: Standard systemic IV LNPs accumulate >80% in liver; human pancreatic islet/beta-cell LNP tropism is an unresolved extrahepatic barrier requiring ligand targeting or local administration."
+      ],
+      "uncertainty": {
+        "calibration_status": "uncalibrated_pending_wp02",
+        "summary": "All WP-06 biophysical/biological delivery predictions remain uncalibrated pending labeled WP-02 delivery datasets and G7 assays."
+      },
+      "missing_data": [
+        "Cryo-TEM morphology, in vitro cellular expression/editing, and complement C3a/C5b-9 activation",
+        "Measured DLS hydrodynamic diameter & PDI",
+        "Measured RiboGreen encapsulation efficiency (EE%)",
+        "Measured TNS apparent pKa & electrophoretic zeta potential",
+        "Patient-population anti-vector NAb titer distribution (if AAV)",
+        "Preclinical biodistribution, transgene durability, hepatotoxicity/DRG margin & integration-site analysis"
+      ],
+      "experimental_measurements_required": [
+        "DLS Z-average diameter (nm) & PDI (target <=100 nm, PDI <=0.15)",
+        "LNP encapsulation efficiency (>=85%), hydrodynamic diameter (<110 nm) & PDI (<=0.15)",
+        "Primary human hepatocyte / target-cell functional potency & serum complement/CARPA panel",
+        "Residual E. coli genomic DNA, RNA, protein & endotoxin (<5 EU/kg)",
+        "RiboGreen RNA encapsulation efficiency (target >=85%) & integrity (capillary electrophoresis)",
+        "Supercoiled DNA fraction (>=90%) & antibiotic-resistance-free minicircle verification",
+        "TNS fluorescence apparent pKa titration & pH 7.4 zeta potential"
+      ],
+      "wp07_pbpk_pd_inputs": {
+        "evidence_tier": "uncalibrated_pending_wp02",
+        "modality": "plasmid_dna_vector",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "target_tissue": "pancreas",
+        "delivery_route_class": "lnp_plus_governed_pdna_vector",
+        "route_of_administration": "Somatic targeted therapeutic delivery (pending_wp06)",
+        "payload_mw_kda": 940.45,
+        "apparent_pka": 6.68,
+        "np_ratio": 6.0,
+        "predicted_size_nm": 95.8,
+        "albumin_binding_flag": false,
+        "hepatic_asgpr_uptake_class": "none",
+        "endosomal_escape_class": "viral_transduction_or_pdna_nuclear_entry_barrier",
+        "renal_filtration_risk_class": "none_vector_or_nanoparticle_cleared_by_RES",
+        "repeat_dosing_feasible": true
+      },
+      "wp08_cmc_preliminary_spec": {
+        "descriptor_only": true,
+        "no_purchasing_or_wet_execution": true,
+        "manufacturing_class": "E. coli GMP plasmid/minicircle fermentation + LNP microfluidic encapsulation; endotoxin (<5 EU/kg) & supercoiled >=90% QC.",
+        "preliminary_cqas": [
+          "Supercoiled DNA fraction (>=90%) & antibiotic-resistance-free minicircle verification",
+          "Residual E. coli genomic DNA, RNA, protein & endotoxin (<5 EU/kg)",
+          "LNP encapsulation efficiency (>=85%), hydrodynamic diameter (<110 nm) & PDI (<=0.15)"
+        ],
+        "open_cmc_decisions_for_wp08": [
+          "Confirm upstream platform (HEK293 vs Sf9 or E. coli minicircle) & scale-up cost model",
+          "Confirm mandatory biosafety release panel (rcAAV absence if AAV; endotoxin & CpG/supercoiled QC if pDNA)"
+        ]
+      },
+      "handoff_sha256": "37fe060b1962b7d893c39431f52abc675bec74cf984ac52eec503d2dd8075f70"
+    }
+  ],
+  "bundle_sha256": "809f64adc935836e70d45e0803e3717584587d3032c7fd7d9593e589011296d3"
+}

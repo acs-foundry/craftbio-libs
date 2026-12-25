@@ -1,0 +1,382 @@
+{
+  "schema_version": "craftbio-wp07-calibration/1.0",
+  "evaluated_utc": "2026-12-25T14:00:00Z",
+  "datasets": {
+    "wp02_peptides_halflife_regression_v1": {
+      "path": "benchmarks/wp02/datasets/peptides_halflife_regression_v1.jsonl",
+      "sha256": "515f63de26a9d922e742ac1c912e86ef1b789d0bd426793204223520bc00a738",
+      "n_records": 12
+    },
+    "wp07_pk_modality_literature_anchors_v1": {
+      "path": "pkpd/wp07/datasets/pk_modality_literature_anchors_v1.jsonl",
+      "manifest_path": "pkpd/wp07/datasets/manifest.json",
+      "sha256": "92f869aa3993b7e6392406717afbfbd929b9f3879ec0d43c4fb3ecd86d16cec2",
+      "n_records": 14
+    }
+  },
+  "wp02_admetcraft_peptide_baseline_comparison": {
+    "admetcraft_wp02_mae_log10_h": 1.029,
+    "admetcraft_wp02_spearman_rho": -0.143,
+    "admetcraft_wp02_ci90_coverage_pct": 50.0,
+    "admetcraft_status": "HARD_EXCLUDED_ON_PEPTIDES",
+    "wp07_pbpk_test_mae_log10_h": 0.321387,
+    "wp07_pbpk_test_rmse_log10_h": 0.418962,
+    "wp07_pbpk_test_spearman_rho": 0.969782,
+    "wp07_pbpk_test_ci90_coverage_pct": 87.5
+  },
+  "tracks_evaluated": [
+    {
+      "track_id": "wp07_pbpk_peptide_halflife_vs_wp02",
+      "task_type": "regression",
+      "target_unit": "log10(half_life_h)",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.3333,
+        "n_calibration": 4,
+        "n_test": 8,
+        "n_clusters_total": 10,
+        "split_sha256": "8336f5bc88f33c2a8bd794509d566788c3860204217e7a627e5da493b6719c97"
+      },
+      "n_calibration": 4,
+      "n_test": 8,
+      "conformal_alpha": 0.1,
+      "conformal_q_hat_log10_h": 0.6394,
+      "held_out_test_metrics": {
+        "n": 8,
+        "mae": 0.321387,
+        "rmse": 0.418962,
+        "spearman_rho": 0.969782,
+        "pearson_r": 0.965748,
+        "interval_coverage_pct": 87.5,
+        "mae_bootstrap_95ci": [
+          0.14155,
+          0.500575
+        ],
+        "abstention_rate": 0.0,
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 8,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        }
+      },
+      "full_set_reference_metrics": {
+        "n": 12,
+        "mae": 0.347558,
+        "rmse": 0.433318,
+        "spearman_rho": 0.950218,
+        "pearson_r": 0.933656,
+        "interval_coverage_pct": 91.67
+      },
+      "per_record_test": [
+        {
+          "record_id": "PK-PEP-04",
+          "human_target": "GIPR",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.932,
+          "predicted_log10_h": -0.8416,
+          "conformal_90ci": [
+            -1.481,
+            -0.2022
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-05",
+          "human_target": "GCGR",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.824,
+          "predicted_log10_h": -0.7852,
+          "conformal_90ci": [
+            -1.4246,
+            -0.1458
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-07",
+          "human_target": "FGF21",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.125,
+          "predicted_log10_h": -0.3904,
+          "conformal_90ci": [
+            -1.0298,
+            0.249
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-08",
+          "human_target": "SOCS1",
+          "modality": "peptide_linear",
+          "observed_log10_h": 0.613,
+          "predicted_log10_h": -0.2147,
+          "conformal_90ci": [
+            -0.8541,
+            0.4247
+          ],
+          "covered": false,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-09",
+          "human_target": "PCSK9",
+          "modality": "peptide_cyclic",
+          "observed_log10_h": 1.079,
+          "predicted_log10_h": 0.4513,
+          "conformal_90ci": [
+            -0.1881,
+            1.0907
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-10",
+          "human_target": "MDM2",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.699,
+          "predicted_log10_h": -0.7852,
+          "conformal_90ci": [
+            -1.4246,
+            -0.1458
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-11",
+          "human_target": "KRAS",
+          "modality": "peptide_cyclic",
+          "observed_log10_h": 0.903,
+          "predicted_log10_h": 0.4513,
+          "conformal_90ci": [
+            -0.1881,
+            1.0907
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "PK-PEP-12",
+          "human_target": "BCL2",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.602,
+          "predicted_log10_h": -0.7852,
+          "conformal_90ci": [
+            -1.4246,
+            -0.1458
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        }
+      ]
+    },
+    {
+      "track_id": "wp07_pbpk_cross_modality_halflife",
+      "task_type": "regression",
+      "target_unit": "log10(half_life_h)",
+      "split_strategy": "gene_and_seed_cluster",
+      "split_audit": {
+        "zero_leakage_verified": true,
+        "id_overlap_count": 0,
+        "cluster_overlap_count": 0,
+        "scaffold_overlap_count": 0,
+        "gene_overlap_count": 0,
+        "max_cross_split_kmer_jaccard": 0.0,
+        "n_calibration": 6,
+        "n_test": 8,
+        "n_clusters_total": 9,
+        "split_sha256": "2280bc84d2afc6d7bf2f060766302b5727cae78f6634edaa08dda88c0b12529a"
+      },
+      "n_calibration": 6,
+      "n_test": 8,
+      "conformal_alpha": 0.1,
+      "conformal_q_hat_log10_h": 0.7799,
+      "held_out_test_metrics": {
+        "n": 8,
+        "mae": 0.217987,
+        "rmse": 0.285646,
+        "spearman_rho": 1.0,
+        "pearson_r": 0.978167,
+        "interval_coverage_pct": 100.0,
+        "mae_bootstrap_95ci": [
+          0.118525,
+          0.344025
+        ],
+        "abstention_rate": 0.0,
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 8,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        }
+      },
+      "full_set_reference_metrics": {
+        "n": 14,
+        "mae": 0.294379,
+        "rmse": 0.38569,
+        "spearman_rho": 0.986813,
+        "pearson_r": 0.946926,
+        "interval_coverage_pct": 100.0
+      },
+      "per_record_test": [
+        {
+          "record_id": "WP07-PK-05",
+          "human_target": "GIPR",
+          "modality": "peptide_lipopeptide",
+          "observed_log10_h": 2.079,
+          "predicted_log10_h": 2.1081,
+          "conformal_90ci": [
+            1.3282,
+            2.888
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-06",
+          "human_target": "INSR",
+          "modality": "peptide_linear",
+          "observed_log10_h": -1.081,
+          "predicted_log10_h": -0.8125,
+          "conformal_90ci": [
+            -1.5924,
+            -0.0326
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-08",
+          "human_target": "PCSK9",
+          "modality": "peptide_cyclic",
+          "observed_log10_h": 0.903,
+          "predicted_log10_h": 0.4513,
+          "conformal_90ci": [
+            -0.3286,
+            1.2312
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-09",
+          "human_target": "PCSK9",
+          "modality": "sirna_galnac",
+          "observed_log10_h": 0.954,
+          "predicted_log10_h": 0.9294,
+          "conformal_90ci": [
+            0.1495,
+            1.7093
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-10",
+          "human_target": "APOC3",
+          "modality": "aso_gapmer",
+          "observed_log10_h": 2.526,
+          "predicted_log10_h": 2.4914,
+          "conformal_90ci": [
+            1.7115,
+            3.2713
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-12",
+          "human_target": "VEGFA",
+          "modality": "aptamer",
+          "observed_log10_h": 1.681,
+          "predicted_log10_h": 1.2361,
+          "conformal_90ci": [
+            0.4562,
+            2.016
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-13",
+          "human_target": "KRAS",
+          "modality": "peptide_cyclic",
+          "observed_log10_h": 0.845,
+          "predicted_log10_h": 0.4328,
+          "conformal_90ci": [
+            -0.3471,
+            1.2127
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        },
+        {
+          "record_id": "WP07-PK-14",
+          "human_target": "MDM2",
+          "modality": "peptide_linear",
+          "observed_log10_h": -0.699,
+          "predicted_log10_h": -0.7773,
+          "conformal_90ci": [
+            -1.5572,
+            0.0026
+          ],
+          "covered": true,
+          "ad_status": "InDomain"
+        }
+      ]
+    }
+  ],
+  "uncalibrated_endpoints_declared": [
+    {
+      "endpoint": "pkpd_exposure_response_margin (EC50/IC50, Emax, safety margin)",
+      "status": "uncalibrated_pending_wp02",
+      "reason": "No candidate-specific experimental 4PL IC50/EC50 or toxicology NOAEL datasets mounted locally.",
+      "validation_measurement_required": "Primary human cell 4PL bioassay (omics-analyst la_dose_response) + repeat-dose tox."
+    },
+    {
+      "endpoint": "pkpd_tmdd_and_duration (endosomal escape f_esc, RISC loading, somatic editing %)",
+      "status": "uncalibrated_pending_wp02",
+      "reason": "No labeled intracellular endosomal escape / RISC / in vivo human editing calibration cohort.",
+      "validation_measurement_required": "Primary human hepatocyte knockdown/editing time-course & LC-MS tissue PK (la_pk_nca)."
+    },
+    {
+      "endpoint": "pkpd_immunogenicity_pk_impact (clinical ADA / anti-PEG ABC / AAV NAb)",
+      "status": "uncalibrated_pending_wp02",
+      "reason": "Clinical immunogenicity incidence cannot be calibrated offline; peptide MHC-I remains not_evaluated.",
+      "validation_measurement_required": "MAPPs/PBMC T-cell assay, human serum anti-AAV NAb screen, and NHP repeat-dose PK."
+    }
+  ],
+  "calibration_canonical_sha256": "2dc75d2750b1a885c2766cdb4d0f9503e2e2d7a810e850ca2217f87a909de04c",
+  "ledger": {
+    "path": "calibration_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 3,
+    "final_chain_sha256": "bcfc050f10659b0008170e8076be5464c62a1b012dffa9f7e712a5930719a382"
+  }
+}

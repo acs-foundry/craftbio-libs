@@ -1,0 +1,103 @@
+{
+  "schema_version": "craftbio-wp02-config/1.0",
+  "run_id": "wp04-calibration-2026-12-25",
+  "seed": 20261225,
+  "bootstrap_resamples": 400,
+  "dataset_manifest": "developability/wp04/datasets/manifest.json",
+  "capability_matrix": "developability/wp04/capability_matrix_wp04.json",
+  "ledger_author": "CraftBio WP-04 Calibration Harness",
+  "ledger_date": "2026-12-25T12:20:00Z",
+  "tracks": [
+    {
+      "track_id": "wp04_pep_proteolytic_stability",
+      "app": "GeneCraft+WP04",
+      "adapter": "wp04_pep_proteolytic_stability",
+      "dataset_id": "wp04_peptide_serum_stability_v1",
+      "modality": "peptide",
+      "endpoint": "pep_proteolytic_stability",
+      "task_type": "binary_classification",
+      "label_field": "serum_stable_label",
+      "operating_threshold": 0.65,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_pep_bro5_recalibrated",
+      "app": "GeneCraft+WP04",
+      "adapter": "wp04_pep_bro5_recalibrated",
+      "dataset_id": "peptides_proteolysis_bro5_v1",
+      "modality": "peptide",
+      "endpoint": "pep_bro5_permeability",
+      "task_type": "binary_classification",
+      "label_field": "oral_bro5_label",
+      "operating_threshold": 0.55,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_pep_hemolysis",
+      "app": "GeneCraft+WP04",
+      "adapter": "wp04_pep_hemolysis",
+      "dataset_id": "wp04_peptide_hemolysis_v1",
+      "modality": "peptide",
+      "endpoint": "pep_hemolysis_risk",
+      "task_type": "binary_classification",
+      "label_field": "non_hemolytic_label",
+      "operating_threshold": 0.65,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_pep_mhc2_drb1",
+      "app": "BiomolCraft+WP04",
+      "adapter": "wp04_pep_mhc2_drb1",
+      "dataset_id": "wp04_iedb_mhc2_peptides_v1",
+      "modality": "peptide",
+      "endpoint": "pep_mhc2_hla_drb1",
+      "task_type": "binary_classification",
+      "label_field": "low_immunogenicity_label",
+      "operating_threshold": 0.65,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_nuc_innate_immunity",
+      "app": "BiomolCraft+WP04",
+      "adapter": "wp04_nuc_innate_immunity",
+      "dataset_id": "wp04_nucleic_innate_immunity_v1",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_innate_immunogenicity",
+      "task_type": "binary_classification",
+      "label_field": "innate_safe_label",
+      "operating_threshold": 0.7,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_nuc_serum_stability",
+      "app": "WP04-Chemistry",
+      "adapter": "wp04_nuc_serum_stability",
+      "dataset_id": "wp04_nucleic_serum_stability_v1",
+      "modality": "nucleic_acid",
+      "endpoint": "nuc_serum_stability_chemistry",
+      "task_type": "binary_classification",
+      "label_field": "serum_stable_label",
+      "operating_threshold": 0.65,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    },
+    {
+      "track_id": "wp04_nuc_somatic_editing_safety",
+      "app": "SeqCraft+WP04",
+      "adapter": "wp04_nuc_somatic_editing_safety",
+      "dataset_id": "wp04_somatic_editing_safety_v1",
+      "modality": "somatic_editing",
+      "endpoint": "nuc_somatic_editing_safety",
+      "task_type": "binary_classification",
+      "label_field": "editing_safe_label",
+      "operating_threshold": 0.7,
+      "top_k": 5,
+      "conformal_alpha": 0.1
+    }
+  ]
+}

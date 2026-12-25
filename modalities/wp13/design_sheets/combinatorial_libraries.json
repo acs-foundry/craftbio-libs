@@ -1,0 +1,138 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "protocol_pnt",
+  "envelope_id": "ENV-WP13-SHEET-COMBINATORIAL_LIBRARIES",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "combinatorial_libraries"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-design-sheet/1.0",
+    "url_or_path": "modalities/wp13/design_sheets/combinatorial_libraries.json",
+    "version": "1.0.0",
+    "sha256": "90ffe6f15c33490cd8410a9228f76922fb6eaf5028d31b25235c10f3502ea65d",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-design-sheet/1.0",
+    "original_sha256": "90ffe6f15c33490cd8410a9228f76922fb6eaf5028d31b25235c10f3502ea65d"
+  },
+  "evidence_type": "assumption",
+  "payload": {
+    "schema_version": "craftbio-wp13-design-sheet/1.0",
+    "modality_family_id": "combinatorial_libraries",
+    "title": "Diversity- & Novelty-Controlled Combinatorial Libraries (Peptides & Oligonucleotides)",
+    "extends": [
+      "craftbio_discover.generators",
+      "craftbio_cmc.guardrails"
+    ],
+    "therapeutic_fit": {
+      "diabetes": "Focused SAR libraries around incretin/receptor scaffolds (GLP1R/GIPR) or VEGFA aptamer loops with novelty/diversity guarantees.",
+      "MASLD": "Combinatorial siRNA/ASO chemical-pattern & sequence-variant libraries for PNPLA3/HSD17B13/PCSK9.",
+      "cancer": "Targeted peptide/aptamer/oligo optimization libraries restricted strictly to WP-01 cancer targets."
+    },
+    "subtypes": [
+      "peptide_positional_combinatorial_library (variable positions + canonical/Aib/D-aa chemistry alphabet)",
+      "oligo_sequence_and_chemistry_combinatorial_library (variable sequence positions + 2'-OMe/2'-F/PS pattern variants)"
+    ],
+    "design_rules_and_constraints": [
+      "Exact theoretical sequence-space size computed (`prod(|alphabet_i|)`, `evidence_type='computed'`).",
+      "Deterministic seeded sampling (`seed`) with explicit intra-library diversity (mean pairwise 3-mer Jaccard distance) and novelty against WP-03 catalogs.",
+      "Mandatory WP-01 allowlist enforcement + `ComplianceGate` (`run_compliance_and_sequence_screen`) on EVERY sampled member; rejected members preserved in discard log.",
+      "Descriptor-only space exploration: strictly prohibits automated library synthesis orders or vendor checkout."
+    ],
+    "inputs_outputs_and_schema": {
+      "inputs": [
+        "WP-01 allowlisted human_target & indication",
+        "Library family (`peptide|oligo`)",
+        "Scaffold template",
+        "Variable positions & allowed alphabet",
+        "Sample budget & seed"
+      ],
+      "outputs": [
+        "Exact space size & sampled members",
+        "Pairwise diversity & catalog novelty metrics (computed)",
+        "ComplianceGate pass/discard audit",
+        "WP-03/WP-04 triage handoff"
+      ],
+      "contract_schema": "craftbio-contract/1.0"
+    },
+    "reused_engines": [
+      "craftbio_discover.generators",
+      "craftbio_discover.scope",
+      "craftbio_cmc.guardrails",
+      "craftbio_bench.splits"
+    ],
+    "parameters_and_seeds": {
+      "default_seed": 20261225,
+      "default_sample_size": 12,
+      "kmer_k": 3
+    },
+    "ad_uncertainty_abstention": {
+      "applicability_domain": "Combinatorial space cardinality, Jaccard diversity, and catalog novelty are exact (`computed`); downstream biological hit-rate is `uncalibrated_pending_wp02`.",
+      "abstention_policy": "Reject libraries with out-of-scope targets, empty alphabets, or ComplianceGate blocks; never predict wet screening hit rate without labeled data.",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "safety_and_scope_controls": [
+      "WP-01 allowlist required up front; every generated member screened through GeneCraft-aligned ComplianceGate.",
+      "Zero vendor library ordering, zero synthesis dispatch (`purchasing_enabled=false`)."
+    ],
+    "delivery_cmc_pk_handoff": {
+      "delivery_wp06": "Routes filtered shortlist members into modality-specific WP-06 delivery descriptors.",
+      "pkpd_wp07": "Downstream shortlist only (not full combinatorial library).",
+      "cmc_wp08": "Descriptor-only library sizing; no synthesis quotes or parallel-synthesizer execution."
+    },
+    "datasets_and_licenses": [
+      "WP-03 benign catalogs (`peptide_mining_catalog_v1.jsonl`, `nucleic_grch38_catalog_v1.jsonl`) + CraftBio WP-13 synthetic_labeled_v1 benchmark (MIT OR Apache-2.0)."
+    ],
+    "limitations": [
+      "Activity ML ranking remains blocked pending labeled assay datasets (WP-03/WP-10 invariant).",
+      "Combinatorial diversity is sequence k-mer based; 3D conformational diversity is not computed across full pools."
+    ],
+    "experimental_validation_plan": [
+      "G7-1: Tiered shortlist selection (<=10 diverse top members) via WP-10 VOI prior to any external screening proposal.",
+      "G7-2: Primary biochemical binding/knockdown assay with matched negative controls to unlock Round-2 calibrated ML."
+    ],
+    "date": "2026-12-25T21:00:00Z",
+    "sheet_sha256": "766d4e3f17bac0c2ee3029c631b19bb3e31d718b6d6a0567150f09d97ef8d002"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 structured modality design sheet for combinatorial_libraries; real experimental benchmarks remain not_evaluated.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "3f70d88f8b70e02f8562111012dbfae60da7eadabdadab9b560de1d806bc4daa"
+}

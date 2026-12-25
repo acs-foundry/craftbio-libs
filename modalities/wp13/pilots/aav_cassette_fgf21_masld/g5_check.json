@@ -1,0 +1,359 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-G5-WP13-AAV-ssAAV8-FGF21-01",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-candidate-assessment/1.0",
+    "url_or_path": "structure/wp12/candidate:WP13-AAV-ssAAV8-FGF21-01",
+    "version": "1.0.0",
+    "sha256": "3a66bc66313757606992afe784cabddc788262523dd5bfabc6e3aa720f9d2ded",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "original_sha256": "3a66bc66313757606992afe784cabddc788262523dd5bfabc6e3aa720f9d2ded"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "candidate_id": "WP13-AAV-ssAAV8-FGF21-01",
+    "human_target": "FGF21",
+    "indication": "MASLD",
+    "modality": "viral_vector_aav",
+    "gate": "G5",
+    "g5_decision": "conditional_pass",
+    "g5_status": "evaluated_conditional_predicted_only",
+    "hypothesis_is_predicted_not_measured": true,
+    "unconditional_pass_blocked": true,
+    "upstream_g4_decision": null,
+    "g4_after_g5_non_promotion_check": null,
+    "hard_fail_reasons": [],
+    "flags": [
+      "3D structure is an uncalibrated coarse-grained predicted descriptor (not experimental structure).",
+      "Complex descriptor uncalibrated_pending_wp02.",
+      "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+    ],
+    "criterion_breakdown": [
+      {
+        "criterion": "structure_3d",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "Coarse-grained 3D geometry clean (0 clashes); uncalibrated_pending_wp02 heuristic descriptor."
+      },
+      {
+        "criterion": "site_accessibility",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "All 1 functional window(s) within heuristic Turner-2004 DeltaG_open & 3D SASA thresholds."
+      },
+      {
+        "criterion": "complex_dynamics",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "cofold_is_stub": false,
+        "reason": "Governed descriptor checks passed; uncalibrated_pending_wp02."
+      },
+      {
+        "criterion": "membrane_endosome",
+        "verdict": "conditional_ok",
+        "evidence_type": "literature",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "Membrane proxy (governed_vector_capsid_surface_descriptor) within heuristic band; uncalibrated_pending_wp02."
+      }
+    ],
+    "rationale": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 3 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "structure_3d": {
+      "schema_version": "craftbio-wp12-rna-3d-descriptor/1.0",
+      "construct_id": "WP13-AAV-ssAAV8-FGF21-01",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "modality": "viral_vector_aav",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "method": "craftbio_struct.rna_3d (3-bead/nt coarse-grained descriptor guided by Turner-2004 2D)",
+      "method_version": "1.0.0",
+      "full_length_nt": 61,
+      "full_length_3d_abstain": false,
+      "windowed_domain_proxy_only": false,
+      "ad_status": "in_domain",
+      "abstain": false,
+      "topology_class": "a_form_stem_loop_descriptor",
+      "unparameterized_modifications": [],
+      "turner_2004_canonical_envelope_sha256": "25472ecbbc94addbed3e0cd1b86e7785bbb2f7897db416fd2c02dbaf1859c3b0",
+      "energy_scales_separated": {
+        "turner_2004_kcal_mol": {
+          "engine": "craftbio_rna.turner2004",
+          "mfe_kcal_mol": -7.88,
+          "dot_bracket": ".............(((((((((((......))).)))).))))..................",
+          "paired_fraction_pct": 36.07,
+          "max_stem_bp": 4,
+          "hairpin_count": 1,
+          "g_quadruplex_motifs": []
+        },
+        "biomolcraft_inhouse_2d": {
+          "scale": "biomolcraft_inhouse_2d",
+          "available": true,
+          "probed": false,
+          "note": "BiomolCraft 2D scale kept strictly separate from Turner-2004 kcal/mol and 3D coarse-grained geometry."
+        },
+        "coarse_grained_3d_descriptor": {
+          "engine": "craftbio_struct.rna_3d",
+          "representation": "3-bead/nt PDB (P, C4', N9/N1)",
+          "adjusted_confidence_0_100": 56.75,
+          "geometry": {
+            "n_nucleotides": 61,
+            "radius_of_gyration_a": 33.557,
+            "end_to_end_distance_a": 125.731,
+            "min_nonbonded_c4_distance_a": 5.179,
+            "coarse_clash_count_lt_2p5a": 0,
+            "mean_confidence_0_100": 56.75
+          },
+          "note": "Geometric descriptor only; NEVER conflated with Turner-2004 kcal/mol or BiomolCraft 2D stacking scale."
+        }
+      },
+      "base_pairs_1based": [
+        [
+          14,
+          43
+        ],
+        [
+          15,
+          42
+        ],
+        [
+          16,
+          41
+        ],
+        [
+          17,
+          40
+        ],
+        [
+          18,
+          38
+        ],
+        [
+          19,
+          37
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          21,
+          35
+        ],
+        [
+          22,
+          33
+        ],
+        [
+          23,
+          32
+        ],
+        [
+          24,
+          31
+        ]
+      ],
+      "pdb_sha256": "ed6f407ad250ea845750779581251e90a59cfa09a17d2ac89fd8d748adcbd622",
+      "uncertainty": {
+        "level": "moderate",
+        "summary": "Coarse-grained 3D RNA descriptor (a_form_stem_loop_descriptor, Rg=33.557 A, clashes=0, adj_conf=56.75/100); predicted only, uncalibrated_pending_wp02.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Coarse-grained 3-bead/nt (P, C4', N_base) geometric descriptor guided by Turner-2004 2D pairings; NOT all-atom de novo tertiary prediction (FARFAR2/AlphaFold3/Boltz-2).",
+        "Pseudoknots and explicit Mg2+/K+ tertiary coordination are NOT modeled."
+      ],
+      "descriptor_sha256": "0d36f5339915773eb50947ae9e8bf70ae625c93f4bd7c86c8921fd519346c3a1"
+    },
+    "accessibility": {
+      "schema_version": "craftbio-wp12-site-accessibility/1.0",
+      "construct_id": "WP13-AAV-ssAAV8-FGF21-01",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "modality": "viral_vector_aav",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "energy_scale": "turner_2004_kcal_mol",
+      "mean_3d_sasa_proxy_0_1": 0.519,
+      "strand_asymmetry_turner2004": null,
+      "functional_windows": [
+        {
+          "energy_scale": "turner_2004_kcal_mol",
+          "start_1based": 1,
+          "end_1based": 30,
+          "window_len_nt": 30,
+          "mfe_full_kcal_mol": -7.88,
+          "mfe_site_open_kcal_mol": 0.0,
+          "delta_g_open_kcal_mol": 7.88,
+          "pairs_disrupted": 11,
+          "unpaired_fraction_0_1": 0.633,
+          "region_id": "cassette_5prime_promoter_or_header_proxy",
+          "mean_sasa_proxy_0_1": 0.486,
+          "verdict": "favorable_proxy"
+        }
+      ],
+      "any_window_flagged": false,
+      "grch38_locus_overlaps": [],
+      "per_nucleotide_sasa_count": 61,
+      "ad_status": "in_domain",
+      "abstain": false,
+      "uncertainty": {
+        "level": "moderate",
+        "summary": "Turner-2004 local DeltaG_open + 24-ray coarse-grained 3D SASA proxy across 1 functional window(s); cellular RBP occlusion not modeled."
+      },
+      "site_map_sha256": "47a8b9567c767da5e57401ffd8b3a8654677000825226d4a16a0b39ac3f1df82"
+    },
+    "complex_model": {
+      "schema_version": "craftbio-wp12-complex-model/1.0",
+      "construct_id": "WP13-AAV-ssAAV8-FGF21-01",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "modality": "viral_vector_aav",
+      "partner_receptor": "Existing_Governed_Vector_ssAAV8",
+      "complex_class": "governed_vector_surface_descriptor",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "verdict": "conditional_proxy_ok",
+      "geometric_checks": [
+        {
+          "check": "existing_non_replicating_serotype_only",
+          "passed": true,
+          "detail": "vector=ssAAV8, replication_competent=False, tropism_modified=False"
+        },
+        {
+          "check": "packaging_capacity_descriptor",
+          "passed": true,
+          "detail": "usable_cassette_bp=4410 bp"
+        }
+      ],
+      "cofold_external_adapter": null,
+      "dynamics_flexibility_proxy": {
+        "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+        "construct_id": "WP13-AAV-ssAAV8-FGF21-01",
+        "modality": "viral_vector_aav",
+        "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+        "method_version": "1.0.0",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "replaces_atomistic_md": false,
+        "seed": 20261225,
+        "node_count": 61,
+        "mean_contact_degree_13a": 5.28,
+        "mean_msf_proxy": 0.1733,
+        "end_fraying_msf_proxy": 0.2611,
+        "loop_mobility_msf_proxy": 0.1882,
+        "stem_or_core_msf_proxy": 0.147,
+        "global_rigidity_index_0_1": 0.398,
+        "g4_rigidity_bonus": 0.0,
+        "sensitivity_range_rigidity_pm20pct": [
+          0.318,
+          0.478
+        ],
+        "biomolcraft_anm": {
+          "invoked": false
+        },
+        "limitations": [
+          "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+        ],
+        "dynamics_sha256": "b215d16ab1e7620858fea4ac30a7fbf8cadede65806872f35772140c7bc5e790"
+      },
+      "seed": 20261225,
+      "uncertainty": {
+        "level": "high",
+        "summary": "governed_vector_surface_descriptor vs Existing_Governed_Vector_ssAAV8: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+        "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+        "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+      ],
+      "complex_sha256": "6a3e5bf4ac3cd1f9b734db5ef49245adf6bc3480aabedac31bb9bb7b789e9462"
+    },
+    "membrane_proxy": {
+      "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+      "construct_id": "WP13-AAV-ssAAV8-FGF21-01",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "modality": "viral_vector_aav",
+      "membrane_class": "governed_vector_capsid_surface_descriptor",
+      "evidence_type": "literature",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "ad_status": "in_domain",
+      "abstain": false,
+      "verdict": "conditional_proxy_ok",
+      "vector_id": "ssAAV8",
+      "replication_competent": false,
+      "tropism_modified": false,
+      "public_surface_and_entry_notes": {
+        "target_tissue": "liver",
+        "public_tropism": {
+          "fit_score": 0.88,
+          "evidence": "Strong clinical/NHP hepatocyte transduction (Nathwani NEJM 2011; hepatic gene-therapy benchmark)."
+        },
+        "immunogenicity_profile": "Moderate pre-existing anti-AAV8 NAb (20-40%); capsid-specific CD8+ T-cell transaminitis risk (transient corticosteroid monitoring clinically).",
+        "source": "Wang et al., Nat Rev Drug Discov 2019 (PMID:30710145); FDA Gene Therapy CMC Guidance 2020"
+      },
+      "uncertainty": {
+        "level": "high",
+        "summary": "Existing non-replicating ssAAV8 literature surface/entry descriptor only; zero capsid/tropism engineering performed.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Literature capsid/vector descriptor only; human NAb neutralization and nuclear entry require G7 experimental assays."
+      ],
+      "membrane_sha256": "6fd54649e0f425cacc7b5eb82f78029af4142a722259c0752fdd6de5a9806d65"
+    },
+    "seed": 20261225,
+    "evaluated_at": "2026-12-25T21:00:00Z",
+    "assessment_sha256": "cc3a593a63849f8cdef5c192b1f3a2f28a24425c0c41b996330137047d591b6d"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 3 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "670b9ad2c24a2443debecf5e94715841cb0c5a4cdd10fffe55f7ead4722ab52d"
+}

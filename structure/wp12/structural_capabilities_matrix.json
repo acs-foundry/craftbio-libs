@@ -1,0 +1,357 @@
+{
+  "schema_version": "craftbio-wp12-structural-capabilities/1.0",
+  "version": "1.0.0",
+  "generated_at": "2026-12-25T20:00:00Z",
+  "probe_live": true,
+  "three_scale_separation_policy": {
+    "scale_1_turner_2004": "craftbio_rna.turner2004 (exact kcal/mol at 37 C, 1 M NaCl, canonical 2D only)",
+    "scale_2_biomolcraft_2d": "biomolcraft-cli rna-fold (in-house 2D stacking scale, 320-nt AD; never mixed with Turner-2004)",
+    "scale_3_3d_descriptor": "craftbio_struct coarse-grained 3D geometry + BiomolCraft build/gbsa/anm descriptors (never presented as calibrated 3D free energy or experimental measurement)"
+  },
+  "physics_env_probe": {
+    "probed": true,
+    "openmm_available": true,
+    "openmm_version": "8.6.1",
+    "openmm_cuda_ready": true,
+    "openmm_platforms": [
+      "Reference",
+      "CPU",
+      "CUDA",
+      "OpenCL"
+    ],
+    "gfn2_xtb_available": false
+  },
+  "cofold_probes": {
+    "boltz": {
+      "backend": "Boltz",
+      "available": false,
+      "message": "Opt-in boltz engine not installed (expected at CRAFT_DATA_DIR/envs/cofold/bin/boltz)."
+    },
+    "chai": {
+      "backend": "Chai",
+      "available": false,
+      "message": "Opt-in chai engine not installed (expected at CRAFT_DATA_DIR/envs/cofold/bin/chai-lab)."
+    }
+  },
+  "probed_binaries": {
+    "biomolcraft-cli": {
+      "installed": true,
+      "path": "/home/acs/.local/bin/biomolcraft-cli",
+      "version_line": "biomolcraft-cli 1.3.0"
+    },
+    "dockcraft-cli": {
+      "installed": true,
+      "path": "/home/acs/.local/bin/dockcraft-cli",
+      "version_line": "dockcraft-cli 1.1.0"
+    },
+    "chemcraft-cli": {
+      "installed": true,
+      "path": "/home/acs/.local/bin/chemcraft-cli",
+      "version_line": "chemcraft-cli 2.3.0"
+    },
+    "seqcraft-cli": {
+      "installed": true,
+      "path": "/home/acs/.local/bin/seqcraft-cli",
+      "version_line": "seqcraft-cli 1.1.0"
+    },
+    "genecraft-cli": {
+      "installed": true,
+      "path": "/home/acs/.local/bin/genecraft-cli",
+      "version_line": "genecraft-cli 0.4.2"
+    },
+    "RNAfold": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "RNAplfold": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "vina": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "smina": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "gnina": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "obabel": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "gmx": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "openmm": {
+      "installed": false,
+      "path": null,
+      "version_line": null
+    },
+    "chimerax": {
+      "installed": false,
+      "path": "/home/acs/.local/bin/chimerax",
+      "version_line": "error: app/edu.ucsf.rbvi.ChimeraX/x86_64/master not installed"
+    }
+  },
+  "status_counts": {
+    "validated_engine": 3,
+    "heuristic_proxy": 7,
+    "connector_stub": 1,
+    "not_available": 1
+  },
+  "n_capabilities": 12,
+  "capabilities": [
+    {
+      "capability_id": "struct.rna_2d.turner2004",
+      "component": "craftbio_rna.turner2004",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "turner_2004_kcal_mol",
+      "inputs": [
+        "Unmodified RNA/DNA sequence (A/C/G/U/T)"
+      ],
+      "outputs": [
+        "Exact Zuker 2D dot-bracket, MFE (kcal/mol, 37 C, 1 M NaCl), base pairs, G4 motifs"
+      ],
+      "length_limit_nt": 160,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "validated_engine",
+      "verified_limitations": [
+        "No pseudoknots modeled (e.g. tevopreQ1 3' epegRNA knot).",
+        "No Mg2+/K+ tertiary ion stabilization or m1Psi/2'-OMe/2'-F/LNA nearest-neighbor DeltaG shifts.",
+        "Sequences > 160 nt require bounded window evaluation."
+      ]
+    },
+    {
+      "capability_id": "struct.rna_2d.biomolcraft_audit",
+      "component": "BiomolCraft (`biomolcraft-cli rna-fold`)",
+      "version": "biomolcraft-cli 1.3.0",
+      "license": "MIT OR Apache-2.0 (private repo; CLI-only wrapper)",
+      "energy_scale": "biomolcraft_inhouse_2d",
+      "inputs": [
+        "RNA sequence (<= 320 nt)"
+      ],
+      "outputs": [
+        "In-house 2D stacking score (NOT Turner-2004), G4 audit, TLR/m1Psi flags, LNP spec"
+      ],
+      "length_limit_nt": 320,
+      "calibration_status": "conditional_wp02",
+      "status": "validated_engine",
+      "verified_limitations": [
+        "Uses in-house 2D stacking scale (never conflate with Turner-2004 kcal/mol or 3D energy).",
+        "Constructs > 320 nt fall out of domain (OOD abstention)."
+      ]
+    },
+    {
+      "capability_id": "struct.rna_3d.coarse_grained_descriptor",
+      "component": "craftbio_struct.rna_3d",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "inputs": [
+        "RNA sequence + Turner-2004 2D pairings + G4 annotations"
+      ],
+      "outputs": [
+        "3-bead/nt (P, C4', N_base) 3D PDB coordinates, Rg, Ree, clash audit, confidence/AD"
+      ],
+      "length_limit_nt": 320,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Coarse-grained geometric descriptor (A-form stems, circular loops, planar G4 tetrads); NOT all-atom de novo tertiary folding (FARFAR2/AlphaFold3/Boltz-2).",
+        "Constructs > 320 nt abstain full-length and evaluate bounded functional windows (5'UTR/Kozak, core, 3'UTR).",
+        "No pseudoknot topology, Mg2+ tertiary folding, or modified-nucleoside sugar-pucker refinement."
+      ]
+    },
+    {
+      "capability_id": "struct.rna_3d.biomolcraft_build_rna",
+      "component": "BiomolCraft (`biomolcraft-cli build --kind rna`)",
+      "version": "biomolcraft-cli 1.3.0",
+      "license": "MIT OR Apache-2.0 (private repo; CLI-only wrapper)",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "inputs": [
+        "RNA sequence"
+      ],
+      "outputs": [
+        "Ideal A-form double-stranded RNA duplex PDB (chains A+B)"
+      ],
+      "length_limit_nt": 120,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Empirical probe (GGGCUUCGGCCC): always builds ideal 2-strand A-form duplex (does NOT fold hairpins/loops/G4).",
+        "Empirical probe (`inspect`/`measure`): unminimized duplex shows 60 inter-residue heavy-atom clashes < 1.85 A (e.g., U5.C4-A8.N6 at 0.89 A).",
+        "Empirical probe (`gbsa`): assigns net_charge_e=0.0 to RNA phosphate backbone (missing -1e/nt formal charges); documented in non-applied extension proposal."
+      ]
+    },
+    {
+      "capability_id": "struct.peptide_3d.biomolcraft_helix_gbsa_anm",
+      "component": "BiomolCraft (`biomolcraft-cli build --kind helix`, `gbsa`, `anm`)",
+      "version": "biomolcraft-cli 1.3.0",
+      "license": "MIT OR Apache-2.0 (private repo; CLI-only wrapper)",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "inputs": [
+        "Canonical L-amino acid peptide sequence"
+      ],
+      "outputs": [
+        "3D alpha-helix PDB, Still GB/SA solvation & dipole moment (Debye), ANM C-alpha normal modes"
+      ],
+      "length_limit_nt": 150,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Builds canonical L-aa ideal helix/sheet/extended templates only; does NOT parameterize Aib, D-amino acids, N-methylation, macrocyclization, hydrocarbon staples, or C18 lipidation.",
+        "Not a peptide-GPCR docked or co-folded complex structure."
+      ]
+    },
+    {
+      "capability_id": "struct.site_accessibility.turner_sasa_grch38",
+      "component": "craftbio_struct.accessibility",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "turner_2004_kcal_mol",
+      "inputs": [
+        "Construct sequence, target mRNA window (WP-03 GRCh38), 3D coarse-grained coordinates"
+      ],
+      "outputs": [
+        "Per-site DeltaG_open (kcal/mol), 3D bead SASA occlusion proxy, seed/cleavage/PAM/PBS-RTT/Kozak/epitope windows, SNP/splice/miRNA overlap"
+      ],
+      "length_limit_nt": 320,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Windowed local folding proxy; ignores long-range (>120 nt) mRNA base pairing and RNA-binding protein (RBP) cellular occlusion.",
+        "GRCh38 overlap uses WP-03 10-locus / 47-gene prototype catalog (full_grch38_verified=False)."
+      ]
+    },
+    {
+      "capability_id": "struct.complex.cofold_boltz2_chai1",
+      "component": "DockCraft (`dockcraft-cli co-fold` -> Boltz-2 / Chai-1)",
+      "version": "dockcraft-cli 1.1.0",
+      "license": "MIT OR Apache-2.0 (wrapper) / MIT or Apache-2.0 (external weights absent)",
+      "energy_scale": "external_cofold_3d",
+      "inputs": [
+        "Protein + RNA/DNA/peptide/ligand sequences"
+      ],
+      "outputs": [
+        "All-atom 3D protein-nucleic acid / peptide-GPCR complex (STUB — binaries not installed)"
+      ],
+      "length_limit_nt": null,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "connector_stub",
+      "verified_limitations": [
+        "Live probe boltz: Opt-in boltz engine not installed (expected at CRAFT_DATA_DIR/envs/cofold/bin/boltz).",
+        "Live probe chai: Opt-in chai engine not installed (expected at CRAFT_DATA_DIR/envs/cofold/bin/chai-lab).",
+        "Explicit stub (`is_stub=True`); NEVER simulates co-fold coordinates, pLDDT, ipTM, or binding free energies."
+      ]
+    },
+    {
+      "capability_id": "struct.complex.protein_nucleic_geometric_proxy",
+      "component": "craftbio_struct.complexes",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "inputs": [
+        "Guide/oligo/aptamer/mRNA/peptide descriptor + WP-05/WP-06 annotations"
+      ],
+      "outputs": [
+        "Deterministic geometric/steric compatibility proxy for Cas9/BE/PE, Ago2-RISC, RNase H1, Aptamer-VEGFA, RNA-LNP, Peptide-GLP1R"
+      ],
+      "length_limit_nt": 320,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Geometric/thermodynamic rule proxy only; NOT all-atom protein-RNA docking or binding affinity (DeltaG_bind/Kd).",
+        "Requires G7 experimental SPR/BLI/EMSA/cleavage confirmation."
+      ]
+    },
+    {
+      "capability_id": "struct.complex.dockcraft_small_mol",
+      "component": "DockCraft (`dockcraft-cli dock / score-pose`) & ChemCraft (`chemcraft-cli export3d`)",
+      "version": "dockcraft-cli 1.1.0; chemcraft-cli 2.3.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "dockcraft_vina_hyde_kcal_mol",
+      "inputs": [
+        "Protein pocket PDB + small-molecule ligand SMILES/SDF (MW <= 900 Da)"
+      ],
+      "outputs": [
+        "Docked 3D poses, Vina/HYDE breakdown, PoseBusters audit (NOT applicable to nucleic-acid/macromolecule complexes)"
+      ],
+      "length_limit_nt": null,
+      "calibration_status": "conditional_wp02",
+      "status": "validated_engine",
+      "verified_limitations": [
+        "Small-molecule docking ONLY; does NOT support RNA/DNA nucleic-acid ligands, Cas9/Ago2/RNase H holoenzymes, or lipid membranes."
+      ]
+    },
+    {
+      "capability_id": "struct.dynamics.anm_gnm_flexibility_proxy",
+      "component": "craftbio_struct.complexes (GNM contact-rigidity) + BiomolCraft (`anm` / `md --engine rust`)",
+      "version": "1.0.0 + biomolcraft-cli 1.3.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "inputs": [
+        "3D coarse-grained RNA/peptide coordinates"
+      ],
+      "outputs": [
+        "Deterministic per-residue MSF proxy, end-fraying/loop/G4 stiffness, ANM eigenvalues (lambda1..6, collectivity kappa), sensitivity band"
+      ],
+      "length_limit_nt": 320,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Elastic-network / contact-degree proxy and sub-picosecond Langevin check ONLY.",
+        "Does NOT replace explicit-solvent atomistic MD (ns-us scale with Mg2+/K+ ions and lipid bilayers).",
+        "Local OpenMM detected via biomolcraft physics-env: available=True (v8.6.1, platforms=['Reference', 'CPU', 'CUDA', 'OpenCL']), not run in offline deterministic WP-12 suite and lacks curated modified-RNA/LNP bilayer force-field recipes."
+      ]
+    },
+    {
+      "capability_id": "struct.membrane.endosome_lnp_and_peptide_proxy",
+      "component": "craftbio_struct.membranes",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "energy_scale": "biophysical_membrane_proxy",
+      "inputs": [
+        "WP-06 LNP composition (pKa, N/P, ratios, helper/PEG/sterol), peptide AA/lipidation, governed vector catalog"
+      ],
+      "outputs": [
+        "Exact Henderson-Hasselbalch pH 7.4->5.5 protonation switch (computed), H_II Membrane Disruption Index (predicted), peptide Eisenberg hydrophobic moment muH, governed AAV surface descriptor"
+      ],
+      "length_limit_nt": null,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "status": "heuristic_proxy",
+      "verified_limitations": [
+        "Does NOT claim calibrated endosomal escape fraction f_esc or coarse-grained Martini/all-atom bilayer MD.",
+        "Abstains if pKa, N/P, or lipid ratios are missing; AAV surface descriptor strictly read-only on existing non-replicating serotypes."
+      ]
+    },
+    {
+      "capability_id": "struct.external_engines.viennarna_md_allatom_rna",
+      "component": "External tools (RNAfold, RNAComposer, FARFAR2, Vina/GNINA, GROMACS, OpenBabel, ChimeraX)",
+      "version": "not_installed",
+      "license": "Various external licenses",
+      "energy_scale": "none",
+      "inputs": [],
+      "outputs": [],
+      "length_limit_nt": null,
+      "calibration_status": "not_evaluated",
+      "status": "not_available",
+      "verified_limitations": [
+        "Verified absent on PATH during live environment probe (ChimeraX flatpak wrapper returns 'app/edu.ucsf.rbvi.ChimeraX/x86_64/master not installed')."
+      ]
+    }
+  ],
+  "matrix_sha256": "e04d394c795939adfe529bc2ab6c34bc65cb62fbec242548d19da72a14cecba7"
+}

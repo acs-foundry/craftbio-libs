@@ -1,0 +1,2603 @@
+{
+  "schema_version": "craftbio-wp10-model-registry/1.0",
+  "registry_version": "1.0.0",
+  "generated_at": "2026-12-25T17:00:00Z",
+  "n_models": 48,
+  "status_counts": {
+    "calibrated_wp02": 0,
+    "conditional_wp02": 16,
+    "uncalibrated_pending_wp02": 28,
+    "not_evaluated": 1,
+    "excluded": 3
+  },
+  "drift_tolerances": {
+    "max_ece_increase": 0.05,
+    "max_brier_increase": 0.05,
+    "max_mae_relative_increase": 0.2,
+    "max_coverage_drop_pp": 10.0,
+    "max_abstention_increase": 0.15
+  },
+  "ad_limits": {
+    "biomolcraft_2d_max_nt": 320,
+    "peptide_developability_max_aa": 45
+  },
+  "models": [
+    {
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-DOMAIN-SHIFT",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "AdmetCraft:admetcraft_peptide_bioavailability",
+      "endpoint": "small_mol_qsar_oral_bioavailability_domain_shift",
+      "version": "admetcraft-cli 1.4.0",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_proteolysis_bro5_v1",
+        "version": "1.0.0",
+        "source": "Public UniProt/literature therapeutic peptide cores (GLP-1, GIP, Glucagon, SOCS1-KIR, FGF21, p53-MDM2, BH3) + clearly marked synthetic analogs",
+        "data_tier": "synthetic",
+        "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "calibration_method": "native_split_conformal_90pct_tdc_v1.1",
+      "benchmark_ref": "wp02-baseline-2026-12-25:admetcraft_peptide_domain_shift",
+      "metrics": {
+        "ece": 0.237294,
+        "brier": 0.277696,
+        "coverage_pct": 100.0,
+        "abstention_rate": 1.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 41.18,
+          "OutOfDomain": 58.82,
+          "Undeclared": 0.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_proteolysis_bro5_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 41.18, 'OutOfDomain': 58.82, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Trained exclusively on small-molecule TDC datasets; majority of therapeutic peptides fall OutOfDomain.",
+        "Cannot ingest nucleic acid sequences; small-molecule QSAR predictions on peptides require abstention."
+      ],
+      "status": "excluded",
+      "model_card_sha256": "917deb050eb4aae0a89e8e34689309128c3478608ab7e7e19083de154fc0c8f2"
+    },
+    {
+      "model_id": "MC-WP02-ADMETCRAFT-PEPTIDE-HALFLIFE-REG",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "AdmetCraft:admetcraft_peptide_halflife_reg",
+      "endpoint": "small_mol_qsar_half_life_regression_domain_shift",
+      "version": "admetcraft-cli 1.4.0",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_halflife_regression_v1",
+        "version": "1.0.0",
+        "source": "Published human peptide plasma t1/2 anchors (GLP-1, Exenatide, Semaglutide, GIP, Glucagon, Insulin, FGF21, SOCS1-KIR) + clearly labeled synthetic macrocycle/linear references",
+        "data_tier": "synthetic",
+        "sha256": "515f63de26a9d922e742ac1c912e86ef1b789d0bd426793204223520bc00a738",
+        "split_sha256": "8336f5bc88f33c2a8bd794509d566788c3860204217e7a627e5da493b6719c97"
+      },
+      "calibration_method": "native_tdc_small_molecule_split_conformal_90pct_tested_on_peptides",
+      "benchmark_ref": "wp02-baseline-2026-12-25:admetcraft_peptide_halflife_reg",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": 50.0,
+        "abstention_rate": 0.0,
+        "mae": 1.029,
+        "rmse": 1.269895,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": -0.142857,
+        "ad_pct": {
+          "InDomain": 37.5,
+          "Borderline": 62.5,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 8
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_halflife_regression_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 37.5, 'Borderline': 62.5, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Trained exclusively on small-molecule TDC datasets; majority of therapeutic peptides fall OutOfDomain.",
+        "Cannot ingest nucleic acid sequences; small-molecule QSAR predictions on peptides require abstention."
+      ],
+      "status": "excluded",
+      "model_card_sha256": "3b32afe4c3db2bd7bfedbc927207e43dc086ab9eefb57014ba460103a2cb7368"
+    },
+    {
+      "model_id": "MC-WP02-BIOMOLCRAFT-MRNA-LEADER-AUDIT",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "BiomolCraft:biomolcraft_mrna_fold",
+      "endpoint": "5utr_accessibility_kozak_and_innate_motifs",
+      "version": "biomolcraft-cli 1.3.0",
+      "modalities": [
+        "mrna"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "nucleic_mrna_leader_audit_v1",
+        "version": "1.0.0",
+        "source": "Human alpha-globin 5'-UTR + Kozak + human INS/TP53 CDS start references + clearly marked synthetic 5'-hairpin/G4/TLR7-8 control leaders",
+        "data_tier": "synthetic",
+        "sha256": "c6c6048729a55acf6cef81c54d1f9b4f059273588217d62223438254df7ae5ff",
+        "split_sha256": "412e6e250b6a6939332fc839bbeed21d42ad92031adde0b192d271be85a68e5e"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:biomolcraft_mrna_leader_audit",
+      "metrics": {
+        "ece": 0.038688,
+        "brier": 0.007373,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 12
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on nucleic_mrna_leader_audit_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Uses an internal Zuker stacking energy scale (not Turner-2004) bounded at MAX_FOLD_RNA_LEN=320 nt.",
+        "Oligo design_score (0-100) and mRNA leader readiness are uncalibrated heuristics without native AD."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "cd7876178207b25e031353aad8fe5d9009371a56b63e9a840cf19318fe4de9e9"
+    },
+    {
+      "model_id": "MC-WP02-BIOMOLCRAFT-SIRNA-ASO-TRIAGE",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "BiomolCraft:biomolcraft_design_oligo",
+      "endpoint": "mrna_site_triage_scoring",
+      "version": "biomolcraft-cli 1.3.0",
+      "modalities": [
+        "sirna_aso"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "nucleic_sirna_aso_triage_v1",
+        "version": "1.0.0",
+        "source": "Inclisiran PCSK9 benchmark motif (PMID:32187462 / craftbio-curator) + clearly marked synthetic human-target mRNA tiling control windows",
+        "data_tier": "synthetic",
+        "sha256": "2797aeb5b8fbb49e468e28dd485dbc3a7eb37b261cb420e4bad039f2626bf19d",
+        "split_sha256": "bdfd1904c8f1df8a095cd10731f1b1b9e0a9b0495f0d57c41e95897b7b5d6afb"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:biomolcraft_sirna_aso_triage",
+      "metrics": {
+        "ece": 0.09875,
+        "brier": 0.117425,
+        "coverage_pct": 93.75,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 100.0
+        },
+        "n_test": 16
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on nucleic_sirna_aso_triage_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 100.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Uses an internal Zuker stacking energy scale (not Turner-2004) bounded at MAX_FOLD_RNA_LEN=320 nt.",
+        "Oligo design_score (0-100) and mRNA leader readiness are uncalibrated heuristics without native AD."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "eaa002a68e596f510e469d5c2e81c2b8b994f96320bb405a60e58e2e7134d875"
+    },
+    {
+      "model_id": "MC-WP02-GENECRAFT-PEPTIDE-BRO5",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "GeneCraft:genecraft_bro5",
+      "endpoint": "bro5_oral_permeability",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_proteolysis_bro5_v1",
+        "version": "1.0.0",
+        "source": "Public UniProt/literature therapeutic peptide cores (GLP-1, GIP, Glucagon, SOCS1-KIR, FGF21, p53-MDM2, BH3) + clearly marked synthetic analogs",
+        "data_tier": "synthetic",
+        "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:genecraft_peptide_bro5",
+      "metrics": {
+        "ece": 0.195647,
+        "brier": 0.099808,
+        "coverage_pct": 94.12,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 100.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_proteolysis_bro5_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 100.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Deterministic physicochemical/proteolysis heuristics with no native calibrated probability or CI.",
+        "Does not predict receptor binding affinity, cellular potency, or in vivo serum half-life."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "b10e975ace84442032f8cd8551a80aeab722f181a6c779326f518ff9cc2fa7ee"
+    },
+    {
+      "model_id": "MC-WP02-GENECRAFT-PEPTIDE-PROTEOLYSIS",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "GeneCraft:genecraft_proteolysis",
+      "endpoint": "proteolytic_stability_shielding",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_proteolysis_bro5_v1",
+        "version": "1.0.0",
+        "source": "Public UniProt/literature therapeutic peptide cores (GLP-1, GIP, Glucagon, SOCS1-KIR, FGF21, p53-MDM2, BH3) + clearly marked synthetic analogs",
+        "data_tier": "synthetic",
+        "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:genecraft_peptide_proteolysis",
+      "metrics": {
+        "ece": 0.017157,
+        "brier": 0.002553,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 100.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_proteolysis_bro5_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 100.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Deterministic physicochemical/proteolysis heuristics with no native calibrated probability or CI.",
+        "Does not predict receptor binding affinity, cellular potency, or in vivo serum half-life."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "557ab20ff8bb707495059b57b9e53bf9362e44e1c0f720f04a9e521d8a54cc74"
+    },
+    {
+      "model_id": "MC-WP02-PROSP-NUCLEIC-V1",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/prospective/prospective_ledger.jsonl",
+      "engine": "BiomolCraft-DesignOligo+RnaFold+SeqCraft-OffTarget",
+      "endpoint": "BiomolCraft-DesignOligo+RnaFold+SeqCraft-OffTarget",
+      "version": "biomolcraft-cli 1.3.0|seqcraft-cli 1.1.0",
+      "modalities": [
+        "sirna_galnac"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "wp02_blind_nucleic_pnpla3_panel",
+        "version": "1.0.0",
+        "source": "wp02_prospective_blind_descriptors",
+        "data_tier": "synthetic",
+        "sha256": "4edcddb3248d62885916dad2fe3e389be2c8286b1709ff3014b95ebaaf0d8bf0",
+        "split_sha256": null
+      },
+      "calibration_method": "pre_registered_blind_ranking_pending_unblinding",
+      "benchmark_ref": "PNT-PROSP-NUC-001",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico siRNA tiling + in-house 2D MFE + local reference FASTA off-target audit.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "In-house Zuker stacking scale (not Turner-2004); local FASTA off-target audit is not whole-transcriptome.",
+        "Does not predict primary hepatocyte ASGPR uptake kinetics or in vivo RISC durability."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "724f5e6fb4cd51872b2dbe395cc8c7b0928fcf8b8c2cd47f69de4ca21f763f99"
+    },
+    {
+      "model_id": "MC-WP02-PROSP-PEPTIDE-V1",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/prospective/prospective_ledger.jsonl",
+      "engine": "GeneCraft+SeqCraft+AdmetCraft-DomainAudit",
+      "endpoint": "GeneCraft+SeqCraft+AdmetCraft-DomainAudit",
+      "version": "genecraft-cli 0.4.2|seqcraft-cli 1.1.0",
+      "modalities": [
+        "peptide_linear",
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_n_methylated",
+        "peptide_lipopeptide"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp02_blind_peptide_glp1r_panel",
+        "version": "1.0.0",
+        "source": "wp02_prospective_blind_descriptors",
+        "data_tier": "synthetic",
+        "sha256": "4edcddb3248d62885916dad2fe3e389be2c8286b1709ff3014b95ebaaf0d8bf0",
+        "split_sha256": null
+      },
+      "calibration_method": "pre_registered_blind_ranking_pending_unblinding",
+      "benchmark_ref": "PNT-PROSP-PEP-001",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.8333,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico peptide proteolysis/bRo5/solubility ranking; AdmetCraft small-mol QSAR flags OutOfDomain.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Heuristic ranking only; does not predict human GLP1R receptor binding EC50 or in vivo half-life.",
+        "Small-molecule AdmetCraft QSAR recommends abstention on peptide scaffolds."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "8b01e76259297b492df755cb9e661bfccae1d0f357f62c6d4c1e44853afcf18a"
+    },
+    {
+      "model_id": "MC-WP02-SEQCRAFT-LOCAL-OFFTARGET",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "SeqCraft:seqcraft_offtarget",
+      "endpoint": "local_offtarget_specificity",
+      "version": "seqcraft-cli 1.1.0",
+      "modalities": [
+        "sirna_aso_crispr"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "nucleic_offtarget_specificity_v1",
+        "version": "1.0.0",
+        "source": "Benign human RefSeq exon snippets (KRAS NM_004985, TP53 NM_000546, EGFR NM_005228, MYC NM_002467), Inclisiran motif + synthetic local off-target decoys",
+        "data_tier": "synthetic",
+        "sha256": "9a8bc079d6bb44de6b82651921f746005022fb65e29e84b9eb6a91cbba086ea9",
+        "split_sha256": "db8c2e1cd57abff2020060f97462e746d5335510f2dea697089f150f7169f938"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:seqcraft_local_offtarget",
+      "metrics": {
+        "ece": 0.0,
+        "brier": 0.0,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 14
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on nucleic_offtarget_specificity_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Local sequence/PAM/FASTA rules only; 0 local off-target hits does not prove whole-genome specificity.",
+        "No cleavage efficiency, indel spectrum, bystander edit, or potency calibration."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "0e665789e0fbd21189692f7e2f8c6e6fe82018d59f37dc7159e6be660e035c7c"
+    },
+    {
+      "model_id": "MC-WP02-SEQCRAFT-PEPTIDE-SOLUBILITY",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "SeqCraft:seqcraft_solubility",
+      "endpoint": "soluble_expression_biophysics",
+      "version": "seqcraft-cli 1.1.0",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_proteolysis_bro5_v1",
+        "version": "1.0.0",
+        "source": "Public UniProt/literature therapeutic peptide cores (GLP-1, GIP, Glucagon, SOCS1-KIR, FGF21, p53-MDM2, BH3) + clearly marked synthetic analogs",
+        "data_tier": "synthetic",
+        "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:seqcraft_peptide_solubility",
+      "metrics": {
+        "ece": 0.335294,
+        "brier": 0.244506,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 100.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_proteolysis_bro5_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 100.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Local sequence/PAM/FASTA rules only; 0 local off-target hits does not prove whole-genome specificity.",
+        "No cleavage efficiency, indel spectrum, bystander edit, or potency calibration."
+      ],
+      "status": "excluded",
+      "model_card_sha256": "d1ca24890edb9a96d936f04f7623d9f5b7f820765a63f5c93b53667c5af0a6a3"
+    },
+    {
+      "model_id": "MC-WP02-SEQCRAFT-SOMATIC-GUIDES",
+      "source_wp": "WP-02",
+      "source_ledger": "benchmarks/wp02/baseline/baseline_ledger.jsonl",
+      "engine": "SeqCraft:seqcraft_guides",
+      "endpoint": "pam_guide_quality_filter",
+      "version": "seqcraft-cli 1.1.0",
+      "modalities": [
+        "somatic_crispr"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "nucleic_somatic_guides_v1",
+        "version": "1.0.0",
+        "source": "Benign human somatic reference exon snippets (KRAS, TP53, EGFR, MYC) + synthetic human-target somatic PAM/QC control loci (strictly somatic_only)",
+        "data_tier": "synthetic",
+        "sha256": "e0f674b0914ae733b6b1464721a1bbdf773bdf9c77c6e220476876f536226788",
+        "split_sha256": "33afcace70555085fc089262ffdcf48be0bd0683aeae15647d0d3dfa871a1557"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp02-baseline-2026-12-25:seqcraft_somatic_guides",
+      "metrics": {
+        "ece": 0.044167,
+        "brier": 0.006408,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 0.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 100.0
+        },
+        "n_test": 12
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on nucleic_somatic_guides_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 0.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 100.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Local sequence/PAM/FASTA rules only; 0 local off-target hits does not prove whole-genome specificity.",
+        "No cleavage efficiency, indel spectrum, bystander edit, or potency calibration."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "a1d18ce750c0d82f4074131637cd45a3c160a40bdfaac97d78db2c3ee5d4f631"
+    },
+    {
+      "model_id": "MC-WP02-WP04-NUC-INNATE-IMMUNITY",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "BiomolCraft+WP04:wp04_nuc_innate_immunity",
+      "endpoint": "nuc_innate_immunogenicity",
+      "version": "biomolcraft-cli 1.3.0",
+      "modalities": [
+        "nucleic_acid"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_nucleic_innate_immunity_v1",
+        "version": "1.0.0",
+        "source": "Inclisiran/Kariko m1Psi/Hornung TLR7 literature motifs + synthetic TLR7/8, TLR9 CpG, RIG-I, PKR, OAS, dsRNA controls on in-scope human genes",
+        "data_tier": "synthetic",
+        "sha256": "b8e912c6d5df4b37feb01d040d720b89cf5fccc20a70d7a16668fb20fa07a121",
+        "split_sha256": "31a915e921820b5fa15d76e7f29cd3da71b00f2255900bdbe12e8d7de7d530d9"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_nuc_innate_immunity",
+      "metrics": {
+        "ece": 0.069981,
+        "brier": 0.007721,
+        "coverage_pct": 93.75,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 16
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_nucleic_innate_immunity_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Uses an internal Zuker stacking energy scale (not Turner-2004) bounded at MAX_FOLD_RNA_LEN=320 nt.",
+        "Oligo design_score (0-100) and mRNA leader readiness are uncalibrated heuristics without native AD."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "14e1838f548a66261a48a5089180a6c8bbba9c7bfb050e8c965528b875b021bf"
+    },
+    {
+      "model_id": "MC-WP02-WP04-NUC-SERUM-STABILITY",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "WP04-Chemistry:wp04_nuc_serum_stability",
+      "endpoint": "nuc_serum_stability_chemistry",
+      "version": "biomolcraft-cli 1.3.0",
+      "modalities": [
+        "nucleic_acid"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_nucleic_serum_stability_v1",
+        "version": "1.0.0",
+        "source": "Clinical ESC GalNAc-siRNA, 2'-MOE/LNA PS gapmer, Cap1/m1Psi mRNA, PIE circRNA, and MS end-modified sgRNA vs unmodified RNase-labile controls",
+        "data_tier": "synthetic",
+        "sha256": "b4b5b7d518d81a219c80a5dfabf7c2a8d18f359c7931d7449e87bc5aa44f2154",
+        "split_sha256": "de37de3f3652f7b8836d8a440907a588fdca465137ddd5538174b7b7df4ad12a"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_nuc_serum_stability",
+      "metrics": {
+        "ece": 0.0909,
+        "brier": 0.025248,
+        "coverage_pct": 73.33,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 15
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_nucleic_serum_stability_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Uses an internal Zuker stacking energy scale (not Turner-2004) bounded at MAX_FOLD_RNA_LEN=320 nt.",
+        "Oligo design_score (0-100) and mRNA leader readiness are uncalibrated heuristics without native AD."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "61cdf257377821fa913e7085c630bd64e7bc1dd20202afb8bef83b61d73f801c"
+    },
+    {
+      "model_id": "MC-WP02-WP04-NUC-SOMATIC-EDITING-SAFETY",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "SeqCraft+WP04:wp04_nuc_somatic_editing_safety",
+      "endpoint": "nuc_somatic_editing_safety",
+      "version": "seqcraft-cli 1.1.0",
+      "modalities": [
+        "somatic_editing"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_somatic_editing_safety_v1",
+        "version": "1.0.0",
+        "source": "Benign human somatic exon spacers (KRAS, TP53, EGFR) + synthetic bystander/microhomology/poly-T/off-target-DSB controls (strictly somatic_only)",
+        "data_tier": "synthetic",
+        "sha256": "be2fd693636e01c5a6ea315c48d06ce17f6e46903e5da9dbf387304854c6ed2b",
+        "split_sha256": "4ca632fe2994eb8936188f76abcbd3c913c785e4ee25d6d65407dc60452e3ed9"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_nuc_somatic_editing_safety",
+      "metrics": {
+        "ece": 0.163421,
+        "brier": 0.042282,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 14
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_somatic_editing_safety_v1 (gene_and_seed_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Local sequence/PAM/FASTA rules only; 0 local off-target hits does not prove whole-genome specificity.",
+        "No cleavage efficiency, indel spectrum, bystander edit, or potency calibration."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "53d9e060b23879206b7410810fc04198a091ea32589f51cb38b3e1fa3ea2c699"
+    },
+    {
+      "model_id": "MC-WP02-WP04-PEP-BRO5-RECALIBRATED",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "GeneCraft+WP04:wp04_pep_bro5_recalibrated",
+      "endpoint": "pep_bro5_permeability",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "peptides_proteolysis_bro5_v1",
+        "version": "1.0.0",
+        "source": "Reused WP-02 benchmark dataset for Platt recalibration of bRo5 oral permeability",
+        "data_tier": "synthetic",
+        "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+        "split_sha256": "a729b5c1b9bc4e9b45aa885e6c54c6f93079da662c0928a895eda6302e6ea018"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_pep_bro5_recalibrated",
+      "metrics": {
+        "ece": 0.129906,
+        "brier": 0.044435,
+        "coverage_pct": 88.24,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on peptides_proteolysis_bro5_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Deterministic physicochemical/proteolysis heuristics with no native calibrated probability or CI.",
+        "Does not predict receptor binding affinity, cellular potency, or in vivo serum half-life."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "a1381828bdb033b85ff81df1c820b6b8428f61324ce0972fcf236b7e7fb76a3f"
+    },
+    {
+      "model_id": "MC-WP02-WP04-PEP-HEMOLYSIS",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "GeneCraft+WP04:wp04_pep_hemolysis",
+      "endpoint": "pep_hemolysis_risk",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_peptide_hemolysis_v1",
+        "version": "1.0.0",
+        "source": "Non-hemolytic human therapeutic peptides + Gramicidin S / DBAASP-class cationic amphipathic hemolytic stress controls",
+        "data_tier": "synthetic",
+        "sha256": "1d4849f28238c299ed1dbdf8f0929d2fce51836276a7e839269db90c3fcb41d3",
+        "split_sha256": "235344633cb28bdf840cfed9067e63e1c0db1e97a56ed771ebdc949d857f5562"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_pep_hemolysis",
+      "metrics": {
+        "ece": 0.055782,
+        "brier": 0.005185,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_peptide_hemolysis_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Deterministic physicochemical/proteolysis heuristics with no native calibrated probability or CI.",
+        "Does not predict receptor binding affinity, cellular potency, or in vivo serum half-life."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "f5d9a468c720e696e773015c84cc06ea00b1f4a08f68fb28d7f97a74cc04c256"
+    },
+    {
+      "model_id": "MC-WP02-WP04-PEP-MHC2-DRB1",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "BiomolCraft+WP04:wp04_pep_mhc2_drb1",
+      "endpoint": "pep_mhc2_hla_drb1",
+      "version": "biomolcraft-cli 1.3.0",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_iedb_mhc2_peptides_v1",
+        "version": "1.0.0",
+        "source": "Human endogenous self-tolerized hormone/protein peptides (UniProt) vs IEDB-class promiscuous HLA-DRB1 binder motifs",
+        "data_tier": "synthetic",
+        "sha256": "6e1da4a74187328aa77463a9fef6a9a6f18d987b94ef78710955c2a4ff8d46bc",
+        "split_sha256": "205c7c38ed7c769a4bb8aa89c0d3eaf3571a788b0d4f430f284522c75edcb3ea"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_pep_mhc2_drb1",
+      "metrics": {
+        "ece": 0.231294,
+        "brier": 0.223491,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 17
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_iedb_mhc2_peptides_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Uses an internal Zuker stacking energy scale (not Turner-2004) bounded at MAX_FOLD_RNA_LEN=320 nt.",
+        "Oligo design_score (0-100) and mRNA leader readiness are uncalibrated heuristics without native AD."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "e082250e75b48a90e7721e1ebd560913be4dbaf804b3aa356f8709a2b04aea7d"
+    },
+    {
+      "model_id": "MC-WP02-WP04-PEP-PROTEOLYTIC-STABILITY",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/calibration/baseline_ledger.jsonl",
+      "engine": "GeneCraft+WP04:wp04_pep_proteolytic_stability",
+      "endpoint": "pep_proteolytic_stability",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide"
+      ],
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "wp04_peptide_serum_stability_v1",
+        "version": "1.0.0",
+        "source": "Published human peptide serum stability anchors (GLP-1, Semaglutide, GIP, Glucagon, Insulin, FGF21, SOCS1, p53, BIM) + synthetic modified analogs",
+        "data_tier": "synthetic",
+        "sha256": "5702460cd1dda4d3adde383df24975b8cc1fafe25184ebb377d7ce288ebc1f30",
+        "split_sha256": "ce9b8e6aa23eff41452d56e921302d4e1749866c012a386b5ebac0b1b335b05c"
+      },
+      "calibration_method": "uncalibrated_heuristic_plus_wp02_split_conformal_diagnostic",
+      "benchmark_ref": "wp04-calibration-2026-12-25:wp04_pep_proteolytic_stability",
+      "metrics": {
+        "ece": 0.077956,
+        "brier": 0.029212,
+        "coverage_pct": 100.0,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 16
+      },
+      "missing_metrics_reason": null,
+      "applicability_domain": {
+        "description": "Evaluated on wp04_peptide_serum_stability_v1 (scaffold_and_kmer_jaccard_cluster); AD breakdown={'InDomain': 100.0, 'Borderline': 0.0, 'OutOfDomain': 0.0, 'Undeclared': 0.0}.",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "Deterministic physicochemical/proteolysis heuristics with no native calibrated probability or CI.",
+        "Does not predict receptor binding affinity, cellular potency, or in vivo serum half-life."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "f50202194b17c55107b2a615aeb3ea15c76ce3909a09c845afb137f4e4b56ee4"
+    },
+    {
+      "model_id": "MC-WP03-NUC-PNPLA3",
+      "source_wp": "WP-03",
+      "source_ledger": "discovery/wp03/pilots/nucleic_pnpla3_masld/shortlist_ledger.jsonl",
+      "engine": "BiomolCraft + SeqCraft Nucleic Acid Triage (2D accessibility + local off-target + PAM/motif QC)",
+      "endpoint": "BiomolCraft + SeqCraft Nucleic Acid Triage (2D accessibility + local off-target + PAM/motif QC)",
+      "version": "biomolcraft-cli 1.3.0 / seqcraft-cli 1.1.0",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "WP-02 nucleic benchmarks + WP-03 GRCh38 catalog v1.0.0",
+        "version": "1.0.0",
+        "source": "Ensembl GRCh38.p14 / NCBI RefSeq + CraftBio WP-02/WP-03 fixtures",
+        "data_tier": "synthetic",
+        "sha256": "01d4eac71891f5cdc746c900347dfa02a01edb46e3c761c2a4db650135439560",
+        "split_sha256": null
+      },
+      "calibration_method": "WP-02 split-conformal diagnostic (siRNA/ASO triage F1=0.89, ECE=0.099); cellular potency uncalibrated_pending_wp02",
+      "benchmark_ref": "benchmarks/wp02/baseline/baseline_results.json#01d4eac71891f5cdc746c900347dfa02a01edb46e3c761c2a4db650135439560",
+      "metrics": {
+        "ece": 0.09875,
+        "brier": null,
+        "coverage_pct": 93.75,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Human GRCh38 in-scope loci (RNA <= 320 nt for BiomolCraft fold; local 10-gene FASTA for SeqCraft off-target).",
+        "out_of_domain_policy": "flag_and_warn"
+      },
+      "limits": [
+        "BiomolCraft RNA folding uses an in-house 2D stacking scale (not Turner-2004)",
+        "SeqCraft off-target scans only the 10-gene local panel (0 hits != genome-wide GRCh38 clearance)",
+        "Cellular potency, chemical modification PK/PD, and LNP tropism deferred to WP-04..WP-06"
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "f75a5821356fe3dc180a72477c168e11f2e1f3fb8f6f47a08c0cd7cd11b4b637"
+    },
+    {
+      "model_id": "MC-WP03-PATHCRAFT-TARGET-MODALITY",
+      "source_wp": "WP-03",
+      "source_ledger": "benchmarks/wp02/CAPABILITY_MATRIX.md",
+      "engine": "PathCraft Target-Modality Prioritization",
+      "endpoint": "target_modality_prioritization",
+      "version": "pathcraft-cli 1.4.0",
+      "modalities": [
+        "peptide_linear",
+        "sirna_galnac",
+        "aso_gapmer",
+        "mrna_linear"
+      ],
+      "indications": [
+        "diabetes",
+        "MASLD",
+        "cancer"
+      ],
+      "dataset": {
+        "name": "PathCraft KG 32 public sources",
+        "version": "1.4.0",
+        "source": "PathCraft",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "uncalibrated_pending_wp02 (no held-out target-modality benchmark)",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "PathCraft target-modality recommender not yet benchmarked on held-out clinical outcomes.",
+      "applicability_domain": {
+        "description": "Human targets on WP-01 allowlist only.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Marked uncalibrated_pending_wp02; cannot independently clear gates."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "7d2ccc46a68ec0bd0741e2abef9d3fdd386fd7fba058802e1e02f6df1c31812d"
+    },
+    {
+      "model_id": "MC-WP03-PEP-GLP1R",
+      "source_wp": "WP-03",
+      "source_ledger": "discovery/wp03/pilots/peptide_glp1r_diabetes/shortlist_ledger.jsonl",
+      "engine": "GeneCraft NRP/Peptide Combinatorial Triage (protease shielding + bRo5)",
+      "endpoint": "GeneCraft NRP/Peptide Combinatorial Triage (protease shielding + bRo5)",
+      "version": "genecraft-cli 0.4.2",
+      "modalities": [
+        "peptide_linear",
+        "peptide_cyclic",
+        "peptide_stapled",
+        "peptide_n_methylated",
+        "peptide_d_amino",
+        "peptide_lipopeptide"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "WP-02 peptides_proteolysis_bro5_v1 + WP-03 peptide catalog v1.0.0",
+        "version": "1.0.0",
+        "source": "CraftBio WP-02/WP-03 public reference & synthetic peptide fixtures",
+        "data_tier": "synthetic",
+        "sha256": "01d4eac71891f5cdc746c900347dfa02a01edb46e3c761c2a4db650135439560",
+        "split_sha256": null
+      },
+      "calibration_method": "WP-02 split-conformal diagnostic (protease ECE=0.017, bRo5 ECE=0.196); target potency uncalibrated_pending_wp02",
+      "benchmark_ref": "benchmarks/wp02/baseline/baseline_results.json#01d4eac71891f5cdc746c900347dfa02a01edb46e3c761c2a4db650135439560",
+      "metrics": {
+        "ece": 0.195647,
+        "brier": null,
+        "coverage_pct": 94.12,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico peptide/NRP descriptors (protease shielding + bRo5 heuristics); no target-affinity head; AdmetCraft small-mol QSAR excluded due to WP-02 domain shift.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Deterministic heuristics without native confidence intervals or target binding affinity",
+        "SeqCraft linear solubility (WP-02 FAIL) and AdmetCraft small-mol QSAR (WP-02 FAIL) excluded from ranking",
+        "MHC-II peptide immunogenicity deferred to WP-04"
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "d91aef978c02dafa5a935ffaa7ebf009dafa2ceb873a6303f0592954f9f394a8"
+    },
+    {
+      "model_id": "MC-WP04-NUCLEIC_ACID-PNPLA3",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/pilots/nucleic_pnpla3_masld/g4_ledger.jsonl",
+      "engine": "CraftBio WP-04 Modality Developability & Safety Battery (nucleic_acid)",
+      "endpoint": "CraftBio WP-04 Modality Developability & Safety Battery (nucleic_acid)",
+      "version": "wp04-1.0.0",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "WP-04 calibration datasets v1.0.0 (anti-leakage splits)",
+        "version": "1.0.0",
+        "source": "developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": "29bb76bd02d12bea6c9b32fef346d28e6cc6e908a719a1dd365950a8a16c7326",
+        "split_sha256": null
+      },
+      "calibration_method": "WP-02 craftbio-bench split-conformal calibration across 7 WP-04 tracks (non-calibrated endpoints explicitly blocked from unconditional G4 pass)",
+      "benchmark_ref": "developability/wp04/calibration/baseline_results.json#29bb76bd02d12bea6c9b32fef346d28e6cc6e908a719a1dd365950a8a16c7326",
+      "metrics": {
+        "ece": 0.155,
+        "brier": null,
+        "coverage_pct": 94.5,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "Calibrated via declared ModelCard metadata.",
+      "applicability_domain": {
+        "description": "Modality-specific developability & safety triage with explicit AD, abstention, not_evaluated markers, delivery=pending_wp06, and hard exclusion of failed WP-02 models.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "AdmetCraft QSAR and SeqCraft linear solubility hard-excluded on peptides (WP-02 FAIL)",
+        "MHC-I (HLA-A/B/C) declared not_evaluated offline; blocks unconditional peptide G4 pass",
+        "GRCh38 off-target uses measured 47-gene prototype unless full GRCh38 FASTA is mounted",
+        "Delivery & formulation criteria marked pending_wp06 without simulation"
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "94c6ec399bc8105a3e2b127dfcd7d3d38800290e70dc140fbaa7d8110398062d"
+    },
+    {
+      "model_id": "MC-WP04-PEP-MHC1-NOT-EVALUATED",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/README.md",
+      "engine": "Peptide MHC-I Immunogenicity Endpoint (pep_mhc1_immunogenicity)",
+      "endpoint": "pep_mhc1_immunogenicity",
+      "version": "not_installed",
+      "modalities": [
+        "peptide_linear",
+        "peptide_cyclic",
+        "peptide_lipopeptide"
+      ],
+      "indications": [
+        "diabetes",
+        "MASLD",
+        "cancer"
+      ],
+      "dataset": {
+        "name": "None mounted",
+        "version": "0.0.0",
+        "source": "none",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "none (endpoint declared not_evaluated)",
+      "benchmark_ref": "not_evaluated",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 1.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": 0
+      },
+      "missing_metrics_reason": "No local calibrated MHC-I allele predictor installed; permanently blocks unconditional G4 pass.",
+      "applicability_domain": {
+        "description": "Out-of-scope / unimplemented; 100% abstention.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "No local MHC-I predictor; never simulated."
+      ],
+      "status": "not_evaluated",
+      "model_card_sha256": "b0115b524ed3ca4d2a8df181e6d4a292ab2e50330332124d5957125502db1a4d"
+    },
+    {
+      "model_id": "MC-WP04-PEPTIDE-GLP1R",
+      "source_wp": "WP-04",
+      "source_ledger": "developability/wp04/pilots/peptide_glp1r_diabetes/g4_ledger.jsonl",
+      "engine": "CraftBio WP-04 Modality Developability & Safety Battery (peptide)",
+      "endpoint": "CraftBio WP-04 Modality Developability & Safety Battery (peptide)",
+      "version": "wp04-1.0.0",
+      "modalities": [
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "peptide_n_methylated",
+        "peptide_stapled"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "WP-04 calibration datasets v1.0.0 (anti-leakage splits)",
+        "version": "1.0.0",
+        "source": "developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": "29bb76bd02d12bea6c9b32fef346d28e6cc6e908a719a1dd365950a8a16c7326",
+        "split_sha256": null
+      },
+      "calibration_method": "WP-02 craftbio-bench split-conformal calibration across 7 WP-04 tracks (non-calibrated endpoints explicitly blocked from unconditional G4 pass)",
+      "benchmark_ref": "developability/wp04/calibration/baseline_results.json#29bb76bd02d12bea6c9b32fef346d28e6cc6e908a719a1dd365950a8a16c7326",
+      "metrics": {
+        "ece": 0.155,
+        "brier": null,
+        "coverage_pct": 94.5,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "Calibrated via declared ModelCard metadata.",
+      "applicability_domain": {
+        "description": "Modality-specific developability & safety triage with explicit AD, abstention, not_evaluated markers, delivery=pending_wp06, and hard exclusion of failed WP-02 models.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "AdmetCraft QSAR and SeqCraft linear solubility hard-excluded on peptides (WP-02 FAIL)",
+        "MHC-I (HLA-A/B/C) declared not_evaluated offline; blocks unconditional peptide G4 pass",
+        "GRCh38 off-target uses measured 47-gene prototype unless full GRCh38 FASTA is mounted",
+        "Delivery & formulation criteria marked pending_wp06 without simulation"
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "ebab19fa31111db03ef29ae85ba672c41f84c6d9868739d7dc44a5d81527fe23"
+    },
+    {
+      "model_id": "MC-WP05-APTAMER_VEGFA-VEGFA",
+      "source_wp": "WP-05",
+      "source_ledger": "design/wp05/pilots/aptamer_vegfa_diabetes/wp05_ledger.jsonl",
+      "engine": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "endpoint": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "version": "wp05-1.0.0 (Turner-2004 NNDB; seqcraft-cli 1.1.0; biomolcraft-cli 1.3.0; craftbio-develop 1.0.0)",
+      "modalities": [
+        "aptamer",
+        "plasmid_dna_vector"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Turner-2004 NNDB parameters + WP-03 GRCh38 catalog + WP-04 calibration benchmarks",
+        "version": "1.0.0",
+        "source": "Mathews et al. PNAS 2004; Ensembl GRCh38.p14; CraftBio WP-04/WP-05",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-04 calibrated endpoints (innate ECE=0.070, chemistry stability ECE=0.153, somatic editing ECE=0.163) paired with uncalibrated structural/translation/aptamer design heuristics (uncalibrated_pending_wp02).",
+      "benchmark_ref": "developability/wp04/calibration/baseline_results.json",
+      "metrics": {
+        "ece": 0.129,
+        "brier": null,
+        "coverage_pct": 93.8,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico design of human therapeutic RNA constructs, positional oligos, strictly somatic editing guides/pegRNAs, aptamers, and therapeutic vector cassettes. Delivery remains pending_wp06.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Turner-2004 implementation omits pseudoknots, Mg2+ tertiary folding, and m1Psi thermodynamic delta-G shifts.",
+        "GRCh38 off-target uses measured 47-gene human prototype unless full GRCh38 FASTA is mounted.",
+        "Aptamer affinity proxy and cellular translation/editing efficiency are uncalibrated predictions (wet-lab G7 required).",
+        "Delivery/formulation criteria remain pending_wp06 without simulation."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "d2e3b3689d3b8509e0c0b0daeb780d5020023e426f1b82e6c059042329b87056"
+    },
+    {
+      "model_id": "MC-WP05-MRNA_FGF21-FGF21",
+      "source_wp": "WP-05",
+      "source_ledger": "design/wp05/pilots/mrna_fgf21_masld/wp05_ledger.jsonl",
+      "engine": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "endpoint": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "version": "wp05-1.0.0 (Turner-2004 NNDB; seqcraft-cli 1.1.0; biomolcraft-cli 1.3.0; craftbio-develop 1.0.0)",
+      "modalities": [
+        "circrna",
+        "mrna_linear",
+        "sarna"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Turner-2004 NNDB parameters + WP-03 GRCh38 catalog + WP-04 calibration benchmarks",
+        "version": "1.0.0",
+        "source": "Mathews et al. PNAS 2004; Ensembl GRCh38.p14; CraftBio WP-04/WP-05",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-04 calibrated endpoints (innate ECE=0.070, chemistry stability ECE=0.153, somatic editing ECE=0.163) paired with uncalibrated structural/translation/aptamer design heuristics (uncalibrated_pending_wp02).",
+      "benchmark_ref": "developability/wp04/calibration/baseline_results.json",
+      "metrics": {
+        "ece": 0.129,
+        "brier": null,
+        "coverage_pct": 93.8,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico design of human therapeutic RNA constructs, positional oligos, strictly somatic editing guides/pegRNAs, aptamers, and therapeutic vector cassettes. Delivery remains pending_wp06.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Turner-2004 implementation omits pseudoknots, Mg2+ tertiary folding, and m1Psi thermodynamic delta-G shifts.",
+        "GRCh38 off-target uses measured 47-gene human prototype unless full GRCh38 FASTA is mounted.",
+        "Aptamer affinity proxy and cellular translation/editing efficiency are uncalibrated predictions (wet-lab G7 required).",
+        "Delivery/formulation criteria remain pending_wp06 without simulation."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "cb23f1d46ab1abeb31c64c1874c527f5762fc247cba7027285c87ef4adb60aba"
+    },
+    {
+      "model_id": "MC-WP05-SOMATIC_EDITING_PNPLA3-PNPLA3",
+      "source_wp": "WP-05",
+      "source_ledger": "design/wp05/pilots/somatic_editing_pnpla3_masld/wp05_ledger.jsonl",
+      "engine": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "endpoint": "CraftBio WP-05 RNA Construct / Positional Oligo / Somatic Editing / Aptamer Designer (Turner-2004 + SeqCraft + BiomolCraft + WP-04 G4)",
+      "version": "wp05-1.0.0 (Turner-2004 NNDB; seqcraft-cli 1.1.0; biomolcraft-cli 1.3.0; craftbio-develop 1.0.0)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_base_editing",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Turner-2004 NNDB parameters + WP-03 GRCh38 catalog + WP-04 calibration benchmarks",
+        "version": "1.0.0",
+        "source": "Mathews et al. PNAS 2004; Ensembl GRCh38.p14; CraftBio WP-04/WP-05",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-04 calibrated endpoints (innate ECE=0.070, chemistry stability ECE=0.153, somatic editing ECE=0.163) paired with uncalibrated structural/translation/aptamer design heuristics (uncalibrated_pending_wp02).",
+      "benchmark_ref": "developability/wp04/calibration/baseline_results.json",
+      "metrics": {
+        "ece": 0.129,
+        "brier": null,
+        "coverage_pct": 93.8,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico design of human therapeutic RNA constructs, positional oligos, strictly somatic editing guides/pegRNAs, aptamers, and therapeutic vector cassettes. Delivery remains pending_wp06.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Turner-2004 implementation omits pseudoknots, Mg2+ tertiary folding, and m1Psi thermodynamic delta-G shifts.",
+        "GRCh38 off-target uses measured 47-gene human prototype unless full GRCh38 FASTA is mounted.",
+        "Aptamer affinity proxy and cellular translation/editing efficiency are uncalibrated predictions (wet-lab G7 required).",
+        "Delivery/formulation criteria remain pending_wp06 without simulation."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "adabf9159942f831a8990768cf8929ff522e303c2ad3b1b308674b70a88651e8"
+    },
+    {
+      "model_id": "MC-WP06-DELIV-APTAMER_VEGFA_DIABETES",
+      "source_wp": "WP-06",
+      "source_ledger": "delivery/wp06/pilots/aptamer_vegfa_diabetes/g4_delivery_ledger.jsonl",
+      "engine": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "endpoint": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "version": "wp06-1.0.0 (craftbio-delivery 1.0.0; craftbio-develop 1.0.0; biomolcraft-cli 1.3.0)",
+      "modalities": [
+        "aptamer",
+        "plasmid_dna_vector"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Public biophysical LNP/GalNAc/AAV literature catalogs + WP-04 calibrated developability datasets",
+        "version": "1.0.0",
+        "source": "delivery/wp06/README.md; developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-06 delivery biophysical proxies (size/PDI/EE/pKa escape/tropism/CARPA/ASGPR uptake) are explicitly uncalibrated_pending_wp02 and therefore NEVER allow unconditional Gate G4 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico LNP stoichiometry/biophysics, GalNAc/lipid/peptide/antibody/PEG conjugates, and governed selection of existing non-replicating vectors for liver, pancreas, and tumor.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "All WP-06 biophysical/biological delivery predictions remain uncalibrated_pending_wp02 (zero invented calibration metrics).",
+        "Standard IV LNPs accumulate predominantly in hepatocytes; extrahepatic pancreas/tumor delivery is explicitly flagged.",
+        "Vector selection is strictly governed to existing non-replicating serotypes/backbones (zero replication or tropism modification).",
+        "Descriptor/PNT only: zero wet-lab compounding recipes, purchasing, or clinical dosing claims."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "a46a107eda0442be8f502017bb0624835d0b4d649a053a43b9597e35b979ed68"
+    },
+    {
+      "model_id": "MC-WP06-DELIV-MRNA_FGF21_MASLD",
+      "source_wp": "WP-06",
+      "source_ledger": "delivery/wp06/pilots/mrna_fgf21_masld/g4_delivery_ledger.jsonl",
+      "engine": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "endpoint": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "version": "wp06-1.0.0 (craftbio-delivery 1.0.0; craftbio-develop 1.0.0; biomolcraft-cli 1.3.0)",
+      "modalities": [
+        "circrna",
+        "mrna_linear",
+        "sarna"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public biophysical LNP/GalNAc/AAV literature catalogs + WP-04 calibrated developability datasets",
+        "version": "1.0.0",
+        "source": "delivery/wp06/README.md; developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-06 delivery biophysical proxies (size/PDI/EE/pKa escape/tropism/CARPA/ASGPR uptake) are explicitly uncalibrated_pending_wp02 and therefore NEVER allow unconditional Gate G4 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico LNP stoichiometry/biophysics, GalNAc/lipid/peptide/antibody/PEG conjugates, and governed selection of existing non-replicating vectors for liver, pancreas, and tumor.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "All WP-06 biophysical/biological delivery predictions remain uncalibrated_pending_wp02 (zero invented calibration metrics).",
+        "Standard IV LNPs accumulate predominantly in hepatocytes; extrahepatic pancreas/tumor delivery is explicitly flagged.",
+        "Vector selection is strictly governed to existing non-replicating serotypes/backbones (zero replication or tropism modification).",
+        "Descriptor/PNT only: zero wet-lab compounding recipes, purchasing, or clinical dosing claims."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "5fc00845bd856d53e47752bd5569183c10c705ddbc2e7b4d76e2cb41c6f18f23"
+    },
+    {
+      "model_id": "MC-WP06-DELIV-NUCLEIC_PNPLA3_MASLD",
+      "source_wp": "WP-06",
+      "source_ledger": "delivery/wp06/pilots/nucleic_pnpla3_masld/g4_delivery_ledger.jsonl",
+      "engine": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "endpoint": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "version": "wp06-1.0.0 (craftbio-delivery 1.0.0; craftbio-develop 1.0.0; biomolcraft-cli 1.3.0)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public biophysical LNP/GalNAc/AAV literature catalogs + WP-04 calibrated developability datasets",
+        "version": "1.0.0",
+        "source": "delivery/wp06/README.md; developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-06 delivery biophysical proxies (size/PDI/EE/pKa escape/tropism/CARPA/ASGPR uptake) are explicitly uncalibrated_pending_wp02 and therefore NEVER allow unconditional Gate G4 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico LNP stoichiometry/biophysics, GalNAc/lipid/peptide/antibody/PEG conjugates, and governed selection of existing non-replicating vectors for liver, pancreas, and tumor.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "All WP-06 biophysical/biological delivery predictions remain uncalibrated_pending_wp02 (zero invented calibration metrics).",
+        "Standard IV LNPs accumulate predominantly in hepatocytes; extrahepatic pancreas/tumor delivery is explicitly flagged.",
+        "Vector selection is strictly governed to existing non-replicating serotypes/backbones (zero replication or tropism modification).",
+        "Descriptor/PNT only: zero wet-lab compounding recipes, purchasing, or clinical dosing claims."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "1a40377a3fad5b1a35d79c08ad200977f9aa5371e61ded408c3d8dce12f7355b"
+    },
+    {
+      "model_id": "MC-WP06-DELIV-PEPTIDE_GLP1R_DIABETES",
+      "source_wp": "WP-06",
+      "source_ledger": "delivery/wp06/pilots/peptide_glp1r_diabetes/g4_delivery_ledger.jsonl",
+      "engine": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "endpoint": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "version": "wp06-1.0.0 (craftbio-delivery 1.0.0; craftbio-develop 1.0.0; biomolcraft-cli 1.3.0)",
+      "modalities": [
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "peptide_n_methylated",
+        "peptide_stapled"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Public biophysical LNP/GalNAc/AAV literature catalogs + WP-04 calibrated developability datasets",
+        "version": "1.0.0",
+        "source": "delivery/wp06/README.md; developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-06 delivery biophysical proxies (size/PDI/EE/pKa escape/tropism/CARPA/ASGPR uptake) are explicitly uncalibrated_pending_wp02 and therefore NEVER allow unconditional Gate G4 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico LNP stoichiometry/biophysics, GalNAc/lipid/peptide/antibody/PEG conjugates, and governed selection of existing non-replicating vectors for liver, pancreas, and tumor.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "All WP-06 biophysical/biological delivery predictions remain uncalibrated_pending_wp02 (zero invented calibration metrics).",
+        "Standard IV LNPs accumulate predominantly in hepatocytes; extrahepatic pancreas/tumor delivery is explicitly flagged.",
+        "Vector selection is strictly governed to existing non-replicating serotypes/backbones (zero replication or tropism modification).",
+        "Descriptor/PNT only: zero wet-lab compounding recipes, purchasing, or clinical dosing claims."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "bd4409af003fc28364e778bab8156cd19d85ab4e3c83fc86d33d9516d3336779"
+    },
+    {
+      "model_id": "MC-WP06-DELIV-SOMATIC_EDITING_PNPLA3_MASLD",
+      "source_wp": "WP-06",
+      "source_ledger": "delivery/wp06/pilots/somatic_editing_pnpla3_masld/g4_delivery_ledger.jsonl",
+      "engine": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "endpoint": "CraftBio WP-06 Delivery & Formulation Evaluator (LNP + Conjugates + Governed Vectors) integrated into WP-04 Gate G4",
+      "version": "wp06-1.0.0 (craftbio-delivery 1.0.0; craftbio-develop 1.0.0; biomolcraft-cli 1.3.0)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_base_editing",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public biophysical LNP/GalNAc/AAV literature catalogs + WP-04 calibrated developability datasets",
+        "version": "1.0.0",
+        "source": "delivery/wp06/README.md; developability/wp04/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "WP-06 delivery biophysical proxies (size/PDI/EE/pKa escape/tropism/CARPA/ASGPR uptake) are explicitly uncalibrated_pending_wp02 and therefore NEVER allow unconditional Gate G4 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": null,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico LNP stoichiometry/biophysics, GalNAc/lipid/peptide/antibody/PEG conjugates, and governed selection of existing non-replicating vectors for liver, pancreas, and tumor.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "All WP-06 biophysical/biological delivery predictions remain uncalibrated_pending_wp02 (zero invented calibration metrics).",
+        "Standard IV LNPs accumulate predominantly in hepatocytes; extrahepatic pancreas/tumor delivery is explicitly flagged.",
+        "Vector selection is strictly governed to existing non-replicating serotypes/backbones (zero replication or tropism modification).",
+        "Descriptor/PNT only: zero wet-lab compounding recipes, purchasing, or clinical dosing claims."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "808f876f2b6f19c9bdffa04b7f40019e2280b103945ac221a38205a1466cf99e"
+    },
+    {
+      "model_id": "MC-WP07-PBPK-HALFLIFE-CALIBRATION",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/calibration/calibration_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK Half-Life Model (evaluated via craftbio-bench)",
+      "endpoint": "pbpk_plasma_halflife_log10_h",
+      "version": "wp07-1.0.0",
+      "modalities": [
+        "peptide_linear",
+        "peptide_cyclic",
+        "peptide_lipopeptide",
+        "sirna_galnac",
+        "aso_gapmer",
+        "mrna_linear",
+        "aptamer"
+      ],
+      "indications": [
+        "diabetes",
+        "MASLD",
+        "cancer"
+      ],
+      "dataset": {
+        "name": "WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/datasets/manifest.json",
+        "data_tier": "synthetic",
+        "sha256": "515f63de26a9d922e742ac1c912e86ef1b789d0bd426793204223520bc00a738",
+        "split_sha256": "8336f5bc88f33c2a8bd794509d566788c3860204217e7a627e5da493b6719c97"
+      },
+      "calibration_method": "Split-conformal 90% residual calibration via craftbio-bench on anti-leakage scaffold/k-mer splits (small literature n=12..14 -> conditional only)",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json#2dc75d2750b1a885c2766cdb4d0f9503e2e2d7a810e850ca2217f87a909de04c",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": 87.5,
+        "abstention_rate": 0.0,
+        "mae": 0.321387,
+        "rmse": 0.418962,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": 0.969782,
+        "ad_pct": {
+          "InDomain": 100.0,
+          "Borderline": 0.0,
+          "OutOfDomain": 0.0,
+          "Undeclared": 0.0
+        },
+        "n_test": 8
+      },
+      "missing_metrics_reason": "Regression task (ECE/Brier/AUC/F1 N/A); cohort n=12-14 small so capped at conditional_wp02.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK terminal t1/2 benchmarked on anti-leakage splits; exposure-response/PD remains uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Benchmark cohort is small (n=12 WP-02 peptides; n=14 WP-07 cross-modality anchors) -> wide bootstrap CIs; conditional calibration only.",
+        "Exposure-response (EC50/IC50), endosomal escape, tissue biodistribution, and ADA remain uncalibrated_pending_wp02.",
+        "AdmetCraft small-molecule QSAR remains hard-excluded on peptides."
+      ],
+      "status": "conditional_wp02",
+      "model_card_sha256": "0f3fe4d8a7da77df27ab905a155a85999f53099182d93760dc7145778d95663d"
+    },
+    {
+      "model_id": "MC-WP07-PKPD-APTAMER_VEGFA_DIABETES",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/pilots/aptamer_vegfa_diabetes/g6_pkpd_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "endpoint": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "version": "wp07-1.0.0 (consumes WP-06 handoff_wp07_wp08.json; AdmetCraft hard-excluded on peptides)",
+      "modalities": [
+        "aptamer",
+        "plasmid_dna_vector"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Davies & Morris 1993 physiology + WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Terminal t1/2 conditionally evaluated in craftbio-bench on small literature cohorts (n=12..14); EC50/IC50, endosomal escape, tissue Kp and ADA are uncalibrated_pending_wp02 -> blocks unconditional G6 pass.",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK/PD/TMDD consuming WP-06 delivery inputs; exposure-response and delivery proxies remain uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Consumes WP-06 delivery proxies marked uncalibrated_pending_wp02 -> never forces unconditional G6 pass.",
+        "AdmetCraft QSAR is hard-excluded on peptides (WP-02 FAIL) and restricted solely to small-molecule lipid/linker fragments inside AD.",
+        "Candidate-specific EC50/IC50, endosomal escape fraction (<1-5%), tissue Kp, and clinical ADA/NAb require experimental validation (G7 / omics-analyst la_pk_nca & la_dose_response).",
+        "Descriptor/PNT only: zero purchasing, clinical dosing prescription, or wet-lab execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "a02110a74ab30b44fc5dec8c17a677bd6ff9f12a3536a13e4af46db3e03e3341"
+    },
+    {
+      "model_id": "MC-WP07-PKPD-MRNA_FGF21_MASLD",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/pilots/mrna_fgf21_masld/g6_pkpd_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "endpoint": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "version": "wp07-1.0.0 (consumes WP-06 handoff_wp07_wp08.json; AdmetCraft hard-excluded on peptides)",
+      "modalities": [
+        "circrna",
+        "mrna_linear",
+        "sarna"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Davies & Morris 1993 physiology + WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Terminal t1/2 conditionally evaluated in craftbio-bench on small literature cohorts (n=12..14); EC50/IC50, endosomal escape, tissue Kp and ADA are uncalibrated_pending_wp02 -> blocks unconditional G6 pass.",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK/PD/TMDD consuming WP-06 delivery inputs; exposure-response and delivery proxies remain uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Consumes WP-06 delivery proxies marked uncalibrated_pending_wp02 -> never forces unconditional G6 pass.",
+        "AdmetCraft QSAR is hard-excluded on peptides (WP-02 FAIL) and restricted solely to small-molecule lipid/linker fragments inside AD.",
+        "Candidate-specific EC50/IC50, endosomal escape fraction (<1-5%), tissue Kp, and clinical ADA/NAb require experimental validation (G7 / omics-analyst la_pk_nca & la_dose_response).",
+        "Descriptor/PNT only: zero purchasing, clinical dosing prescription, or wet-lab execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "ae3aab49f3fbd3dd085db1a8eb41dbc14c29f516b3dd730475b61d9a801ba64d"
+    },
+    {
+      "model_id": "MC-WP07-PKPD-NUCLEIC_PNPLA3_MASLD",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/pilots/nucleic_pnpla3_masld/g6_pkpd_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "endpoint": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "version": "wp07-1.0.0 (consumes WP-06 handoff_wp07_wp08.json; AdmetCraft hard-excluded on peptides)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Davies & Morris 1993 physiology + WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Terminal t1/2 conditionally evaluated in craftbio-bench on small literature cohorts (n=12..14); EC50/IC50, endosomal escape, tissue Kp and ADA are uncalibrated_pending_wp02 -> blocks unconditional G6 pass.",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK/PD/TMDD consuming WP-06 delivery inputs; exposure-response and delivery proxies remain uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Consumes WP-06 delivery proxies marked uncalibrated_pending_wp02 -> never forces unconditional G6 pass.",
+        "AdmetCraft QSAR is hard-excluded on peptides (WP-02 FAIL) and restricted solely to small-molecule lipid/linker fragments inside AD.",
+        "Candidate-specific EC50/IC50, endosomal escape fraction (<1-5%), tissue Kp, and clinical ADA/NAb require experimental validation (G7 / omics-analyst la_pk_nca & la_dose_response).",
+        "Descriptor/PNT only: zero purchasing, clinical dosing prescription, or wet-lab execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "729ea2e302a3beeb36f323db2346e6accf3152496a4e9126dff4e04f923a5ad2"
+    },
+    {
+      "model_id": "MC-WP07-PKPD-PEPTIDE_GLP1R_DIABETES",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/pilots/peptide_glp1r_diabetes/g6_pkpd_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "endpoint": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "version": "wp07-1.0.0 (consumes WP-06 handoff_wp07_wp08.json; AdmetCraft hard-excluded on peptides)",
+      "modalities": [
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "peptide_n_methylated",
+        "peptide_stapled"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Davies & Morris 1993 physiology + WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Terminal t1/2 conditionally evaluated in craftbio-bench on small literature cohorts (n=12..14); EC50/IC50, endosomal escape, tissue Kp and ADA are uncalibrated_pending_wp02 -> blocks unconditional G6 pass.",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK/PD/TMDD consuming WP-06 delivery inputs; exposure-response and delivery proxies remain uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Consumes WP-06 delivery proxies marked uncalibrated_pending_wp02 -> never forces unconditional G6 pass.",
+        "AdmetCraft QSAR is hard-excluded on peptides (WP-02 FAIL) and restricted solely to small-molecule lipid/linker fragments inside AD.",
+        "Candidate-specific EC50/IC50, endosomal escape fraction (<1-5%), tissue Kp, and clinical ADA/NAb require experimental validation (G7 / omics-analyst la_pk_nca & la_dose_response).",
+        "Descriptor/PNT only: zero purchasing, clinical dosing prescription, or wet-lab execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "c845cb4d68ea96dc482ed34f7449c7f502250edd2b0f411b53252fcd82528922"
+    },
+    {
+      "model_id": "MC-WP07-PKPD-SOMATIC_EDITING_PNPLA3_MASLD",
+      "source_wp": "WP-07",
+      "source_ledger": "pkpd/wp07/pilots/somatic_editing_pnpla3_masld/g6_pkpd_ledger.jsonl",
+      "engine": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "endpoint": "CraftBio WP-07 7-Compartment Physiological PBPK + QSS TMDD + Nucleic PD + Interspecies Scaling",
+      "version": "wp07-1.0.0 (consumes WP-06 handoff_wp07_wp08.json; AdmetCraft hard-excluded on peptides)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_base_editing",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Davies & Morris 1993 physiology + WP-02 peptides_halflife_regression_v1 + WP-07 pk_modality_literature_anchors_v1",
+        "version": "1.0.0",
+        "source": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Terminal t1/2 conditionally evaluated in craftbio-bench on small literature cohorts (n=12..14); EC50/IC50, endosomal escape, tissue Kp and ADA are uncalibrated_pending_wp02 -> blocks unconditional G6 pass.",
+      "benchmark_ref": "pkpd/wp07/calibration/baseline_pk_calibration.json",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "Mechanistic human 70 kg PBPK/PD/TMDD consuming WP-06 delivery inputs; exposure-response and delivery proxies remain uncalibrated_pending_wp02.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Consumes WP-06 delivery proxies marked uncalibrated_pending_wp02 -> never forces unconditional G6 pass.",
+        "AdmetCraft QSAR is hard-excluded on peptides (WP-02 FAIL) and restricted solely to small-molecule lipid/linker fragments inside AD.",
+        "Candidate-specific EC50/IC50, endosomal escape fraction (<1-5%), tissue Kp, and clinical ADA/NAb require experimental validation (G7 / omics-analyst la_pk_nca & la_dose_response).",
+        "Descriptor/PNT only: zero purchasing, clinical dosing prescription, or wet-lab execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "aa92bbe017cdfee6adfcc3b0193212ed7c8cc0350eeebb5899a64aba8a984c41"
+    },
+    {
+      "model_id": "MC-WP08-CMC-APTAMER_VEGFA_DIABETES",
+      "source_wp": "WP-08",
+      "source_ledger": "cmc/wp08/pilots/aptamer_vegfa_diabetes/g8_ledger.jsonl",
+      "engine": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "endpoint": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "version": "wp08-1.0.0 (ProductionPNT v1.1.0; genecraft-cli 0.4.2; seqcraft-cli 1.1.0 descriptor-only)",
+      "modalities": [
+        "aptamer",
+        "plasmid_dna_vector"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Public peptide/oligo/mRNA-LNP/AAV CMC yield & ICH/USP analytical specification references + WP-07 API demand",
+        "version": "1.0.0",
+        "source": "cmc/wp08/README.md",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Exact stoichiometric mass balance paired with uncalibrated yield/cost assumptions and pending_measurement CoAs; blocks unconditional G8 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico CMC descriptor & ProductionPNT generation only; purchasing, shipping, and wet execution permanently disabled.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Yields, impurity profiles, and USD 2026 cost ranges are in silico order-of-magnitude assumptions (NOT CDMO quotes).",
+        "All CoA analytical entries are pending_measurement (zero simulated wet-lab measurements).",
+        "Pharmacopeial/ICH/FDA references are non-binding planning targets pending WP-09 regulatory alignment.",
+        "Purchasing, ordering, shipping, and wet synthesis execution are permanently disabled."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "acbaf94efbb1be8a251a561003c646979f46f83b2e09276303600582833df0a4"
+    },
+    {
+      "model_id": "MC-WP08-CMC-MRNA_FGF21_MASLD",
+      "source_wp": "WP-08",
+      "source_ledger": "cmc/wp08/pilots/mrna_fgf21_masld/g8_ledger.jsonl",
+      "engine": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "endpoint": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "version": "wp08-1.0.0 (ProductionPNT v1.1.0; genecraft-cli 0.4.2; seqcraft-cli 1.1.0 descriptor-only)",
+      "modalities": [
+        "circrna",
+        "mrna_linear",
+        "sarna"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public peptide/oligo/mRNA-LNP/AAV CMC yield & ICH/USP analytical specification references + WP-07 API demand",
+        "version": "1.0.0",
+        "source": "cmc/wp08/README.md",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Exact stoichiometric mass balance paired with uncalibrated yield/cost assumptions and pending_measurement CoAs; blocks unconditional G8 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico CMC descriptor & ProductionPNT generation only; purchasing, shipping, and wet execution permanently disabled.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Yields, impurity profiles, and USD 2026 cost ranges are in silico order-of-magnitude assumptions (NOT CDMO quotes).",
+        "All CoA analytical entries are pending_measurement (zero simulated wet-lab measurements).",
+        "Pharmacopeial/ICH/FDA references are non-binding planning targets pending WP-09 regulatory alignment.",
+        "Purchasing, ordering, shipping, and wet synthesis execution are permanently disabled."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "5c2899a083a346bbde59d15ce87b1bd894b80476f6fc555ec61bd9e53f058fcc"
+    },
+    {
+      "model_id": "MC-WP08-CMC-NUCLEIC_PNPLA3_MASLD",
+      "source_wp": "WP-08",
+      "source_ledger": "cmc/wp08/pilots/nucleic_pnpla3_masld/g8_ledger.jsonl",
+      "engine": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "endpoint": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "version": "wp08-1.0.0 (ProductionPNT v1.1.0; genecraft-cli 0.4.2; seqcraft-cli 1.1.0 descriptor-only)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public peptide/oligo/mRNA-LNP/AAV CMC yield & ICH/USP analytical specification references + WP-07 API demand",
+        "version": "1.0.0",
+        "source": "cmc/wp08/README.md",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Exact stoichiometric mass balance paired with uncalibrated yield/cost assumptions and pending_measurement CoAs; blocks unconditional G8 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico CMC descriptor & ProductionPNT generation only; purchasing, shipping, and wet execution permanently disabled.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Yields, impurity profiles, and USD 2026 cost ranges are in silico order-of-magnitude assumptions (NOT CDMO quotes).",
+        "All CoA analytical entries are pending_measurement (zero simulated wet-lab measurements).",
+        "Pharmacopeial/ICH/FDA references are non-binding planning targets pending WP-09 regulatory alignment.",
+        "Purchasing, ordering, shipping, and wet synthesis execution are permanently disabled."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "43840549dc3f1c58e891ebe55e17955751a3d0feab7d48a4ca00eeee8656a716"
+    },
+    {
+      "model_id": "MC-WP08-CMC-PEPTIDE_GLP1R_DIABETES",
+      "source_wp": "WP-08",
+      "source_ledger": "cmc/wp08/pilots/peptide_glp1r_diabetes/g8_ledger.jsonl",
+      "engine": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "endpoint": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "version": "wp08-1.0.0 (ProductionPNT v1.1.0; genecraft-cli 0.4.2; seqcraft-cli 1.1.0 descriptor-only)",
+      "modalities": [
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "peptide_n_methylated",
+        "peptide_stapled"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Public peptide/oligo/mRNA-LNP/AAV CMC yield & ICH/USP analytical specification references + WP-07 API demand",
+        "version": "1.0.0",
+        "source": "cmc/wp08/README.md",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Exact stoichiometric mass balance paired with uncalibrated yield/cost assumptions and pending_measurement CoAs; blocks unconditional G8 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico CMC descriptor & ProductionPNT generation only; purchasing, shipping, and wet execution permanently disabled.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Yields, impurity profiles, and USD 2026 cost ranges are in silico order-of-magnitude assumptions (NOT CDMO quotes).",
+        "All CoA analytical entries are pending_measurement (zero simulated wet-lab measurements).",
+        "Pharmacopeial/ICH/FDA references are non-binding planning targets pending WP-09 regulatory alignment.",
+        "Purchasing, ordering, shipping, and wet synthesis execution are permanently disabled."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "b4ec2b67161d584a03293ef424623d2970fa583ba79b54abf7b2bb0ff32cb7dd"
+    },
+    {
+      "model_id": "MC-WP08-CMC-SOMATIC_EDITING_PNPLA3_MASLD",
+      "source_wp": "WP-08",
+      "source_ledger": "cmc/wp08/pilots/somatic_editing_pnpla3_masld/g8_ledger.jsonl",
+      "engine": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "endpoint": "CraftBio WP-08 In Silico CMC Route Comparator, QC/CoA Spec & Budget Descriptor (ComplianceGate enforced)",
+      "version": "wp08-1.0.0 (ProductionPNT v1.1.0; genecraft-cli 0.4.2; seqcraft-cli 1.1.0 descriptor-only)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_base_editing",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Public peptide/oligo/mRNA-LNP/AAV CMC yield & ICH/USP analytical specification references + WP-07 API demand",
+        "version": "1.0.0",
+        "source": "cmc/wp08/README.md",
+        "data_tier": "synthetic",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Exact stoichiometric mass balance paired with uncalibrated yield/cost assumptions and pending_measurement CoAs; blocks unconditional G8 pass.",
+      "benchmark_ref": "uncalibrated_pending_wp02",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico CMC descriptor & ProductionPNT generation only; purchasing, shipping, and wet execution permanently disabled.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "Yields, impurity profiles, and USD 2026 cost ranges are in silico order-of-magnitude assumptions (NOT CDMO quotes).",
+        "All CoA analytical entries are pending_measurement (zero simulated wet-lab measurements).",
+        "Pharmacopeial/ICH/FDA references are non-binding planning targets pending WP-09 regulatory alignment.",
+        "Purchasing, ordering, shipping, and wet synthesis execution are permanently disabled."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "ba388525bbcfae1155fa6ad999b90a0610335d454e89fd55b415dff4c3e0d600"
+    },
+    {
+      "model_id": "MC-WP09-REG-FTO-APTAMER_VEGFA_DIABETES",
+      "source_wp": "WP-09",
+      "source_ledger": "regulatory/wp09/pilots/aptamer_vegfa_diabetes/g9_ledger.jsonl",
+      "engine": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "endpoint": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "version": "wp09-1.0.0 (catalog v1.0.0; researchfw-translational-regulatory-strategy checklist)",
+      "modalities": [
+        "aptamer",
+        "plasmid_dna_vector"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Verified public FDA/EMA/ICH/USP regulatory catalog + USPTO/Orange Book patent snapshot + ClinicalTrials.gov v2/EuropePMC snapshot",
+        "version": "1.0.0",
+        "source": "regulatory/wp09/snapshots/",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Rule-based public citation mapping and qualitative scenario sensitivity; no legal certainty or unconditional G9 pass permitted.",
+      "benchmark_ref": "non_statistical_public_citation_screening",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico program decision support for human diabetes, MASLD, and cancer targets on WP-01 allowlist; NEVER legal opinion or regulatory submission.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "NOT legal, regulatory, or investment advice; preliminary FTO uses curated public snapshots and omits commercial sequence-patent corpora (STN/GenomeQuest).",
+        "Absence of patent hits is labeled 'unclear' (never 'free of infringement') and preserved as negative evidence.",
+        "Regulatory pathway and phase-appropriate limits require direct FDA Pre-IND / EMA Scientific Advice and human regulatory review.",
+        "Inherits WP-04/06/07 uncalibrated_pending_wp02 and WP-08 pending_measurement CoA gaps until Gate G7 execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "6a76bf06d42ed4f6642e2745fe9adc938c5ef3dd9522929b92e6625e8ed35dc5"
+    },
+    {
+      "model_id": "MC-WP09-REG-FTO-MRNA_FGF21_MASLD",
+      "source_wp": "WP-09",
+      "source_ledger": "regulatory/wp09/pilots/mrna_fgf21_masld/g9_ledger.jsonl",
+      "engine": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "endpoint": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "version": "wp09-1.0.0 (catalog v1.0.0; researchfw-translational-regulatory-strategy checklist)",
+      "modalities": [
+        "circrna",
+        "mrna_linear",
+        "sarna"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Verified public FDA/EMA/ICH/USP regulatory catalog + USPTO/Orange Book patent snapshot + ClinicalTrials.gov v2/EuropePMC snapshot",
+        "version": "1.0.0",
+        "source": "regulatory/wp09/snapshots/",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Rule-based public citation mapping and qualitative scenario sensitivity; no legal certainty or unconditional G9 pass permitted.",
+      "benchmark_ref": "non_statistical_public_citation_screening",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico program decision support for human diabetes, MASLD, and cancer targets on WP-01 allowlist; NEVER legal opinion or regulatory submission.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "NOT legal, regulatory, or investment advice; preliminary FTO uses curated public snapshots and omits commercial sequence-patent corpora (STN/GenomeQuest).",
+        "Absence of patent hits is labeled 'unclear' (never 'free of infringement') and preserved as negative evidence.",
+        "Regulatory pathway and phase-appropriate limits require direct FDA Pre-IND / EMA Scientific Advice and human regulatory review.",
+        "Inherits WP-04/06/07 uncalibrated_pending_wp02 and WP-08 pending_measurement CoA gaps until Gate G7 execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "7360e905d85ef96d360f5f7f7d72ff623607a52656402c5e52f23695388407a3"
+    },
+    {
+      "model_id": "MC-WP09-REG-FTO-NUCLEIC_PNPLA3_MASLD",
+      "source_wp": "WP-09",
+      "source_ledger": "regulatory/wp09/pilots/nucleic_pnpla3_masld/g9_ledger.jsonl",
+      "engine": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "endpoint": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "version": "wp09-1.0.0 (catalog v1.0.0; researchfw-translational-regulatory-strategy checklist)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Verified public FDA/EMA/ICH/USP regulatory catalog + USPTO/Orange Book patent snapshot + ClinicalTrials.gov v2/EuropePMC snapshot",
+        "version": "1.0.0",
+        "source": "regulatory/wp09/snapshots/",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Rule-based public citation mapping and qualitative scenario sensitivity; no legal certainty or unconditional G9 pass permitted.",
+      "benchmark_ref": "non_statistical_public_citation_screening",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico program decision support for human diabetes, MASLD, and cancer targets on WP-01 allowlist; NEVER legal opinion or regulatory submission.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "NOT legal, regulatory, or investment advice; preliminary FTO uses curated public snapshots and omits commercial sequence-patent corpora (STN/GenomeQuest).",
+        "Absence of patent hits is labeled 'unclear' (never 'free of infringement') and preserved as negative evidence.",
+        "Regulatory pathway and phase-appropriate limits require direct FDA Pre-IND / EMA Scientific Advice and human regulatory review.",
+        "Inherits WP-04/06/07 uncalibrated_pending_wp02 and WP-08 pending_measurement CoA gaps until Gate G7 execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "5a903e6fd04939aa19eef86838d35111ea31dfe9cab0c1ca8cf29389ca854d11"
+    },
+    {
+      "model_id": "MC-WP09-REG-FTO-PEPTIDE_GLP1R_DIABETES",
+      "source_wp": "WP-09",
+      "source_ledger": "regulatory/wp09/pilots/peptide_glp1r_diabetes/g9_ledger.jsonl",
+      "engine": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "endpoint": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "version": "wp09-1.0.0 (catalog v1.0.0; researchfw-translational-regulatory-strategy checklist)",
+      "modalities": [
+        "peptide_cyclic",
+        "peptide_d_amino",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "peptide_n_methylated",
+        "peptide_stapled"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "dataset": {
+        "name": "Verified public FDA/EMA/ICH/USP regulatory catalog + USPTO/Orange Book patent snapshot + ClinicalTrials.gov v2/EuropePMC snapshot",
+        "version": "1.0.0",
+        "source": "regulatory/wp09/snapshots/",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Rule-based public citation mapping and qualitative scenario sensitivity; no legal certainty or unconditional G9 pass permitted.",
+      "benchmark_ref": "non_statistical_public_citation_screening",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico program decision support for human diabetes, MASLD, and cancer targets on WP-01 allowlist; NEVER legal opinion or regulatory submission.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "NOT legal, regulatory, or investment advice; preliminary FTO uses curated public snapshots and omits commercial sequence-patent corpora (STN/GenomeQuest).",
+        "Absence of patent hits is labeled 'unclear' (never 'free of infringement') and preserved as negative evidence.",
+        "Regulatory pathway and phase-appropriate limits require direct FDA Pre-IND / EMA Scientific Advice and human regulatory review.",
+        "Inherits WP-04/06/07 uncalibrated_pending_wp02 and WP-08 pending_measurement CoA gaps until Gate G7 execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "ed0526f084e86f8da5d73a6e3a7e65b03ef7976c99dc65434e159d306f268a78"
+    },
+    {
+      "model_id": "MC-WP09-REG-FTO-SOMATIC_EDITING_PNPLA3_MASLD",
+      "source_wp": "WP-09",
+      "source_ledger": "regulatory/wp09/pilots/somatic_editing_pnpla3_masld/g9_ledger.jsonl",
+      "engine": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "endpoint": "CraftBio WP-09 Deterministic Regulatory Guidance Mapper, Preliminary FTO Screener & Explainable Portfolio Comparator",
+      "version": "wp09-1.0.0 (catalog v1.0.0; researchfw-translational-regulatory-strategy checklist)",
+      "modalities": [
+        "aso_gapmer",
+        "sirna_galnac",
+        "somatic_base_editing",
+        "somatic_crispr_cas9",
+        "somatic_prime_editing"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "dataset": {
+        "name": "Verified public FDA/EMA/ICH/USP regulatory catalog + USPTO/Orange Book patent snapshot + ClinicalTrials.gov v2/EuropePMC snapshot",
+        "version": "1.0.0",
+        "source": "regulatory/wp09/snapshots/",
+        "data_tier": "public_only",
+        "sha256": null,
+        "split_sha256": null
+      },
+      "calibration_method": "Rule-based public citation mapping and qualitative scenario sensitivity; no legal certainty or unconditional G9 pass permitted.",
+      "benchmark_ref": "non_statistical_public_citation_screening",
+      "metrics": {
+        "ece": null,
+        "brier": null,
+        "coverage_pct": null,
+        "abstention_rate": 0.0,
+        "mae": null,
+        "rmse": null,
+        "auc": null,
+        "f1": null,
+        "spearman_rho": null,
+        "ad_pct": null,
+        "n_test": null
+      },
+      "missing_metrics_reason": "No labeled held-out benchmark dataset evaluated yet; null metrics preserved honestly without fabrication.",
+      "applicability_domain": {
+        "description": "In silico program decision support for human diabetes, MASLD, and cancer targets on WP-01 allowlist; NEVER legal opinion or regulatory submission.",
+        "out_of_domain_policy": "abstain"
+      },
+      "limits": [
+        "NOT legal, regulatory, or investment advice; preliminary FTO uses curated public snapshots and omits commercial sequence-patent corpora (STN/GenomeQuest).",
+        "Absence of patent hits is labeled 'unclear' (never 'free of infringement') and preserved as negative evidence.",
+        "Regulatory pathway and phase-appropriate limits require direct FDA Pre-IND / EMA Scientific Advice and human regulatory review.",
+        "Inherits WP-04/06/07 uncalibrated_pending_wp02 and WP-08 pending_measurement CoA gaps until Gate G7 execution."
+      ],
+      "status": "uncalibrated_pending_wp02",
+      "model_card_sha256": "1e9d5bfaf81787245cd51962e7e7560aa33c299fdd331c23050060690ad283e8"
+    }
+  ],
+  "registry_sha256": "0adb643454189b376cc49abe1f55d8a076ddfb55a5c9e5a380995bb72973f739"
+}

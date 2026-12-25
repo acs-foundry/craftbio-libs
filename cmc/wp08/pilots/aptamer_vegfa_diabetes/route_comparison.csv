@@ -1,0 +1,7 @@
+candidate_id,modality,upstream_g6,g8_decision,route_id,selected,applicable,overall_yield_pct,net_api_g_year_100pts,gross_input_g_year_100pts,lipid_total_g_year_100pts,cost_min_usd_est,cost_base_usd_est,cost_high_usd_est,cost_evidence_type
+APT-VEGFA-SL-FULL-01,aptamer,fail,fail,phosphoramidite_oligo,True,True,18.81,156.42,831.7437,,242377.0,372888.0,633910.0,assumption
+APT-VEGFA-SL-TRUNC-02,aptamer,conditional_pass,conditional_pass,phosphoramidite_oligo,True,True,27.05,156.42,578.1744,,196228.0,301889.0,513211.0,assumption
+APT-VEGFA-SL-STAB-03,aptamer,conditional_pass,conditional_pass,phosphoramidite_oligo,True,True,27.05,156.42,578.1744,,196228.0,301889.0,513211.0,assumption
+APT-VEGFA-G4-04,aptamer,conditional_pass,conditional_pass,phosphoramidite_oligo,True,True,24.95,156.42,626.8369,,205084.0,315514.0,536374.0,assumption
+APT-VEGFA-NEG-UNMOD-UNFOLDED,aptamer,fail,fail,phosphoramidite_oligo,True,True,25.98,156.42,602.0142,,200567.0,308564.0,524559.0,assumption
+CASS-VEGFA-LNP_CPG_DEPLETED_PDNA,plasmid_dna_vector,fail,fail,governed_vector_production,True,True,42.68,32.6,76.3795,905.2463,171109.0,244441.0,464439.0,assumption

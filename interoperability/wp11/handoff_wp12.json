@@ -1,0 +1,81 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-HANDOFF-WP11-TO-WP12",
+  "created_at": "2026-12-25T18:00:00Z",
+  "source": {
+    "component": "craftbio_interop",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "diabetes",
+      "cancer"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "mrna_linear",
+      "peptide_cyclic",
+      "sirna_galnac",
+      "somatic_crispr_cas9"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "non_destructive_migration:craftbio-wp11-to-wp12-payload/1.0",
+    "url_or_path": "interoperability/wp11/",
+    "version": "1.0.0",
+    "sha256": "89dbffdd40f8918ffcab6a784d61a81328ee50b14503c40ec5865deb76e6fe4a",
+    "date": "2026-12-25T18:00:00Z",
+    "original_schema_version": "craftbio-wp11-to-wp12-payload/1.0",
+    "original_sha256": "89dbffdd40f8918ffcab6a784d61a81328ee50b14503c40ec5865deb76e6fe4a"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp11-to-wp12-payload/1.0",
+    "matrix_sha256": "03388337842dfe5f16df58c8460b208c8d6253be0b99858c651251b23311ac98",
+    "overlap_audit_sha256": "d9e9194e98f1719c4869f081092923e28df559c9f0a67ab82d26eb2d7e86f28a",
+    "dependency_audit_clean": true,
+    "historical_audit_counts": {
+      "total_audited": 65,
+      "conformant_v1_native": 42,
+      "conformant_via_non_destructive_mapper": 22,
+      "non_conformant": 1
+    },
+    "daemon_manifest_sha256": "1bc8ab59aaa78135d647db1ff27446b18cea3541d26d813e3dec433f5de2e023",
+    "wp12_structural_rna_and_membrane_agenda": [
+      "Extend BiomolCraft / DockCraft integration for 3D RNA structure, target-site accessibility, guide-Cas / Ago2 / RNase H / aptamer-target complex modeling, and endosomal membrane / LNP interaction proxies under `craftbio-contract/1.0` (`evidence_type='predicted'`).",
+      "Preserve strict separation between Turner-2004 kcal/mol (`craftbio_rna`), BiomolCraft 2D scale, and 3D biophysical energy scores via `CanonicalRnaFoldingAdapter`.",
+      "Keep all structural hypotheses bound to Gate G5 honesty (predicted != measured), WP-01 human target allowlist, and non-transactional guardrails."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Interoperability & contract boundary consolidation complete; downstream WP-12 3D RNA/complex predictions remain subject to Gate G5/WP-02 calibration.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "not_applicable",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "af40637028ed15e8d80debaa1de1ec67ec6246e082da765e41af2ab5c2ff0390"
+}

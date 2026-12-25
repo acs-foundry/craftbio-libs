@@ -1,0 +1,5 @@
+candidate_id,human_target,indication,modality,upstream_g8_decision,g9_decision,fto_risk_label,public_patents_matched,negative_zero_hit_queries,guidances_mapped,pending_wp09_resolved_by_source,pending_wp09_still_pending
+RNA-FGF21-MRNA-CAP1-M1PSI,FGF21,MASLD,mrna_linear,conditional_pass,conditional_pass,high,5,1,9,4,1
+RNA-FGF21-CIRCRNA-PIE-IRES,FGF21,MASLD,circrna,conditional_pass,conditional_pass,high,4,1,8,4,1
+RNA-FGF21-SARNA-SUBGENOMIC,FGF21,MASLD,sarna,conditional_pass,conditional_pass,high,5,1,8,4,1
+RNA-FGF21-MRNA-NEG-UNCAPPED,FGF21,MASLD,mrna_linear,fail,fail,high,3,1,9,4,1

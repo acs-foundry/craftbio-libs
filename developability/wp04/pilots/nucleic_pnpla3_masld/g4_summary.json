@@ -1,0 +1,33 @@
+{
+  "schema_version": "craftbio-wp04-g4-summary/1.0",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "modality_families": [
+    "nucleic_acid"
+  ],
+  "campaign_g4_decision": "conditional_pass",
+  "delivery_criterion": "pending_wp06",
+  "counts": {
+    "total": 12,
+    "g4_pass": 0,
+    "g4_conditional_pass": 12,
+    "g4_fail": 0
+  },
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "assessment_canonical_sha256": "5d864c6e5418bf0880c78fb62622d499e3ea8a8e60161fa404c5f34a14554d52",
+  "ledger": {
+    "path": "g4_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 26,
+    "negative_results_preserved": 0,
+    "gate_decisions_preserved": 13,
+    "final_chain_sha256": "adefd47d106438698abc36bda5bd512a52e447ee45ee9526741d5dc1d319ffc7"
+  }
+}

@@ -1,0 +1,672 @@
+{
+  "schema_version": "craftbio-wp05-constructs-bundle/1.0",
+  "batch_name": "somatic_editing_pnpla3",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "designs": [
+    {
+      "design_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "CCAGAAGATCACCTGCTCCA",
+      "pam": "GGG",
+      "strand": "reverse",
+      "scaffold_variant": "fe_extended_pol3_safe",
+      "full_sgrna_rna_5to3": "CCAGAAGAUCACCUGCUCCAGUUUAAGAGCUAUGCUGGAAACAGCAUAGCAAGUUUAAAUAAGGCUAGUCCGUUAUCAACUUGAAAAAGUGGCACCGAGUCGGUGCUUUU",
+      "seqcraft_design_score": 0.9,
+      "gc_pct": 55.0,
+      "poly_t_run": 1,
+      "turner2004_sgrna_fold": {
+        "mfe_kcal_mol": -34.05,
+        "max_stem_bp": 9,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "fe_scaffold",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "1b020dc7cce11760783dea4b84f7d206faadcb575f7d470682a0423bd5c3eaba"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-BE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "CCAGAAGATCACCTGCTCCA",
+      "pam": "GGG",
+      "strand": "reverse",
+      "base_editor_class": "ABE (A->G)",
+      "editing_window_nt4_8": "GAAGA",
+      "editable_bases_in_window": 3,
+      "bystander_count": 2,
+      "recommended_editor_variant": "ABE8e-V106W (narrowed window / reduced RNA off-target)",
+      "scaffold_variant": "fe_extended_pol3_safe",
+      "modifications_summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "64f1b634b0602dfd179dd24879afeb5df213aed3342f86ce35e08ad25cdccb9f"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-PE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "CCAGAAGATCACCTGCTCCA",
+      "pam": "GGG",
+      "strand": "reverse",
+      "pbs_dna_5to3": "AAGATCACCTGCT",
+      "pbs_length_nt": 13,
+      "pbs_santalucia_tm_celsius": 38.4,
+      "rtt_dna_5to3": "ATCCTGGAGGAG",
+      "rtt_length_nt": 12,
+      "pegrna_total_nt": 45,
+      "pam_disrupting_synonymous_edit": {
+        "found": false,
+        "wt_codon_dna": "GCC",
+        "encoded_aa": "A",
+        "reason": "no single-codon synonymous G-disrupting substitution at this frame"
+      },
+      "epeg_3prime_motif": "tevopreQ1_3prime_stabilizing_pseudoknot_descriptor",
+      "turner2004_pegrna_fold": {
+        "mfe_kcal_mol": -5.73,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "tevopreQ1_3prime",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "9070b4204f1a987e4731511ecccc4089baef63e6228e6c03ff2698f7bc4bb43a"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-CAS9-FE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "TCCAGAAGATCACCTGCTCC",
+      "pam": "AGG",
+      "strand": "reverse",
+      "scaffold_variant": "fe_extended_pol3_safe",
+      "full_sgrna_rna_5to3": "UCCAGAAGAUCACCUGCUCCGUUUAAGAGCUAUGCUGGAAACAGCAUAGCAAGUUUAAAUAAGGCUAGUCCGUUAUCAACUUGAAAAAGUGGCACCGAGUCGGUGCUUUU",
+      "seqcraft_design_score": 0.9,
+      "gc_pct": 55.0,
+      "poly_t_run": 1,
+      "turner2004_sgrna_fold": {
+        "mfe_kcal_mol": -35.67,
+        "max_stem_bp": 9,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "End-modified synthetic sgRNA (5'/3' 3x 2'-OMe + PS) with FE Pol-III-safe scaffold (somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "fe_scaffold",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "302a70c7f7a2a9a869df61e9b66df5a8a80be7bfc7ed368e90b45ff1fe4fb9fa"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-BE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "TCCAGAAGATCACCTGCTCC",
+      "pam": "AGG",
+      "strand": "reverse",
+      "base_editor_class": "ABE (A->G)",
+      "editing_window_nt4_8": "AGAAG",
+      "editable_bases_in_window": 3,
+      "bystander_count": 2,
+      "recommended_editor_variant": "ABE8e-V106W (narrowed window / reduced RNA off-target)",
+      "scaffold_variant": "fe_extended_pol3_safe",
+      "modifications_summary": "End-modified synthetic sgRNA (2'-OMe/PS terminal 3nt) for ABE (A->G) (ABE8e-V106W (narrowed window / reduced RNA off-target); somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "78c02b9e12f42e4cfe66417cebf8fea6ddaa306d40ab4160a769edf30c5c744d"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-PE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "somatic_only": true,
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "TCCAGAAGATCACCTGCTCC",
+      "pam": "AGG",
+      "strand": "reverse",
+      "pbs_dna_5to3": "GAAGATCACCTGC",
+      "pbs_length_nt": 13,
+      "pbs_santalucia_tm_celsius": 38.8,
+      "rtt_dna_5to3": "TCCTGGAGGAGC",
+      "rtt_length_nt": 12,
+      "pegrna_total_nt": 45,
+      "pam_disrupting_synonymous_edit": {
+        "found": false,
+        "wt_codon_dna": "GCC",
+        "encoded_aa": "A",
+        "reason": "no single-codon synonymous G-disrupting substitution at this frame"
+      },
+      "epeg_3prime_motif": "tevopreQ1_3prime_stabilizing_pseudoknot_descriptor",
+      "turner2004_pegrna_fold": {
+        "mfe_kcal_mol": -6.69,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "End-modified epegRNA descriptor (2'-OMe/PS terminal 3nt + tevopreQ1 3' motif; somatic_only)",
+      "modifications_list": [
+        "2'-OMe_terminal_3nt",
+        "PS_terminal_3nt",
+        "tevopreQ1_3prime",
+        "somatic_only_guard"
+      ],
+      "tool_versions": {
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "5d0f65f198329b4c3afa247f2aca147bce1fde95d6a4ab927f8ff4b1fe9f755b"
+    },
+    {
+      "design_id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "somatic_only": true,
+      "is_negative_control": true,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "spacer_dna_5to3": "CAAAAGCAAAACAGGTCTAG",
+      "pam": "GGG",
+      "strand": "forward",
+      "scaffold_variant": "wt_spcas9",
+      "modifications_summary": "Negative control: unmodified sgRNA matching PCSK9 cross-target off-target locus (expected G4 fail)",
+      "modifications_list": [
+        "unmodified",
+        "somatic_only_guard"
+      ],
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "68dc731c536a1e98da090d5aec87beee475a19b634b31d82d4f49cc555fd7cb7"
+    },
+    {
+      "design_id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "guide_rna_5to3": "AGGAUCCAGAAGAUCACCUUU",
+      "passenger_rna_5to3": "AGGUGAUCUUCUGGAUCCUUU",
+      "seed_2to8": "GGAUCCA",
+      "overhang_3prime": "UU",
+      "chemical_pattern_notation": "5VP-mA*fG*mGmAmUfCmCmAmGmAmAmGmAfUmCfAmCmCmU*mU*mU",
+      "positional_chemistry": [
+        {
+          "pos_1based": 1,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PS",
+          "five_prime_cap": "5'-VP",
+          "role": "5prime_vp_anchor"
+        },
+        {
+          "pos_1based": 2,
+          "base": "G",
+          "sugar_mod": "2'-F",
+          "backbone_3prime": "PS",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 3,
+          "base": "G",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 4,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 5,
+          "base": "U",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 6,
+          "base": "C",
+          "sugar_mod": "2'-F",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 7,
+          "base": "C",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 8,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "seed_nt2_8"
+        },
+        {
+          "pos_1based": 9,
+          "base": "G",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 10,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "ago2_cleavage_site"
+        },
+        {
+          "pos_1based": 11,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "ago2_cleavage_site"
+        },
+        {
+          "pos_1based": 12,
+          "base": "G",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 13,
+          "base": "A",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 14,
+          "base": "U",
+          "sugar_mod": "2'-F",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 15,
+          "base": "C",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 16,
+          "base": "A",
+          "sugar_mod": "2'-F",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 17,
+          "base": "C",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 18,
+          "base": "C",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PO",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 19,
+          "base": "U",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PS",
+          "five_prime_cap": null,
+          "role": "central_body"
+        },
+        {
+          "pos_1based": 20,
+          "base": "U",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "PS",
+          "five_prime_cap": null,
+          "role": "3prime_overhang"
+        },
+        {
+          "pos_1based": 21,
+          "base": "U",
+          "sugar_mod": "2'-OMe",
+          "backbone_3prime": "none_3prime",
+          "five_prime_cap": null,
+          "role": "3prime_overhang"
+        }
+      ],
+      "modifications_summary": "ESC+ positional 2'-OMe/2'-F/terminal_PS/5'-VP guide + 3-sense triantennary GalNAc: 5VP-mA*fG*mGmAmUfCmCmAmGmAmAmGmAfUmCfAmCmCmU*mU*mU",
+      "modifications_list": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-vinylphosphonate",
+        "triantennary_GalNAc"
+      ],
+      "turner2004_duplex": {
+        "guide_core_5to3": "AGGAUCCAGAAGAUCACCU",
+        "duplex_len_bp": 19,
+        "duplex_dg_kcal_mol": -34.35,
+        "dg_5prime_4bp_kcal_mol": -7.19,
+        "dg_3prime_4bp_kcal_mol": -7.08,
+        "asymmetry_ddg_5_minus_3_kcal_mol": -0.11,
+        "favorable_risc_guide_loading": false,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004)"
+      },
+      "turner2004_guide_self_fold": {
+        "mfe_kcal_mol": -0.8,
+        "dot_bracket": "..((((.....))))......",
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "biomolcraft_design_score": 89.0,
+      "seqcraft_oligo_scores": {
+        "length_nt": 19,
+        "gc_pct": 47.4,
+        "max_homopolymer": 2,
+        "poly_t_run": 2,
+        "self_complementarity_nt": 3,
+        "seed_offtarget_hits": 0
+      },
+      "tool_versions": {
+        "biomolcraft-cli": "biomolcraft-cli 1.3.0",
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "3ad5795f78fe4fcea82ebd167a811b8c3743b8981b2be769b92c936e644f0ce4"
+    },
+    {
+      "design_id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "chemistry_architecture": "moe_5_10_5",
+      "is_negative_control": false,
+      "locus_id": "GRCH38-PNPLA3-EX3-01",
+      "guide_rna_5to3": "GATCCAGAAGATCACCTGCT",
+      "seed_2to8": "ATCCAGA",
+      "chemical_pattern_notation": "moeG*moeA*moeT*moeC*moeC*dA*dG*dA*dA*dG*dA*dT*dC*dA*dC*moeC*moeT*moeG*moeC*moeT",
+      "positional_chemistry": [
+        {
+          "pos_1based": 1,
+          "base": "G",
+          "base_mod": "G",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 2,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 3,
+          "base": "T",
+          "base_mod": "T",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 4,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 5,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 6,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 7,
+          "base": "G",
+          "base_mod": "G",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 8,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 9,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 10,
+          "base": "G",
+          "base_mod": "G",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 11,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 12,
+          "base": "T",
+          "base_mod": "T",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 13,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 14,
+          "base": "A",
+          "base_mod": "A",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 15,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-deoxy_DNA",
+          "backbone_3prime": "PS",
+          "role": "rnase_h1_gap"
+        },
+        {
+          "pos_1based": 16,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 17,
+          "base": "T",
+          "base_mod": "T",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 18,
+          "base": "G",
+          "base_mod": "G",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 19,
+          "base": "C",
+          "base_mod": "C",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "PS",
+          "role": "moe_wing"
+        },
+        {
+          "pos_1based": 20,
+          "base": "T",
+          "base_mod": "T",
+          "sugar_mod": "2'-MOE",
+          "backbone_3prime": "none_3prime",
+          "role": "moe_wing"
+        }
+      ],
+      "modifications_summary": "moe_5_10_5 full phosphorothioate + 5-methylcytosine ASO: moeG*moeA*moeT*moeC*moeC*dA*dG*dA*dA*dG*dA*dT*dC*dA*dC*moeC*moeT*moeG*moeC*moeT",
+      "modifications_list": [
+        "2'-MOE_wings",
+        "full phosphorothioate",
+        "5-methylcytosine"
+      ],
+      "santalucia_tm_celsius": 53.1,
+      "turner2004_duplex": {
+        "guide_core_5to3": "GAUCCAGAAGAUCACCUGC",
+        "duplex_len_bp": 19,
+        "duplex_dg_kcal_mol": -35.54,
+        "dg_5prime_4bp_kcal_mol": -5.8,
+        "dg_3prime_4bp_kcal_mol": -7.61,
+        "asymmetry_ddg_5_minus_3_kcal_mol": 1.81,
+        "favorable_risc_guide_loading": true,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004)"
+      },
+      "turner2004_guide_self_fold": {
+        "mfe_kcal_mol": -0.8,
+        "dot_bracket": "((((.....)))).......",
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "biomolcraft_design_score": 68.0,
+      "tool_versions": {
+        "biomolcraft-cli": "biomolcraft-cli 1.3.0",
+        "seqcraft-cli": "seqcraft-cli 1.1.0"
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "a868e83df2b8f13f4ded060ff5594cfd5cb946f6be253c4a5eb5c8897d68e27b"
+    }
+  ],
+  "bundle_sha256": "1d9d5e3b4b9ab5f581d3651340d1acaf467ff110aa1af79ed6eef24549157449"
+}

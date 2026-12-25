@@ -1,0 +1,1407 @@
+{
+  "schema_version": "craftbio-wp09-pilot-fto-landscapes/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "descriptor_only": true,
+  "preliminary_technical_fto_screening_not_legal_opinion": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+  "fto_by_candidate": {
+    "RNA-FGF21-MRNA-CAP1-M1PSI": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 2,
+      "n_public_patent_families_matched": 5,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "connector_id": "surechembl",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "ionizable_lipid_alc0315",
+            "ionizable_lipid_mc3"
+          ],
+          "query_sha256": "26f5a7ea2008d4b9d4c9dc20b3e594d1720243f3bb66b290aa8ddb3f6fb4a3f8",
+          "response_sha256": "d9c7b8bdb0f52186cb6ed09cf1474428d52f857f4f5498d32f9a3b0ff38ddd0b",
+          "hits": 3,
+          "is_negative_zero_hit": false
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "connector_id": "espacenet_ops",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "cleancap_cap1",
+            "ivt_capping"
+          ],
+          "query_sha256": "8c80fc0b43c85fffd253af1b186c2dfbd2178b892236a8d6d6c8de5679a38139",
+          "response_sha256": "bc6e8dac594ad5dbbed093f5c01c3d34def549620d671dd6be83a7c93a533dfd",
+          "hits": 2,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US9364435B2",
+          "title": "Lipid formulations for nucleic acid delivery",
+          "applicant": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "dates": {
+            "priority": "2008-10-10",
+            "filing": "2014-08-22",
+            "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)"
+          },
+          "family": "WO2010042877",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_mc3",
+            "mrna_linear",
+            "sirna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3",
+            "VEGFA"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US9868692B2",
+          "title": "Compounds and compositions for intracellular delivery of therapeutic agents",
+          "applicant": "ModernaTX, Inc.",
+          "dates": {
+            "priority": "2015-09-16",
+            "filing": "2016-09-16",
+            "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)"
+          },
+          "family": "WO2017049245",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "mrna_linear",
+            "circrna",
+            "sarna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10166298B2",
+          "title": "Lipids and lipid nanoparticle formulations for delivery of nucleic acids",
+          "applicant": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "dates": {
+            "priority": "2013-10-28",
+            "filing": "2014-10-28",
+            "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)"
+          },
+          "family": "WO2015199952",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_alc0315",
+            "mrna_linear",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10519189B2",
+          "title": "Compositions and methods for synthesizing 5'-capped RNAs",
+          "applicant": "TriLink BioTechnologies, LLC",
+          "dates": {
+            "priority": "2015-09-21",
+            "filing": "2016-09-20",
+            "estimated_expiry_or_anchor": "2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2)"
+          },
+          "family": "WO2017053297",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "CA",
+            "CN"
+          ],
+          "legal_status_public": "Active (core CleanCap co-transcriptional Cap1 trinucleotide/oligonucleotide primer patent)",
+          "technology_tags": [
+            "cleancap_cap1",
+            "mrna_linear",
+            "sarna",
+            "ivt_capping"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "claim_1_excerpt": "A complex comprising an initiating capped oligonucleotide primer and a DNA template, wherein the initiating capped oligonucleotide primer comprises a structure: m7Gppp[N2'OMe]n[N]m wherein m7G is an N7-methylated guanosine or a guanosine analog, each N2'OMe is independently a 2'-O-methyl nucleoside, each N is independently a natural, a modified, or an unnatural nucleoside, n is an integer from 1 to 4, and m is an integer from 1 to 9; wherein the DNA template comprises a promoter region comprising a transcriptional start site having a first nucleotide at nucleotide position +1 and a second nucleotide at nucleotide position +2; and wherein the initiating capped oligonucleotide primer is hybridized to the DNA template at least at nucleotide positions +1 and +2.",
+          "url": "https://patents.google.com/patent/US10519189B2/en",
+          "source_connector": "espacenet_ops",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10913768B2",
+          "title": "Compositions and methods for synthesizing 5'-capped RNAs",
+          "applicant": "TriLink BioTechnologies, LLC",
+          "dates": {
+            "priority": "2015-09-21",
+            "filing": "2019-11-18",
+            "estimated_expiry_or_anchor": "2036-09-20 (PCT/US2016/052670 priority family)"
+          },
+          "family": "WO2017053297",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (CleanCap initiating capped oligonucleotide primer composition)",
+          "technology_tags": [
+            "cleancap_cap1",
+            "mrna_linear",
+            "sarna",
+            "ivt_capping"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "claim_1_excerpt": "An initiating capped oligonucleotide primer comprising the structure of Formula I, wherein each of B1 through B10 is independently a natural, modified or unnatural nucleoside base; M is 0 or 1; L is 0 or 1; q1 is 1; each of q2 through q9 is independently 0 or 1; R1 is H or methyl; and R2 and R3 are independently OH or O-methyl.",
+          "url": "https://patents.google.com/patent/US10913768B2/en",
+          "source_connector": "espacenet_ops",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for RNA-FGF21-MRNA-CAP1-M1PSI",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_RNA-FGF21-MRNA-CAP1-M1PSI"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "824e5885ea58c28510b6ea246253786ac4c03f271f02d558b4c60bceb9fed9d2",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9364435B2",
+          "family_id": "WO2010042877",
+          "assignee": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2008-10-10",
+          "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)",
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9364435B2 (WO2010042877, Protiva Biotherapeutics, Inc. / Arbutus Biopharma) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: ~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US10166298B2",
+          "family_id": "WO2015199952",
+          "assignee": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2013-10-28",
+          "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)",
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10166298B2 (WO2015199952, Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "candidate_feature": "Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)",
+          "matched_patent_id": "US10519189B2",
+          "family_id": "WO2017053297",
+          "assignee": "TriLink BioTechnologies, LLC",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "CA",
+            "CN"
+          ],
+          "priority_date": "2015-09-21",
+          "estimated_expiry_or_anchor": "2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2)",
+          "legal_status_public": "Active (core CleanCap co-transcriptional Cap1 trinucleotide/oligonucleotide primer patent)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10519189B2 (WO2017053297, TriLink BioTechnologies, LLC) overlaps technical element 'Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)'; estimated anchor: 2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2).",
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "cited_claim_excerpt": "A complex comprising an initiating capped oligonucleotide primer and a DNA template, wherein the initiating capped oligonucleotide primer comprises a structure: m7Gppp[N2'OMe]n[N]m wherein m7G is an N7-methylated guanosine or a guanosine analog, each N2'OMe is independently a 2'-O-methyl nucleoside, each N is independently a natural, a modified, or an unnatural nucleoside, n is an integer from 1 to 4, and m is an integer from 1 to 9; wherein the DNA template comprises a promoter region comprising a transcriptional start site having a first nucleotide at nucleotide position +1 and a second nucleotide at nucleotide position +2; and wherein the initiating capped oligonucleotide primer is hybridized to the DNA template at least at nucleotide positions +1 and +2.",
+          "url": "https://patents.google.com/patent/US10519189B2/en",
+          "design_around_options": [
+            "Technical design-around: evaluate post-transcriptional enzymatic Vaccinia capping + 2'-O-methyltransferase (avoids TriLink co-transcriptional trinucleotide primer claims US10519189/US10913768, trade-off in extra process steps/cost).",
+            "Verify m1Psi therapeutic mRNA patent status (UPenn/Kariko-Weissman family expiries and regional continuations) with patent counsel."
+          ]
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "candidate_feature": "Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)",
+          "matched_patent_id": "US10913768B2",
+          "family_id": "WO2017053297",
+          "assignee": "TriLink BioTechnologies, LLC",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-21",
+          "estimated_expiry_or_anchor": "2036-09-20 (PCT/US2016/052670 priority family)",
+          "legal_status_public": "Active (CleanCap initiating capped oligonucleotide primer composition)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10913768B2 (WO2017053297, TriLink BioTechnologies, LLC) overlaps technical element 'Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)'; estimated anchor: 2036-09-20 (PCT/US2016/052670 priority family).",
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "cited_claim_excerpt": "An initiating capped oligonucleotide primer comprising the structure of Formula I, wherein each of B1 through B10 is independently a natural, modified or unnatural nucleoside base; M is 0 or 1; L is 0 or 1; q1 is 1; each of q2 through q9 is independently 0 or 1; R1 is H or methyl; and R2 and R3 are independently OH or O-methyl.",
+          "url": "https://patents.google.com/patent/US10913768B2/en",
+          "design_around_options": [
+            "Technical design-around: evaluate post-transcriptional enzymatic Vaccinia capping + 2'-O-methyltransferase (avoids TriLink co-transcriptional trinucleotide primer claims US10519189/US10913768, trade-off in extra process steps/cost).",
+            "Verify m1Psi therapeutic mRNA patent status (UPenn/Kariko-Weissman family expiries and regional continuations) with patent counsel."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for RNA-FGF21-MRNA-CAP1-M1PSI (mrna_linear, human FGF21/MASLD) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "ec934cd8633759bc2e70c46c0114bda2b625cbfb6ec37aff2d79b7751d5c80a3"
+    },
+    "RNA-FGF21-CIRCRNA-PIE-IRES": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "delivery_route_class": "lnp_formulation",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 2,
+      "n_public_patent_families_matched": 4,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "connector_id": "surechembl",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "ionizable_lipid_alc0315",
+            "ionizable_lipid_mc3"
+          ],
+          "query_sha256": "26f5a7ea2008d4b9d4c9dc20b3e594d1720243f3bb66b290aa8ddb3f6fb4a3f8",
+          "response_sha256": "d9c7b8bdb0f52186cb6ed09cf1474428d52f857f4f5498d32f9a3b0ff38ddd0b",
+          "hits": 3,
+          "is_negative_zero_hit": false
+        },
+        {
+          "element_id": "EL-CIRCRNA-PIE",
+          "connector_id": "espacenet_ops",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "circrna",
+            "pie_circularization",
+            "ires_circrna"
+          ],
+          "query_sha256": "2041f1b6b8dc7341b52c88fb7cec5a3686dbb241246a4f14abe6256c92ffd089",
+          "response_sha256": "2540484b5379fd8fe3c7f365ddb78e88f8be669f08f2fa532d85b590890db4c3",
+          "hits": 2,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US9364435B2",
+          "title": "Lipid formulations for nucleic acid delivery",
+          "applicant": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "dates": {
+            "priority": "2008-10-10",
+            "filing": "2014-08-22",
+            "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)"
+          },
+          "family": "WO2010042877",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_mc3",
+            "mrna_linear",
+            "sirna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3",
+            "VEGFA"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US9868692B2",
+          "title": "Compounds and compositions for intracellular delivery of therapeutic agents",
+          "applicant": "ModernaTX, Inc.",
+          "dates": {
+            "priority": "2015-09-16",
+            "filing": "2016-09-16",
+            "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)"
+          },
+          "family": "WO2017049245",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "mrna_linear",
+            "circrna",
+            "sarna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10166298B2",
+          "title": "Lipids and lipid nanoparticle formulations for delivery of nucleic acids",
+          "applicant": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "dates": {
+            "priority": "2013-10-28",
+            "filing": "2014-10-28",
+            "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)"
+          },
+          "family": "WO2015199952",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_alc0315",
+            "mrna_linear",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "WO2019118919A1",
+          "title": "Compositions comprising circular polyribonucleotides and uses thereof (US counterparts incl. US11603396B2 / US11160822)",
+          "applicant": "Massachusetts Institute of Technology / Orna Therapeutics (licensed/assigned family)",
+          "dates": {
+            "priority": "2017-12-15",
+            "filing": "2018-12-14",
+            "estimated_expiry_or_anchor": "2038-12-14+ (nominal 20-yr PCT filing term; later PIE/spacer continuations extend into early 2040s)"
+          },
+          "family": "WO2019118919",
+          "jurisdiction": [
+            "WO",
+            "US",
+            "EP"
+          ],
+          "legal_status_public": "Active (foundational PIE Group I intron circular RNA & IRES engineering estate)",
+          "technology_tags": [
+            "circrna",
+            "pie_circularization",
+            "ires_circrna"
+          ],
+          "human_targets": [
+            "FGF21"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Family Claims: Engineered circular polyribonucleotides produced via permuted intron-exon (PIE) self-splicing Group I intron fragments combined with internal ribosome entry site (IRES) and homology/spacer elements for translation in mammalian cells.",
+          "url": "https://patents.google.com/patent/WO2019118919A1/en",
+          "source_connector": "espacenet_ops",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for RNA-FGF21-CIRCRNA-PIE-IRES",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_RNA-FGF21-CIRCRNA-PIE-IRES"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "b6ab7570cff76de34406f34f51a360a246c88c4816d8d839c8b28a705d1f462e",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9364435B2",
+          "family_id": "WO2010042877",
+          "assignee": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2008-10-10",
+          "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)",
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9364435B2 (WO2010042877, Protiva Biotherapeutics, Inc. / Arbutus Biopharma) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: ~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US10166298B2",
+          "family_id": "WO2015199952",
+          "assignee": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2013-10-28",
+          "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)",
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10166298B2 (WO2015199952, Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-CIRCRNA-PIE",
+          "candidate_feature": "Permuted Intron-Exon (PIE) Group I intron self-splicing circular RNA + IRES/spacer elements",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element 'Permuted Intron-Exon (PIE) Group I intron self-splicing circular RNA + IRES/spacer elements'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Technical design-around: evaluate T4 RNA ligase enzymatic splinted ligation or trans-splicing ribozyme circularization outside MIT/Orna WO2019118919 / US11603396 PIE spacer claims."
+          ]
+        },
+        {
+          "element_id": "EL-CIRCRNA-PIE",
+          "candidate_feature": "Permuted Intron-Exon (PIE) Group I intron self-splicing circular RNA + IRES/spacer elements",
+          "matched_patent_id": "WO2019118919A1",
+          "family_id": "WO2019118919",
+          "assignee": "Massachusetts Institute of Technology / Orna Therapeutics (licensed/assigned family)",
+          "jurisdictions": [
+            "WO",
+            "US",
+            "EP"
+          ],
+          "priority_date": "2017-12-15",
+          "estimated_expiry_or_anchor": "2038-12-14+ (nominal 20-yr PCT filing term; later PIE/spacer continuations extend into early 2040s)",
+          "legal_status_public": "Active (foundational PIE Group I intron circular RNA & IRES engineering estate)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family WO2019118919A1 (WO2019118919, Massachusetts Institute of Technology / Orna Therapeutics (licensed/assigned family)) overlaps technical element 'Permuted Intron-Exon (PIE) Group I intron self-splicing circular RNA + IRES/spacer elements'; estimated anchor: 2038-12-14+ (nominal 20-yr PCT filing term; later PIE/spacer continuations extend into early 2040s).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Family Claims: Engineered circular polyribonucleotides produced via permuted intron-exon (PIE) self-splicing Group I intron fragments combined with internal ribosome entry site (IRES) and homology/spacer elements for translation in mammalian cells.",
+          "url": "https://patents.google.com/patent/WO2019118919A1/en",
+          "design_around_options": [
+            "Technical design-around: evaluate T4 RNA ligase enzymatic splinted ligation or trans-splicing ribozyme circularization outside MIT/Orna WO2019118919 / US11603396 PIE spacer claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for RNA-FGF21-CIRCRNA-PIE-IRES (circrna, human FGF21/MASLD) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "4f3d9d10c4eed03e77ea044be5c0be0985faf682afc5e5abd518a35e4781e8bb"
+    },
+    "RNA-FGF21-SARNA-SUBGENOMIC": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "delivery_route_class": "lnp_formulation",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 2,
+      "n_public_patent_families_matched": 5,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "connector_id": "surechembl",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "ionizable_lipid_alc0315",
+            "ionizable_lipid_mc3"
+          ],
+          "query_sha256": "26f5a7ea2008d4b9d4c9dc20b3e594d1720243f3bb66b290aa8ddb3f6fb4a3f8",
+          "response_sha256": "d9c7b8bdb0f52186cb6ed09cf1474428d52f857f4f5498d32f9a3b0ff38ddd0b",
+          "hits": 3,
+          "is_negative_zero_hit": false
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "connector_id": "espacenet_ops",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "cleancap_cap1",
+            "ivt_capping"
+          ],
+          "query_sha256": "8c80fc0b43c85fffd253af1b186c2dfbd2178b892236a8d6d6c8de5679a38139",
+          "response_sha256": "bc6e8dac594ad5dbbed093f5c01c3d34def549620d671dd6be83a7c93a533dfd",
+          "hits": 2,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US9364435B2",
+          "title": "Lipid formulations for nucleic acid delivery",
+          "applicant": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "dates": {
+            "priority": "2008-10-10",
+            "filing": "2014-08-22",
+            "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)"
+          },
+          "family": "WO2010042877",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_mc3",
+            "mrna_linear",
+            "sirna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3",
+            "VEGFA"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US9868692B2",
+          "title": "Compounds and compositions for intracellular delivery of therapeutic agents",
+          "applicant": "ModernaTX, Inc.",
+          "dates": {
+            "priority": "2015-09-16",
+            "filing": "2016-09-16",
+            "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)"
+          },
+          "family": "WO2017049245",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "mrna_linear",
+            "circrna",
+            "sarna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10166298B2",
+          "title": "Lipids and lipid nanoparticle formulations for delivery of nucleic acids",
+          "applicant": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "dates": {
+            "priority": "2013-10-28",
+            "filing": "2014-10-28",
+            "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)"
+          },
+          "family": "WO2015199952",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_alc0315",
+            "mrna_linear",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10519189B2",
+          "title": "Compositions and methods for synthesizing 5'-capped RNAs",
+          "applicant": "TriLink BioTechnologies, LLC",
+          "dates": {
+            "priority": "2015-09-21",
+            "filing": "2016-09-20",
+            "estimated_expiry_or_anchor": "2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2)"
+          },
+          "family": "WO2017053297",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "CA",
+            "CN"
+          ],
+          "legal_status_public": "Active (core CleanCap co-transcriptional Cap1 trinucleotide/oligonucleotide primer patent)",
+          "technology_tags": [
+            "cleancap_cap1",
+            "mrna_linear",
+            "sarna",
+            "ivt_capping"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "claim_1_excerpt": "A complex comprising an initiating capped oligonucleotide primer and a DNA template, wherein the initiating capped oligonucleotide primer comprises a structure: m7Gppp[N2'OMe]n[N]m wherein m7G is an N7-methylated guanosine or a guanosine analog, each N2'OMe is independently a 2'-O-methyl nucleoside, each N is independently a natural, a modified, or an unnatural nucleoside, n is an integer from 1 to 4, and m is an integer from 1 to 9; wherein the DNA template comprises a promoter region comprising a transcriptional start site having a first nucleotide at nucleotide position +1 and a second nucleotide at nucleotide position +2; and wherein the initiating capped oligonucleotide primer is hybridized to the DNA template at least at nucleotide positions +1 and +2.",
+          "url": "https://patents.google.com/patent/US10519189B2/en",
+          "source_connector": "espacenet_ops",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10913768B2",
+          "title": "Compositions and methods for synthesizing 5'-capped RNAs",
+          "applicant": "TriLink BioTechnologies, LLC",
+          "dates": {
+            "priority": "2015-09-21",
+            "filing": "2019-11-18",
+            "estimated_expiry_or_anchor": "2036-09-20 (PCT/US2016/052670 priority family)"
+          },
+          "family": "WO2017053297",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (CleanCap initiating capped oligonucleotide primer composition)",
+          "technology_tags": [
+            "cleancap_cap1",
+            "mrna_linear",
+            "sarna",
+            "ivt_capping"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "claim_1_excerpt": "An initiating capped oligonucleotide primer comprising the structure of Formula I, wherein each of B1 through B10 is independently a natural, modified or unnatural nucleoside base; M is 0 or 1; L is 0 or 1; q1 is 1; each of q2 through q9 is independently 0 or 1; R1 is H or methyl; and R2 and R3 are independently OH or O-methyl.",
+          "url": "https://patents.google.com/patent/US10913768B2/en",
+          "source_connector": "espacenet_ops",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for RNA-FGF21-SARNA-SUBGENOMIC",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_RNA-FGF21-SARNA-SUBGENOMIC"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "7478cdef6ccf2fac308ff9cf3027f56fed9d356a3796ff94670d670922330471",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9364435B2",
+          "family_id": "WO2010042877",
+          "assignee": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2008-10-10",
+          "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)",
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9364435B2 (WO2010042877, Protiva Biotherapeutics, Inc. / Arbutus Biopharma) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: ~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US10166298B2",
+          "family_id": "WO2015199952",
+          "assignee": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2013-10-28",
+          "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)",
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10166298B2 (WO2015199952, Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "candidate_feature": "Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)",
+          "matched_patent_id": "US10519189B2",
+          "family_id": "WO2017053297",
+          "assignee": "TriLink BioTechnologies, LLC",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "CA",
+            "CN"
+          ],
+          "priority_date": "2015-09-21",
+          "estimated_expiry_or_anchor": "2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2)",
+          "legal_status_public": "Active (core CleanCap co-transcriptional Cap1 trinucleotide/oligonucleotide primer patent)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10519189B2 (WO2017053297, TriLink BioTechnologies, LLC) overlaps technical element 'Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)'; estimated anchor: 2036-09-20 (nominal 20-yr PCT filing term; paired with US10913768B2 & US10494399B2).",
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "cited_claim_excerpt": "A complex comprising an initiating capped oligonucleotide primer and a DNA template, wherein the initiating capped oligonucleotide primer comprises a structure: m7Gppp[N2'OMe]n[N]m wherein m7G is an N7-methylated guanosine or a guanosine analog, each N2'OMe is independently a 2'-O-methyl nucleoside, each N is independently a natural, a modified, or an unnatural nucleoside, n is an integer from 1 to 4, and m is an integer from 1 to 9; wherein the DNA template comprises a promoter region comprising a transcriptional start site having a first nucleotide at nucleotide position +1 and a second nucleotide at nucleotide position +2; and wherein the initiating capped oligonucleotide primer is hybridized to the DNA template at least at nucleotide positions +1 and +2.",
+          "url": "https://patents.google.com/patent/US10519189B2/en",
+          "design_around_options": [
+            "Technical design-around: evaluate post-transcriptional enzymatic Vaccinia capping + 2'-O-methyltransferase (avoids TriLink co-transcriptional trinucleotide primer claims US10519189/US10913768, trade-off in extra process steps/cost).",
+            "Verify m1Psi therapeutic mRNA patent status (UPenn/Kariko-Weissman family expiries and regional continuations) with patent counsel."
+          ]
+        },
+        {
+          "element_id": "EL-IVT-CAP1",
+          "candidate_feature": "Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)",
+          "matched_patent_id": "US10913768B2",
+          "family_id": "WO2017053297",
+          "assignee": "TriLink BioTechnologies, LLC",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-21",
+          "estimated_expiry_or_anchor": "2036-09-20 (PCT/US2016/052670 priority family)",
+          "legal_status_public": "Active (CleanCap initiating capped oligonucleotide primer composition)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10913768B2 (WO2017053297, TriLink BioTechnologies, LLC) overlaps technical element 'Co-transcriptional 5'-Cap1 RNA capping (CleanCap AG class) + modified nucleosides (m1Psi)'; estimated anchor: 2036-09-20 (PCT/US2016/052670 priority family).",
+          "claim_excerpt_type": "verbatim_public_claim_1",
+          "cited_claim_excerpt": "An initiating capped oligonucleotide primer comprising the structure of Formula I, wherein each of B1 through B10 is independently a natural, modified or unnatural nucleoside base; M is 0 or 1; L is 0 or 1; q1 is 1; each of q2 through q9 is independently 0 or 1; R1 is H or methyl; and R2 and R3 are independently OH or O-methyl.",
+          "url": "https://patents.google.com/patent/US10913768B2/en",
+          "design_around_options": [
+            "Technical design-around: evaluate post-transcriptional enzymatic Vaccinia capping + 2'-O-methyltransferase (avoids TriLink co-transcriptional trinucleotide primer claims US10519189/US10913768, trade-off in extra process steps/cost).",
+            "Verify m1Psi therapeutic mRNA patent status (UPenn/Kariko-Weissman family expiries and regional continuations) with patent counsel."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for RNA-FGF21-SARNA-SUBGENOMIC (sarna, human FGF21/MASLD) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "5f05af2da8fe78d717c177a83cd937f532acf1b301359bf8dc9b711faa06f769"
+    },
+    "RNA-FGF21-MRNA-NEG-UNCAPPED": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 3,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "connector_id": "surechembl",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "ionizable_lipid_alc0315",
+            "ionizable_lipid_mc3"
+          ],
+          "query_sha256": "26f5a7ea2008d4b9d4c9dc20b3e594d1720243f3bb66b290aa8ddb3f6fb4a3f8",
+          "response_sha256": "d9c7b8bdb0f52186cb6ed09cf1474428d52f857f4f5498d32f9a3b0ff38ddd0b",
+          "hits": 3,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US9364435B2",
+          "title": "Lipid formulations for nucleic acid delivery",
+          "applicant": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "dates": {
+            "priority": "2008-10-10",
+            "filing": "2014-08-22",
+            "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)"
+          },
+          "family": "WO2010042877",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_mc3",
+            "mrna_linear",
+            "sirna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3",
+            "VEGFA"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US9868692B2",
+          "title": "Compounds and compositions for intracellular delivery of therapeutic agents",
+          "applicant": "ModernaTX, Inc.",
+          "dates": {
+            "priority": "2015-09-16",
+            "filing": "2016-09-16",
+            "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)"
+          },
+          "family": "WO2017049245",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_sm102",
+            "mrna_linear",
+            "circrna",
+            "sarna",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        },
+        {
+          "record_id": "US10166298B2",
+          "title": "Lipids and lipid nanoparticle formulations for delivery of nucleic acids",
+          "applicant": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "dates": {
+            "priority": "2013-10-28",
+            "filing": "2014-10-28",
+            "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)"
+          },
+          "family": "WO2015199952",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "technology_tags": [
+            "lnp_formulation",
+            "ionizable_lipid_alc0315",
+            "mrna_linear",
+            "somatic_editing_lnp"
+          ],
+          "human_targets": [
+            "FGF21",
+            "PNPLA3"
+          ],
+          "indications": [
+            "MASLD",
+            "diabetes",
+            "cancer"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "source_connector": "surechembl",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for RNA-FGF21-MRNA-NEG-UNCAPPED",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_RNA-FGF21-MRNA-NEG-UNCAPPED"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "a761ac3a8af646f049f33a058ee3bc711283e340132af65b1ef9a4ae3ca7aa8d",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9364435B2",
+          "family_id": "WO2010042877",
+          "assignee": "Protiva Biotherapeutics, Inc. / Arbutus Biopharma",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2008-10-10",
+          "estimated_expiry_or_anchor": "~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review)",
+          "legal_status_public": "Active / subject to ongoing industry LNP patent licensing & litigation context",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9364435B2 (WO2010042877, Protiva Biotherapeutics, Inc. / Arbutus Biopharma) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: ~2029 (continuation chain priority mid/late-2000s; exact expiry requires attorney terminal-disclaimer review).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A nucleic acid-lipid particle (SNALP/LNP) comprising a nucleic acid, a cationic/ionizable lipid with unsaturated alkyl chains, a neutral helper phospholipid, cholesterol, and a PEG-lipid conjugate in defined molar ratios.",
+          "url": "https://patents.google.com/patent/US9364435B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US9868692B2",
+          "family_id": "WO2017049245",
+          "assignee": "ModernaTX, Inc.",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2015-09-16",
+          "estimated_expiry_or_anchor": "2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479)",
+          "legal_status_public": "Active (core biodegradable ester ionizable amino-lipid family including SM-102 context)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US9868692B2 (WO2017049245, ModernaTX, Inc.) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2036-09-16 (nominal 20-yr PCT filing term; verify continuations such as EP3350157 / US11633479).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Biodegradable ionizable amino-lipid compounds comprising branched ester tails and tertiary amine headgroup, and nanoparticle compositions comprising said lipids for intracellular mRNA delivery.",
+          "url": "https://patents.google.com/patent/US9868692B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        },
+        {
+          "element_id": "EL-LNP-IONIZABLE",
+          "candidate_feature": "4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)",
+          "matched_patent_id": "US10166298B2",
+          "family_id": "WO2015199952",
+          "assignee": "Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO"
+          ],
+          "priority_date": "2013-10-28",
+          "estimated_expiry_or_anchor": "2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments)",
+          "legal_status_public": "Active (ionizable lipid & LNP composition portfolio relevant to ALC-0315 class)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US10166298B2 (WO2015199952, Acuitas Therapeutics / Arbutus Biopharma (check official USPTO assignment record)) overlaps technical element '4-component ionizable LNP delivery formulation (SM-102/ALC-0315/MC3 class + helper/Chol/PEG-lipid)'; estimated anchor: 2034-10-28 (nominal 20-yr term; verify ALC-0315 continuations & assignments).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: Cationic/ionizable lipid compounds and lipid nanoparticle formulations encapsulating mRNA or nucleic acids for in vivo hepatic and systemic delivery.",
+          "url": "https://patents.google.com/patent/US10166298B2/en",
+          "design_around_options": [
+            "Use proprietary de novo ionizable lipid scaffold outside Moderna/Acuitas/Arbutus Markush claims or budget for commercial LNP license.",
+            "Confirm molar ratio windows (helper/Chol/PEG-lipid) against Protiva/Arbutus US9364435 family."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for RNA-FGF21-MRNA-NEG-UNCAPPED (mrna_linear, human FGF21/MASLD) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "c3545b58628eb614adf8aa576bd944da3a8b05659ab2e568df58f0ca78429d8d"
+    }
+  }
+}

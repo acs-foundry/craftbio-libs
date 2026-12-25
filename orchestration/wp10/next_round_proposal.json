@@ -1,0 +1,363 @@
+{
+  "schema_version": "craftbio-wp10-next-round-proposal/1.0",
+  "descriptor_only": true,
+  "no_purchasing_or_wet_execution": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "generated_at": "2026-12-25T17:00:00Z",
+  "seed": 20261225,
+  "budget_cap_usd_assumption": 250000.0,
+  "selected_estimated_cost_usd_assumption": 220000.0,
+  "n_proposals_ranked": 5,
+  "n_selected_within_budget": 4,
+  "n_deferred_over_budget": 1,
+  "n_rejected_out_of_scope": 0,
+  "weights": {
+    "w_voi_uncertainty": 0.45,
+    "w_gate_unblock": 0.35,
+    "w_cmc_cost_penalty": 0.12,
+    "w_fto_penalty": 0.18,
+    "w_time_penalty": 0.08
+  },
+  "ranked_proposals": [
+    {
+      "proposal_id": "G7-PROP-PNPLA3-GALNAC-KD",
+      "pilot_slug": "nucleic_pnpla3_masld",
+      "candidate_id": "NUC-PNPLA3-001",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "modality": "sirna_galnac",
+      "somatic_only": true,
+      "assay_class": "Primary human PNPLA3-I148M hepatocyte knockdown IC50 + human serum stability + ASGPR uptake",
+      "falsifiable_hypothesis": "GalNAc-siRNA NUC-PNPLA3-001 achieves <=5 nM PNPLA3 mRNA IC50 in primary human hepatocytes with >=24 h serum stability and <2x IFN-beta/TNF-alpha PBMC induction.",
+      "expected_readout": "RT-qPCR IC50 (nM), LC-MS serum t1/2 (h), PBMC cytokine panel, and RNA-seq off-target fold-changes",
+      "go_nogo_threshold": "GO if IC50 <= 5 nM, >=80% knockdown, serum t1/2 >= 24 h, PBMC cytokines <2x vehicle, and <=3 off-target genes |log2FC|>1; else NO-GO.",
+      "uncalibrated_params_targeted": [
+        "EC50/IC50",
+        "f_esc_endosomal",
+        "hepatic_Kp",
+        "off_target_grch38"
+      ],
+      "gates_impacted": [
+        "G4",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "uncertainty_reduction_voi": 0.92,
+      "gate_unblock_impact": 0.88,
+      "estimated_assay_cost_usd": 45000.0,
+      "estimated_assay_cost_usd_range": [
+        30000.0,
+        45000.0,
+        70000.0
+      ],
+      "cmc_program_budget_usd_est": 404038.0,
+      "fto_risk_label": "high",
+      "turnaround_weeks": 6.0,
+      "descriptor_only": true,
+      "execution_or_purchasing_authorized": false,
+      "evidence_type": "assumption",
+      "utility_breakdown": {
+        "formula": "net = w_voi*VOI + w_gate*GateImpact - w_cmc*CMC_CostNorm - w_fto*FTO_Penalty - w_time*TimeNorm",
+        "weights": {
+          "w_voi_uncertainty": 0.45,
+          "w_gate_unblock": 0.35,
+          "w_cmc_cost_penalty": 0.12,
+          "w_fto_penalty": 0.18,
+          "w_time_penalty": 0.08
+        },
+        "raw_inputs": {
+          "uncertainty_reduction_voi": 0.92,
+          "gate_unblock_impact": 0.88,
+          "cmc_cost_norm": 0.5399,
+          "fto_penalty": 0.8,
+          "time_norm": 0.375
+        },
+        "contributions": {
+          "voi_uncertainty_gain": 0.414,
+          "gate_unblock_gain": 0.308,
+          "cmc_cost_penalty": -0.06479,
+          "fto_encumbrance_penalty": -0.144,
+          "turnaround_time_penalty": -0.03
+        },
+        "net_priority_index": 0.48321,
+        "cost_efficiency_voi_per_10k_usd": 0.2044
+      },
+      "rank": 1,
+      "round_selection": "selected_within_budget_descriptor"
+    },
+    {
+      "proposal_id": "G7-PROP-GLP1R-LIPO-PKPD",
+      "pilot_slug": "peptide_glp1r_diabetes",
+      "candidate_id": "PEP-GLP1R-016",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "modality": "peptide_lipopeptide",
+      "somatic_only": true,
+      "assay_class": "Human GLP1R cAMP EC50 + human plasma/protease t1/2 + HSA binding & non-GMP SPPS feasibility batch (lipopeptide QW pivot)",
+      "falsifiable_hypothesis": "Acylated QW lipopeptide PEP-GLP1R-016 achieves GLP1R cAMP EC50 <= 0.5 nM, human plasma t1/2 >= 48 h (vs 3.5 h cyclic QD), and >=95% RP-HPLC purity at SPPS feasibility scale.",
+      "expected_readout": "cAMP TR-FRET EC50 (nM), LC-MS human plasma t1/2 (h), equilibrium dialysis fu, and non-GMP CoA purity/TFA",
+      "go_nogo_threshold": "GO if EC50 <= 0.5 nM, human plasma t1/2 >= 48 h, selectivity >=100x vs GIPR/GCGR (or dual profile confirmed), and CoA purity >=95%; else NO-GO (falsifies WP-07 PK).",
+      "uncalibrated_params_targeted": [
+        "EC50_cAMP",
+        "human_plasma_t12",
+        "albumin_fu",
+        "CoA_purity_TFA"
+      ],
+      "gates_impacted": [
+        "G4",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "uncertainty_reduction_voi": 0.86,
+      "gate_unblock_impact": 0.82,
+      "estimated_assay_cost_usd": 38000.0,
+      "estimated_assay_cost_usd_range": [
+        25000.0,
+        38000.0,
+        60000.0
+      ],
+      "cmc_program_budget_usd_est": 177863.0,
+      "fto_risk_label": "high",
+      "turnaround_weeks": 5.0,
+      "descriptor_only": true,
+      "execution_or_purchasing_authorized": false,
+      "evidence_type": "assumption",
+      "utility_breakdown": {
+        "formula": "net = w_voi*VOI + w_gate*GateImpact - w_cmc*CMC_CostNorm - w_fto*FTO_Penalty - w_time*TimeNorm",
+        "weights": {
+          "w_voi_uncertainty": 0.45,
+          "w_gate_unblock": 0.35,
+          "w_cmc_cost_penalty": 0.12,
+          "w_fto_penalty": 0.18,
+          "w_time_penalty": 0.08
+        },
+        "raw_inputs": {
+          "uncertainty_reduction_voi": 0.86,
+          "gate_unblock_impact": 0.82,
+          "cmc_cost_norm": 0.3411,
+          "fto_penalty": 0.8,
+          "time_norm": 0.3125
+        },
+        "contributions": {
+          "voi_uncertainty_gain": 0.387,
+          "gate_unblock_gain": 0.287,
+          "cmc_cost_penalty": -0.04094,
+          "fto_encumbrance_penalty": -0.144,
+          "turnaround_time_penalty": -0.025
+        },
+        "net_priority_index": 0.46406,
+        "cost_efficiency_voi_per_10k_usd": 0.2263
+      },
+      "rank": 2,
+      "round_selection": "selected_within_budget_descriptor"
+    },
+    {
+      "proposal_id": "G7-PROP-VEGFA-APT-SPR",
+      "pilot_slug": "aptamer_vegfa_diabetes",
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "human_target": "VEGFA",
+      "indication": "diabetes",
+      "modality": "aptamer",
+      "somatic_only": true,
+      "assay_class": "SPR/BLI pan-VEGF-A isoform Kd (VEGF121 + VEGF165) + human vitreous nuclease stability + CD G4 folding check",
+      "falsifiable_hypothesis": "Truncated 24-nt PEGylated aptamer APT-VEGFA-SL-TRUNC-02 binds both VEGF165 and VEGF121 with Kd <= 1 nM and exhibits vitreous t1/2 >= 7 days with confirmed folded CD signature.",
+      "expected_readout": "SPR Kd (VEGF165 & VEGF121), CD thermal melting Tm, ex vivo vitreous stability t1/2, HUVEC proliferation IC50",
+      "go_nogo_threshold": "GO if pan-VEGF Kd <= 1 nM (both 165 & 121), HUVEC IC50 <= 5 nM, and vitreous t1/2 >= 7 d; else NO-GO (cannot compete with faricimab/Eylea HD).",
+      "uncalibrated_params_targeted": [
+        "aptamer_kd_affinity",
+        "turner2004_modified_folding",
+        "vitreous_t12",
+        "CoA_CD_G4"
+      ],
+      "gates_impacted": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "uncertainty_reduction_voi": 0.78,
+      "gate_unblock_impact": 0.74,
+      "estimated_assay_cost_usd": 42000.0,
+      "estimated_assay_cost_usd_range": [
+        28000.0,
+        42000.0,
+        65000.0
+      ],
+      "cmc_program_budget_usd_est": 603778.0,
+      "fto_risk_label": "medium",
+      "turnaround_weeks": 6.0,
+      "descriptor_only": true,
+      "execution_or_purchasing_authorized": false,
+      "evidence_type": "assumption",
+      "utility_breakdown": {
+        "formula": "net = w_voi*VOI + w_gate*GateImpact - w_cmc*CMC_CostNorm - w_fto*FTO_Penalty - w_time*TimeNorm",
+        "weights": {
+          "w_voi_uncertainty": 0.45,
+          "w_gate_unblock": 0.35,
+          "w_cmc_cost_penalty": 0.12,
+          "w_fto_penalty": 0.18,
+          "w_time_penalty": 0.08
+        },
+        "raw_inputs": {
+          "uncertainty_reduction_voi": 0.78,
+          "gate_unblock_impact": 0.74,
+          "cmc_cost_norm": 0.6514,
+          "fto_penalty": 0.35,
+          "time_norm": 0.375
+        },
+        "contributions": {
+          "voi_uncertainty_gain": 0.351,
+          "gate_unblock_gain": 0.259,
+          "cmc_cost_penalty": -0.07816,
+          "fto_encumbrance_penalty": -0.063,
+          "turnaround_time_penalty": -0.03
+        },
+        "net_priority_index": 0.43884,
+        "cost_efficiency_voi_per_10k_usd": 0.1857
+      },
+      "rank": 3,
+      "round_selection": "selected_within_budget_descriptor"
+    },
+    {
+      "proposal_id": "G7-PROP-PNPLA3-EDIT-SPEC",
+      "pilot_slug": "somatic_editing_pnpla3_masld",
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "human_target": "PNPLA3",
+      "indication": "MASLD",
+      "modality": "somatic_crispr_cas9",
+      "somatic_only": true,
+      "assay_class": "Primary human hepatocyte somatic editing efficiency + unbiased genome-wide GUIDE-seq/CHANGE-seq off-target & translocation NGS",
+      "falsifiable_hypothesis": "LNP-delivered Cas9/BE editor achieves >=50% on-target PNPLA3 allele editing in primary human hepatocytes with <0.1% off-target indels and zero detectable chromosomal translocations.",
+      "expected_readout": "Amplicon NGS on-target/bystander %, GUIDE-seq/CHANGE-seq genome-wide hits, CAST-seq translocation assay",
+      "go_nogo_threshold": "GO if on-target >=50%, bystander <5%, off-target sites <0.1% indel frequency, and zero translocations (FDA Jan 2024 Genome Editing bar); else NO-GO.",
+      "uncalibrated_params_targeted": [
+        "editing_efficiency",
+        "grch38_offtarget",
+        "translocation_rate",
+        "f_esc_lnp"
+      ],
+      "gates_impacted": [
+        "G4",
+        "G6",
+        "G7",
+        "G9"
+      ],
+      "uncertainty_reduction_voi": 0.9,
+      "gate_unblock_impact": 0.8,
+      "estimated_assay_cost_usd": 95000.0,
+      "estimated_assay_cost_usd_range": [
+        70000.0,
+        95000.0,
+        140000.0
+      ],
+      "cmc_program_budget_usd_est": 835647.0,
+      "fto_risk_label": "high",
+      "turnaround_weeks": 10.0,
+      "descriptor_only": true,
+      "execution_or_purchasing_authorized": false,
+      "evidence_type": "assumption",
+      "utility_breakdown": {
+        "formula": "net = w_voi*VOI + w_gate*GateImpact - w_cmc*CMC_CostNorm - w_fto*FTO_Penalty - w_time*TimeNorm",
+        "weights": {
+          "w_voi_uncertainty": 0.45,
+          "w_gate_unblock": 0.35,
+          "w_cmc_cost_penalty": 0.12,
+          "w_fto_penalty": 0.18,
+          "w_time_penalty": 0.08
+        },
+        "raw_inputs": {
+          "uncertainty_reduction_voi": 0.9,
+          "gate_unblock_impact": 0.8,
+          "cmc_cost_norm": 0.7464,
+          "fto_penalty": 0.8,
+          "time_norm": 0.625
+        },
+        "contributions": {
+          "voi_uncertainty_gain": 0.405,
+          "gate_unblock_gain": 0.28,
+          "cmc_cost_penalty": -0.08957,
+          "fto_encumbrance_penalty": -0.144,
+          "turnaround_time_penalty": -0.05
+        },
+        "net_priority_index": 0.401431,
+        "cost_efficiency_voi_per_10k_usd": 0.0947
+      },
+      "rank": 4,
+      "round_selection": "selected_within_budget_descriptor"
+    },
+    {
+      "proposal_id": "G7-PROP-FGF21-RNA-LNP-DUR",
+      "pilot_slug": "mrna_fgf21_masld",
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "human_target": "FGF21",
+      "indication": "MASLD",
+      "modality": "circrna",
+      "somatic_only": true,
+      "assay_class": "IVT + LNP DLS/EE%/dsRNA feasibility batch & primary human hepatocyte FGF21 secretion durability (mRNA vs circRNA)",
+      "falsifiable_hypothesis": "LNP-circRNA produces >=3x longer FGF21 AUC in primary human hepatocytes than linear m1Psi mRNA with LNP Z-avg 60-100 nm, PDI <=0.15, EE% >=85%, and J2 dsRNA <=0.1%.",
+      "expected_readout": "DLS Z-avg/PDI, RiboGreen EE%, J2 dsRNA ELISA, secreted FGF21 ELISA time-course (0-168 h), PBMC IFN-alpha/IL-6",
+      "go_nogo_threshold": "GO if EE% >=85%, PDI <=0.15, dsRNA <=0.1%, and circRNA FGF21 AUC >=3x linear mRNA without cytokine spike; else NO-GO.",
+      "uncalibrated_params_targeted": [
+        "lnp_dls_ee_calibration",
+        "circrna_durability",
+        "dsrna_innate_cytokines",
+        "CoA_capping_circ"
+      ],
+      "gates_impacted": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ],
+      "uncertainty_reduction_voi": 0.84,
+      "gate_unblock_impact": 0.78,
+      "estimated_assay_cost_usd": 85000.0,
+      "estimated_assay_cost_usd_range": [
+        60000.0,
+        85000.0,
+        125000.0
+      ],
+      "cmc_program_budget_usd_est": 989678.0,
+      "fto_risk_label": "high",
+      "turnaround_weeks": 9.0,
+      "descriptor_only": true,
+      "execution_or_purchasing_authorized": false,
+      "evidence_type": "assumption",
+      "utility_breakdown": {
+        "formula": "net = w_voi*VOI + w_gate*GateImpact - w_cmc*CMC_CostNorm - w_fto*FTO_Penalty - w_time*TimeNorm",
+        "weights": {
+          "w_voi_uncertainty": 0.45,
+          "w_gate_unblock": 0.35,
+          "w_cmc_cost_penalty": 0.12,
+          "w_fto_penalty": 0.18,
+          "w_time_penalty": 0.08
+        },
+        "raw_inputs": {
+          "uncertainty_reduction_voi": 0.84,
+          "gate_unblock_impact": 0.78,
+          "cmc_cost_norm": 0.7973,
+          "fto_penalty": 0.8,
+          "time_norm": 0.5625
+        },
+        "contributions": {
+          "voi_uncertainty_gain": 0.378,
+          "gate_unblock_gain": 0.273,
+          "cmc_cost_penalty": -0.09567,
+          "fto_encumbrance_penalty": -0.144,
+          "turnaround_time_penalty": -0.045
+        },
+        "net_priority_index": 0.36633,
+        "cost_efficiency_voi_per_10k_usd": 0.0988
+      },
+      "rank": 5,
+      "round_selection": "deferred_over_budget_cap"
+    }
+  ],
+  "rejected_out_of_scope_proposals": [],
+  "proposal_sha256": "ed874070844328e7c011c102630c1cd8265df794a7b8e104f508d44bf4891ffc"
+}

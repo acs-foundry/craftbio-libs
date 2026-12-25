@@ -1,0 +1,2033 @@
+{
+  "schema_version": "craftbio-wp09-pilot-fto-landscapes/1.0",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "descriptor_only": true,
+  "preliminary_technical_fto_screening_not_legal_opinion": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "lead_candidate_id": "PEP-GLP1R-012",
+  "fto_by_candidate": {
+    "PEP-GLP1R-012": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-012",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_cyclic",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "dc64ad5238612b849d2b8f7a996d29e11fdaf7df81092097f92256ee65f2a462",
+          "response_sha256": "0b94cecdd54912c555dd27d429254bf075cbc4de42135c145420e4c09b6473ca",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-012",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-012"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "6428e07cda3402f28736c21bb8e5682592ed8453444b5af1c2493928ebbb7d92",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_cyclic agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_cyclic agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-012 (peptide_cyclic, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "ddb8c04b5f2965bbbbd46c71943cfa715dcbc72e318635341bfd20cc1e027808"
+    },
+    "PEP-GLP1R-006": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-006",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_n_methylated",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "74a240f5e46cbd942ce33ad7c85ffa1972b5603fd2ca3b1d0ba5ee8fd759a416",
+          "response_sha256": "8699caa790d631ccb79d07cb94e281394b93e4650ab4946126b62c848614bcaf",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-006",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-006"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "20022965719dc3ed15276edeb8b497cc610987dce99409b4bb212a781350277f",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_n_methylated agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_n_methylated agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-006 (peptide_n_methylated, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "ca3f21c1b04d690114f3d989a28ba8fd57dfbb1750d65c1edc199158cb3cca9f"
+    },
+    "PEP-GLP1R-008": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-008",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_d_amino",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "ad3896d4d3443314ad328bc8f5ab3879aa3f3bc6590919537b304164196889c7",
+          "response_sha256": "0f83384a6f7d5281762ef95e6d85042b291c23719e24c1a1e2c001256cad1865",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-008",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-008"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "a5ec57ed29602b17f09be3016b4e2c534df1f503df5b6b27ae7363fe0af6680c",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_d_amino agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_d_amino agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-008 (peptide_d_amino, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "8cfd6d1a9eb229e07f14f76a4cfdf9b8488613e960d5135b68f45b7974253a98"
+    },
+    "PEP-GLP1R-009": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-009",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_d_amino",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "ad3896d4d3443314ad328bc8f5ab3879aa3f3bc6590919537b304164196889c7",
+          "response_sha256": "0f83384a6f7d5281762ef95e6d85042b291c23719e24c1a1e2c001256cad1865",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-009",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-009"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "635cadc4c6a1007e8e3ae60d8944f43b5834df77df828d797db049fb455599b0",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_d_amino agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_d_amino agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-009 (peptide_d_amino, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "182926535b36c1d43899f4cc47c2148fb966f01518620c4bb27178ced5aabe26"
+    },
+    "PEP-GLP1R-007": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-007",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_n_methylated",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "74a240f5e46cbd942ce33ad7c85ffa1972b5603fd2ca3b1d0ba5ee8fd759a416",
+          "response_sha256": "8699caa790d631ccb79d07cb94e281394b93e4650ab4946126b62c848614bcaf",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-007",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-007"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "c6d75f1b54596756c9ef3c9d194d8b77f55c1c18fcdcdc94393e4a4754f58666",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_n_methylated agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_n_methylated agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-007 (peptide_n_methylated, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "0a3150eb7195cce4460aac6e0a82df058f39c2964a5161aef2b3e5bed44c5699"
+    },
+    "PEP-GLP1R-013": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-013",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_stapled",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "4720fd598845275c866d8ef3eb9019a49cb6da88f441bb713b344ec3eb8630af",
+          "response_sha256": "166d31a337c98ac87e0096ff45a952151b108e1185fc01f145039a488060ef28",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-013",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-013"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "2cae89060d036afb0ed341c42978a32074a7345fc4f5a54de4a6374abaf2b7c8",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_stapled agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_stapled agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-013 (peptide_stapled, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "aebe67958740087290cdd101a4a9731833d20e8b54e4539632b80f79398fee00"
+    },
+    "PEP-GLP1R-016": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-016",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "delivery_route_class": "lipid_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-LIPO",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "acylated_glp1",
+            "peptide_lipopeptide",
+            "GLP1R"
+          ],
+          "query_sha256": "f0b7336f1aa6d7738281b7f99a40f25b63e51f6dc2906ff0056daddc9154c32a",
+          "response_sha256": "26b70a2875c77e16613cc0d8b65ae48309fa56edd7af561a0b76ac75ab55c101",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-016",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-016"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "20105e12a9de6fad23d6887a053cf0dfb7e9d103e095ffff46cc922aa1b8124d",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-LIPO",
+          "candidate_feature": "Acylated / fatty-diacid albumin-binding GLP1R peptide analogue",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Acylated / fatty-diacid albumin-binding GLP1R peptide analogue'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Evaluate non-overlapping sequence scaffold, alternative linker/diacid position, or cyclic/D-amino backbone outside US8129343 Markush scope (verify with patent counsel).",
+            "Note US8129343 Orange Book expiration anchor is 2031-12-05 (commercial launch window planning)."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-016 (peptide_lipopeptide, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "8d4d3b2bf07f1db10da4ec3d2f61062894611577d84c380168a14aeeb1257914"
+    },
+    "PEP-GLP1R-011": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-011",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-011",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-011"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "be65d3d986431a0073a03158598162cf10805fbbd0241a2ecc86f1a446eab49f",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-011 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "4fedc9ef3bd937d2ad4ed3461d5d9a981301a502d6bf529689895e62cd787317"
+    },
+    "PEP-GLP1R-015": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-015",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "delivery_route_class": "lipid_conjugate",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-LIPO",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "acylated_glp1",
+            "peptide_lipopeptide",
+            "GLP1R"
+          ],
+          "query_sha256": "f0b7336f1aa6d7738281b7f99a40f25b63e51f6dc2906ff0056daddc9154c32a",
+          "response_sha256": "26b70a2875c77e16613cc0d8b65ae48309fa56edd7af561a0b76ac75ab55c101",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-015",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-015"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "4516c119815363acbc57c65a8edbcb50e9fbe5c26695d4c3a97cf5fd9fb78eea",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-LIPO",
+          "candidate_feature": "Acylated / fatty-diacid albumin-binding GLP1R peptide analogue",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Acylated / fatty-diacid albumin-binding GLP1R peptide analogue'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Evaluate non-overlapping sequence scaffold, alternative linker/diacid position, or cyclic/D-amino backbone outside US8129343 Markush scope (verify with patent counsel).",
+            "Note US8129343 Orange Book expiration anchor is 2031-12-05 (commercial launch window planning)."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-015 (peptide_lipopeptide, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "90c453a5aa15405cdeff0adce244c229ba9442a49a921e92b8a1fd02e59c8d7f"
+    },
+    "PEP-GLP1R-010": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-010",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-010",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-010"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "279b5aeaddc68b789b4ff4210ba6f45e9ae301b6b2b7ead77d63f47e1180201f",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-010 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "87e15c1610dc75b442616fbbaabd71b12407748a1f17f4cd169d38b4b4989151"
+    },
+    "PEP-GLP1R-002": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-002",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-002",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-002"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "d477386ac56f0db7c943a8bf03cffeed71d135714dc5c7deaf6b1de993e14695",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-002 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "ef8a370d94310011844d289a97c92fc70f2527f585b9fec216d2030d6d471aa5"
+    },
+    "PEP-GLP1R-001": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-001",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-001",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-001"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "16a292140d835a2fe2d0b32c9896bbdee1196b20e96dd20443125a3a5ac3f6ba",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-001 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "db657295adec02f0a4ba51b8e5895751fdbd3a5f227353a709dd404ec53fa009"
+    },
+    "PEP-GLP1R-003": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-003",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-003",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-003"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "668510e05a0c55bf69d3682d909437de23f399276140f97eeae7289fcfc033f6",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-003 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "f78e9b35f0462e4b512220cfaf1b5758e8534db827fcbbfe66435b9542e9cf08"
+    },
+    "PEP-GLP1R-014": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-014",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_stapled",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_stapled",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "4720fd598845275c866d8ef3eb9019a49cb6da88f441bb713b344ec3eb8630af",
+          "response_sha256": "166d31a337c98ac87e0096ff45a952151b108e1185fc01f145039a488060ef28",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-014",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-014"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "3deebc79c88d027b57efbaf994639bc8c2f2372927403fcdde5d64801f25946a",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_stapled agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_stapled agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-014 (peptide_stapled, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "addca1ecd6dee5c8ddeef7613650d0c14e8f47bf7262be772c611a016b34e404"
+    },
+    "PEP-GLP1R-005": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-005",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-005",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-005"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "0635281687699931aa1c6b6eb80c3384d53b21381d810e01d18723dc11510e07",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-005 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "6db0b343aa970347681ffdbc58283e25184616970c27fc0e5e34b1f333fb4bf6"
+    },
+    "PEP-GLP1R-004": {
+      "schema_version": "craftbio-wp09-fto-landscape/1.0",
+      "descriptor_only": true,
+      "preliminary_technical_fto_screening_not_legal_opinion": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "candidate_id": "PEP-GLP1R-004",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "delivery_route_class": "unconjugated_reference",
+      "connector_mode": "offline_snapshot",
+      "consulted_at": "2026-12-25T16:00:00Z",
+      "fto_risk_label": "high",
+      "fto_risk_rule_rationale": "One or more active public foundational platform/composition patent families directly overlap core candidate features (licensing or technical design-around required; formal legal FTO opinion mandatory).",
+      "requires_qualified_patent_counsel_review": true,
+      "n_elements_screened": 1,
+      "n_public_patent_families_matched": 1,
+      "n_negative_zero_hit_queries_preserved": 1,
+      "connector_queries": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "connector_id": "fda_orange_purple_book",
+          "status": "ok",
+          "unavailable_reason": null,
+          "query_terms": [
+            "peptide_linear",
+            "glp1r_peptide",
+            "GLP1R"
+          ],
+          "query_sha256": "58fef4eda822c910c6d1624fd0e133b52886d652da2bcfc67acce1e5afe6f72d",
+          "response_sha256": "1dfe98779a8ab64fc04758702ed876fdce971089b8510231de3b0a66a847a88b",
+          "hits": 1,
+          "is_negative_zero_hit": false
+        }
+      ],
+      "matched_patent_families": [
+        {
+          "record_id": "US8129343B2",
+          "title": "Acylated GLP-1 compounds",
+          "applicant": "Novo Nordisk A/S",
+          "dates": {
+            "priority": "2005-03-18",
+            "filing": "2006-03-20",
+            "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)"
+          },
+          "family": "WO2006097537",
+          "jurisdiction": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "technology_tags": [
+            "glp1r_peptide",
+            "peptide_lipopeptide",
+            "acylated_glp1",
+            "fatty_diacid_spacer"
+          ],
+          "human_targets": [
+            "GLP1R"
+          ],
+          "indications": [
+            "diabetes",
+            "MASLD"
+          ],
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "claim_1_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "source_connector": "fda_orange_purple_book",
+          "evidence_type": "literature"
+        }
+      ],
+      "negative_zero_hit_queries": [
+        {
+          "element_id": "EL-EXACT-SEQUENCE-GAP",
+          "feature": "Exact primary sequence/structure clearance for PEP-GLP1R-004",
+          "query_terms": [
+            "EXACT_CANDIDATE_SEQUENCE_PEP-GLP1R-004"
+          ],
+          "connector_id": "surechembl",
+          "query_sha256": "f6f021589470d927f5f0784b62f3b0dfb9638d81dc5024bb1ae3718b15f29d56",
+          "interpretation": "Exact candidate sequence homology search against commercial sequence-patent corpora (STN/GenomeQuest/PatBase) is NOT covered by public REST snapshots; retained as explicit negative/gap record."
+        }
+      ],
+      "preliminary_claim_chart": [
+        {
+          "element_id": "EL-PEP-SEQ",
+          "candidate_feature": "Synthetic modified peptide_linear agonist/binder targeting human GLP1R",
+          "matched_patent_id": "US8129343B2",
+          "family_id": "WO2006097537",
+          "assignee": "Novo Nordisk A/S",
+          "jurisdictions": [
+            "US",
+            "EP",
+            "WO",
+            "JP"
+          ],
+          "priority_date": "2005-03-18",
+          "estimated_expiry_or_anchor": "2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus)",
+          "legal_status_public": "Active (US Orange Book listed; SPCs in major EU jurisdictions through ~2031)",
+          "overlap_assessment": "high",
+          "rationale": "Active public patent family US8129343B2 (WO2006097537, Novo Nordisk A/S) overlaps technical element 'Synthetic modified peptide_linear agonist/binder targeting human GLP1R'; estimated anchor: 2031-12-05 (FDA Orange Book listed expiry with PTA for Ozempic/Wegovy/Rybelsus).",
+          "claim_excerpt_type": "cited_public_claim_1_summary",
+          "cited_claim_excerpt": "Summary of Claim 1: A GLP-1 analogue or derivative comprising an amino acid sequence variant coupled to an albumin-binding fatty diacid substituent via a hydrophilic spacer to achieve protracted pharmacokinetic half-life (covering semaglutide).",
+          "url": "https://patents.google.com/patent/US8129343B2/en",
+          "design_around_options": [
+            "Perform full sequence-patent search (STN/GenomeQuest/Lens) because public keyword snapshots cannot clear peptide sequence homology claims."
+          ]
+        }
+      ],
+      "questions_for_patent_attorney": [
+        "Perform full sequence-homology and Markush FTO search (STN/GenomeQuest/EPO/USPTO) for PEP-GLP1R-004 (peptide_linear, human GLP1R/diabetes) in US, EP, JP, and CN.",
+        "Verify current legal status, maintenance fees, terminal disclaimers, Patent Term Adjustments (PTA), and SPC extensions for every cited patent family.",
+        "Assess whether technical design-around options listed in the preliminary claim chart avoid literal and Doctrine of Equivalents claim scope.",
+        "Evaluate patentability (novelty, inventive step / non-obviousness under 35 U.S.C. 103 & EPC Art. 56) of the candidate sequence, chemical pattern, and formulation before public disclosure."
+      ],
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "fto_sha256": "cd972024fd7daf578fcb9ad904066429bdd768a69bb5349f9fc2bc1ab1a6c13f"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "craftbio-wp09-ectd-checklist/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "lead_candidate_id": "NUC-PNPLA3-007",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "modality": "somatic_crispr_cas9",
+  "wp08_source_artifacts_verified": {
+    "production_pnts.json": {
+      "exists": true,
+      "path": "production_pnts.json",
+      "sha256": "9a6b245445ae6e116c4ac66c2ea813b861489991de24cd6621c02949b373e59f"
+    },
+    "route_comparison.csv": {
+      "exists": true,
+      "path": "route_comparison.csv",
+      "sha256": "f9aeabea37be935b4b2409687245afde4f83090fb657c2c864bb3b9d35da69dd"
+    },
+    "qc_spec.json": {
+      "exists": true,
+      "path": "qc_spec.json",
+      "sha256": "5cfc624807dad6f221477a3ffd3ea23d4329d0bc59ef33a1510edd1482966d7e"
+    },
+    "coa_template.json": {
+      "exists": true,
+      "path": "coa_template.json",
+      "sha256": "5c110dd53fa8caeb6b168b73efa6f7bd10ab5dc5f579f4379659a9f993dd524a"
+    },
+    "tech_transfer_package.json": {
+      "exists": true,
+      "path": "tech_transfer_package.json",
+      "sha256": "82fce76c105a1f5f573866dc0259e4489970418b6dbecde5d77e71e086bdfbd1"
+    },
+    "supplier_budget.json": {
+      "exists": true,
+      "path": "supplier_budget.json",
+      "sha256": "bafb9eeddf45571196b429b712cfef2e1adf61a3bcb76ebb4076076f4b753756"
+    },
+    "g8_summary.json": {
+      "exists": true,
+      "path": "g8_summary.json",
+      "sha256": "f15f966a0126bacb2a83617ffb40e47598e13257eab34282a310fb095eddffc5"
+    },
+    "g8_ledger.jsonl": {
+      "exists": true,
+      "path": "g8_ledger.jsonl",
+      "sha256": "0869804a858dbffc045145b7280bf79e31e1a50a231a4e58fc6aeca1b44c9edd"
+    }
+  },
+  "module3_status_counts": {
+    "in_silico_only": 3,
+    "requires_experimental_wp07_g7": 4,
+    "not_started": 2
+  },
+  "ectd_module3_sections": [
+    {
+      "ectd_section": "3.2.S.1 General Information",
+      "topic": "Nomenclature, primary sequence/structure, chemical modifications, molecular weight",
+      "status": "in_silico_only",
+      "existing_evidence": "WP-01/03/05/08 ProductionPNT descriptor & ComplianceGate screening",
+      "evidence_sha256": "9a6b245445ae6e116c4ac66c2ea813b861489991de24cd6621c02949b373e59f",
+      "pending_items": [
+        "Confirm INN/USAN nomenclature and experimentally verified primary structure (LC-MS/MS, NMR)."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.2 Manufacture",
+      "topic": "Route selection, unit operations, CPPs, IPCs, batch formula & process validation",
+      "status": "in_silico_only",
+      "existing_evidence": "WP-08 route_comparison.csv & tech_transfer_package.json (CPPs/IPCs, no wet SOP)",
+      "evidence_sha256": "82fce76c105a1f5f573866dc0259e4489970418b6dbecde5d77e71e086bdfbd1",
+      "pending_items": [
+        "Execute Gate G7 non-GMP feasibility batch to replace yield assumptions with measured process yields.",
+        "Select qualified GMP CDMO (human procurement; outside CraftBio) and lock master batch record."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.3 Characterisation",
+      "topic": "Elucidation of structure, physicochemical properties & process/product-related impurities",
+      "status": "requires_experimental_wp07_g7",
+      "existing_evidence": "WP-08 expected impurity catalog & WP-04/WP-05 in silico structural/folding descriptors",
+      "evidence_sha256": "5cfc624807dad6f221477a3ffd3ea23d4329d0bc59ef33a1510edd1482966d7e",
+      "pending_items": [
+        "Experimental LC-HRMS/MS, impurity profiling (deletions/n-1/dsRNA/capping/empty capsids/ICH M7 mutagenic reagents)."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.4 Control of Drug Substance",
+      "topic": "Specifications, analytical procedures, method validation & batch CoA analyses",
+      "status": "requires_experimental_wp07_g7",
+      "existing_evidence": "WP-08 qc_spec.json + coa_template.json (100% pending_measurement) + WP-09 map (4 resolved_by_source, 1 still_pending)",
+      "evidence_sha256": "5c110dd53fa8caeb6b168b73efa6f7bd10ab5dc5f579f4379659a9f993dd524a",
+      "pending_items": [
+        "Replace CoA pending_measurement with qualified analytical test results on tox and GMP clinical batches.",
+        "Resolve 1 agency-dependent pending_wp09 specification items at Pre-IND / EMA Scientific Advice."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.5 Reference Standards or Materials",
+      "topic": "Primary & working reference standard qualification",
+      "status": "not_started",
+      "existing_evidence": "None (requires physical batch)",
+      "evidence_sha256": null,
+      "pending_items": [
+        "Qualify characterized reference standard prior to GLP toxicology and Phase 1 release testing."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.6 Container Closure System (DS)",
+      "topic": "Primary storage containers, extractables/leachables & freeze-thaw compatibility",
+      "status": "not_started",
+      "existing_evidence": "None",
+      "evidence_sha256": null,
+      "pending_items": [
+        "Define DS storage container (cryobags/HDPE/glass vials) and extractables/leachables study plan."
+      ]
+    },
+    {
+      "ectd_section": "3.2.S.7 Stability (DS)",
+      "topic": "Stability summary, ICH Q1 protocol & real-time/accelerated data",
+      "status": "requires_experimental_wp07_g7",
+      "existing_evidence": "WP-08 stability plan descriptor (storage/stress conditions & sensitive CQAs)",
+      "evidence_sha256": "9a6b245445ae6e116c4ac66c2ea813b861489991de24cd6621c02949b373e59f",
+      "pending_items": [
+        "Execute ICH Q1 (2026) real-time, accelerated, and freeze-thaw stability on feasibility and GMP lots."
+      ]
+    },
+    {
+      "ectd_section": "3.2.P.1-3.2.P.4 Drug Product Description, Formulation & Excipients",
+      "topic": "Composition, LNP/conjugate/vector delivery system, novel excipient safety & overages",
+      "status": "in_silico_only",
+      "existing_evidence": "WP-06 delivery composition/CQA handoff + WP-08 ProductionPNT (all proxies uncalibrated_pending_wp02)",
+      "evidence_sha256": "f15f966a0126bacb2a83617ffb40e47598e13257eab34282a310fb095eddffc5",
+      "pending_items": [
+        "Verify novel excipient (ionizable lipid / PEG-lipid / GalNAc linker) DMF or standalone safety qualification.",
+        "Confirm drug-device combination requirements (21 CFR Part 4 / EU MDR) if SC pen or intravitreal syringe used."
+      ]
+    },
+    {
+      "ectd_section": "3.2.P.5-3.2.P.8 Control of Drug Product, Container Closure & Stability",
+      "topic": "DP release specs (sterility USP <71>, LAL <85>, particulates <788>/<789>, DLS/EE%), validation & shelf life",
+      "status": "requires_experimental_wp07_g7",
+      "existing_evidence": "WP-08 DP QC specification & CoA template (100% pending_measurement)",
+      "evidence_sha256": "5c110dd53fa8caeb6b168b73efa6f7bd10ab5dc5f579f4379659a9f993dd524a",
+      "pending_items": [
+        "Execute sterile filtration/aseptic media fills, LNP/DP stability, extractables/leachables, and compendial method suitability."
+      ]
+    }
+  ],
+  "nonclinical_clinical_roadmap": {
+    "module_4_nonclinical": [
+      {
+        "workstream": "Primary & Secondary Pharmacology / Off-Target Specificity",
+        "status": "requires_experimental_wp07_g7",
+        "wp07_wp08_link": "WP-04/WP-05 in silico off-target (47-gene prototype only) & WP-07 uncalibrated EC50/IC50",
+        "requirement": "Primary human cell potency, full GRCh38 RNA-seq / GUIDE-seq / CHANGE-seq unbiased off-target & translocation battery (FDA Jan 2024 Genome Editing)."
+      },
+      {
+        "workstream": "Nonclinical PK, Biodistribution & Species Selection (ICH S6(R1) / M3(R2))",
+        "status": "in_silico_only",
+        "wp07_wp08_link": "WP-07 PBPK/PD handoff (332e43a95fe9c90eb08238fa958b64a6397c1e3ed8c4a3518e88d567396c5da6); t1/2 calibrated (n=12-14), Kp/f_esc/ADA uncalibrated_pending_wp02",
+        "requirement": "Confirm pharmacologically relevant species, measure tissue Kp / plasma PK / ADA, and test WP-07 falsification triggers."
+      },
+      {
+        "workstream": "GLP Repeat-Dose Toxicology, Genotoxicity & CDISC/SEND",
+        "status": "not_started",
+        "wp07_wp08_link": "WP-07 safety margin falsification trigger (<3x NOAEL vs clinical dose)",
+        "requirement": "GLP tox per ICH M3(R2) / S6(R1) with CDISC SENDIG v3.1.1 datasets and 3Rs minimization."
+      }
+    ],
+    "module_5_initial_clinical": [
+      {
+        "workstream": "Pre-IND / EMA Scientific Advice & FIH SAD/MAD Protocol",
+        "status": "not_started",
+        "wp07_wp08_link": "WP-09 guidance map (1de808fc4fa8) & FTO risk='high'",
+        "requirement": "Human regulatory affairs briefing book, FIH MABEL/NOAEL starting dose, PD biomarker endpoints (HbA1c / MRI-PDFF / ALT / BCVA-CST), and LTFU plan if somatic editing."
+      }
+    ],
+    "cdisc_send_and_3rs_ref": {
+      "cdisc_send_status": "not_started",
+      "three_rs_status": "in_silico_only"
+    }
+  },
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "checklist_sha256": "b96dacaa3b94f834ab5e794fa2f0275882ce3749b6d134118d59d585375b448a"
+}

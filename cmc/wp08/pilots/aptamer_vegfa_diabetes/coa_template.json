@@ -1,0 +1,734 @@
+{
+  "schema_version": "craftbio-wp08-pilot-coa-templates/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "template_status": "pending_measurement",
+  "no_simulated_results": true,
+  "templates_by_candidate": {
+    "APT-VEGFA-SL-FULL-01": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "target_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "bf7ea7b68857072196cb6729ec97af5031772e1ec423098371dfcc569f51c257"
+    },
+    "APT-VEGFA-SL-TRUNC-02": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "target_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "81c8e93d1c851c49c5e1ae8ce66b16ce0351c8a6a5206ec3d13ba825790b5664"
+    },
+    "APT-VEGFA-SL-STAB-03": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "target_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "49660ff94b1823de341499392b7e0bfe93760ad11389a2a641bfca288d37ab48"
+    },
+    "APT-VEGFA-G4-04": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "target_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "5b3cd1a09d2ae36cdf7797ebd614ea7b82ea70d16d845f7d28427c3f6995976d"
+    },
+    "APT-VEGFA-NEG-UNMOD-UNFOLDED": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "d05636556ec46252b7ed14d5258346f2c0f5a32bd0bb85dd5f6fedad4014595e",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Full-Length Product (FLP) Purity",
+          "analytical_method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target_specification": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Assay / Oligonucleotide Content",
+          "analytical_method": "UV A260 (extinction coeff) & IP-RP-HPLC",
+          "target_specification": "90.0-110.0% of label claim",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "PS / P=O Backbone Ratio & Chemical Pattern",
+          "analytical_method": "31P-NMR & LC-HRMS",
+          "target_specification": "Phosphorothioate sulfurization >= 99.0% per PS linkage",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Duplex Purity / Single-Strand Excess (if siRNA)",
+          "analytical_method": "Non-denaturing IEX-HPLC / SEC",
+          "target_specification": "Duplex >= 95%; excess single strand <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aggregates / HMW",
+          "analytical_method": "SEC-HPLC",
+          "target_specification": "HMW <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Aptamer Folding / G-Quadruplex Integrity & 40 kDa PEGylation",
+          "analytical_method": "Circular Dichroism (CD) / UV-Tm melting + SEC-MALS",
+          "target_specification": "Confirmed folded secondary/G4 signature; unconjugated free aptamer <= 2.0%",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "f8265266d355705d12b76ad3d3c5178eff96089c0f439c2a2c4f06bb2f5e0890"
+    },
+    "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA": {
+      "schema_version": "craftbio-wp08-coa-template/1.0",
+      "descriptor_only": true,
+      "template_status": "pending_measurement",
+      "no_simulated_results": true,
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "batch_id": "BATCH-TEMPLATE-PENDING-GMP",
+      "qc_spec_sha256": "97900ed8968c38cff298189fe41cb36f5fa17acead14f7ab9ca6487cdf6e2ff3",
+      "disclaimer": "Target CMC analytical specifications for in silico planning only; NOT binding regulatory advice or approved clinical release specifications (regulatory alignment deferred to WP-09 / agency advice).",
+      "analytical_results": [
+        {
+          "attribute": "Identity (intact mass & structure/modifications)",
+          "analytical_method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target_specification": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Appearance",
+          "analytical_method": "Visual inspection",
+          "target_specification": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Water Content (if lyophilized)",
+          "analytical_method": "Coulometric Karl Fischer titration",
+          "target_specification": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual Solvents",
+          "analytical_method": "Headspace GC-FID / GC-MS",
+          "target_specification": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "analytical_method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target_specification": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "analytical_method": "Membrane filtration / direct inoculation",
+          "target_specification": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "analytical_method": "Light obscuration / MFI",
+          "target_specification": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Supercoiled (CCC) Plasmid / Minicircle Fraction",
+          "analytical_method": "AEX-HPLC / Capillary Gel Electrophoresis",
+          "target_specification": ">= 90% supercoiled covalently closed circular DNA",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "Residual E. coli gDNA, RNA & HCP",
+          "analytical_method": "qPCR, HPLC & ELISA",
+          "target_specification": "gDNA <= 1%, RNA non-detectable, HCP <= 1%",
+          "spec_evidence_type": "pending_wp09",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Hydrodynamic Diameter (Z-avg) & PDI",
+          "analytical_method": "Dynamic Light Scattering (DLS)",
+          "target_specification": "Z-avg 60-100 nm; PDI <= 0.15",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Encapsulation Efficiency (EE%)",
+          "analytical_method": "RiboGreen fluorescence (+/- Triton X-100)",
+          "target_specification": ">= 85% encapsulated nucleic acid",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Apparent pKa & Surface Zeta Potential",
+          "analytical_method": "TNS fluorescence titration & ELS (pH 7.4)",
+          "target_specification": "pKa 6.0-6.8; zeta within -10 to +5 mV at pH 7.4",
+          "spec_evidence_type": "assumption",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        },
+        {
+          "attribute": "LNP Lipid Composition, N/P Ratio & Lipid Degradation Products",
+          "analytical_method": "RP-HPLC-CAD / LC-MS",
+          "target_specification": "Each lipid within +/- 10% nominal; N/P within +/- 10%; oxidized lipid adducts controlled",
+          "spec_evidence_type": "literature",
+          "result": "pending_measurement",
+          "status": "pending_measurement"
+        }
+      ],
+      "qa_release_signoff": "pending_human_qp_and_analytical_measurements",
+      "coa_template_sha256": "60e602fabcea5bfd764721920c1d027d67fb1d6719703d85d80deaedc851b4dc"
+    }
+  }
+}

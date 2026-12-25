@@ -1,0 +1,465 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-G5-WP13-LIB-PEP-GLP1R-01",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_linear"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-candidate-assessment/1.0",
+    "url_or_path": "structure/wp12/candidate:WP13-LIB-PEP-GLP1R-01",
+    "version": "1.0.0",
+    "sha256": "227c98201b88ec344df218ea92b5db9b43512a1c06d0ac32532f91f7da85eee2",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "original_sha256": "227c98201b88ec344df218ea92b5db9b43512a1c06d0ac32532f91f7da85eee2"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-candidate-assessment/1.0",
+    "candidate_id": "WP13-LIB-PEP-GLP1R-01",
+    "human_target": "GLP1R",
+    "indication": "diabetes",
+    "modality": "peptide_linear",
+    "gate": "G5",
+    "g5_decision": "conditional_pass",
+    "g5_status": "evaluated_conditional_predicted_only",
+    "hypothesis_is_predicted_not_measured": true,
+    "unconditional_pass_blocked": true,
+    "upstream_g4_decision": null,
+    "g4_after_g5_non_promotion_check": null,
+    "hard_fail_reasons": [],
+    "flags": [
+      "3D structure is an uncalibrated coarse-grained predicted descriptor (not experimental structure).",
+      "Heuristic complex proxy (soft_flags=[]); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD.",
+      "Membrane/endosome interaction proxy uncalibrated_pending_wp02."
+    ],
+    "criterion_breakdown": [
+      {
+        "criterion": "structure_3d",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "Coarse-grained 3D geometry clean (0 clashes); uncalibrated_pending_wp02 heuristic descriptor."
+      },
+      {
+        "criterion": "site_accessibility",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "All 1 functional window(s) within heuristic Turner-2004 DeltaG_open & 3D SASA thresholds."
+      },
+      {
+        "criterion": "complex_dynamics",
+        "verdict": "flag",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "cofold_is_stub": true,
+        "reason": "Heuristic complex proxy (soft_flags=[]); external Boltz-2/Chai-1 co-fold is_stub=True; GNM flexibility does NOT replace atomistic MD."
+      },
+      {
+        "criterion": "membrane_endosome",
+        "verdict": "conditional_ok",
+        "evidence_type": "predicted",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "reason": "Membrane proxy (peptide_membrane_interaction) within heuristic band; uncalibrated_pending_wp02."
+      }
+    ],
+    "rationale": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 3 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "structure_3d": {
+      "schema_version": "craftbio-wp12-peptide-3d-descriptor/1.0",
+      "construct_id": "WP13-LIB-PEP-GLP1R-01",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "modality": "peptide_linear",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "method": "craftbio_struct.rna_3d.predict_peptide_3d_descriptor + BiomolCraft helix/GBSA template",
+      "method_version": "1.0.0",
+      "canonical_backbone_length_aa": 31,
+      "canonical_aa_proxy": "HSEGTFTSDVSSYLEEQAAREFIVWLVKGRG",
+      "topology_class": "alpha_helix_template_descriptor",
+      "ad_status": "in_domain",
+      "abstain": false,
+      "unparameterized_modifications": [],
+      "energy_scales_separated": {
+        "turner_2004_kcal_mol": null,
+        "biomolcraft_inhouse_2d": null,
+        "coarse_grained_3d_descriptor": {
+          "radius_of_gyration_a": 13.612,
+          "end_to_end_distance_a": 45.176,
+          "adjusted_confidence_0_100": 68.0,
+          "biomolcraft_gbsa_template": {
+            "invoked": false
+          }
+        }
+      },
+      "ca_coords": [
+        [
+          2.3,
+          0.0,
+          0.0
+        ],
+        [
+          -0.399,
+          2.265,
+          1.5
+        ],
+        [
+          -2.161,
+          -0.787,
+          3.0
+        ],
+        [
+          1.15,
+          -1.992,
+          4.5
+        ],
+        [
+          1.762,
+          1.478,
+          6.0
+        ],
+        [
+          -1.762,
+          1.478,
+          7.5
+        ],
+        [
+          -1.15,
+          -1.992,
+          9.0
+        ],
+        [
+          2.161,
+          -0.787,
+          10.5
+        ],
+        [
+          0.399,
+          2.265,
+          12.0
+        ],
+        [
+          -2.3,
+          0.0,
+          13.5
+        ],
+        [
+          0.399,
+          -2.265,
+          15.0
+        ],
+        [
+          2.161,
+          0.787,
+          16.5
+        ],
+        [
+          -1.15,
+          1.992,
+          18.0
+        ],
+        [
+          -1.762,
+          -1.478,
+          19.5
+        ],
+        [
+          1.762,
+          -1.478,
+          21.0
+        ],
+        [
+          1.15,
+          1.992,
+          22.5
+        ],
+        [
+          -2.161,
+          0.787,
+          24.0
+        ],
+        [
+          -0.399,
+          -2.265,
+          25.5
+        ],
+        [
+          2.3,
+          -0.0,
+          27.0
+        ],
+        [
+          -0.399,
+          2.265,
+          28.5
+        ],
+        [
+          -2.161,
+          -0.787,
+          30.0
+        ],
+        [
+          1.15,
+          -1.992,
+          31.5
+        ],
+        [
+          1.762,
+          1.478,
+          33.0
+        ],
+        [
+          -1.762,
+          1.478,
+          34.5
+        ],
+        [
+          -1.15,
+          -1.992,
+          36.0
+        ],
+        [
+          2.161,
+          -0.787,
+          37.5
+        ],
+        [
+          0.399,
+          2.265,
+          39.0
+        ],
+        [
+          -2.3,
+          -0.0,
+          40.5
+        ],
+        [
+          0.399,
+          -2.265,
+          42.0
+        ],
+        [
+          2.161,
+          0.787,
+          43.5
+        ],
+        [
+          -1.15,
+          1.992,
+          45.0
+        ]
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "summary": "Peptide 3D template descriptor (alpha_helix_template_descriptor, n=31 aa, Rg=13.612 A, adj_conf=68.0/100); predicted only, requires co-folding/SPR/NMR/cryo-EM.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Template-based peptide 3D backbone descriptor (ideal alpha-helix or macrocyclic ring); NOT a GPCR co-folded complex.",
+        "AdmetCraft QSAR and SeqCraft solubility remain HARD-EXCLUDED on peptides (WP-02 FAIL)."
+      ],
+      "descriptor_sha256": "e814923f2fe145c6c48a23d76680de30f80e8a1d7b720bfac9e5a8dd9569eabc"
+    },
+    "accessibility": {
+      "schema_version": "craftbio-wp12-site-accessibility/1.0",
+      "construct_id": "WP13-LIB-PEP-GLP1R-01",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "modality": "peptide_linear",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "energy_scale": "coarse_grained_3d_descriptor",
+      "functional_windows": [
+        {
+          "region_id": "n_terminal_receptor_activation_motif",
+          "start_1based": 1,
+          "end_1based": 9,
+          "delta_g_open_kcal_mol": null,
+          "mean_sasa_proxy_0_1": 0.78,
+          "verdict": "favorable_proxy",
+          "note": "Exposed helical N-terminal peptide segment for GPCR pocket insertion (template proxy only)."
+        }
+      ],
+      "biomolcraft_total_sasa_a2": null,
+      "grch38_locus_overlaps": [],
+      "ad_status": "in_domain",
+      "abstain": false,
+      "uncertainty": {
+        "level": "high",
+        "summary": "Peptide surface accessibility derived from ideal helix/ring template; not a receptor-bound complex."
+      },
+      "site_map_sha256": "0130f408c1529ecb2eb5dbfa554a2d510421017e33f6b041a14eafee2f6cbbc3"
+    },
+    "complex_model": {
+      "schema_version": "craftbio-wp12-complex-model/1.0",
+      "construct_id": "WP13-LIB-PEP-GLP1R-01",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "modality": "peptide_linear",
+      "partner_receptor": "Human_GLP1R_receptor_pocket",
+      "complex_class": "peptide_receptor_template_proxy",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "verdict": "conditional_proxy_ok",
+      "geometric_checks": [
+        {
+          "check": "peptide_length_8_45aa",
+          "passed": true,
+          "detail": "n_aa=31"
+        },
+        {
+          "check": "canonical_template_ad",
+          "passed": true,
+          "detail": "noncanonical_mods=[]"
+        },
+        {
+          "check": "admetcraft_peptide_exclusion_intact",
+          "passed": true,
+          "detail": "AdmetCraft QSAR NOT invoked on peptide (WP-02 FAIL exclusion preserved)"
+        }
+      ],
+      "cofold_external_adapter": {
+        "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+        "construct_id": "WP13-LIB-PEP-GLP1R-01",
+        "partner_receptor": "Human_GLP1R_receptor_pocket",
+        "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+        "is_stub": true,
+        "status": "connector_stub",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "seed": 20261225,
+        "predicted_iptm": null,
+        "predicted_plddt": null,
+        "predicted_delta_g_kcal_mol": null,
+        "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+        "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+        "stub_sha256": "acbee8a11d2dedaba0b27a53228ae42f1581545fa95ceb8d0a891585f0d21dd7"
+      },
+      "dynamics_flexibility_proxy": {
+        "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+        "construct_id": "WP13-LIB-PEP-GLP1R-01",
+        "modality": "peptide_linear",
+        "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+        "method_version": "1.0.0",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "replaces_atomistic_md": false,
+        "seed": 20261225,
+        "node_count": 31,
+        "mean_contact_degree_13a": 13.68,
+        "mean_msf_proxy": 0.0712,
+        "end_fraying_msf_proxy": 0.1007,
+        "loop_mobility_msf_proxy": 0.0712,
+        "stem_or_core_msf_proxy": null,
+        "global_rigidity_index_0_1": 0.631,
+        "g4_rigidity_bonus": 0.0,
+        "sensitivity_range_rigidity_pm20pct": [
+          0.505,
+          0.757
+        ],
+        "biomolcraft_anm": {
+          "invoked": false
+        },
+        "limitations": [
+          "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+        ],
+        "dynamics_sha256": "f286b85017cb654f3a3b5b53e8e1f618078842160be3ee10cec815647b410650"
+      },
+      "seed": 20261225,
+      "uncertainty": {
+        "level": "high",
+        "summary": "peptide_receptor_template_proxy vs Human_GLP1R_receptor_pocket: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+        "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+        "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+      ],
+      "complex_sha256": "1f2dfd3f4fa0f6394a35a6e7c8ebe90fdfcfb79102949ef9248d11feb4e38b34"
+    },
+    "membrane_proxy": {
+      "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+      "construct_id": "WP13-LIB-PEP-GLP1R-01",
+      "human_target": "GLP1R",
+      "indication": "diabetes",
+      "modality": "peptide_linear",
+      "membrane_class": "peptide_membrane_interaction",
+      "evidence_type": "predicted",
+      "calibration_status": "uncalibrated_pending_wp02",
+      "ad_status": "in_domain",
+      "abstain": false,
+      "verdict": "conditional_proxy_ok",
+      "computed_eisenberg_metrics": {
+        "evidence_type": "computed",
+        "canonical_length_aa": 31,
+        "mean_hydrophobicity_H": 0.0123,
+        "alpha_helical_hydrophobic_moment_muH": 0.1446,
+        "net_charge_pH_7_4": -1.9,
+        "lipidated_tail_present": false,
+        "stapled_or_cyclic": false
+      },
+      "predicted_membrane_interaction": {
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "membrane_insertion_proxy_0_1": 0.121,
+        "amphipathic_hemolysis_watch_flag": false,
+        "wp04_coherence_note": "Coherent with WP-04 pep_hemolysis_safety / pep_permeability; does NOT override WP-04 thresholds or invoke excluded AdmetCraft/SeqCraft."
+      },
+      "uncertainty": {
+        "level": "moderate",
+        "summary": "Eisenberg <H>=0.0123, muH=0.1446, net_q=-1.9 (computed) -> insertion_proxy=0.121 (predicted, uncalibrated_pending_wp02; not bilayer MD or PAMPA/RBC measurement).",
+        "applicability_domain_status": "in_domain"
+      },
+      "limitations": [
+        "Ideal 100-deg alpha-helix Eisenberg projection; does not model explicit lipid acyl-chain bilayer insertion or RBC lysis kinetics."
+      ],
+      "membrane_sha256": "5a44fde097411971983a5b89dee4ade40febd411a85cd8659ac4edc1142106da"
+    },
+    "seed": 20261225,
+    "evaluated_at": "2026-12-25T21:00:00Z",
+    "assessment_sha256": "5d17e44f1b15ee5d257e67bed92b0a2004fd9342502bc708fc98d7f1e94d3448"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "G5 CONDITIONAL_PASS (predicted hypothesis only; NEVER measured; 3 flag/uncalibrated caveats): structural plausibility checks cleared without blocking clashes, but unconditional pass is blocked until WP-02 structural calibration and Gate G7 experimental biophysics (SPR/BLI/CD/cryo-EM/cleavage).",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "d1bedccfb718c3e098ecaf9b9d78813e11e0fc9c858522615448b65c71a4c7c8"
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": "craftbio-wp07-pilots-index/1.0",
+  "calibration_canonical_sha256": "2dc75d2750b1a885c2766cdb4d0f9503e2e2d7a810e850ca2217f87a909de04c",
+  "pilots_evaluated": 5,
+  "pilots": {
+    "peptide_glp1r_diabetes": {
+      "schema_version": "craftbio-wp07-g6-summary/1.0",
+      "pilot_slug": "peptide_glp1r_diabetes",
+      "human_targets": [
+        "GLP1R"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "campaign_g6_decision": "conditional_pass",
+      "counts": {
+        "total": 16,
+        "g6_pass": 0,
+        "g6_conditional_pass": 9,
+        "g6_fail": 7
+      },
+      "handoff_wp08_sha256": "20706fc320266db81b66bec62b941ab4a897671cf79aa13047bf82e95c151ace",
+      "ledger": {
+        "path": "g6_pkpd_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 34,
+        "negative_results_preserved": 14,
+        "gate_decisions_preserved": 17,
+        "final_chain_sha256": "76b3691ef0edff61e32b6c60ebefbb7cf4a167e5757023f76564d1055a9a109d"
+      },
+      "summary_sha256": "d1a45d63be03fbecc57cb776e5f6b1c06fa35fe360eb5fa0370c5cdd57b30102"
+    },
+    "nucleic_pnpla3_masld": {
+      "schema_version": "craftbio-wp07-g6-summary/1.0",
+      "pilot_slug": "nucleic_pnpla3_masld",
+      "human_targets": [
+        "PNPLA3"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "campaign_g6_decision": "conditional_pass",
+      "counts": {
+        "total": 12,
+        "g6_pass": 0,
+        "g6_conditional_pass": 12,
+        "g6_fail": 0
+      },
+      "handoff_wp08_sha256": "60c4363e0bbcef30ebae1a3d41e26225023555c0dfde6eacef880d2fee7edf9a",
+      "ledger": {
+        "path": "g6_pkpd_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 26,
+        "negative_results_preserved": 0,
+        "gate_decisions_preserved": 13,
+        "final_chain_sha256": "d54b70588d9ad11eed1c8f7cb7e8654e083c1db21fb79226ae8435fa75825c36"
+      },
+      "summary_sha256": "1f5c54c7d8a3a71838d40db14c277699cb761319f90ca5eeed42af23e5368051"
+    },
+    "mrna_fgf21_masld": {
+      "schema_version": "craftbio-wp07-g6-summary/1.0",
+      "pilot_slug": "mrna_fgf21_masld",
+      "human_targets": [
+        "FGF21"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "campaign_g6_decision": "conditional_pass",
+      "counts": {
+        "total": 4,
+        "g6_pass": 0,
+        "g6_conditional_pass": 3,
+        "g6_fail": 1
+      },
+      "handoff_wp08_sha256": "07cea8b6cb61dc7f56c6d1481d31c9af71cafc1166e8a4b1f4b4c091efcb0b6c",
+      "ledger": {
+        "path": "g6_pkpd_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 10,
+        "negative_results_preserved": 2,
+        "gate_decisions_preserved": 5,
+        "final_chain_sha256": "d08e9076f9e18d510ec4956b36a1bf1af9eda45d89cad55abfd425608eb5d62b"
+      },
+      "summary_sha256": "eb0cf78fad1850b9707cf480675b49b2eb447f55ec22b0c0a01414bdd5a59cba"
+    },
+    "somatic_editing_pnpla3_masld": {
+      "schema_version": "craftbio-wp07-g6-summary/1.0",
+      "pilot_slug": "somatic_editing_pnpla3_masld",
+      "human_targets": [
+        "PNPLA3"
+      ],
+      "indications": [
+        "MASLD"
+      ],
+      "campaign_g6_decision": "conditional_pass",
+      "counts": {
+        "total": 9,
+        "g6_pass": 0,
+        "g6_conditional_pass": 8,
+        "g6_fail": 1
+      },
+      "handoff_wp08_sha256": "07437bc43e25aca48cd07c13050b7049719e798d72c8c2ffbfbafc391b29f133",
+      "ledger": {
+        "path": "g6_pkpd_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 20,
+        "negative_results_preserved": 2,
+        "gate_decisions_preserved": 10,
+        "final_chain_sha256": "fb0e199cc9c47d89429525d69a00b9f50daaab06069152cda59112bebcf2bba1"
+      },
+      "summary_sha256": "de637bc41d96c554cf6950b075ffdf5063b81b5c9aa40c5bcb6aff4c40b740fd"
+    },
+    "aptamer_vegfa_diabetes": {
+      "schema_version": "craftbio-wp07-g6-summary/1.0",
+      "pilot_slug": "aptamer_vegfa_diabetes",
+      "human_targets": [
+        "VEGFA"
+      ],
+      "indications": [
+        "diabetes"
+      ],
+      "campaign_g6_decision": "conditional_pass",
+      "counts": {
+        "total": 6,
+        "g6_pass": 0,
+        "g6_conditional_pass": 3,
+        "g6_fail": 3
+      },
+      "handoff_wp08_sha256": "da99b56348fa5c3d985a32b40105fcc43522156be9264f017c262d677f7cc932",
+      "ledger": {
+        "path": "g6_pkpd_ledger.jsonl",
+        "verified": true,
+        "entries_checked": 14,
+        "negative_results_preserved": 6,
+        "gate_decisions_preserved": 7,
+        "final_chain_sha256": "2e59fed089e4e9693b82d4bae6e6f886708feafeabd09afab65a7bdedb203c3f"
+      },
+      "summary_sha256": "ba55c2705cf6ed5d99e75a790991434e339f1302d260b7684be6973d79069e96"
+    }
+  },
+  "index_sha256": "d330ecd9b9e2dfa0ca99a9637424d316b305c8ef690db1d924f6320b1cd947f4"
+}

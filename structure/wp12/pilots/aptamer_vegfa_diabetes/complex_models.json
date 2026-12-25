@@ -1,0 +1,569 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-COMPLEX-APTAMER_VEGFA_DIABETES",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "plasmid_dna_vector"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-complex-models/1.0",
+    "url_or_path": "structure/wp12/pilots/aptamer_vegfa_diabetes/complex_models.json",
+    "version": "1.0.0",
+    "sha256": "d7c910ecdf0a5e3276c443903b7d02f9cc5df3f6779477888583f76d242ec456",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "original_sha256": "d7c910ecdf0a5e3276c443903b7d02f9cc5df3f6779477888583f76d242ec456"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-complex-models/1.0",
+    "pilot_slug": "aptamer_vegfa_diabetes",
+    "n_candidates": 6,
+    "complexes": [
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "APT-VEGFA-SL-FULL-01",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "complex_class": "aptamer_target_epitope_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "preorganized_fold_or_g4_core",
+            "passed": true,
+            "detail": "Turner MFE=-32.8 kcal/mol, G4=False"
+          },
+          {
+            "check": "recognition_epitope_surface_exposure",
+            "passed": false,
+            "detail": "epitope SASA proxy=0.35"
+          },
+          {
+            "check": "anionic_backbone_basic_target_complementarity",
+            "passed": true,
+            "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "APT-VEGFA-SL-FULL-01",
+          "partner_receptor": "Human_VEGFA_extracellular_epitope",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "1d3e39bf945c7eb883ab6db80647c2f32198f3dfeb239f5cd14a7c547aaec49f"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "APT-VEGFA-SL-FULL-01",
+          "modality": "aptamer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 42,
+          "mean_contact_degree_13a": 6.48,
+          "mean_msf_proxy": 0.1443,
+          "end_fraying_msf_proxy": 0.2155,
+          "loop_mobility_msf_proxy": 0.0955,
+          "stem_or_core_msf_proxy": 0.1596,
+          "global_rigidity_index_0_1": 0.447,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.358,
+            0.536
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "212496fd85d94c7cf819126b99a4302b96780bcbfa3aa3940b955a75f56488af"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "4ab32919232eb254545a89b02dc56e064a9b4c8f6b91af9a908ecb6aefd74baf"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "APT-VEGFA-SL-TRUNC-02",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "complex_class": "aptamer_target_epitope_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "preorganized_fold_or_g4_core",
+            "passed": true,
+            "detail": "Turner MFE=-12.14 kcal/mol, G4=False"
+          },
+          {
+            "check": "recognition_epitope_surface_exposure",
+            "passed": false,
+            "detail": "epitope SASA proxy=0.329"
+          },
+          {
+            "check": "anionic_backbone_basic_target_complementarity",
+            "passed": true,
+            "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "APT-VEGFA-SL-TRUNC-02",
+          "partner_receptor": "Human_VEGFA_extracellular_epitope",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "be574fd916a88f8ffbcb528b539787c97bf5810946a2fd873da429508fbe273f"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "APT-VEGFA-SL-TRUNC-02",
+          "modality": "aptamer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 24,
+          "mean_contact_degree_13a": 6.83,
+          "mean_msf_proxy": 0.1454,
+          "end_fraying_msf_proxy": 0.2155,
+          "loop_mobility_msf_proxy": 0.0955,
+          "stem_or_core_msf_proxy": 0.181,
+          "global_rigidity_index_0_1": 0.461,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.369,
+            0.553
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "e1b46af3c2d9bdc3ca6d420ebfd1445330e209ed85e30df5fb76873c21cfa787"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "388ace63bfcbc85cf00810ce55e6b2e43ac892579d6471c32cd8d94ed117d6b9"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "APT-VEGFA-SL-STAB-03",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "complex_class": "aptamer_target_epitope_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "preorganized_fold_or_g4_core",
+            "passed": true,
+            "detail": "Turner MFE=-10.07 kcal/mol, G4=False"
+          },
+          {
+            "check": "recognition_epitope_surface_exposure",
+            "passed": true,
+            "detail": "epitope SASA proxy=0.406"
+          },
+          {
+            "check": "anionic_backbone_basic_target_complementarity",
+            "passed": true,
+            "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "APT-VEGFA-SL-STAB-03",
+          "partner_receptor": "Human_VEGFA_extracellular_epitope",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "32e100c1d250ac490bb769e1a11a1b7a838aa98efcb41f25d61cbcb56e4bd89b"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "APT-VEGFA-SL-STAB-03",
+          "modality": "aptamer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 24,
+          "mean_contact_degree_13a": 5.83,
+          "mean_msf_proxy": 0.1574,
+          "end_fraying_msf_proxy": 0.2155,
+          "loop_mobility_msf_proxy": 0.1464,
+          "stem_or_core_msf_proxy": 0.1611,
+          "global_rigidity_index_0_1": 0.422,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.338,
+            0.506
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "46ff51202b183e2c55ca3858cf11c9b8b599f344a3467249bd7e76b49d84d4ce"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "c18c5fe3834da802dba9a1ad21e76e625bf942ef1abd60024fefcb4ee3a31443"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "APT-VEGFA-G4-04",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "complex_class": "aptamer_target_epitope_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "preorganized_fold_or_g4_core",
+            "passed": true,
+            "detail": "Turner MFE=-2.07 kcal/mol, G4=True"
+          },
+          {
+            "check": "recognition_epitope_surface_exposure",
+            "passed": true,
+            "detail": "epitope SASA proxy=0.567"
+          },
+          {
+            "check": "anionic_backbone_basic_target_complementarity",
+            "passed": true,
+            "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "APT-VEGFA-G4-04",
+          "partner_receptor": "Human_VEGFA_extracellular_epitope",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "a93198e7eaa11c732174ce59a56a62b60097a504d772a57abdd10004d277d1c6"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "APT-VEGFA-G4-04",
+          "modality": "aptamer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 28,
+          "mean_contact_degree_13a": 6.57,
+          "mean_msf_proxy": 0.148,
+          "end_fraying_msf_proxy": 0.1958,
+          "loop_mobility_msf_proxy": 0.1771,
+          "stem_or_core_msf_proxy": 0.1449,
+          "global_rigidity_index_0_1": 0.671,
+          "g4_rigidity_bonus": 0.22,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.537,
+            0.805
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "b9b3db8180f0b239517026318bb676afe8b8ac0a262483fb8d6d98f2b9358fcb"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "93a071f5b1bc1d41c93ac67f097a2de93a5d72f3d5ff8d16543aca143544ea15"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "partner_receptor": "Human_VEGFA_extracellular_epitope",
+        "complex_class": "aptamer_target_epitope_complex_proxy",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "flag",
+        "geometric_checks": [
+          {
+            "check": "preorganized_fold_or_g4_core",
+            "passed": false,
+            "detail": "Turner MFE=0.0 kcal/mol, G4=False"
+          },
+          {
+            "check": "recognition_epitope_surface_exposure",
+            "passed": true,
+            "detail": "epitope SASA proxy=0.625"
+          },
+          {
+            "check": "anionic_backbone_basic_target_complementarity",
+            "passed": true,
+            "detail": "Electrostatic heuristic only for Human_VEGFA_extracellular_epitope; Kd requires SPR/BLI"
+          }
+        ],
+        "cofold_external_adapter": {
+          "schema_version": "craftbio-wp12-cofold-adapter/1.0",
+          "construct_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+          "partner_receptor": "Human_VEGFA_extracellular_epitope",
+          "tool": "dockcraft-cli 1.1.0 co-fold (boltz)",
+          "is_stub": true,
+          "status": "connector_stub",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "seed": 20261225,
+          "predicted_iptm": null,
+          "predicted_plddt": null,
+          "predicted_delta_g_kcal_mol": null,
+          "reason": "External Boltz-2/Chai-1 co-fold weights not installed locally (verified via dockcraft-cli co-fold --check-env).",
+          "disclaimer": "EXPLICIT STUB: No 3D protein-nucleic acid or peptide-receptor co-fold was executed or simulated.",
+          "stub_sha256": "2898021166d294103703b043615353ce387c1b8c1150f838efc0c24004bd566d"
+        },
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+          "modality": "aptamer",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 26,
+          "mean_contact_degree_13a": 3.77,
+          "mean_msf_proxy": 0.2141,
+          "end_fraying_msf_proxy": 0.2611,
+          "loop_mobility_msf_proxy": 0.2141,
+          "stem_or_core_msf_proxy": null,
+          "global_rigidity_index_0_1": 0.32,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.256,
+            0.384
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "4112df246dcaa5421c7d66d443865ee2855d19c33cd71c3cf9dd0211db83722a"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "aptamer_target_epitope_complex_proxy vs Human_VEGFA_extracellular_epitope: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "e792244e4e90ef7023df4f9f64cff66863d6c51651187d3c43270a7e0a0b6923"
+      },
+      {
+        "schema_version": "craftbio-wp12-complex-model/1.0",
+        "construct_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "plasmid_dna_vector",
+        "partner_receptor": "Existing_Governed_Vector_lnp_cpg_depleted_pdna",
+        "complex_class": "governed_vector_surface_descriptor",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "verdict": "conditional_proxy_ok",
+        "geometric_checks": [
+          {
+            "check": "existing_non_replicating_serotype_only",
+            "passed": true,
+            "detail": "vector=lnp_cpg_depleted_pdna, replication_competent=False, tropism_modified=False"
+          },
+          {
+            "check": "packaging_capacity_descriptor",
+            "passed": true,
+            "detail": "usable_cassette_bp=8000 bp"
+          }
+        ],
+        "cofold_external_adapter": null,
+        "dynamics_flexibility_proxy": {
+          "schema_version": "craftbio-wp12-dynamics-proxy/1.0",
+          "construct_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+          "modality": "plasmid_dna_vector",
+          "method": "GNM elastic-network contact-degree MSF proxy (cutoff=13.0 A, k_spring=1.0 +/- 20%)",
+          "method_version": "1.0.0",
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "replaces_atomistic_md": false,
+          "seed": 20261225,
+          "node_count": 51,
+          "mean_contact_degree_13a": 5.84,
+          "mean_msf_proxy": 0.1595,
+          "end_fraying_msf_proxy": 0.2115,
+          "loop_mobility_msf_proxy": 0.174,
+          "stem_or_core_msf_proxy": 0.133,
+          "global_rigidity_index_0_1": 0.422,
+          "g4_rigidity_bonus": 0.0,
+          "sensitivity_range_rigidity_pm20pct": [
+            0.338,
+            0.506
+          ],
+          "biomolcraft_anm": {
+            "invoked": false
+          },
+          "limitations": [
+            "Deterministic elastic-network / contact-degree proxy only; does NOT replace explicit-solvent atomistic MD (Amber/CHARMM with Mg2+/K+ ions or lipid bilayers)."
+          ],
+          "dynamics_sha256": "a26153dd7680dd0a5e7bcc6a01770d4131fb4e2251a2abab36c96516a94a8b84"
+        },
+        "seed": 20261225,
+        "uncertainty": {
+          "level": "high",
+          "summary": "governed_vector_surface_descriptor vs Existing_Governed_Vector_lnp_cpg_depleted_pdna: heuristic geometric/thermodynamic rules + GNM flexibility proxy; external co-fold is_stub=True; NOT all-atom docking or MD.",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic steric/thermodynamic complex proxy only; does NOT produce calibrated Kd or binding free energy.",
+          "External Boltz-2/Chai-1 co-folding is an explicit stub until installed locally.",
+          "GNM/ANM flexibility proxy does NOT substitute for explicit-solvent atomistic MD."
+        ],
+        "complex_sha256": "2dbe061b9212e7ad743a6d2f27bd619f48731d1bfd7a161f925236b27aa3a6af"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 heuristic protein-nucleic/receptor complex & GNM flexibility proxies for aptamer_vegfa_diabetes; Boltz-2/Chai-1 co-fold is_stub=True.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "9e36a19e5bf38f61dc6ef1714bc87a2046e9130a69e356f8fe39cd2ff0e28e46"
+}

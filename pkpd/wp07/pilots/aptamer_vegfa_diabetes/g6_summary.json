@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp07-g6-summary/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "human_targets": [
+    "VEGFA"
+  ],
+  "indications": [
+    "diabetes"
+  ],
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 6,
+    "g6_pass": 0,
+    "g6_conditional_pass": 3,
+    "g6_fail": 3
+  },
+  "handoff_wp08_sha256": "da99b56348fa5c3d985a32b40105fcc43522156be9264f017c262d677f7cc932",
+  "ledger": {
+    "path": "g6_pkpd_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 14,
+    "negative_results_preserved": 6,
+    "gate_decisions_preserved": 7,
+    "final_chain_sha256": "2e59fed089e4e9693b82d4bae6e6f886708feafeabd09afab65a7bdedb203c3f"
+  },
+  "summary_sha256": "ba55c2705cf6ed5d99e75a790991434e339f1302d260b7684be6973d79069e96"
+}

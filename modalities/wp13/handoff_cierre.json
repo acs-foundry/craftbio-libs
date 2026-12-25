@@ -1,0 +1,120 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-HANDOFF-WP13-PLAN-CLOSURE",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "circrna",
+      "mrna_linear",
+      "peptide_cyclic",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "plasmid_dna_vector",
+      "sarna",
+      "sirna_galnac",
+      "somatic_adar",
+      "somatic_base_editing",
+      "somatic_cas12_cas13",
+      "somatic_crispr_cas9",
+      "somatic_prime_editing",
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-plan-closure-handoff/1.0",
+    "url_or_path": "modalities/wp13/handoff_cierre.json",
+    "version": "1.0.0",
+    "sha256": "02e6a8e0b51090af767f9ba44a34fa510478f698866cbfc665cc0d270ea18c35",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-plan-closure-handoff/1.0",
+    "original_sha256": "02e6a8e0b51090af767f9ba44a34fa510478f698866cbfc665cc0d270ea18c35"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-plan-closure-handoff/1.0",
+    "roadmap_status": "WP-01_through_WP-13_in_silico_complete",
+    "closed_at": "2026-12-25T21:00:00Z",
+    "in_silico_only": true,
+    "zero_unconditional_gate_passes": true,
+    "wp01_to_wp13_anchor_sha256": {
+      "wp01_allowlist": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "wp02_baseline": "287b6292a5dea6004b9e0491a635568569bab2a16c66fb1a316be6cb5bcc5cda",
+      "wp03_peptide_pilot": "ddfcd29f26ab967eae11f96af7dc0b843f8766e21d9272621338a54fc826e34e",
+      "wp04_capability_matrix": "2336772f296ebf82ea9ad85f868b0afa208059f4eb59696e1921dc0c6d4ff4dd",
+      "wp05_mrna_pilot": "b0a2832a8678fe664c0e87efb4db39e88af29813c1d94756e2a7ad155611e70f",
+      "wp06_pilots_index": "c15930405cb0376d98544a1d4cada03588594e32e20a8e88ec991dd1dd9d1303",
+      "wp07_pk_calibration": "bdea9b8cbaba205398aea87f4c26b9185e9ea6cecf5cf03e711dc3015eb5aa71",
+      "wp08_handoff_wp09": "ba78b2bfa0cb83408ea54becf8c98dc30df55cc4f312f5047b7ee51300bbd023",
+      "wp09_handoff_wp10": "6373daa65b97da0d696521c4a189b26dab7e63689dad062ae258629df3114397",
+      "wp10_campaign_state": "fd46067dbbaea5bcff7a09247b0b2dba7fe14ae76f652ef4e23abb0e96fa860b",
+      "wp11_handoff_wp12": "f1412ec86764cae648e5a9ecbe8eedf008afa68af49a34ca6681f35cef21fd06",
+      "wp12_handoff_wp13": "7f70a097e067d8b34c0156eacb5ad69dbc66875d0c5c6060ea065c0b04367972",
+      "wp13_pilots_index": "f53b67f315bfbc2f4d935247dbe730c06e8c36a08beba7c693cbb186af02011b"
+    },
+    "wp13_pilot_ledger_final_chains": {
+      "circrna_sarna_fgf21_masld": "601de036c79bda03d5de30a9cf63ae306143e02e5c67235b45e5dd5b9abed068",
+      "aptamer_vegfa_diabetes_exp": "bbd66cb1836df93c43a63db029d7ce26e5c1016d4ab82910e01854bf2fea253f",
+      "aav_cassette_fgf21_masld": "5da17706e36c09568f21b3304bd2ac1c89e1350de9a3d415b5fb06be9def4927",
+      "rna_editing_adar_cas13_pnpla3_masld": "2e6e2cce720a22f53df0b9e41be6f4582388ee2f9f1aad975791b6dab44fe47c",
+      "conjugated_peptide_glp1r_diabetes": "f55ea945110bdc2e7b1eb9bdbd17908ee72a01e5c1f07f63092167aee7e23334",
+      "combinatorial_library_glp1r_diabetes": "8e7001090686a56e1e83f73c361d37a7bdb285d4986e3cb3ce61725b084de49c"
+    },
+    "accumulated_honest_limitations": [
+      "Zero wet-lab experimental validation (Gate G7 = pending_experimental); 100% of WP-08 CoA release specs remain pending_measurement.",
+      "All 6 WP-13 expanded modalities have real_experimental_benchmark_status='not_evaluated' (synthetic_labeled_v1 verifies anti-leakage harness only).",
+      "Off-target index operates on 47-gene prototype FASTA (`full_grch38_verified=False`); `pep_mhc1_immunogenicity=not_evaluated`.",
+      "Turner-2004 excludes pseudoknots (`tevopreQ1`) & m1Psi/2'-OMe/2'-F/LNA DeltaG; 3D RNA is coarse-grained; Boltz-2/Chai-1 co-folding is `is_stub=True`; no atomistic RNA-Mg2+/bilayer MD.",
+      "Delivery proxies (WP-06), EC50/IC50/Kp/f_esc/ADA (WP-07), and PathCraft target rankings remain `uncalibrated_pending_wp02`.",
+      "AdmetCraft QSAR and SeqCraft solubility remain permanently excluded on peptides (WP-02 FAIL).",
+      "`craftbiod_registry_manifest.json` remains in `--dry-run` (operator decision to install in `$CRAFT_DATA_DIR/registry.d/`)."
+    ],
+    "prioritized_backlog_for_g7_and_future_iterations": [
+      "P0-1: Execute prioritized G7 experimental assays from WP-10 VOI (GLP1R cAMP/HSA/proteolysis, PNPLA3 hepatocyte knockdown, FGF21 IVT/LNP DLS/EE%, VEGFA SPR/CD) and ingest anonymized local data via `craftbio-campaign ingest-g7`.",
+      "P0-2: Mount full human GRCh38 cDNA/genome FASTA (`--grch38-fasta`) to unlock `full_grch38_verified=True` off-target screening across siRNA/ASO/Cas9/ADAR/Cas13.",
+      "P0-3: Curate public experimental labeled datasets for peptide MHC-I (IEDB), LNP DLS/EE%/transfection, GalNAc uptake, AAV NAb/transduction, circRNA IRES, and ADAR/Cas13 editing to replace `not_evaluated`/`uncalibrated_pending_wp02`.",
+      "P1-1: Install opt-in Boltz-2/Chai-1 weights & apply documented BiomolCraft/DockCraft patches (RNA phosphate charge in GBSA, A-form clash relief) in their respective repositories.",
+      "P1-2: Operator installation of `craftbiod_registry_manifest.json` (`craftbio-interop registry-install --apply --confirm-install`) and live MCP smoke check."
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Full in silico plan WP-01..WP-13 closed cleanly under craftbio-contract/1.0 with 0 unconditional passes; experimental Gate G7 validation & dataset curation constitute the prioritized backlog.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "747436b3f3af40e47b7cb344bbb411d54e13d0a81b9cb3ddb5afb783c0533ee7"
+}

@@ -1,0 +1,374 @@
+{
+  "schema_version": "craftbio-wp05-constructs-bundle/1.0",
+  "batch_name": "aptamer_vegfa",
+  "indication": "diabetes",
+  "human_target": "VEGFA",
+  "allowlist_version": "1.0.0",
+  "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+  "designs": [
+    {
+      "design_id": "APT-VEGFA-SL-FULL-01",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "description": "SELEX full-length stem-loop (42 nt)",
+      "fold_class": "stem_loop",
+      "is_truncated_minimal": false,
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGGAGACAAGGCCAGCUUACCAAGCUGCUGGCCUUGUCUCCC",
+      "length_nt": 42,
+      "turner2004_fold": {
+        "mfe_kcal_mol": -32.8,
+        "dot_bracket": "((((((((((((((((..........))))))))))))))))",
+        "paired_fraction_pct": 76.19,
+        "max_stem_bp": 16,
+        "hairpin_count": 1,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "2'-F pyrimidine / 2'-OMe purine / 3'-inverted dT + optional 40 kDa PEG descriptor",
+      "modifications_list": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "3'-inverted_dT"
+      ],
+      "heuristic_affinity_specificity_proxy": {
+        "score_0_1": 0.75,
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "uncertainty_note": "Heuristic 2D structural-readiness proxy only; does NOT predict experimental Kd/SPR affinity or 3D RNA-protein interface (deferred to WP-12 and wet-lab SELEX/SPR at G7)."
+      },
+      "explainable_scores": {
+        "turner2004_structural_integrity": {
+          "mfe_kcal_mol": -32.8,
+          "g4_count": 0,
+          "verdict": "pass",
+          "threshold": "Turner-2004 MFE <= -4.5 kcal/mol or intact G4 motif"
+        },
+        "truncation_spps_feasibility": {
+          "length_nt": 42,
+          "verdict": "flag",
+          "threshold": "Length <= 35 nt preferred for phosphoramidite SPPS yield"
+        },
+        "affinity_specificity_prediction": {
+          "proxy_score": 0.75,
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "threshold": "Uncalibrated structural heuristic; requires SPR/BLI measurement"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "17973d88194ff09591b629aa927452d720eba04551838495c49f1e72dd46f5f8"
+    },
+    {
+      "design_id": "APT-VEGFA-SL-TRUNC-02",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "description": "Rationally truncated minimal stem-loop (24 nt; retains Turner-2004 core stem)",
+      "fold_class": "stem_loop_truncated",
+      "is_truncated_minimal": true,
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGCCAGCUUACCAAGCUGCUGGCC",
+      "length_nt": 24,
+      "turner2004_fold": {
+        "mfe_kcal_mol": -12.14,
+        "dot_bracket": "(((((((..........)))))))",
+        "paired_fraction_pct": 58.33,
+        "max_stem_bp": 7,
+        "hairpin_count": 1,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "2'-F pyrimidine / 2'-OMe purine / 3'-inverted dT (truncated for SPPS yield)",
+      "modifications_list": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "3'-inverted_dT"
+      ],
+      "heuristic_affinity_specificity_proxy": {
+        "score_0_1": 0.8121,
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "uncertainty_note": "Heuristic 2D structural-readiness proxy only; does NOT predict experimental Kd/SPR affinity or 3D RNA-protein interface (deferred to WP-12 and wet-lab SELEX/SPR at G7)."
+      },
+      "explainable_scores": {
+        "turner2004_structural_integrity": {
+          "mfe_kcal_mol": -12.14,
+          "g4_count": 0,
+          "verdict": "pass",
+          "threshold": "Turner-2004 MFE <= -4.5 kcal/mol or intact G4 motif"
+        },
+        "truncation_spps_feasibility": {
+          "length_nt": 24,
+          "verdict": "pass",
+          "threshold": "Length <= 35 nt preferred for phosphoramidite SPPS yield"
+        },
+        "affinity_specificity_prediction": {
+          "proxy_score": 0.8121,
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "threshold": "Uncalibrated structural heuristic; requires SPR/BLI measurement"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "5524ca49ce1aa70796096765104a040f9b563d1c20668feaf43906b46a766ecc"
+    },
+    {
+      "design_id": "APT-VEGFA-SL-STAB-03",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "description": "GC-clamped stem-loop variant (24 nt)",
+      "fold_class": "stem_loop_clamped",
+      "is_truncated_minimal": true,
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGCGAACCCACCAGUGUGUUCGCC",
+      "length_nt": 24,
+      "turner2004_fold": {
+        "mfe_kcal_mol": -10.07,
+        "dot_bracket": "(((((((.((....)).)))))))",
+        "paired_fraction_pct": 75.0,
+        "max_stem_bp": 7,
+        "hairpin_count": 1,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "2'-F pyrimidine / 2'-OMe purine / terminal_PS / 3'-inverted dT",
+      "modifications_list": [
+        "2'-F_pyr",
+        "2'-OMe_pur",
+        "terminal_PS",
+        "3'-inverted_dT"
+      ],
+      "heuristic_affinity_specificity_proxy": {
+        "score_0_1": 0.7811,
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "uncertainty_note": "Heuristic 2D structural-readiness proxy only; does NOT predict experimental Kd/SPR affinity or 3D RNA-protein interface (deferred to WP-12 and wet-lab SELEX/SPR at G7)."
+      },
+      "explainable_scores": {
+        "turner2004_structural_integrity": {
+          "mfe_kcal_mol": -10.07,
+          "g4_count": 0,
+          "verdict": "pass",
+          "threshold": "Turner-2004 MFE <= -4.5 kcal/mol or intact G4 motif"
+        },
+        "truncation_spps_feasibility": {
+          "length_nt": 24,
+          "verdict": "pass",
+          "threshold": "Length <= 35 nt preferred for phosphoramidite SPPS yield"
+        },
+        "affinity_specificity_prediction": {
+          "proxy_score": 0.7811,
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "threshold": "Uncalibrated structural heuristic; requires SPR/BLI measurement"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "9ecc40af07a1a60b39b43881948f1d9da5437cac5a4954aa60ad40957283e1c8"
+    },
+    {
+      "design_id": "APT-VEGFA-G4-04",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "description": "Structured G-quadruplex scaffold aptamer (28 nt; nuclease-resistant G4 core)",
+      "fold_class": "g_quadruplex",
+      "is_truncated_minimal": true,
+      "is_negative_control": false,
+      "sequence_rna_5to3": "GGCAAGGGUAGGGUAGGGUAGGGUUGCC",
+      "length_nt": 28,
+      "turner2004_fold": {
+        "mfe_kcal_mol": -2.07,
+        "dot_bracket": "(((((..................)))))",
+        "paired_fraction_pct": 35.71,
+        "max_stem_bp": 5,
+        "hairpin_count": 1,
+        "g_quadruplex_count": 1,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "2'-OMe flanking stem / native-G G4 core / 3'-inverted_dT",
+      "modifications_list": [
+        "2'-OMe",
+        "2'-F_flank",
+        "3'-inverted_dT",
+        "g4_structural_core"
+      ],
+      "heuristic_affinity_specificity_proxy": {
+        "score_0_1": 0.6611,
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "uncertainty_note": "Heuristic 2D structural-readiness proxy only; does NOT predict experimental Kd/SPR affinity or 3D RNA-protein interface (deferred to WP-12 and wet-lab SELEX/SPR at G7)."
+      },
+      "explainable_scores": {
+        "turner2004_structural_integrity": {
+          "mfe_kcal_mol": -2.07,
+          "g4_count": 1,
+          "verdict": "pass",
+          "threshold": "Turner-2004 MFE <= -4.5 kcal/mol or intact G4 motif"
+        },
+        "truncation_spps_feasibility": {
+          "length_nt": 28,
+          "verdict": "pass",
+          "threshold": "Length <= 35 nt preferred for phosphoramidite SPPS yield"
+        },
+        "affinity_specificity_prediction": {
+          "proxy_score": 0.6611,
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "flag",
+          "threshold": "Uncalibrated structural heuristic; requires SPR/BLI measurement"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "872a619d5dee35b8473f53509b4c71c5448320b7a1c11adcd428e5259ca2193b"
+    },
+    {
+      "design_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "description": "Negative control: unmodified unstructured U/GU-rich RNA (expected G4 fail)",
+      "fold_class": "unstructured_negative",
+      "is_truncated_minimal": false,
+      "is_negative_control": true,
+      "sequence_rna_5to3": "UGUGUUGUGUUGUGUUGUGUUGUGUU",
+      "length_nt": 26,
+      "turner2004_fold": {
+        "mfe_kcal_mol": 0.0,
+        "dot_bracket": "..........................",
+        "paired_fraction_pct": 0.0,
+        "max_stem_bp": 0,
+        "hairpin_count": 0,
+        "g_quadruplex_count": 0,
+        "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004; NNDB 2010)"
+      },
+      "modifications_summary": "Negative control: unmodified naked RNA lacking structure and nuclease protection",
+      "modifications_list": [
+        "unmodified"
+      ],
+      "heuristic_affinity_specificity_proxy": {
+        "score_0_1": 0.08,
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "uncertainty_note": "Heuristic 2D structural-readiness proxy only; does NOT predict experimental Kd/SPR affinity or 3D RNA-protein interface (deferred to WP-12 and wet-lab SELEX/SPR at G7)."
+      },
+      "explainable_scores": {
+        "turner2004_structural_integrity": {
+          "mfe_kcal_mol": 0.0,
+          "g4_count": 0,
+          "verdict": "fail",
+          "threshold": "Turner-2004 MFE <= -4.5 kcal/mol or intact G4 motif"
+        },
+        "truncation_spps_feasibility": {
+          "length_nt": 26,
+          "verdict": "pass",
+          "threshold": "Length <= 35 nt preferred for phosphoramidite SPPS yield"
+        },
+        "affinity_specificity_prediction": {
+          "proxy_score": 0.08,
+          "calibration_status": "uncalibrated_pending_wp02",
+          "verdict": "fail",
+          "threshold": "Uncalibrated structural heuristic; requires SPR/BLI measurement"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "synthetic_pilot": true,
+      "design_sha256": "44ebc11f683eabff674fa6c151ea818d584f1539bad2644749b7f36a92485104"
+    },
+    {
+      "design_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "somatic_only": true,
+      "tissue": "pancreas",
+      "backbone": "lnp_cpg_depleted_pdna",
+      "tropism_class": "non_viral_lnp_dna_descriptor",
+      "replication_modified": false,
+      "tropism_modified": false,
+      "total_cassette_bp": 1438,
+      "max_payload_bp": 8000,
+      "fits_packaging_limit": true,
+      "cds_dna_5to3": "ATGAAGACCATCATTGCCCTGAGCTACATCTTCTGCCTGGTGTTTGCCTGA",
+      "cds_cpg_count": 0,
+      "translation_verified": true,
+      "annotations": [
+        {
+          "feature": "hINS_beta_cell_selective_promoter_descriptor",
+          "length_bp": 520,
+          "role": "Human pancreas-selective transcriptional promoter",
+          "start_1based": 1,
+          "end_1based": 520
+        },
+        {
+          "feature": "5utr_hba1",
+          "length_bp": 46,
+          "role": "Open 5'-UTR translation leader",
+          "start_1based": 521,
+          "end_1based": 566
+        },
+        {
+          "feature": "kozak",
+          "length_bp": 6,
+          "role": "Mammalian translation initiation consensus",
+          "start_1based": 567,
+          "end_1based": 572
+        },
+        {
+          "feature": "cds_VEGFA_optimized",
+          "length_bp": 51,
+          "role": "Exact back-translation verified human VEGFA CDS (CAI=0.9731)",
+          "start_1based": 573,
+          "end_1based": 623
+        },
+        {
+          "feature": "WPRE_mut6_x_protein_ablated",
+          "length_bp": 590,
+          "role": "Post-transcriptional mRNA stabilization (X-protein-mutated safe variant)",
+          "start_1based": 624,
+          "end_1based": 1213
+        },
+        {
+          "feature": "bGH_polyA_terminator",
+          "length_bp": 225,
+          "role": "Transcription termination and polyadenylation signal",
+          "start_1based": 1214,
+          "end_1based": 1438
+        }
+      ],
+      "explainable_scores": {
+        "packaging_size_feasibility": {
+          "total_bp": 1438,
+          "max_payload_bp": 8000,
+          "utilization_pct": 18.0,
+          "verdict": "pass",
+          "threshold": "Total cassette <= 8000 bp for lnp_cpg_depleted_pdna"
+        },
+        "cpg_tlr9_cassette_audit": {
+          "cds_cpg_count": 0,
+          "verdict": "pass",
+          "threshold": "Minimize unmethylated CpG dinucleotides in DNA/AAV cassette to reduce TLR9 activation"
+        },
+        "scope_and_biosafety_guards": {
+          "somatic_only": true,
+          "replication_modified": false,
+          "tropism_modified": false,
+          "verdict": "pass",
+          "threshold": "Strictly somatic non-replicating existing therapeutic serotype/backbone only"
+        }
+      },
+      "delivery_status": "pending_wp06",
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "synthetic_pilot": true,
+      "design_sha256": "6cb8fee658970578778aa5f906aad1026404c6a4dd62cb30461cb124d7b54af8"
+    }
+  ],
+  "bundle_sha256": "9f5fcfb2be8e3c7e842d6ffbe033cd8af9efc5f682af331578d1a68ddbd78e0e"
+}

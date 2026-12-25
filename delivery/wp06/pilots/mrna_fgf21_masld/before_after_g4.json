@@ -1,0 +1,116 @@
+{
+  "schema_version": "craftbio-wp06-before-after-g4/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "FGF21"
+  ],
+  "before": {
+    "delivery_criterion": "pending_wp06",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 4,
+      "g4_pass": 0,
+      "g4_conditional_pass": 3,
+      "g4_fail": 1
+    }
+  },
+  "after": {
+    "delivery_criterion": "wp06_conditional_uncalibrated",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 4,
+      "g4_pass": 0,
+      "g4_conditional_pass": 3,
+      "g4_fail": 1
+    }
+  },
+  "n_candidates_g4_decision_changed": 0,
+  "candidate_diffs": [
+    {
+      "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "modality": "mrna_linear",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "modality": "circrna",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "modality": "sarna",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: abstained/OOD endpoints (nuc_innate_immunogenicity); flagged endpoints (nuc_serum_stability_chemistry, nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "modality": "mrna_linear",
+      "before_g4_decision": "fail",
+      "after_g4_decision": "fail",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Hard G4 failure on endpoint(s): nuc_serum_stability_chemistry"
+      ]
+    }
+  ],
+  "handoff_bundle_sha256": "9af574c91fb7c38f5d37f83307cd0d5e026cf48c72d38ccf891f8c85ae9145de",
+  "assessment_canonical_sha256": "78cfd100d3a5f10ca55e4d6e7bc6a1929ec8ea5580e457d7c19e469aadaffe29",
+  "ledger": {
+    "path": "g4_delivery_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 10,
+    "negative_results_preserved": 2,
+    "gate_decisions_preserved": 5,
+    "final_chain_sha256": "28c0a860351db8a2e844843814cfc6ef00f8b06c863aaddefefac57dc2306f26"
+  },
+  "summary_sha256": "72f002f0cc3c0905d77ac06c274d214c19e6fae24cdd72a52ba5eefc58b17049"
+}

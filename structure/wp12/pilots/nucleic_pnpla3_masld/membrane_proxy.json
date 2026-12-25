@@ -1,0 +1,526 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-MEMBRANE-NUCLEIC_PNPLA3_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "aso_gapmer",
+      "sirna_galnac",
+      "somatic_crispr_cas9",
+      "somatic_prime_editing"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-membrane-proxy/1.0",
+    "url_or_path": "structure/wp12/pilots/nucleic_pnpla3_masld/membrane_proxy.json",
+    "version": "1.0.0",
+    "sha256": "d100a7b72b3f922afdcba9cda821981c970b471b46216f2cd5a84350cf6f4916",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "original_sha256": "d100a7b72b3f922afdcba9cda821981c970b471b46216f2cd5a84350cf6f4916"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "pilot_slug": "nucleic_pnpla3_masld",
+    "n_candidates": 12,
+    "membranes": [
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-007",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "15d571e0268f039ed1a797b8022ac0250eb63141ee1862278c080b2ea5ac37bd"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-008",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "dbcff2508609a29cb3aec64b850435463b4ed98ace6f4a6630904ddf436a2a95"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-009",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_crispr_cas9",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "4f5b5b047296482507868954afdb518f2674f84d6ac83243a263485acd03434f"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-010",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "9a85797f8da337dd28902215ff74b8e8dfaf2d06e3573e94b085169fc2adccd9"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-011",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "0477eda75fea27c4844cb42da9390b8fbb195e5a9be1038398c327eedc00f1ae"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-012",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "somatic_prime_editing",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "2c265cc78f012976434a05a3cad9d30854f230b6608d46f1746dea20f0564483"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-001",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "membrane_class": "galnac_asgpr_endocytosis_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Trivalent GalNAc -> hepatocyte ASGPR clathrin-mediated endocytosis",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "1b8c2bf32d6b708a811bad023cef9a8ec4f1f1f1330657a9ffab81465eb5cf56"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-004",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "membrane_class": "aso_ps_membrane_adsorption_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Phosphorothioate (PS) amphipathic plasma/cell-surface protein adsorption & productive endocytic uptake",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "0e34631262b537eb1143df22aaa01293a32605e0f9d56c6e20b7b28f27dd4894"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-002",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "membrane_class": "galnac_asgpr_endocytosis_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Trivalent GalNAc -> hepatocyte ASGPR clathrin-mediated endocytosis",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "531d298c04c556dae635e2d03aacd54c589ac5aea44a0c42b81a2f409212a512"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-003",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "membrane_class": "galnac_asgpr_endocytosis_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Trivalent GalNAc -> hepatocyte ASGPR clathrin-mediated endocytosis",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "69296d0e4289557937950f0e1577fab9a39813a774b66b36554ee1813e6de7e1"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-005",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "membrane_class": "aso_ps_membrane_adsorption_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Phosphorothioate (PS) amphipathic plasma/cell-surface protein adsorption & productive endocytic uptake",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "d0037d6e2e85ba14a5ba53bb2ea70a85e6717b844d61419d48596e5470f355aa"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "NUC-PNPLA3-006",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "aso_gapmer",
+        "membrane_class": "aso_ps_membrane_adsorption_proxy",
+        "evidence_type": "assumption",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "borderline",
+        "abstain": false,
+        "verdict": "flag",
+        "trafficking_model": {
+          "uptake_mechanism": "Phosphorothioate (PS) amphipathic plasma/cell-surface protein adsorption & productive endocytic uptake",
+          "endosomal_escape_bottleneck": "Uncalibrated rate-limiting step (<1-2% literature range for naked/GalNAc oligos); sustained depot release requires G7 cellular IC50.",
+          "claims_calibrated_f_esc": false
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Literature trafficking assumption only; endosomal escape fraction f_esc is uncalibrated_pending_wp02.",
+          "applicability_domain_status": "borderline"
+        },
+        "limitations": [
+          "No atomistic membrane translocation or lysosomal degradation kinetics modeled; requires primary human hepatocyte G7 potency assay."
+        ],
+        "membrane_sha256": "bd162c9b6b48ce1c142b6125be8201108014bc0cd895e9106f0361d74c8db727"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 endosomal membrane / LNP Henderson-Hasselbalch / peptide Eisenberg muH / governed vector surface proxies for nucleic_pnpla3_masld; uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "6873083c2c3e2f6415ff4a0bbcdf2c8d456ba03a9f32548defa96363db72c457"
+}

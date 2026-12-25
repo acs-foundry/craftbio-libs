@@ -1,0 +1,636 @@
+{
+  "schema_version": "craftbio-wp08-pilot-tech-transfer/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "descriptor_only": true,
+  "operational_wet_sop_omitted": true,
+  "packages_by_candidate": {
+    "APT-VEGFA-SL-FULL-01": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "selected_route_name": "Solid-Phase Phosphoramidite Synthesis (2'-F/2'-OMe/3'-inv-dT) + 40 kDa PEGylation",
+      "unit_operations": [
+        "Automated solid-phase phosphoramidite cycles (42 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+        "Cleavage from CPG/polymer support & base deprotection",
+        "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+        "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+        "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Trityl step-efficiency trace",
+        "Crude FLP% by UPLC-MS",
+        "Conjugation completion IPC",
+        "Annealing ratio IPC"
+      ],
+      "release_criteria_ref": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "stability_plan_ref": "58350c5455232768b2714a2039029d8d2361e7e4919202845f2ca07c7e6291fe",
+      "risks": [
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "9d2a19fa76a17eb46446142ba9eb36b99d4f4814317bc0348ff7ae8586fd7dfe"
+    },
+    "APT-VEGFA-SL-TRUNC-02": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "selected_route_name": "Solid-Phase Phosphoramidite Synthesis (2'-F/2'-OMe/3'-inv-dT) + 40 kDa PEGylation",
+      "unit_operations": [
+        "Automated solid-phase phosphoramidite cycles (24 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+        "Cleavage from CPG/polymer support & base deprotection",
+        "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+        "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+        "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Trityl step-efficiency trace",
+        "Crude FLP% by UPLC-MS",
+        "Conjugation completion IPC",
+        "Annealing ratio IPC"
+      ],
+      "release_criteria_ref": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "stability_plan_ref": "58350c5455232768b2714a2039029d8d2361e7e4919202845f2ca07c7e6291fe",
+      "risks": [
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "c8bb5f03a0c436aded72c4398d08690be4e426cd549551ef1a83f61064d393ae"
+    },
+    "APT-VEGFA-SL-STAB-03": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "selected_route_name": "Solid-Phase Phosphoramidite Synthesis (2'-F/2'-OMe/3'-inv-dT) + 40 kDa PEGylation",
+      "unit_operations": [
+        "Automated solid-phase phosphoramidite cycles (24 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+        "Cleavage from CPG/polymer support & base deprotection",
+        "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+        "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+        "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Trityl step-efficiency trace",
+        "Crude FLP% by UPLC-MS",
+        "Conjugation completion IPC",
+        "Annealing ratio IPC"
+      ],
+      "release_criteria_ref": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "stability_plan_ref": "58350c5455232768b2714a2039029d8d2361e7e4919202845f2ca07c7e6291fe",
+      "risks": [
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "c8bb5f03a0c436aded72c4398d08690be4e426cd549551ef1a83f61064d393ae"
+    },
+    "APT-VEGFA-G4-04": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "selected_route_name": "Solid-Phase Phosphoramidite Synthesis (2'-F/2'-OMe/3'-inv-dT) + 40 kDa PEGylation",
+      "unit_operations": [
+        "Automated solid-phase phosphoramidite cycles (28 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+        "Cleavage from CPG/polymer support & base deprotection",
+        "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+        "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+        "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Trityl step-efficiency trace",
+        "Crude FLP% by UPLC-MS",
+        "Conjugation completion IPC",
+        "Annealing ratio IPC"
+      ],
+      "release_criteria_ref": "1af707fbb7d645cff9e3eb13abe00a68a8461b021a832477d5a25746507fbfae",
+      "stability_plan_ref": "58350c5455232768b2714a2039029d8d2361e7e4919202845f2ca07c7e6291fe",
+      "risks": [
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "f2bac3051c96fa4ddae32fcd0984133d58ad5fcafe447a634b8339953507c865"
+    },
+    "APT-VEGFA-NEG-UNMOD-UNFOLDED": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "selected_route_id": "phosphoramidite_oligo",
+      "selected_route_name": "Solid-Phase Phosphoramidite Synthesis (2'-F/2'-OMe/3'-inv-dT) + 40 kDa PEGylation",
+      "unit_operations": [
+        "Automated solid-phase phosphoramidite cycles (26 total cycles; 2'-OMe/2'-F/2'-MOE/LNA + sulfurization)",
+        "Cleavage from CPG/polymer support & base deprotection",
+        "Conjugation (triantennary GalNAc L96 or 40 kDa branched PEG, if applicable)",
+        "Anion-exchange (IEX) / IP-RP-HPLC purification & TFF desalting",
+        "Equimolar sense/antisense annealing (if duplex) & lyophilization"
+      ],
+      "cpps": [
+        {
+          "cpp": "Detritylation acid exposure time",
+          "target_control": "UV trityl conductivity/absorbance monitoring",
+          "impacted_cqa": "Depurination & FLP%"
+        },
+        {
+          "cpp": "Sulfurization reagent freshness & contact time",
+          "target_control": "Inline oxidation/sulfurization control",
+          "impacted_cqa": "P=O desulfurization impurities"
+        },
+        {
+          "cpp": "Annealing stoichiometry & ionic strength (siRNA)",
+          "target_control": "1:1 molar UV/IEX verification",
+          "impacted_cqa": "Duplex % & single-strand excess"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Full-Length Product (FLP) Purity",
+          "method": "IP-RP-UPLC & Anion-Exchange (IEX-HPLC)",
+          "target": ">= 85.0-90.0% FLP (each strand); n-1/n+1 characterized",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Trityl step-efficiency trace",
+        "Crude FLP% by UPLC-MS",
+        "Conjugation completion IPC",
+        "Annealing ratio IPC"
+      ],
+      "release_criteria_ref": "d05636556ec46252b7ed14d5258346f2c0f5a32bd0bb85dd5f6fedad4014595e",
+      "stability_plan_ref": "435103039a006111b663a4f5fbf60fffdf1aa935e9eb5ac59c13c0dcec13c83c",
+      "risks": [
+        "Truncated aptamers (>35 nt) suffer steep exponential yield drop",
+        "High-concentration SC PEG-aptamer/oligo viscosity requires formulation control",
+        "Modified phosphoramidite & GalNAc-L96 / 40kDa-PEG raw-material lead times",
+        "Acetonitrile solvent PMI & IEX chromatographic capacity at kg scale"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "a2a28045ebf510a3751a991dc34ec92c1854a22bd9be0b15b4571f9f4aeeeddc"
+    },
+    "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA": {
+      "schema_version": "craftbio-wp08-tech-transfer/1.0",
+      "descriptor_only": true,
+      "operational_wet_sop_omitted": true,
+      "no_purchasing_or_wet_execution": true,
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "plasmid_dna_vector",
+      "selected_route_id": "governed_vector_production",
+      "selected_route_name": "E. coli GMP CpG-Depleted Plasmid/Minicircle Fermentation + Microfluidic LNP Encapsulation",
+      "unit_operations": [
+        "E. coli antibiotic-free minicircle / CpG-depleted plasmid fermentation",
+        "Alkaline lysis, flocculation, RNA/endotoxin removal & hydrophobic/AEX purification",
+        "Supercoiled isoform enrichment (>=90% CCC) & TFF buffer exchange",
+        "Microfluidic LNP encapsulation & 0.22 um sterile filtration"
+      ],
+      "cpps": [
+        {
+          "cpp": "Transfection plasmid molar ratios / fermentation DO & pH",
+          "target_control": "Automated bioreactor control",
+          "impacted_cqa": "Vector titer & full/supercoiled fraction"
+        },
+        {
+          "cpp": "AEX conductivity gradient (AAV) or alkaline lysis shear (pDNA)",
+          "target_control": "UV260/280 ratio monitoring",
+          "impacted_cqa": "Full:empty ratio or supercoiled >=90%"
+        }
+      ],
+      "cqas": [
+        {
+          "cqa": "Identity (intact mass & structure/modifications)",
+          "method": "HRMS / LC-MS (ESI-QTOF) + peptide mapping or oligo digestion LC-MS/MS",
+          "target": "Matches theoretical monoisotopic/average mass within +/- 20 ppm (peptide/oligo) or confirmed sequence",
+          "evidence_type": "literature"
+        },
+        {
+          "cqa": "Appearance",
+          "method": "Visual inspection",
+          "target": "White/off-white lyophilized cake or clear-to-opalescent solution free of visible particulates",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Water Content (if lyophilized)",
+          "method": "Coulometric Karl Fischer titration",
+          "target": "<= 5.0% w/w (target descriptor; adjust after excipient development)",
+          "evidence_type": "assumption"
+        },
+        {
+          "cqa": "Residual Solvents",
+          "method": "Headspace GC-FID / GC-MS",
+          "target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bacterial Endotoxins",
+          "method": "Kinetic chromogenic LAL or recombinant Factor C (rFC)",
+          "target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Bioburden / Sterility",
+          "method": "Membrane filtration / direct inoculation",
+          "target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Subvisible Particulate Matter (parenteral DP)",
+          "method": "Light obscuration / MFI",
+          "target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "evidence_type": "pending_wp09"
+        },
+        {
+          "cqa": "Supercoiled (CCC) Plasmid / Minicircle Fraction",
+          "method": "AEX-HPLC / Capillary Gel Electrophoresis",
+          "target": ">= 90% supercoiled covalently closed circular DNA",
+          "evidence_type": "literature"
+        }
+      ],
+      "in_process_controls": [
+        "Harvest titer (ddPCR) or lysis CCC%",
+        "Post-affinity recovery",
+        "AEX full-capsid enrichment IPC",
+        "Pre-sterile filtration bioburden"
+      ],
+      "release_criteria_ref": "97900ed8968c38cff298189fe41cb36f5fa17acead14f7ab9ca6487cdf6e2ff3",
+      "stability_plan_ref": "8bb073ad65354f2a1c6addf93a9e09c054e9c1638553ee1df236daa886e94e36",
+      "risks": [
+        "Low non-dividing nuclear entry efficiency limits clinical dose efficiency",
+        "Minicircle recombination efficiency & supercoiled DNA shear sensitivity during LNP mixing"
+      ],
+      "missing_data_before_gmp_transfer": [
+        "Lab-scale feasibility batch yield & impurity profile (currently in silico assumptions)",
+        "Qualified analytical method verification (LOD/LOQ/linearity)",
+        "Real-time stability & forced-degradation kinetics",
+        "WP-09 regulatory agency alignment on phase-appropriate release limits"
+      ],
+      "tech_transfer_sha256": "7adf4a657381f345e06c1af41e916f76d950d9841b749f914dd34191c3947d22"
+    }
+  }
+}

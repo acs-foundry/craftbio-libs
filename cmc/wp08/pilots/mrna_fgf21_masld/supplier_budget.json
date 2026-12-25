@@ -1,0 +1,267 @@
+{
+  "schema_version": "craftbio-wp08-pilot-supplier-budget/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "descriptor_only": true,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "transactional_data_absent": true,
+  "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+  "lead_candidate_budget": {
+    "schema_version": "craftbio-wp08-budget-estimate/1.0",
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+    "calibration_status": "uncalibrated_pending_wp02",
+    "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+    "currency": "USD",
+    "reference_year": 2026,
+    "stage": "preclinical_tox_and_phase1_cmc",
+    "indication": "MASLD",
+    "human_target": "FGF21",
+    "modality": "mrna_linear",
+    "selected_route_id": "ivt_rna_plus_lnp_formulation",
+    "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+    "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+    "scenarios": {
+      "min": {
+        "api_synthesis_or_upstream_usd": 314897.0,
+        "formulation_and_fill_finish_usd": 141704.0,
+        "analytical_dev_and_qc_release_usd": 110214.0,
+        "stability_program_usd": 56681.0,
+        "qa_and_tech_transfer_usd": 69277.0,
+        "total_usd": 692773.0
+      },
+      "base": {
+        "api_synthesis_or_upstream_usd": 449853.0,
+        "formulation_and_fill_finish_usd": 202434.0,
+        "analytical_dev_and_qc_release_usd": 157449.0,
+        "stability_program_usd": 80974.0,
+        "qa_and_tech_transfer_usd": 98968.0,
+        "total_usd": 989678.0
+      },
+      "high": {
+        "api_synthesis_or_upstream_usd": 787242.0,
+        "formulation_and_fill_finish_usd": 354259.0,
+        "analytical_dev_and_qc_release_usd": 275535.0,
+        "stability_program_usd": 141704.0,
+        "qa_and_tech_transfer_usd": 173193.0,
+        "total_usd": 1731933.0
+      }
+    },
+    "assumptions": [
+      "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+      "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+      "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+    ],
+    "budget_sha256": "bb33375998b4be0e80872baab61f8cc1acd01d9548d67ad6bd149b3c5d3116b6"
+  },
+  "budgets_by_candidate": {
+    "RNA-FGF21-MRNA-CAP1-M1PSI": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 314897.0,
+          "formulation_and_fill_finish_usd": 141704.0,
+          "analytical_dev_and_qc_release_usd": 110214.0,
+          "stability_program_usd": 56681.0,
+          "qa_and_tech_transfer_usd": 69277.0,
+          "total_usd": 692773.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 449853.0,
+          "formulation_and_fill_finish_usd": 202434.0,
+          "analytical_dev_and_qc_release_usd": 157449.0,
+          "stability_program_usd": 80974.0,
+          "qa_and_tech_transfer_usd": 98968.0,
+          "total_usd": 989678.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 787242.0,
+          "formulation_and_fill_finish_usd": 354259.0,
+          "analytical_dev_and_qc_release_usd": 275535.0,
+          "stability_program_usd": 141704.0,
+          "qa_and_tech_transfer_usd": 173193.0,
+          "total_usd": 1731933.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "bb33375998b4be0e80872baab61f8cc1acd01d9548d67ad6bd149b3c5d3116b6"
+    },
+    "RNA-FGF21-CIRCRNA-PIE-IRES": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 393158.0,
+          "formulation_and_fill_finish_usd": 176921.0,
+          "analytical_dev_and_qc_release_usd": 137605.0,
+          "stability_program_usd": 70768.0,
+          "qa_and_tech_transfer_usd": 86495.0,
+          "total_usd": 864947.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 561655.0,
+          "formulation_and_fill_finish_usd": 252745.0,
+          "analytical_dev_and_qc_release_usd": 196579.0,
+          "stability_program_usd": 101098.0,
+          "qa_and_tech_transfer_usd": 123564.0,
+          "total_usd": 1235641.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 982896.0,
+          "formulation_and_fill_finish_usd": 442303.0,
+          "analytical_dev_and_qc_release_usd": 344014.0,
+          "stability_program_usd": 176921.0,
+          "qa_and_tech_transfer_usd": 216237.0,
+          "total_usd": 2162371.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "8117dcd8f54e0f17e6e68c54c5b108c175ee4601d2a4527e3f39cc6632aa43a2"
+    },
+    "RNA-FGF21-SARNA-SUBGENOMIC": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 378341.0,
+          "formulation_and_fill_finish_usd": 170253.0,
+          "analytical_dev_and_qc_release_usd": 132419.0,
+          "stability_program_usd": 68101.0,
+          "qa_and_tech_transfer_usd": 83235.0,
+          "total_usd": 832349.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 540487.0,
+          "formulation_and_fill_finish_usd": 243219.0,
+          "analytical_dev_and_qc_release_usd": 189170.0,
+          "stability_program_usd": 97288.0,
+          "qa_and_tech_transfer_usd": 118907.0,
+          "total_usd": 1189071.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 945852.0,
+          "formulation_and_fill_finish_usd": 425633.0,
+          "analytical_dev_and_qc_release_usd": 331048.0,
+          "stability_program_usd": 170253.0,
+          "qa_and_tech_transfer_usd": 208087.0,
+          "total_usd": 2080873.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "852b9549a2930241d1d467e759c08830d2a48d04b8058c1a6c875051389c8170"
+    },
+    "RNA-FGF21-MRNA-NEG-UNCAPPED": {
+      "schema_version": "craftbio-wp08-budget-estimate/1.0",
+      "descriptor_only": true,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "order_of_magnitude_in_silico_estimate_not_a_quote": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "confidence_level": "low_to_moderate_order_of_magnitude (+/- 50-80%)",
+      "currency": "USD",
+      "reference_year": 2026,
+      "stage": "preclinical_tox_and_phase1_cmc",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "selected_route_id": "ivt_rna_plus_lnp_formulation",
+      "primary_supplier_category": "IVT_mRNA_LNP_CDMO",
+      "analytical_supplier_category": "GMP_Analytical_QC_CRO",
+      "scenarios": {
+        "min": {
+          "api_synthesis_or_upstream_usd": 314897.0,
+          "formulation_and_fill_finish_usd": 141704.0,
+          "analytical_dev_and_qc_release_usd": 110214.0,
+          "stability_program_usd": 56681.0,
+          "qa_and_tech_transfer_usd": 69277.0,
+          "total_usd": 692773.0
+        },
+        "base": {
+          "api_synthesis_or_upstream_usd": 449853.0,
+          "formulation_and_fill_finish_usd": 202434.0,
+          "analytical_dev_and_qc_release_usd": 157449.0,
+          "stability_program_usd": 80974.0,
+          "qa_and_tech_transfer_usd": 98968.0,
+          "total_usd": 989678.0
+        },
+        "high": {
+          "api_synthesis_or_upstream_usd": 787242.0,
+          "formulation_and_fill_finish_usd": 354259.0,
+          "analytical_dev_and_qc_release_usd": 275535.0,
+          "stability_program_usd": 141704.0,
+          "qa_and_tech_transfer_usd": 173193.0,
+          "total_usd": 1731933.0
+        }
+      },
+      "assumptions": [
+        "All figures are in silico USD 2026 order-of-magnitude assumptions for planning only (NOT CDMO quotes).",
+        "Assumes preclinical tox + 100-patient Phase-1 annual API cohort derived from WP-07 uncalibrated dosing projections.",
+        "Excludes clinical trial operations, regulatory filing fees (WP-09), and commercial-scale PPQ validation."
+      ],
+      "budget_sha256": "bb33375998b4be0e80872baab61f8cc1acd01d9548d67ad6bd149b3c5d3116b6"
+    }
+  }
+}

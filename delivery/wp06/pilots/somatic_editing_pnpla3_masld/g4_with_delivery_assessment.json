@@ -1,0 +1,3933 @@
+{
+  "schema_version": "craftbio-wp04-assessment/1.0",
+  "assessed_utc": "2026-12-25T13:15:00Z",
+  "author": "CraftBio WP-06 Delivery & Gate G4 Pipeline",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "modality_families": [
+    "nucleic_acid"
+  ],
+  "delivery_criterion": "wp06_conditional_uncalibrated",
+  "wp04_calibration_sha256": "0ccbef1dfb641da5e5fd5cdb881af31b9a3f42b2413b3ead73f94778fb67fbe8",
+  "excluded_wp02_fail_models": [
+    "admetcraft_qsar_peptide",
+    "seqcraft_solubility_peptide"
+  ],
+  "offtarget_index_metadata": {
+    "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+    "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+    "records_indexed": 47,
+    "bases_indexed": 3828,
+    "index_build_ms": 0.804,
+    "full_grch38_verified": false,
+    "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38"
+  },
+  "campaign_g4_decision": "conditional_pass",
+  "counts": {
+    "total": 9,
+    "g4_pass": 0,
+    "g4_conditional_pass": 8,
+    "g4_fail": 1
+  },
+  "candidates": [
+    {
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 5,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "c3599c030b3f1c6f7799f72af8b5e1ad90ee1a2e252b501ce3dd79c213248c81",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 15.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "cfe0403a5feb84a899f1a84814c6123cccc9148ec6ed2d89334410b5b05090f6",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.021ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "3f57a086387aaf9a04fed689a1c133cc925f9e699a2bf419288c069b5e73dddf",
+          "details": {
+            "query": "CCAGAAGATCACCTGCTCCA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.021,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ab7a104d1ad001ad60259f4ce29d5f80e0932407a14dac2fe7f4439fbe7990af",
+          "details": {
+            "spacer_20nt": "CCAGAAGATCACCTGCTCCA",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "GAAGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              76.8,
+              115.2
+            ],
+            "pdi_ci": [
+              0.038,
+              0.138
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 96.0,
+            "pred_pdi": 0.088,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-BE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 6,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "687b44b9dac9d968b0e55387a6a42b3e730514ee100c3496192eef8a315598f9",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 15.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "1dcbc500001432cd949c95d4f961ca4e8b34a1d040ee9df3ca01d250a5e7212d",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.032ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "0d2e43d20a6db525ae959ec3b6b312df24263a6a06fc4a75eb800cdefb2affa8",
+          "details": {
+            "query": "CCAGAAGATCACCTGCTCCA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.032,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7421,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.742 (bystander_risk=0.7, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "710762933a2fde5dbcaf55ffe252d7add2b88637f170a970c7b64475a3d561dd",
+          "details": {
+            "spacer_20nt": "CCAGAAGATCACCTGCTCCA",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "GAAGA",
+            "bystander_editable_count": 3,
+            "bystander_risk": 0.7,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "dc44f48e5683e9a1e9939068c1a5ad68c0f1a970acf17b650923346cfdd5982b",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              77.4,
+              116.0
+            ],
+            "pdi_ci": [
+              0.041,
+              0.141
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.7 nm, PDI=0.091, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4b5b87748e8869c56597c10ada09737436e267a66153f66f975ca3b860002b82",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 96.7,
+            "pred_pdi": 0.091,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-PE-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 6,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "08b106196e6116ab32db7eaf5bfeda9ca79170103015b0f54cbda832b9bd20f7",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 17.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ccbbdb6d822f09777e8bac09a1ecdaad707a84a19dd6d31e641551161ec4f896",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 5,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.025ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "66dc5ed0850d6baa9ae552fe10b634d8ed93a6f8537299f8f7397806f2585a55",
+          "details": {
+            "query": "CCAGAAGATCACCTGCTCCA",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.025,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9411,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.941 (bystander_risk=0.0, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0102fb958cffaec3f5b7a9fb0e325aa698ae303a4f8bbd7e9d0e0b704e6d036f",
+          "details": {
+            "spacer_20nt": "CCAGAAGATCACCTGCTCCA",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "GAAGA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ecdd46a0f4cef26787099436eef4cc0844fac8eb668197a42963ecf1c23279a0",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              78.3,
+              117.5
+            ],
+            "pdi_ci": [
+              0.047,
+              0.147
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=97.9 nm, PDI=0.097, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "615f5af0c055bef1b84d534392b2e0b60176ad1ca04a5cffea565b1ad21274b9",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 97.9,
+            "pred_pdi": 0.097,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 5,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "6e7f46dddc86e6397295be40e145b717e8152efdcbedf2ee07f6e0d0b438b6fa",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 20.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "a5dc73d8000a58072293eedf413a542732590142d41ef40ffd1f3667f3760073",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.027ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "437de1f4be6881f13315015ab1734cfa25335ac086de5b3288c4e98c31441b0e",
+          "details": {
+            "query": "TCCAGAAGATCACCTGCTCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.027,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "bed3c8423ed77fa1973323a71b23cc0d7591e849fbe6b00abdc21b84c76dff3e",
+          "details": {
+            "spacer_20nt": "TCCAGAAGATCACCTGCTCC",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "AGAAG",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              76.8,
+              115.2
+            ],
+            "pdi_ci": [
+              0.038,
+              0.138
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 96.0,
+            "pred_pdi": 0.088,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-BE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_base_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 6,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "460fbdfc342b6197aeb6c69f179d4324f442fda18f08ef318509f240dbc6f6bb",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 20.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "f7dcdaf6ee1476df8b3152c112417b190edbebc4b315ea2ddce2bcaaa8505532",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.023ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "454b13fecd7c660a41123ad18a83ef3d59059a891c5050d7426342c9f2265713",
+          "details": {
+            "query": "TCCAGAAGATCACCTGCTCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.023,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7421,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.742 (bystander_risk=0.7, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "38a9f1eac6575609478c42bd6c3f384737a9917d5c18761e2cfee07f4f2af218",
+          "details": {
+            "spacer_20nt": "TCCAGAAGATCACCTGCTCC",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "AGAAG",
+            "bystander_editable_count": 3,
+            "bystander_risk": 0.7,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_base_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "dc44f48e5683e9a1e9939068c1a5ad68c0f1a970acf17b650923346cfdd5982b",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              77.4,
+              116.0
+            ],
+            "pdi_ci": [
+              0.041,
+              0.141
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.7 nm, PDI=0.091, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "4b5b87748e8869c56597c10ada09737436e267a66153f66f975ca3b860002b82",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 96.7,
+            "pred_pdi": 0.091,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-PE-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_prime_editing",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 6,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=1, stem=6bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7c773739892972cecd054d2c18c2d4f897320c9e914fc4d5631c47e668ddc49e",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 17.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 1,
+            "tlr9_risk": 0.03,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7109,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.711 (2'-OMe=True, 2'-F=False, 2'-MOE/LNA=False, PS_full=False, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ec72c7d70f7ceb8cb0618b6509668d5fe5bf7d315c335c73b4d625bdfd93224c",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 3,
+            "raw_stability_index": 0.62
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.026ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "ded148faea637002aa8dcd3be2a678d8ffe84837a92e3e96b046db9e122afa71",
+          "details": {
+            "query": "TCCAGAAGATCACCTGCTCC",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.026,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9411,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.941 (bystander_risk=0.0, indel_risk=0.08, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "18c3a6e892c371f95bdc030e424dde93be79a536dffcd252bd4c12b620de1f37",
+          "details": {
+            "spacer_20nt": "TCCAGAAGATCACCTGCTCC",
+            "is_dsb_editor": false,
+            "bystander_window_nt4_8": "AGAAG",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.08,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 55.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_prime_editing",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.850: LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "ecdd46a0f4cef26787099436eef4cc0844fac8eb668197a42963ecf1c23279a0",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              78.3,
+              117.5
+            ],
+            "pdi_ci": [
+              0.047,
+              0.147
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=97.9 nm, PDI=0.097, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "615f5af0c055bef1b84d534392b2e0b60176ad1ca04a5cffea565b1ad21274b9",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 97.9,
+            "pred_pdi": 0.097,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "somatic_crispr_cas9",
+      "g4_decision": "fail",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 4,
+        "flag": 2,
+        "fail": 1,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 0
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_somatic_editing_safety",
+          "deliv_lnp_stoichiometry_encapsulation",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "fail": [
+          "nuc_serum_stability_chemistry"
+        ],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": []
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_lnp_endosomal_tropism_safety",
+        "deliv_lnp_stoichiometry_encapsulation",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Hard G4 failure on endpoint(s): nuc_serum_stability_chemistry"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "e377872f8325ec1602b1a6cfad1854a1fb42c3c38c64c347f724f205297ead30",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 10.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": false,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.01,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "fail",
+          "reason": "Chemistry stability prob=0.010 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=False, PS_full=True, PS_term=False, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "6c21ddcc924e3a72307d5515b3e00f6036ba0094e59582e435eab5f7106a3566",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": false,
+            "has_full_ps": true,
+            "has_terminal_ps": false,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 4,
+            "raw_stability_index": -0.13
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.016ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "5238ef13d60d96e2f62b813a1b653c900f15089fab262aa606b692cf8015b1b3",
+          "details": {
+            "query": "CAAAAGCAAAACAGGTCTAG",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.016,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 0,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9131,
+          "unit": "somatic_editing_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 somatic editing safety splits; empirical amplicon NGS / GUIDE-seq / CAST-seq required at G7."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Somatic editing safety prob=0.913 (bystander_risk=0.0, indel_risk=0.28, translocation_risk=0.0, polyT=False, somatic_only=True)",
+          "tool": "seqcraft-cli+wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "7bfd878d5090feecc70140d00f7b2a09cb23b2111be79542723978d9f6a6ab08",
+          "details": {
+            "spacer_20nt": "CAAAAGCAAAACAGGTCTAG",
+            "is_dsb_editor": true,
+            "bystander_window_nt4_8": "AAGCA",
+            "bystander_editable_count": 0,
+            "bystander_risk": 0.0,
+            "microhomology_repeats": 0,
+            "indel_risk": 0.28,
+            "offtarget_hits_count": 0,
+            "translocation_risk": 0.0,
+            "poly_t_termination": false,
+            "gc_pct": 40.0
+          }
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "somatic_crispr_cas9",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.5,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Safety margin index=0.500: DSB genotoxicity/chromosomal rearrangement risk (Cas9/Cas12a); LNP/PEG systemic reactogenicity requires formulation optimization (pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "44bb86c071f215711e1830c360692e3ed352486b26d843694b0aa50cbe1028b7",
+          "details": {
+            "is_dsb_editor": true,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": true,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9785,
+          "unit": "lnp_physicochemical_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+            "size_nm_ci": [
+              76.8,
+              115.2
+            ],
+            "pdi_ci": [
+              0.038,
+              0.138
+            ],
+            "ee_pct_ci": [
+              85.0,
+              99.0
+            ],
+            "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+          "tool": "craftbio-delivery+biomolcraft-cli",
+          "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+          "details": {
+            "lipid_to_payload_ww": 22.91,
+            "pred_size_nm": 96.0,
+            "pred_pdi": 0.088,
+            "pred_ee_pct": 95.0,
+            "colloidal_stability_proxy": 0.98
+          }
+        },
+        {
+          "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+          "modality": "mrna_linear",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.7788,
+          "unit": "lnp_escape_tropism_safety_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+            "pka_ci": [
+              6.43,
+              6.93
+            ],
+            "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+          "details": {
+            "apparent_pka": 6.68,
+            "protonation_delta_74_to_55": 0.778,
+            "zeta_ph74_mv": 0.5,
+            "endosomal_escape_proxy": 0.717,
+            "tropism_class": "high_hepatic_apoe_ldlr_expected",
+            "tolerability_proxy": 0.79
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 4,
+        "flag": 1,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_conjugate_targeting_uptake",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9435,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.944 (TLR7/8=0, CpG=0, stem=6bp, RIG-I=0.08, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "a58e72ad11b60fa1ba859b7455bcc5d7079c9ee1531c6499e364c339cce87403",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 23.8,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.08,
+            "max_self_complement_stem_bp": 6,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": false,
+              "Cap1_or_5VP_or_PIE": true
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.99,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.990 (2'-OMe=True, 2'-F=True, 2'-MOE/LNA=True, PS_full=False, PS_term=True, cap/circ=True)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "ef4a0a10ee97e68be7fa4398f6d7ff3f95a4e40a31295b9b6bef5872fd4a0cae",
+          "details": {
+            "has_2_ome": true,
+            "has_2_f": true,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": false,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": true,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 1.38
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.037ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "305759e6ca3455d5868ed472bf70520c0f92a3493922654e15096b33e8beb82b",
+          "details": {
+            "query": "AGGATCCAGAAGATCACCTT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.037,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'sirna_galnac' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "2b0a7f08c400e61523add8db8e5bcee94bf512b0b7b601bc756e705bc357fe0a",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 1.0,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=1.000: Non-DSB, non-integrating GalNAc/oligo profile (delivery optimization pending_wp06)",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "b4fa58c3d89383779ccce0def28fda36ff64d9887cbd9cb1b4695ae8473df29f",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": false,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_conjugate_targeting_uptake",
+          "modality": "sirna_galnac",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.6615,
+          "unit": "conjugate_delivery_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "mechanistic_sar_bounds_uncalibrated",
+            "uptake_ci": [
+              0.63,
+              0.96
+            ],
+            "escape_ci": [
+              0.3,
+              0.63
+            ],
+            "summary": "Receptor/albumin uptake and endosomal escape are literature-anchored uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Mechanistically sound galnac conjugate descriptor for liver (uptake=0.81, escape=0.48; uncalibrated_pending_wp02)",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "5a950b2f8187f75ae508b9a119d37d1075f350baf6ba9f4fe1d651265caeaac2",
+          "details": {
+            "conjugate_class": "galnac",
+            "attachment_site": "3_prime_sense",
+            "linker": "L96_triantennary_prolinol",
+            "valency": 3,
+            "uptake_proxy_0_1": 0.81,
+            "endosomal_escape_proxy_0_1": 0.48,
+            "target_tissue": "liver"
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "aso_gapmer",
+      "g4_decision": "conditional_pass",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "counts": {
+        "pass": 3,
+        "flag": 2,
+        "fail": 0,
+        "abstain": 0,
+        "not_evaluated": 0,
+        "not_applicable": 1
+      },
+      "endpoints_by_verdict": {
+        "pass": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "flag": [
+          "nuc_grch38_offtarget_specificity",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "fail": [],
+        "abstain": [],
+        "not_evaluated": [],
+        "not_applicable": [
+          "nuc_somatic_editing_safety"
+        ]
+      },
+      "uncalibrated_or_missing_endpoints": [
+        "deliv_conjugate_targeting_uptake",
+        "nuc_genotoxicity_reactogenicity"
+      ],
+      "reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ],
+      "endpoint_results": [
+        {
+          "endpoint_id": "nuc_innate_immunogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.8808,
+          "unit": "innate_safety_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "6-sensor innate audit calibrated on WP-04 dataset; BiomolCraft uses in-house 2D stacking scale (not Turner-2004)."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Innate safety prob=0.881 (TLR7/8=0, CpG=0, stem=0bp, RIG-I=0.2, PKR=0.0, dsRNA=0.0)",
+          "tool": "biomolcraft-cli+wp04_innate",
+          "tool_version": "biomolcraft-cli 1.3.0 / wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "699cc06c13e470a7b00085e42911d27cdc736c1d409d8806a9fd7d507af1e8c5",
+          "details": {
+            "tlr7_8_motifs": 0,
+            "uridine_pct": 20.0,
+            "tlr7_8_risk": 0.0,
+            "cpg_count": 0,
+            "tlr9_risk": 0.0,
+            "rig_i_risk": 0.2,
+            "max_self_complement_stem_bp": 0,
+            "pkr_risk": 0.0,
+            "oas_risk": 0.0,
+            "dsrna_burden_risk": 0.0,
+            "g_quadruplex_count": 0,
+            "mitigations_detected": {
+              "m1Psi": false,
+              "2_OMe_or_MOE": true,
+              "5_Me_C": true,
+              "Cap1_or_5VP_or_PIE": false
+            }
+          }
+        },
+        {
+          "endpoint_id": "nuc_serum_stability_chemistry",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.9168,
+          "unit": "chemistry_stability_prob_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "split_conformal_wp02",
+            "nominal_coverage_pct": 90.0,
+            "summary": "Calibrated on WP-04 chemistry-aware serum stability benchmark; human serum HPLC/LC-MS stability still needed at G7."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Chemistry stability prob=0.917 (2'-OMe=False, 2'-F=False, 2'-MOE/LNA=True, PS_full=True, PS_term=True, cap/circ=False)",
+          "tool": "wp04_nucleic_chemistry_stability",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "173b530af58a65e1f1fc16276c6ed4d97c475146e05a16b791b37ec9e708e2b9",
+          "details": {
+            "has_2_ome": false,
+            "has_2_f": false,
+            "has_2_moe_or_lna": true,
+            "has_full_ps": true,
+            "has_terminal_ps": true,
+            "has_end_cap_or_circular": false,
+            "has_m1psi": false,
+            "rnase_a_dinucleotide_sites": 2,
+            "raw_stability_index": 0.82
+          }
+        },
+        {
+          "endpoint_id": "nuc_grch38_offtarget_specificity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.85,
+          "unit": "offtarget_clearance_score_0_1",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "exact_7mer_hamming_index_with_coverage_bound",
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "summary": "Exact mismatch search on mounted index; coverage limited to 47-gene human panel until full Ensembl GRCh38 FASTA is supplied."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "0 non-target <=2mm hits on 47-gene human prototype index (3828 bp, build=0.804ms, query=0.047ms), but full GRCh38 transcriptome/genome FASTA is NOT mounted locally -> capped at flag/conditional_pass.",
+          "tool": "wp04_grch38_7mer_index",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "conditional_wp02",
+          "provenance_sha256": "35401f1f0f1c1e8662054c2e1365bc56f1da2fd2f52113fdac9ecbe9e061e8ca",
+          "details": {
+            "query": "GATCCAGAAGATCACCTGCT",
+            "fasta_path": "/home/acs/Datos/Projects/dev/data/craftbio-libs/developability/wp04/references/grch38_human_panel_47genes_v1.fasta",
+            "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+            "records_scanned": 47,
+            "bases_indexed": 3828,
+            "unique_7mers": 1631,
+            "index_build_ms": 0.804,
+            "query_ms": 0.047,
+            "full_grch38_verified": false,
+            "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+            "total_hits": 1,
+            "non_target_hits_count": 0,
+            "non_target_hits": []
+          }
+        },
+        {
+          "endpoint_id": "nuc_somatic_editing_safety",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": null,
+          "unit": "not_applicable",
+          "evidence_type": "computed",
+          "uncertainty": {
+            "method": "modality_applicability_check",
+            "summary": "Not a genome-editing modality."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "not_applicable",
+          "reason": "Modality 'aso_gapmer' is non-editing; somatic editing safety endpoint not applicable.",
+          "tool": "wp04_somatic_editing",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "calibrated_wp02",
+          "provenance_sha256": "0fd47ae408f0e0e203cfc0509d4acb5201b749cd03b08fa97a3c070c7522658e",
+          "details": {}
+        },
+        {
+          "endpoint_id": "nuc_genotoxicity_reactogenicity",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.88,
+          "unit": "safety_margin_index_0_1",
+          "evidence_type": "assumption",
+          "uncertainty": {
+            "method": "class_safety_rule_uncalibrated",
+            "delivery_status": "pending_wp06",
+            "summary": "Class-level genotoxicity/reactogenicity assumptions (uncalibrated_pending_wp02); delivery formulation deferred to WP-06."
+          },
+          "ad_status": "borderline",
+          "abstain": false,
+          "verdict": "pass",
+          "reason": "Safety margin index=0.880: Full-PS ASO class risk: complement/thrombocytopenia monitoring required",
+          "tool": "wp04_nucleic_safety_rules",
+          "tool_version": "wp04-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "298c27a21d612d330c559854ea3a5a2d175f4293a0dbaf43b944a620b6a2a9dd",
+          "details": {
+            "is_dsb_editor": false,
+            "is_dna_or_viral_vector": false,
+            "is_lnp_delivery": false,
+            "is_full_ps_aso": true,
+            "delivery_criterion_status": "pending_wp06"
+          }
+        },
+        {
+          "endpoint_id": "deliv_conjugate_targeting_uptake",
+          "modality": "aso_gapmer",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "value": 0.4985,
+          "unit": "conjugate_delivery_readiness_0_1",
+          "evidence_type": "predicted",
+          "uncertainty": {
+            "method": "mechanistic_sar_bounds_uncalibrated",
+            "uptake_ci": [
+              0.44,
+              0.77
+            ],
+            "escape_ci": [
+              0.17,
+              0.5
+            ],
+            "summary": "Receptor/albumin uptake and endosomal escape are literature-anchored uncalibrated_pending_wp02 proxies."
+          },
+          "ad_status": "in_domain",
+          "abstain": false,
+          "verdict": "flag",
+          "reason": "Unconjugated gymnotic PS-ASO has 5-10x lower hepatocyte potency than GalNAc-ASO and higher renal proximal-tubule accumulation.",
+          "tool": "craftbio-delivery",
+          "tool_version": "wp06-1.0.0",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "provenance_sha256": "bcf1c38907fc85fafb707fa735ede8a62cd495f87b5cd67d814901d3e2d10633",
+          "details": {
+            "conjugate_class": "unconjugated_reference",
+            "attachment_site": "none",
+            "linker": "none",
+            "valency": 3,
+            "uptake_proxy_0_1": 0.62,
+            "endosomal_escape_proxy_0_1": 0.35,
+            "target_tissue": "liver"
+          }
+        }
+      ]
+    }
+  ],
+  "delivery_dossiers": {
+    "EDIT-PNPLA3-CAS9-FE-01": {
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 1495.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 96.0,
+          "pdi": 0.088,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                76.8,
+                115.2
+              ],
+              "pdi_ci": [
+                0.038,
+                0.138
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 96.0,
+              "pred_pdi": 0.088,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "5a6f03b844776c718366bf9634416e362e41b4930898cf0ba7a079c89aef1b2f"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-BE-01": {
+      "candidate_id": "EDIT-PNPLA3-BE-01",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 5200,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 1690.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 96.7,
+          "pdi": 0.091,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                77.4,
+                116.0
+              ],
+              "pdi_ci": [
+                0.041,
+                0.141
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.7 nm, PDI=0.091, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "4b5b87748e8869c56597c10ada09737436e267a66153f66f975ca3b860002b82",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 96.7,
+              "pred_pdi": 0.091,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "0f91f1dd9ee166a60027c84a06d5066702c293f7525a4a6e7ab79b73a3ae67e5"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-PE-01": {
+      "candidate_id": "EDIT-PNPLA3-PE-01",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 6400,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 2080.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 97.9,
+          "pdi": 0.097,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                78.3,
+                117.5
+              ],
+              "pdi_ci": [
+                0.047,
+                0.147
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=97.9 nm, PDI=0.097, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "615f5af0c055bef1b84d534392b2e0b60176ad1ca04a5cffea565b1ad21274b9",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 97.9,
+              "pred_pdi": 0.097,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "cf586208b7c71af7b9be49b2c91195fe91589b1a4417117b723a7f6b2eeb89e8"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-CAS9-FE-02": {
+      "candidate_id": "EDIT-PNPLA3-CAS9-FE-02",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 1495.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 96.0,
+          "pdi": 0.088,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                76.8,
+                115.2
+              ],
+              "pdi_ci": [
+                0.038,
+                0.138
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 96.0,
+              "pred_pdi": 0.088,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "5a6f03b844776c718366bf9634416e362e41b4930898cf0ba7a079c89aef1b2f"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-BE-02": {
+      "candidate_id": "EDIT-PNPLA3-BE-02",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 5200,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 1690.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 96.7,
+          "pdi": 0.091,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                77.4,
+                116.0
+              ],
+              "pdi_ci": [
+                0.041,
+                0.141
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.7 nm, PDI=0.091, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "4b5b87748e8869c56597c10ada09737436e267a66153f66f975ca3b860002b82",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 96.7,
+              "pred_pdi": 0.091,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "0f91f1dd9ee166a60027c84a06d5066702c293f7525a4a6e7ab79b73a3ae67e5"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-PE-02": {
+      "candidate_id": "EDIT-PNPLA3-PE-02",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 6400,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 2080.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 97.9,
+          "pdi": 0.097,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                78.3,
+                117.5
+              ],
+              "pdi_ci": [
+                0.047,
+                0.147
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=97.9 nm, PDI=0.097, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "615f5af0c055bef1b84d534392b2e0b60176ad1ca04a5cffea565b1ad21274b9",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 97.9,
+              "pred_pdi": 0.097,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "cf586208b7c71af7b9be49b2c91195fe91589b1a4417117b723a7f6b2eeb89e8"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER": {
+      "candidate_id": "EDIT-PNPLA3-NEG-OFFTARGET-BYSTANDER",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": {
+        "schema_version": "craftbio-wp06-lnp/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "target_tissue": "liver",
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "inputs": {
+          "payload_type": "crispr_mrna_sgrna",
+          "payload_nt_length": 4600,
+          "payload_strands": 1,
+          "ionizable_lipid": "SM-102",
+          "ionizable_pka_source": "Sabnis et al., Mol Ther 2018; Hassett et al., Mol Ther Nucleic Acids 2019",
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "sort_modifier": "none",
+          "molar_ratios_mol_pct": {
+            "ionizable": 50.0,
+            "helper": 10.0,
+            "sterol": 38.5,
+            "peg": 1.5,
+            "sort": 0.0,
+            "sum": 100.0
+          },
+          "np_ratio": 6.0,
+          "payload_conc_mg_ml": 0.15,
+          "buffer": "acetate_pH4.5",
+          "process_descriptor": {
+            "frr_aqueous_to_ethanol": 3.0,
+            "tfr_ml_min": 12.0,
+            "mixing_ph": 4.5,
+            "final_buffer": "Tris_sucrose_pH7.4",
+            "note": "Descriptive process parameters for in silico modeling only; not a wet-lab SOP."
+          }
+        },
+        "computed_stoichiometry": {
+          "evidence_type": "computed",
+          "payload_mw_kda": 1495.0,
+          "avg_lipid_mw_da": 620.6,
+          "ionizable_amines_per_mol": 1.0,
+          "mol_ionizable_per_mol_phosphate": 6.0,
+          "mol_total_lipid_per_mol_phosphate": 12.0,
+          "lipid_to_payload_mass_ratio_ww": 22.91,
+          "total_lipid_conc_mg_ml": 3.437,
+          "equations": {
+            "payload_mw_kda": "N_nt * mw_per_nt_da * strands / 1000",
+            "avg_lipid_mw_da": "sum(f_i * MW_i)",
+            "lipid_to_payload_ww": "((N/P) / (n_amines * f_ion)) * avg_lipid_mw_da / mw_per_nt_da"
+          }
+        },
+        "biophysical_proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "hydrodynamic_diameter_nm": 96.0,
+          "pdi": 0.088,
+          "encapsulation_efficiency_pct": 95.0,
+          "apparent_pka": 6.68,
+          "protonated_fraction_ph74": 0.16,
+          "protonated_fraction_ph55": 0.938,
+          "protonation_delta_74_to_55": 0.778,
+          "surface_zeta_proxy_ph74_mv": 0.5,
+          "surface_zeta_proxy_ph55_mv": 31.4,
+          "colloidal_stability_proxy_0_1": 0.98,
+          "endosomal_escape_proxy_0_1": 0.717,
+          "tissue_tropism": {
+            "target_tissue": "liver",
+            "expected_class": "high_hepatic_apoe_ldlr_expected",
+            "score_0_1": 0.85,
+            "rationale": "Fast-shedding C14 PEG-lipid + neutral pH 7.4 LNP (<=115 nm) matches human ApoE-LDLR hepatocyte uptake precedent (Onpattro/Spikevax hepatic physiology)."
+          },
+          "tolerability_immunogenicity_proxy_0_1": 0.79
+        },
+        "applicability_domain": {
+          "ad_status": "in_domain",
+          "abstain": false,
+          "ood_reasons": [],
+          "borderline_reasons": []
+        },
+        "biomolcraft_reference": {
+          "invoked": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_lnp_stoichiometry_encapsulation",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.9785,
+            "unit": "lnp_physicochemical_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "exact_stoichiometry_plus_uncalibrated_biophysical_bounds",
+              "size_nm_ci": [
+                76.8,
+                115.2
+              ],
+              "pdi_ci": [
+                0.038,
+                0.138
+              ],
+              "ee_pct_ci": [
+                85.0,
+                99.0
+              ],
+              "summary": "Exact mass/charge stoichiometry; size/PDI/EE/stability are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Stoichiometry exact (N/P=6.0, lipid:payload=22.91:1 w/w); uncalibrated proxies within target window (size=96.0 nm, PDI=0.088, EE=95.0%)",
+            "tool": "craftbio-delivery+biomolcraft-cli",
+            "tool_version": "wp06-1.0.0 / biomolcraft-cli 1.3.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "b1efb1bd87d18dc5a9058781547ca90a88a37f3ec662f5a6fe7492c40fad2c53",
+            "details": {
+              "lipid_to_payload_ww": 22.91,
+              "pred_size_nm": 96.0,
+              "pred_pdi": 0.088,
+              "pred_ee_pct": 95.0,
+              "colloidal_stability_proxy": 0.98
+            }
+          },
+          {
+            "endpoint_id": "deliv_lnp_endosomal_tropism_safety",
+            "modality": "mrna_linear",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.7788,
+            "unit": "lnp_escape_tropism_safety_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "henderson_hasselbalch_plus_uncalibrated_tropism_safety_bounds",
+              "pka_ci": [
+                6.43,
+                6.93
+              ],
+              "summary": "pKa protonation switch computed analytically; escape/tropism/CARPA are uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "pKa=6.68 (delta_prot=0.778), escape=0.717, tropism=high_hepatic_apoe_ldlr_expected, tolerability=0.79 (uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "1011c7b7c51eacfa057ff565ce58ce13f3de3916dbdf194667ce9c69d4daebc1",
+            "details": {
+              "apparent_pka": 6.68,
+              "protonation_delta_74_to_55": 0.778,
+              "zeta_ph74_mv": 0.5,
+              "endosomal_escape_proxy": 0.717,
+              "tropism_class": "high_hepatic_apoe_ldlr_expected",
+              "tolerability_proxy": 0.79
+            }
+          }
+        ],
+        "dossier_sha256": "5a6f03b844776c718366bf9634416e362e41b4930898cf0ba7a079c89aef1b2f"
+      },
+      "conjugate_dossier": null,
+      "vector_dossier": null
+    },
+    "OLIGO-PNPLA3-SIRNA_GALNAC-01": {
+      "candidate_id": "OLIGO-PNPLA3-SIRNA_GALNAC-01",
+      "delivery_route_class": "galnac_conjugate",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": null,
+      "conjugate_dossier": {
+        "schema_version": "craftbio-wp06-conjugate/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "target_tissue": "liver",
+        "conjugate_class": "galnac",
+        "attachment_site": "3_prime_sense",
+        "linker": "L96_triantennary_prolinol",
+        "linker_metadata": {
+          "cleavability": "intracellular_endosomal_nuclease_cleavable_phosphodiester_spacer",
+          "spacing_angstrom": 20.0,
+          "stability_score": 0.9,
+          "precedent": "Clinical hepatocyte GalNAc-siRNA standard (givosiran/inclisiran/vutrisiran L96 class)",
+          "source": "Nair et al., JACS 2014 (PMID:25315809)"
+        },
+        "valency": 3,
+        "lipid_moiety": null,
+        "antibody_spec": null,
+        "proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "receptor_or_albumin_affinity_proxy": "Kd_proxy ~ 1-10 nM (triantennary ASGPR CRD cluster avidity; uncalibrated)",
+          "cellular_uptake_or_retention_proxy_0_1": 0.81,
+          "endosomal_escape_proxy_0_1": 0.48,
+          "composite_readiness_0_1": 0.6615
+        },
+        "wp04_cargo_coupling": {
+          "cargo_serum_stability_verdict": "pass",
+          "cargo_innate_verdict": "pass"
+        },
+        "hard_fail_reasons": [],
+        "flag_reasons": [],
+        "mechanistic_notes": [
+          "GalNAc achieves high hepatocyte endocytosis via ASGPR recycling (~500k copies/cell), but cytosolic endosomal escape (~1-2% fraction) remains the dominant PD bottleneck."
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_conjugate_targeting_uptake",
+            "modality": "sirna_galnac",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.6615,
+            "unit": "conjugate_delivery_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "mechanistic_sar_bounds_uncalibrated",
+              "uptake_ci": [
+                0.63,
+                0.96
+              ],
+              "escape_ci": [
+                0.3,
+                0.63
+              ],
+              "summary": "Receptor/albumin uptake and endosomal escape are literature-anchored uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "pass",
+            "reason": "Mechanistically sound galnac conjugate descriptor for liver (uptake=0.81, escape=0.48; uncalibrated_pending_wp02)",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "5a950b2f8187f75ae508b9a119d37d1075f350baf6ba9f4fe1d651265caeaac2",
+            "details": {
+              "conjugate_class": "galnac",
+              "attachment_site": "3_prime_sense",
+              "linker": "L96_triantennary_prolinol",
+              "valency": 3,
+              "uptake_proxy_0_1": 0.81,
+              "endosomal_escape_proxy_0_1": 0.48,
+              "target_tissue": "liver"
+            }
+          }
+        ],
+        "dossier_sha256": "71360ed76bdbb9f0b781e53d601399700d12a86ac6897b5b388f2e7f1583b981"
+      },
+      "vector_dossier": null
+    },
+    "OLIGO-PNPLA3-ASO_GAPMER-01": {
+      "candidate_id": "OLIGO-PNPLA3-ASO_GAPMER-01",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "liver",
+      "delivery_criterion": "wp06_conditional_uncalibrated",
+      "lnp_dossier": null,
+      "conjugate_dossier": {
+        "schema_version": "craftbio-wp06-conjugate/1.0",
+        "descriptor_only": true,
+        "no_wet_recipe_or_purchase": true,
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "aso_gapmer",
+        "target_tissue": "liver",
+        "conjugate_class": "unconjugated_reference",
+        "attachment_site": "none",
+        "linker": "none",
+        "linker_metadata": {
+          "type": "none"
+        },
+        "valency": null,
+        "lipid_moiety": null,
+        "antibody_spec": null,
+        "proxies": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "receptor_or_albumin_affinity_proxy": "Gymnotic phosphorothioate (PS) plasma protein binding + scavenger receptor uptake (liver/kidney)",
+          "cellular_uptake_or_retention_proxy_0_1": 0.62,
+          "endosomal_escape_proxy_0_1": 0.35,
+          "composite_readiness_0_1": 0.4985
+        },
+        "wp04_cargo_coupling": {
+          "cargo_serum_stability_verdict": "pass",
+          "cargo_innate_verdict": "pass"
+        },
+        "hard_fail_reasons": [],
+        "flag_reasons": [
+          "Unconjugated gymnotic PS-ASO has 5-10x lower hepatocyte potency than GalNAc-ASO and higher renal proximal-tubule accumulation."
+        ],
+        "mechanistic_notes": [
+          "PS-backbone ASO achieves moderate hepatic uptake without GalNAc, but GalNAc conjugation is typically required for low-dose hepatic MASLD efficacy."
+        ],
+        "allowlist_version": "1.0.0",
+        "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+        "endpoints": [
+          {
+            "endpoint_id": "deliv_conjugate_targeting_uptake",
+            "modality": "aso_gapmer",
+            "indication": "MASLD",
+            "human_target": "PNPLA3",
+            "value": 0.4985,
+            "unit": "conjugate_delivery_readiness_0_1",
+            "evidence_type": "predicted",
+            "uncertainty": {
+              "method": "mechanistic_sar_bounds_uncalibrated",
+              "uptake_ci": [
+                0.44,
+                0.77
+              ],
+              "escape_ci": [
+                0.17,
+                0.5
+              ],
+              "summary": "Receptor/albumin uptake and endosomal escape are literature-anchored uncalibrated_pending_wp02 proxies."
+            },
+            "ad_status": "in_domain",
+            "abstain": false,
+            "verdict": "flag",
+            "reason": "Unconjugated gymnotic PS-ASO has 5-10x lower hepatocyte potency than GalNAc-ASO and higher renal proximal-tubule accumulation.",
+            "tool": "craftbio-delivery",
+            "tool_version": "wp06-1.0.0",
+            "calibration_status": "uncalibrated_pending_wp02",
+            "provenance_sha256": "bcf1c38907fc85fafb707fa735ede8a62cd495f87b5cd67d814901d3e2d10633",
+            "details": {
+              "conjugate_class": "unconjugated_reference",
+              "attachment_site": "none",
+              "linker": "none",
+              "valency": 3,
+              "uptake_proxy_0_1": 0.62,
+              "endosomal_escape_proxy_0_1": 0.35,
+              "target_tissue": "liver"
+            }
+          }
+        ],
+        "dossier_sha256": "81723ed6f711f4fd7250029dde53d59cf5fbc80ad95b112b7245ab78259d1028"
+      },
+      "vector_dossier": null
+    }
+  },
+  "assessment_canonical_sha256": "39219b4df6c9270fdc8a117019a4549e95f772ba0fc83c2fec495d6162cc2373"
+}

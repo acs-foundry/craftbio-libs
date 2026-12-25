@@ -1,0 +1,7 @@
+candidate_id,human_target,indication,modality,region_id,start_1based,end_1based,delta_g_open_kcal_mol,mean_sasa_proxy_0_1,verdict,snp_overlaps_seed_or_pam,splice_site_distance_nt
+APT-VEGFA-SL-FULL-01,VEGFA,diabetes,aptamer,aptamer_target_binding_epitope,17,26,0.0,0.35,flagged_buried_epitope,False,
+APT-VEGFA-SL-TRUNC-02,VEGFA,diabetes,aptamer,aptamer_target_binding_epitope,8,17,0.0,0.329,flagged_buried_epitope,False,
+APT-VEGFA-SL-STAB-03,VEGFA,diabetes,aptamer,aptamer_target_binding_epitope,11,14,0.0,0.406,favorable_proxy,False,
+APT-VEGFA-G4-04,VEGFA,diabetes,aptamer,aptamer_target_binding_epitope,6,23,0.0,0.567,favorable_proxy,False,
+APT-VEGFA-NEG-UNMOD-UNFOLDED,VEGFA,diabetes,aptamer,aptamer_target_binding_epitope,1,26,0.0,0.625,favorable_proxy,False,
+CASS-VEGFA-LNP_CPG_DEPLETED_PDNA,VEGFA,diabetes,plasmid_dna_vector,cassette_5prime_promoter_or_header_proxy,1,30,5.42,0.55,favorable_proxy,False,

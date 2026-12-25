@@ -1,0 +1,263 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP12-MEMBRANE-MRNA_FGF21_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "FGF21"
+    ],
+    "modalities": [
+      "circrna",
+      "mrna_linear",
+      "sarna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-pilot-membrane-proxy/1.0",
+    "url_or_path": "structure/wp12/pilots/mrna_fgf21_masld/membrane_proxy.json",
+    "version": "1.0.0",
+    "sha256": "5565563cbb709c8836930f5e064eb5f7dcb3a8f10ca078d385e2985690cf16cd",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "original_sha256": "5565563cbb709c8836930f5e064eb5f7dcb3a8f10ca078d385e2985690cf16cd"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-pilot-membrane-proxy/1.0",
+    "pilot_slug": "mrna_fgf21_masld",
+    "n_candidates": 4,
+    "membranes": [
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "279327225345c51436ba4bd4df2106d8c307ad90870bbd8189e5094de8358106"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "circrna",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "771e76e054ea7f509bfd2760601e880ad391d2ef598f2736159bc7213ba68fb8"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "sarna",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "0d491830e2cb707e0a66de9a98fbc544f970a7202865e6f7c19d9224fb529086"
+      },
+      {
+        "schema_version": "craftbio-wp12-membrane-proxy/1.0",
+        "construct_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+        "human_target": "FGF21",
+        "indication": "MASLD",
+        "modality": "mrna_linear",
+        "membrane_class": "lnp_endosomal_membrane",
+        "evidence_type": "predicted",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "ad_status": "in_domain",
+        "abstain": false,
+        "verdict": "conditional_proxy_ok",
+        "composition_inputs": {
+          "ionizable_lipid": "SM-102",
+          "apparent_pka": 6.68,
+          "helper_lipid": "DSPC",
+          "sterol": "cholesterol",
+          "peg_lipid": "DMG-PEG2000",
+          "np_ratio": 6.0,
+          "ionizable_mol_pct": 50.0,
+          "peg_mol_pct": 1.5
+        },
+        "computed_henderson_hasselbalch": {
+          "evidence_type": "computed",
+          "f_protonated_pH_7_4": 0.16,
+          "f_protonated_pH_6_0_early_endosome": 0.8272,
+          "f_protonated_pH_5_5_late_endosome": 0.938,
+          "delta_f_protonation_switch_7p4_to_5p5": 0.778
+        },
+        "predicted_endosomal_disruption_proxy": {
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "membrane_disruption_index_0_1": 0.608,
+          "helper_phase_geometry": "cylindrical_bilayer_stabilizer",
+          "peg_shedding_profile": "fast_hepatic_apoe_permissive",
+          "physiological_pH74_cationic_risk_flag": false,
+          "claims_calibrated_f_esc": false,
+          "literature_escape_context": "Typical experimental LNP cytosolic RNA escape fraction f_esc is <1-5% and cannot be inferred quantitatively without G7 cellular assays."
+        },
+        "uncertainty": {
+          "level": "high",
+          "summary": "Henderson-Hasselbalch delta_f_prot=0.778 (computed) -> H_II Membrane Disruption Index=0.608 (predicted, uncalibrated_pending_wp02; does NOT claim calibrated f_esc or bilayer MD).",
+          "applicability_domain_status": "in_domain"
+        },
+        "limitations": [
+          "Heuristic H_II phase-disruption proxy only; NOT Martini coarse-grained or all-atom lipid-bilayer MD.",
+          "Does NOT predict calibrated cytosolic endosomal escape fraction f_esc or anti-PEG/CARPA reactogenicity."
+        ],
+        "membrane_sha256": "6e159a30b201fd0fd4afe1c4ddfac876401ebcf239a66608f073f4d86f3d71e8"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-12 endosomal membrane / LNP Henderson-Hasselbalch / peptide Eisenberg muH / governed vector surface proxies for mrna_fgf21_masld; uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "4ada010fd94cb48785d88b82e8e8ce345884a99e5b690674ae5fdac6f8bf8c92"
+}

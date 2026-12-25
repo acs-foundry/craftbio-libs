@@ -1,0 +1,147 @@
+{
+  "schema_version": "craftbio-wp07-wp08-handoff-bundle/1.0",
+  "descriptor_only": true,
+  "no_purchasing_or_wet_execution": true,
+  "pilot_slug": "mrna_fgf21_masld",
+  "campaign_g6_decision": "conditional_pass",
+  "n_candidates": 4,
+  "handoffs": [
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "iv",
+        "dose_mg": 14.0,
+        "dose_nmol": 58.848,
+        "interval_h": 336.0,
+        "interval_days": 14.0,
+        "n_doses": 3,
+        "total_duration_h": 1008.0
+      },
+      "projected_annual_api_mg_per_patient": 364.98,
+      "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 18.662,
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+        "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "3857eae196e908d53bd36337e1a7bd404f4dd4aaf2176386d2cc4a569a185375"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "RNA-FGF21-CIRCRNA-PIE-IRES",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "iv",
+        "dose_mg": 14.0,
+        "dose_nmol": 85.47,
+        "interval_h": 336.0,
+        "interval_days": 14.0,
+        "n_doses": 3,
+        "total_duration_h": 1008.0
+      },
+      "projected_annual_api_mg_per_patient": 364.98,
+      "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 18.662,
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+        "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "7d8495ac3793959eeb3e0ba3d1f1199e181976833a467ee426c7d6f19752d115"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "RNA-FGF21-SARNA-SUBGENOMIC",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "g6_decision": "conditional_pass",
+      "projected_clinical_regimen": {
+        "route": "iv",
+        "dose_mg": 14.0,
+        "dose_nmol": 73.762,
+        "interval_h": 336.0,
+        "interval_days": 14.0,
+        "n_doses": 3,
+        "total_duration_h": 1008.0
+      },
+      "projected_annual_api_mg_per_patient": 364.98,
+      "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 18.662,
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+        "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "f5a860f22c8cab89eeb9907beafd61571f6f2c3f7a7fa33537964225e8afe1ff"
+    },
+    {
+      "schema_version": "craftbio-wp07-to-wp08-cmc-handoff/1.0",
+      "descriptor_only": true,
+      "no_purchasing_or_wet_execution": true,
+      "candidate_id": "RNA-FGF21-MRNA-NEG-UNCAPPED",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "g6_decision": "fail",
+      "projected_clinical_regimen": {
+        "route": "iv",
+        "dose_mg": 14.0,
+        "dose_nmol": 102.32,
+        "interval_h": 336.0,
+        "interval_days": 14.0,
+        "n_doses": 3,
+        "total_duration_h": 1008.0
+      },
+      "projected_annual_api_mg_per_patient": 364.98,
+      "sc_injection_volume_note": "IV administration (14.0 mg); sterile dilution & stability in infusion bag required.",
+      "pk_stability_requirements": {
+        "target_plasma_t_half_h": 18.662,
+        "target_tissue": "liver",
+        "delivery_route_class": "lnp_formulation",
+        "repeat_dosing_feasible": true
+      },
+      "feedback_to_wp04_wp06_falsification_triggers": [
+        "Revoke WP-04/WP-06 conditional_pass if measured human serum t1/2 falls >5x below predicted (18.662 h).",
+        "Revoke WP-06 delivery choice (lnp_formulation) if measured cellular endosomal escape or target-tissue Kp falls >3x below model assumption.",
+        "Revoke G6 conditional_pass if preclinical tox NOAEL yields safety margin <3x vs projected human clinical dose."
+      ],
+      "calibration_status": "uncalibrated_pending_wp02",
+      "handoff_sha256": "59cb7b95a6c75bc4497b8fcfa5358921ecf217b06ce1d47c322ec9ea7afddc88"
+    }
+  ],
+  "bundle_sha256": "07cea8b6cb61dc7f56c6d1481d31c9af71cafc1166e8a4b1f4b4c091efcb0b6c"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp05-pilot-summary/1.0",
+  "batch_name": "somatic_editing_pnpla3",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "n_constructs": 9,
+  "g3_campaign_decision": "conditional_pass",
+  "g4_campaign_decision": "conditional_pass",
+  "g4_counts": {
+    "total": 9,
+    "g4_pass": 0,
+    "g4_conditional_pass": 8,
+    "g4_fail": 1
+  },
+  "delivery_criterion": "pending_wp06",
+  "constructs_bundle_sha256": "1d9d5e3b4b9ab5f581d3651340d1acaf467ff110aa1af79ed6eef24549157449",
+  "g4_assessment_sha256": "8290f1b0d874f52d953210025439959a239ae76243070822cd76bc9338cbb444",
+  "ledger": {
+    "path": "wp05_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 39,
+    "negative_results_preserved": 3,
+    "gate_decisions_preserved": 11,
+    "final_chain_sha256": "eefd224fddbc3d2f05606e513ed54fd4c17447afc0e1250b8150c7124aabb902"
+  },
+  "out_dir": "/home/acs/Projects/dev/data/craftbio-libs/design/wp05/pilots/somatic_editing_pnpla3_masld"
+}

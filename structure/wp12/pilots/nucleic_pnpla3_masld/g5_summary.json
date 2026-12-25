@@ -1,0 +1,100 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-WP12-G5-SUMMARY-NUCLEIC_PNPLA3_MASLD",
+  "created_at": "2026-12-25T20:00:00Z",
+  "source": {
+    "component": "craftbio_struct",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "aso_gapmer",
+      "sirna_galnac",
+      "somatic_crispr_cas9",
+      "somatic_prime_editing"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp12_craftbio_struct:craftbio-wp12-g5-pilot-summary/1.0",
+    "url_or_path": "structure/wp12/pilots/nucleic_pnpla3_masld/g5_summary.json",
+    "version": "1.0.0",
+    "sha256": "92f66a795898f1893d0e276454d094152388c31c7753a6b35bea7e690d9a9932",
+    "date": "2026-12-25T20:00:00Z",
+    "original_schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "original_sha256": "92f66a795898f1893d0e276454d094152388c31c7753a6b35bea7e690d9a9932"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp12-g5-pilot-summary/1.0",
+    "pilot_slug": "nucleic_pnpla3_masld",
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "indications": [
+      "MASLD"
+    ],
+    "modalities": [
+      "aso_gapmer",
+      "sirna_galnac",
+      "somatic_crispr_cas9",
+      "somatic_prime_editing"
+    ],
+    "n_candidates": 12,
+    "counts": {
+      "g5_pass": 0,
+      "g5_conditional_pass": 11,
+      "g5_fail": 1
+    },
+    "campaign_g5_decision": "conditional_pass",
+    "failed_candidate_ids": [
+      "NUC-PNPLA3-005"
+    ],
+    "abstained_3d_candidate_ids": [],
+    "artifacts": {
+      "structural_assessment_sha256": "e4afe1d9a7f00c142358907f192a43614dd635e39a287c16110684928bb87a16",
+      "complex_models_sha256": "2835a8d34f914d91c26f90fb9a260dd8b0fb3dd5df0d32ab9ee566784a980ffa",
+      "membrane_proxy_sha256": "6873083c2c3e2f6415ff4a0bbcdf2c8d456ba03a9f32548defa96363db72c457",
+      "accessibility_map_csv": "accessibility_map.csv",
+      "ledger_path": "wp12_ledger.jsonl",
+      "ledger_entries": 26,
+      "ledger_negatives_preserved": 2,
+      "ledger_final_chain_sha256": "f0c5e3258dae33cecc7cadab6ec13778c9342d86ce4658fb81b6aacdd3e5471d"
+    },
+    "g5_honesty_guarantees": {
+      "all_hypotheses_labeled_predicted": true,
+      "zero_measured_claims": true,
+      "zero_unconditional_pass": true,
+      "does_not_promote_g4_g6_g8_g9": true
+    }
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Pilot nucleic_pnpla3_masld Gate G5=conditional_pass (conditional_pass=11, fail=1, pass=0); all predicted.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "7cfb1bbcf92e462b7c4868dcac4a9997ef64bd515ea37c40db28162135bf2182"
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": "craftbio-wp06-before-after-g4/1.0",
+  "pilot_slug": "nucleic_pnpla3_masld",
+  "indications": [
+    "MASLD"
+  ],
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "before": {
+    "delivery_criterion": "pending_wp06",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 12,
+      "g4_pass": 0,
+      "g4_conditional_pass": 12,
+      "g4_fail": 0
+    }
+  },
+  "after": {
+    "delivery_criterion": "wp06_conditional_uncalibrated",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 12,
+      "g4_pass": 0,
+      "g4_conditional_pass": 12,
+      "g4_fail": 0
+    }
+  },
+  "n_candidates_g4_decision_changed": 0,
+  "candidate_diffs": [
+    {
+      "candidate_id": "NUC-PNPLA3-007",
+      "modality": "somatic_crispr_cas9",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-008",
+      "modality": "somatic_crispr_cas9",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-009",
+      "modality": "somatic_crispr_cas9",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, nuc_genotoxicity_reactogenicity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-010",
+      "modality": "somatic_prime_editing",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-011",
+      "modality": "somatic_prime_editing",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-012",
+      "modality": "somatic_prime_editing",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_formulation",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_lnp_endosomal_tropism_safety, deliv_lnp_stoichiometry_encapsulation, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-001",
+      "modality": "sirna_galnac",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "galnac_conjugate",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-004",
+      "modality": "aso_gapmer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-002",
+      "modality": "sirna_galnac",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "galnac_conjugate",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-003",
+      "modality": "sirna_galnac",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "galnac_conjugate",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "pass"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-005",
+      "modality": "aso_gapmer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "NUC-PNPLA3-006",
+      "modality": "aso_gapmer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "liver",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    }
+  ],
+  "handoff_bundle_sha256": "48b13e50e24afb1ff8bf7521c91d4e2307019a40166f7a93933e9bb4a869e94b",
+  "assessment_canonical_sha256": "fa1fe28a741dd58eff139bda728148a125a7e0985472c0a5fa916f7b667e8d83",
+  "ledger": {
+    "path": "g4_delivery_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 26,
+    "negative_results_preserved": 0,
+    "gate_decisions_preserved": 13,
+    "final_chain_sha256": "5bb9f3aba46c5161564f6bab2f1a36d3f7d9b492a1dc91f32bfdd2a287d5539a"
+  },
+  "summary_sha256": "add6aeefb3ed1d82574761a635dafdf5705cc4b82fd5b694fa883e140bc38bec"
+}

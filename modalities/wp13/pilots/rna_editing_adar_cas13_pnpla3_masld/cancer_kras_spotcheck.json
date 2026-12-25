@@ -1,0 +1,146 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-ADAR-CAS13-KRAS",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "cancer"
+    ],
+    "human_targets": [
+      "KRAS"
+    ],
+    "modalities": [
+      "somatic_adar",
+      "somatic_cas12_cas13"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-rna-editing-adar-cas13/1.0",
+    "url_or_path": "modalities/wp13/adar_cas13:KRAS",
+    "version": "1.0.0",
+    "sha256": "49a7e1613e63b02bbd789fbfe88d3f421c3481426e8feaeec97f57d327f92d15",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-rna-editing-adar-cas13/1.0",
+    "original_sha256": "49a7e1613e63b02bbd789fbfe88d3f421c3481426e8feaeec97f57d327f92d15"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-rna-editing-adar-cas13/1.0",
+    "modality_family_id": "rna_editing_adar_cas13",
+    "human_target": "KRAS",
+    "indication": "cancer",
+    "locus_id": "GRCH38-KRAS-EX2-01",
+    "somatic_only": true,
+    "offtarget_full_grch38_verified": false,
+    "n_variants": 3,
+    "n_negative_controls": 1,
+    "variants": [
+      {
+        "candidate_id": "WP13-ADAR-KRAS-01",
+        "modality": "somatic_adar",
+        "subtype": "adar_arrna_recruiting_guide_bystander_shielded",
+        "somatic_only": true,
+        "transient_rna_level_only": true,
+        "locus_id": "GRCH38-KRAS-EX2-01",
+        "target_adenosine_1based": 38,
+        "five_prime_neighbor_motif": "CAG",
+        "guide_rna_5to3": "GUCCACAAAAUGAUUCGGAAGGAGCCGGAGCGGCAAGGCACUCUUGCCUAC",
+        "length_nt": 51,
+        "bystander_adenosines_within_10nt": [
+          31,
+          34,
+          36,
+          42,
+          43,
+          47
+        ],
+        "bystander_ga_shields_applied": 6,
+        "target_delta_g_open_kcal_mol": 11.91,
+        "offtarget_scan": {
+          "n_offtarget_hits_mm_le_2": 0,
+          "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+          "full_grch38_verified": false,
+          "n_genes_indexed": 47
+        },
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Transient somatic ADAR A->I guide (51 nt, 6 G-A bystander shields); 47-gene prototype off-target scan only; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CAS13D-KRAS-02",
+        "modality": "somatic_cas12_cas13",
+        "subtype": "rfxcas13d_transcript_knockdown_guide",
+        "somatic_only": true,
+        "transient_rna_level_only": true,
+        "locus_id": "GRCH38-KRAS-EX2-01",
+        "spacer_rna_5to3": "CUGAAUUAGCUGUAUCGUCAAGGC",
+        "guide_rna_5to3": "CAACCCUACCAACUGGUCGGGGUUUGAAACCUGAAUUAGCUGUAUCGUCAAGGC",
+        "length_nt": 54,
+        "pfs_requirement": "none_strict_for_RfxCas13d (note: Cas13a/b require 3'-H PFS)",
+        "target_delta_g_open_kcal_mol": 13.6,
+        "turner_2004_grna_mfe_kcal_mol": -9.4,
+        "collateral_trans_cleavage_watch": true,
+        "offtarget_scan": {
+          "n_offtarget_hits_mm_le_2": 0,
+          "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+          "full_grch38_verified": false,
+          "n_genes_indexed": 47
+        },
+        "wp04_innate_safety_score_0_1": 0.8808,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Transient somatic RfxCas13d guide (DR+24nt spacer); collateral trans-cleavage & full transcriptome off-target require G7 RNA-seq."
+      },
+      {
+        "candidate_id": "WP13-RNAEDIT-NEG-KRAS-03",
+        "modality": "somatic_adar",
+        "subtype": "negative_control_unshielded_bystander_tlr_polyu",
+        "somatic_only": true,
+        "transient_rna_level_only": true,
+        "locus_id": "GRCH38-KRAS-EX2-01",
+        "guide_rna_5to3": "UGUGUGUCCUUCAUUUUUGUGUGUGUCCACAAAAUGAUUCGGAAGGAGC",
+        "length_nt": 49,
+        "bystander_ga_shields_applied": 0,
+        "offtarget_scan": {
+          "n_offtarget_hits_mm_le_2": 0,
+          "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38",
+          "full_grch38_verified": false,
+          "n_genes_indexed": 47
+        },
+        "wp04_innate_safety_score_0_1": 0.12,
+        "verdict": "fail",
+        "is_negative_control": true,
+        "rationale": "Preserved negative control: poly-U + TLR7/8 UGUGU/GUCCUUCAA motifs and zero bystander G-A shielding -> FAIL."
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Transient somatic ADAR/Cas13 RNA guides (indexed_prototype_47_human_genes_not_full_grch38, full_grch38_verified=False); cellular editing/collateral cleavage uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "2e0b3e001ef61d76de29c74fb82bb0077185fa63f02b030f49e44dee74378760"
+}

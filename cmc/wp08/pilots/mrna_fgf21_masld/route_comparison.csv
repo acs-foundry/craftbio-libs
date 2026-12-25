@@ -1,0 +1,5 @@
+candidate_id,modality,upstream_g6,g8_decision,route_id,selected,applicable,overall_yield_pct,net_api_g_year_100pts,gross_input_g_year_100pts,lipid_total_g_year_100pts,cost_min_usd_est,cost_base_usd_est,cost_high_usd_est,cost_evidence_type
+RNA-FGF21-MRNA-CAP1-M1PSI,mrna_linear,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,32.65,36.498,111.8021,1019.7185,314897.0,449853.0,787242.0,assumption
+RNA-FGF21-CIRCRNA-PIE-IRES,circrna,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,17.81,36.498,204.9705,1019.7185,393158.0,561655.0,982896.0,assumption
+RNA-FGF21-SARNA-SUBGENOMIC,sarna,conditional_pass,conditional_pass,ivt_rna_plus_lnp_formulation,True,True,19.48,36.498,187.3306,1019.7185,378341.0,540487.0,945852.0,assumption
+RNA-FGF21-MRNA-NEG-UNCAPPED,mrna_linear,fail,fail,ivt_rna_plus_lnp_formulation,True,True,32.65,36.498,111.8021,1019.7185,314897.0,449853.0,787242.0,assumption

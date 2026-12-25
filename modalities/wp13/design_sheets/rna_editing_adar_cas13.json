@@ -1,0 +1,141 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "protocol_pnt",
+  "envelope_id": "ENV-WP13-SHEET-RNA_EDITING_ADAR_CAS13",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "rna_editing_adar_cas13"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-design-sheet/1.0",
+    "url_or_path": "modalities/wp13/design_sheets/rna_editing_adar_cas13.json",
+    "version": "1.0.0",
+    "sha256": "be97f9aa412330ef1344c1511c3c0eeebb9e66e7bc9bd84347f3be0d10e16c94",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-design-sheet/1.0",
+    "original_sha256": "be97f9aa412330ef1344c1511c3c0eeebb9e66e7bc9bd84347f3be0d10e16c94"
+  },
+  "evidence_type": "assumption",
+  "payload": {
+    "schema_version": "craftbio-wp13-design-sheet/1.0",
+    "modality_family_id": "rna_editing_adar_cas13",
+    "title": "Transient Somatic RNA Editing (ADAR A->I) & RNA Knockdown (Cas13)",
+    "extends": [
+      "craftbio_rna.oligo_editing_designer",
+      "craftbio_develop.offtarget_index",
+      "craftbio_struct.accessibility"
+    ],
+    "therapeutic_fit": {
+      "diabetes": "Reversible RNA-level modulation of metabolic/beta-cell stress transcripts (e.g. TXNIP, PTPN1) without permanent DNA DSBs.",
+      "MASLD": "Transient somatic hepatic A->I RNA editing or RfxCas13d knockdown of pathogenic alleles/transcripts (e.g. PNPLA3, HSD17B13, PCSK9).",
+      "cancer": "Somatic allele-selective transcript knockdown or nonsense-stop rescue on tumor targets (e.g. KRAS, TP53) without genomic translocations."
+    },
+    "subtypes": [
+      "adar_arrna_recruiting_guide (endogenous human ADAR1/ADAR2 recruitment; central C-A mismatch + bystander G-A shields)",
+      "rfxcas13d_transcript_knockdown_guide (23-30 nt spacer + 30 nt RfxCas13d DR; reversible RNA degradation)"
+    ],
+    "design_rules_and_constraints": [
+      "STRICTLY transient, reversible, somatic RNA-level targeting (`somatic_only=True`; germline or DNA-heritable modification hard-blocked).",
+      "ADAR guide: target adenosine in preferred 5'-U/A/C neighbor motif (avoid 5'-G suppression), place C opposite target A to boost deamination, and insert G-A mismatches opposite neighboring bystander adenosines within +/-10 nt.",
+      "Cas13d guide: 23-30 nt spacer free of poly-U (>=4 U), balanced GC (40-65%), low spacer self-structure (Turner-2004), and explicit collateral trans-cleavage monitoring flag.",
+      "Transcriptomic off-target scan via WP-04 `Grch38OffTargetIndex` (explicitly declaring 47-gene prototype index, `full_grch38_verified=False`)."
+    ],
+    "inputs_outputs_and_schema": {
+      "inputs": [
+        "WP-01 allowlisted human_target & indication",
+        "WP-03 GRCh38 target mRNA window",
+        "Editor mode (`adar_a_to_i | cas13d_knockdown`)",
+        "somatic_only=True"
+      ],
+      "outputs": [
+        "Guide RNA sequence & mismatch map",
+        "Bystander adenosine audit",
+        "Turner-2004 target opening DeltaG_open",
+        "47-gene off-target & WP-04 innate audit"
+      ],
+      "contract_schema": "craftbio-contract/1.0"
+    },
+    "reused_engines": [
+      "craftbio_rna.turner2004",
+      "craftbio_develop.offtarget_index",
+      "craftbio_develop.nucleic_endpoints",
+      "craftbio_struct.accessibility",
+      "craftbio_cmc.guardrails"
+    ],
+    "parameters_and_seeds": {
+      "default_seed": 20261225,
+      "adar_guide_len_nt": 61,
+      "cas13d_spacer_len_nt": 24,
+      "bystander_window_nt": 10
+    },
+    "ad_uncertainty_abstention": {
+      "applicability_domain": "Off-target index covers 47 allowlisted human genes (`full_grch38_verified=False`); cellular ADAR1/2 isoform levels and Cas13 collateral cleavage are uncalibrated.",
+      "abstention_policy": "Flag/fail high-bystander or off-target guides; cap Gate G5/G4 at conditional_pass pending transcriptome-wide RNA-seq.",
+      "calibration_status": "uncalibrated_pending_wp02"
+    },
+    "safety_and_scope_controls": [
+      "HARD BLOCK on `somatic_only=False` or `germline=True` (`VectorGovernanceError`).",
+      "Explicit dsRNA PKR/MDA5 innate sensor check for long ADAR guides (>50 nt) and Cas13 mammalian collateral RNA cleavage watch.",
+      "WP-01 allowlist + ComplianceGate + zero ordering/wet execution."
+    ],
+    "delivery_cmc_pk_handoff": {
+      "delivery_wp06": "ADAR short chemically stabilized arRNA via GalNAc/LNP; Cas13d requires LNP co-delivery of Cas13d mRNA + gRNA or governed AAV.",
+      "pkpd_wp07": "Reversible transient RNA turnover dynamics (no permanent genomic edit persistence; repeat dosing feasible with LNP/GalNAc).",
+      "cmc_wp08": "Phosphoramidite SPPS (short ADAR/Cas13 gRNA) or IVT + LNP co-formulation (Cas13d mRNA + gRNA); purity/endotoxin pending_measurement."
+    },
+    "datasets_and_licenses": [
+      "WP-03 GRCh38 benign human locus windows (Ensembl/RefSeq) + ADAR/Cas13 literature rules (Merkle Nat Biotechnol 2019; Wessels Nat Biotechnol 2020) + CraftBio WP-13 synthetic_labeled_v1 benchmark (MIT OR Apache-2.0)."
+    ],
+    "limitations": [
+      "Full human transcriptome GRCh38 FASTA not mounted (47-gene prototype off-target scan only).",
+      "No experimental A->I editing percentage, transcriptome-wide bystander RNA-seq, or Cas13 collateral cleavage calibration data."
+    ],
+    "experimental_validation_plan": [
+      "G7-1: Primary human hepatocyte / target cell amplicon NGS confirming target A->I editing % & local bystander profile (or qPCR knockdown for Cas13d).",
+      "G7-2: Whole-transcriptome RNA-seq quantifying transcriptome-wide off-target A->I edits / collateral cleavage + IFN/ISG innate panel."
+    ],
+    "date": "2026-12-25T21:00:00Z",
+    "sheet_sha256": "7d069171247b24a7c75a92682223d584d7970fd026b0815f0dfa322926ee1127"
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "WP-13 structured modality design sheet for rna_editing_adar_cas13; real experimental benchmarks remain not_evaluated.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "8f4af41e1975091fe079345188b7f71b8b455f4654e78f3cf3de33c265da3f66"
+}

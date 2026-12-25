@@ -1,0 +1,45 @@
+{
+  "all_reference_checks_passed": true,
+  "checks": {
+    "uucg_hairpin_4bp_stem": true,
+    "uucg_hairpin_negative_mfe": true,
+    "uucg_hairpin_zero_cg_clashes": true,
+    "uucg_hairpin_compact_rg": true,
+    "g4_motif_detected": true,
+    "g4_topology_selected": true,
+    "g4_zero_cg_clashes": true
+  },
+  "uucg_hairpin_summary": {
+    "dot_bracket": "((((....))))",
+    "turner_mfe_kcal_mol": -7.34,
+    "geometry": {
+      "n_nucleotides": 12,
+      "radius_of_gyration_a": 8.865,
+      "end_to_end_distance_a": 17.194,
+      "min_nonbonded_c4_distance_a": 7.214,
+      "coarse_clash_count_lt_2p5a": 0,
+      "mean_confidence_0_100": 70.0
+    },
+    "pdb_sha256": "51f81e20087009066a8ccdfb05a6d656c510e5bf1929eaf7f48a53cd7e901851"
+  },
+  "g4_summary": {
+    "topology_class": "g_quadruplex_stacked_tetrad_descriptor",
+    "g4_motifs": [
+      {
+        "start_1based": 1,
+        "end_1based": 18,
+        "motif": "GGGUAGGGUAGGGUAGGG",
+        "length_nt": 18
+      }
+    ],
+    "geometry": {
+      "n_nucleotides": 18,
+      "radius_of_gyration_a": 9.684,
+      "end_to_end_distance_a": 8.06,
+      "min_nonbonded_c4_distance_a": 4.967,
+      "coarse_clash_count_lt_2p5a": 0,
+      "mean_confidence_0_100": 61.33
+    },
+    "pdb_sha256": "2c32c6023eb13bfe75c906819019be0d00ed8c7613c942c1c7f847a01b366a3b"
+  }
+}

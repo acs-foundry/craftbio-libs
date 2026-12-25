@@ -1,0 +1,50 @@
+{
+  "tool_id": "craftbio-campaign",
+  "display_name": "CraftBio WP-10 DBTL Campaign & ModelRegistry Status (Read-Only)",
+  "binary_path": "craftbio-campaign",
+  "version_hint": "1.0.0",
+  "is_private": false,
+  "allows_external_network": false,
+  "capabilities": [
+    {
+      "id": "campaign.status",
+      "description": "Read-only summary of WP-10 CampaignState v1.2.0 lifecycle, guardrails, and ledger hash.",
+      "cli_subcommand": [
+        "status"
+      ],
+      "allows_external_network": false
+    },
+    {
+      "id": "campaign.gates",
+      "description": "Read-only G0-G10 gate states, stale flags, and per-pilot gate verdict matrix.",
+      "cli_subcommand": [
+        "gates"
+      ],
+      "allows_external_network": false
+    },
+    {
+      "id": "campaign.models",
+      "description": "Read-only centralized ModelRegistry with real WP-02/04/07 calibration metrics and AD limits.",
+      "cli_subcommand": [
+        "models"
+      ],
+      "allows_external_network": false
+    },
+    {
+      "id": "campaign.drift",
+      "description": "Read-only ModelRegistry drift alerts blocking unconditional gate promotion.",
+      "cli_subcommand": [
+        "drift"
+      ],
+      "allows_external_network": false
+    },
+    {
+      "id": "campaign.next_round",
+      "description": "Read-only explainable VOI Gate G7 next-round assay proposal (descriptor-only).",
+      "cli_subcommand": [
+        "next-round"
+      ],
+      "allows_external_network": false
+    }
+  ]
+}

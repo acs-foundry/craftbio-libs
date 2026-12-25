@@ -1,0 +1,150 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-CONJ-PEP-GLP1R",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_lipopeptide"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-conjugated-peptide-design/1.0",
+    "url_or_path": "modalities/wp13/conjugated_peptides:GLP1R",
+    "version": "1.0.0",
+    "sha256": "527e8087df652741da0ef58e3663699950d3a3fc75f15f31aafa3357db43448b",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-conjugated-peptide-design/1.0",
+    "original_sha256": "527e8087df652741da0ef58e3663699950d3a3fc75f15f31aafa3357db43448b"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-conjugated-peptide-design/1.0",
+    "modality_family_id": "conjugated_peptides",
+    "human_target": "GLP1R",
+    "indication": "diabetes",
+    "base_peptide_aa": "HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG",
+    "protected_pharmacophore_positions": [
+      1,
+      9
+    ],
+    "wp02_excluded_models_intact": true,
+    "n_variants": 4,
+    "n_negative_controls": 1,
+    "variants": [
+      {
+        "candidate_id": "WP13-CPEP-C18-K20-GLP1R-01",
+        "modality": "peptide_lipopeptide",
+        "conjugate_class": "lipid",
+        "attachment_position_1based": 20,
+        "attachment_residue": "K",
+        "attachment_site_type": "internal_Lys_epsilon_amine",
+        "linker": "gammaGlu_2xOEG",
+        "linker_cleavable": false,
+        "moiety": "C18_diacid_gammaGlu_OEG",
+        "pharmacophore_clash_detected": false,
+        "wp04_tepitope_low_immuno_prob": 0.72,
+        "wp04_tepitope_hotspots": 0,
+        "wp12_eisenberg_muH": 0.0597,
+        "wp06_conjugate_verdict": "flag",
+        "wp02_excluded_models_intact": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Positional lipid conjugate at pos 20 (K) clears pharmacophore; TepitoPe & Eisenberg audited; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CPEP-GALNAC-CTERM-GLP1R-02",
+        "modality": "peptide_lipopeptide",
+        "conjugate_class": "galnac",
+        "attachment_position_1based": 31,
+        "attachment_residue": "G",
+        "attachment_site_type": "C_terminal_amide_spacer",
+        "linker": "L96_triantennary_prolinol",
+        "linker_cleavable": true,
+        "moiety": "GalNAc3_L96",
+        "pharmacophore_clash_detected": false,
+        "wp04_tepitope_low_immuno_prob": 0.72,
+        "wp04_tepitope_hotspots": 0,
+        "wp12_eisenberg_muH": 0.0597,
+        "wp06_conjugate_verdict": "flag",
+        "wp02_excluded_models_intact": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Positional galnac conjugate at pos 31 (G) clears pharmacophore; TepitoPe & Eisenberg audited; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CPEP-AB-CTERM-GLP1R-03",
+        "modality": "peptide_lipopeptide",
+        "conjugate_class": "antibody",
+        "attachment_position_1based": 31,
+        "attachment_residue": "G",
+        "attachment_site_type": "site_specific_thiomab_Cys",
+        "linker": "GGFG",
+        "linker_cleavable": true,
+        "moiety": "site_specific_thiomab",
+        "pharmacophore_clash_detected": false,
+        "wp04_tepitope_low_immuno_prob": 0.72,
+        "wp04_tepitope_hotspots": 0,
+        "wp12_eisenberg_muH": 0.0597,
+        "wp06_conjugate_verdict": "flag",
+        "wp02_excluded_models_intact": true,
+        "verdict": "conditional_pass",
+        "is_negative_control": false,
+        "rationale": "Positional antibody conjugate at pos 31 (G) clears pharmacophore; TepitoPe & Eisenberg audited; uncalibrated_pending_wp02."
+      },
+      {
+        "candidate_id": "WP13-CPEP-NEG-NTERM-POS1-GLP1R-04",
+        "modality": "peptide_lipopeptide",
+        "conjugate_class": "lipid",
+        "attachment_position_1based": 1,
+        "attachment_residue": "H",
+        "attachment_site_type": "N_terminal_pharmacophore_clash",
+        "linker": "SMCC_noncleavable",
+        "linker_cleavable": false,
+        "moiety": "C18_diacid_gammaGlu_OEG",
+        "pharmacophore_clash_detected": true,
+        "wp04_tepitope_low_immuno_prob": 0.72,
+        "wp04_tepitope_hotspots": 0,
+        "wp12_eisenberg_muH": 0.0597,
+        "wp06_conjugate_verdict": "flag",
+        "wp02_excluded_models_intact": true,
+        "verdict": "fail",
+        "is_negative_control": true,
+        "rationale": "BLOCKED/FAIL: attachment at position 1 falls inside protected receptor pharmacophore core (1, 9)."
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Positional peptide conjugates audited via TepitoPe/Eisenberg/WP-06; AdmetCraft/SeqCraft excluded; EC50 shift & HSA Kd uncalibrated_pending_wp02.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "666135f07e29d65bc9fdbe95e4e6852627e46809ef4c9390b1e2910a16d3dc30"
+}

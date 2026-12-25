@@ -1,0 +1,1270 @@
+{
+  "schema_version": "craftbio-wp09-pilot-guidance-maps/1.0",
+  "pilot_slug": "mrna_fgf21_masld",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "lead_candidate_id": "RNA-FGF21-MRNA-CAP1-M1PSI",
+  "maps_by_candidate": {
+    "RNA-FGF21-MRNA-CAP1-M1PSI": {
+      "schema_version": "craftbio-wp09-guidance-map/1.0",
+      "descriptor_only": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "source_qc_spec_sha256": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5",
+      "catalog_version": "1.0.0",
+      "catalog_sha256": "22e5bf29472cc23fd98ccb58cb0b9decddc7673ba58bf7017cf98ca08fe61853",
+      "consulted_date": "2026-12-25",
+      "applicable_guidances_count": 9,
+      "applicable_guidances": [
+        {
+          "guidance_id": "FDA-GT-CMC-2020",
+          "authority": "FDA (CBER)",
+          "document_code": "FDA-2008-D-0205 / CBER GT CMC",
+          "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+          "version_or_status": "Final Guidance",
+          "effective_or_issue_date": "2020-01-30",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+        },
+        {
+          "guidance_id": "EMA-MRNA-Q-2025",
+          "authority": "EMA (CHMP/BWP)",
+          "document_code": "EMA mRNA Quality Guideline Initiative",
+          "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+          "version_or_status": "In development / Consultation tracker (human vaccines scope)",
+          "effective_or_issue_date": "2025-01-01",
+          "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+        },
+        {
+          "guidance_id": "ICH-Q1-2026",
+          "authority": "ICH",
+          "document_code": "ICH Q1 (Consolidated 2026; historical Q1A(R2) 2003 & Q5C 1996)",
+          "title": "ICH Q1 Stability Testing of Drug Substances and Drug Products (Consolidated Guideline superseding Q1A-Q1F & Q5C)",
+          "version_or_status": "Adopted (November 2026); regional FDA/EMA implementation ongoing",
+          "effective_or_issue_date": "2026-11-01",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "2ca65b144190f47747dc524cc144de92b0c02bedb7a5518f8c1b42ce359dc2c8"
+        },
+        {
+          "guidance_id": "ICH-Q3C-R8",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q3C(R8) / Maintenance R9-R10",
+          "title": "Impurities: Guideline for Residual Solvents",
+          "version_or_status": "Final Harmonised Guideline (Step 4 1997; maintenance revisions through R8/R9/R10)",
+          "effective_or_issue_date": "2021-04-22",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+        },
+        {
+          "guidance_id": "ICH-Q6B",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q6B",
+          "title": "Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "1999-03-10",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "6bf23c7fc8f36357d324d419638e75b5a8b173624853fccaab253eaec7a2b6c4"
+        },
+        {
+          "guidance_id": "ICH-S6-R1",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH S6(R1)",
+          "title": "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline (Addendum R1)",
+          "effective_or_issue_date": "2012-05-18",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s6r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "b61a811bcf663243667bf3e306c43737083593b609b9b7a1c08df1619f5d6786"
+        },
+        {
+          "guidance_id": "ICH-M3-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M3(R2)",
+          "title": "Guidance on Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "2010-01-21",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "f4e5cdc9b09e1eea337b39ae480a652ce4258166b1a8310509f483d4f0aaebbf"
+        },
+        {
+          "guidance_id": "ICH-M7-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M7(R2)",
+          "title": "Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals to Limit Potential Carcinogenic Risk",
+          "version_or_status": "Final Harmonised Guideline (Step 4 April 2023)",
+          "effective_or_issue_date": "2023-04-03",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals-limit-potential",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "43d4fdc2ff364929b662dddbc34157c8aff89b0ac319cee20d2d52032d69424b"
+        },
+        {
+          "guidance_id": "USP-COMPENDIAL-2024",
+          "authority": "USP / Ph. Eur.",
+          "document_code": "USP <61>, <71>, <85>, <788>, <790>, <921> + USP Draft mRNA Guidelines (2023/2024)",
+          "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+          "version_or_status": "Compendial chapters (2023/2024) + Draft mRNA Analytical Procedures (non-final)",
+          "effective_or_issue_date": "2024-05-01",
+          "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+        }
+      ],
+      "pathway_classification": {
+        "fda_center": "CBER or CDER (confirm jurisdiction at Pre-IND; therapeutic protein-encoding mRNA often CBER/CDER case-by-case)",
+        "fda_application_pathway": "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+        "ema_pathway": "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA",
+        "combination_product_note": "IV LNP infusion vial (21 CFR Part 4 triggered only if co-packaged device is added)."
+      },
+      "pending_wp09_summary": {
+        "total_pending_wp09_items": 5,
+        "resolved_by_source": 4,
+        "still_pending": 1,
+        "not_applicable": 0,
+        "all_require_human_qa_and_experimental_measurement": true
+      },
+      "pending_wp09_mappings": [
+        {
+          "attribute": "Residual Solvents",
+          "wp08_target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "wp08_reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Harmonised ICH Q3C Class 2/3 PDE concentration limits are publicly defined (e.g., ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm); actual lot testing remains pending_measurement and QA confirmation.",
+          "cited_guidances": [
+            {
+              "guidance_id": "ICH-Q3C-R8",
+              "title": "Impurities: Guideline for Residual Solvents",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+              "effective_date": "2021-04-22",
+              "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report actual residual solvents (GC-HS) on tox batch; avoid Class 1 solvents.",
+            "pre_ind_cta": "Propose ICH Q3C Class 2/3 limits aligned with maximum clinical daily dose.",
+            "ind_cta": "Validated/qualified GC-HS release test meeting ICH Q3C limits on GMP clinical batch.",
+            "bla_maa": "Full ICH Q2(R2) method validation and routine commercial control / skip-lot justification."
+          }
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "wp08_target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "wp08_reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Parenteral systemic endotoxin threshold (<5 EU/kg/h) is defined in USP <85> / Ph. Eur. 2.6.14; product-specific maximum dose calculation & LNP interference recovery check remain pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Screen tox lot for endotoxin to avoid confounding innate cytokine/LNP reactogenicity.",
+            "pre_ind_cta": "Calculate K/M endotoxin limit from planned FIH maximum dose (and intravitreal cap if ophthalmic).",
+            "ind_cta": "Compendial USP <85> / rFC release with product-specific inhibition/enhancement validation.",
+            "bla_maa": "Validated routine release test per USP <85> / Ph. Eur. 2.6.14."
+          }
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "wp08_target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "wp08_reference": "USP <71> (2024) Sterility Tests / USP <61>",
+          "resolution_status": "resolved_by_source",
+          "rationale": "USP <71> sterility (parenteral DP) and USP <61> pre-filtration bioburden (DS) are standard compendial requirements; not_applicable as final sterility for non-clinical research material, mandatory for human parenteral DP.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "not_applicable (non-GMP research lot; sterile filtration + bioburden control recommended for in vivo).",
+            "pre_ind_cta": "Define aseptic processing, 0.22 um filter integrity & USP <71> method suitability plan.",
+            "ind_cta": "USP <71> Sterile DP release (with bacteriostasis/fungistasis verification) + DS bioburden <=10 CFU/100 mL.",
+            "bla_maa": "Validated aseptic process simulation (media fills) + routine USP <71> commercial release."
+          }
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "wp08_target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "wp08_reference": "USP <788> (2024) Particulate Matter in Injections",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Systemic parenteral subvisible particle limits (>=10 um & >=25 um) are defined in USP <788>; actual lot data pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Characterization check for visible particulates / aggregation (USP <790>).",
+            "pre_ind_cta": "Confirm USP <788> (or USP <789> if intravitreal) applicability with agency.",
+            "ind_cta": "Compendial release testing per container on GMP DP.",
+            "bla_maa": "Routine commercial DP release + stability trend monitoring."
+          }
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "wp08_target": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "wp08_reference": "USP Draft mRNA Analytical Procedures (2023/2024)",
+          "resolution_status": "still_pending",
+          "rationale": "USP mRNA analytical procedures remain draft and EMA mRNA quality guidance covers vaccines; exact acceptable residual linearized pDNA (<10 ng/mg or per dose) and residual T7 RNAP limits for repeat systemic therapeutic mRNA/circRNA/editor doses require direct FDA pre-IND / EMA Scientific Advice agreement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            },
+            {
+              "guidance_id": "FDA-GT-CMC-2020",
+              "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+              "effective_date": "2020-01-30",
+              "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+            },
+            {
+              "guidance_id": "EMA-MRNA-Q-2025",
+              "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+              "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+              "effective_date": "2025-01-01",
+              "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report qPCR residual pDNA and T7 RNAP ELISA on research/tox batches.",
+            "pre_ind_cta": "Submit proposed limit and DNase I clearance justification in pre-IND / EMA SA briefing book.",
+            "ind_cta": "Agency-aligned interim Phase 1 clinical release specification.",
+            "bla_maa": "Validated release specification supported by multi-lot GMP clearance data."
+          }
+        }
+      ],
+      "pre_ind_scientific_advice_outline": {
+        "not_submittable_without_human_review": true,
+        "skill_source": "researchfw-translational-regulatory-strategy (steps 1-3, 6-7)",
+        "product_profile_summary": {
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "delivery_route_class": "lnp_formulation",
+          "intended_stage": "Pre-IND / EMA ITF or Scientific Advice (pre-G7 in silico planning)",
+          "jurisdictions_targeted": [
+            "US (FDA)",
+            "EU (EMA / CTIS)"
+          ]
+        },
+        "proposed_regulatory_interactions": [
+          "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+          "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA"
+        ],
+        "briefing_book_sections": [
+          "1. Executive Summary, Product Description & Target Product Profile (TPP)",
+          "2. Quality / CMC Summary (Module 3.2.S & 3.2.P descriptors from WP-08 + pending_measurement gaps)",
+          "3. Nonclinical Pharmacology, PBPK/PD (WP-07) & Proposed GLP Toxicology Plan (ICH M3/S6/S9)",
+          "4. Preliminary First-in-Human (FIH) Clinical Protocol Synopsis & Biomarker Strategy",
+          "5. Specific Agency Questions & Sponsor Position Statements"
+        ],
+        "questions_for_agency": [
+          "Does the agency concur with the proposed pharmacologically relevant nonclinical species selection under ICH S6(R1)/M3(R2) for human FGF21 (mrna_linear) in MASLD?",
+          "Does the agency agree with the proposed FIH starting-dose derivation (MABEL/NOAEL) and translational biomarker panel prior to GLP tox initiation?",
+          "Does the agency concur with the phase-appropriate Phase 1 CMC release specifications and control strategy for delivery platform 'lnp_formulation'?",
+          "Confirm agency expectations for unresolved specification items: Residual Template pDNA & T7 RNAP.",
+          "Confirm regulatory review division (CBER vs CDER) and repeat-dose dsRNA/residual pDNA/lipid-adduct thresholds for chronic systemic therapeutic RNA (outside infectious vaccine scope)."
+        ],
+        "cdisc_send_readiness": {
+          "status": "not_started",
+          "standard": "CDISC SENDIG v3.1.1 / SENDIG-Gene Therapy (where applicable) + SDTM/ADaM for future clinical",
+          "gaps": [
+            "No GLP toxicology studies executed (G7 pending); define SEND dataset validation rules & MedDRA/SEND controlled terminology before CRO contracting.",
+            "Traceability from raw CRO laboratory outputs to WP-01 SHA-256 ledger not yet bound to wet-lab assay files."
+          ]
+        },
+        "three_rs_plan": {
+          "status": "in_silico_only",
+          "replacement": "Prioritize primary human hepatocytes / human pancreatic islets / human iPSC organoids and in silico PBPK/off-target triage (WP-04..WP-07) to eliminate non-viable candidates prior to any animal study.",
+          "reduction": "Confirm single pharmacologically relevant species justification under ICH S6(R1) when sequence specificity precludes rodent cross-reactivity; use sparse PK sampling & adaptive power calculations.",
+          "refinement": "Apply non-invasive PD biomarkers (MRI-PDFF, plasma ALT/AST/cytokines/FGF21/HbA1c) and humane endpoints."
+        },
+        "guidances_referenced": [
+          "FDA-GT-CMC-2020",
+          "EMA-MRNA-Q-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6B",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ]
+      },
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "guidance_map_sha256": "e67e802769e4a2a20dd99fb541382d4f94a91d7cb6fe8cac197fc690a5c330ef"
+    },
+    "RNA-FGF21-CIRCRNA-PIE-IRES": {
+      "schema_version": "craftbio-wp09-guidance-map/1.0",
+      "descriptor_only": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "circrna",
+      "delivery_route_class": "lnp_formulation",
+      "source_qc_spec_sha256": "806a5fdc6239e91eb00fb4c378a31b3c447ac2d84ece8abbf2c89aba1c176b22",
+      "catalog_version": "1.0.0",
+      "catalog_sha256": "22e5bf29472cc23fd98ccb58cb0b9decddc7673ba58bf7017cf98ca08fe61853",
+      "consulted_date": "2026-12-25",
+      "applicable_guidances_count": 8,
+      "applicable_guidances": [
+        {
+          "guidance_id": "FDA-GT-CMC-2020",
+          "authority": "FDA (CBER)",
+          "document_code": "FDA-2008-D-0205 / CBER GT CMC",
+          "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+          "version_or_status": "Final Guidance",
+          "effective_or_issue_date": "2020-01-30",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+        },
+        {
+          "guidance_id": "EMA-MRNA-Q-2025",
+          "authority": "EMA (CHMP/BWP)",
+          "document_code": "EMA mRNA Quality Guideline Initiative",
+          "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+          "version_or_status": "In development / Consultation tracker (human vaccines scope)",
+          "effective_or_issue_date": "2025-01-01",
+          "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+        },
+        {
+          "guidance_id": "ICH-Q1-2026",
+          "authority": "ICH",
+          "document_code": "ICH Q1 (Consolidated 2026; historical Q1A(R2) 2003 & Q5C 1996)",
+          "title": "ICH Q1 Stability Testing of Drug Substances and Drug Products (Consolidated Guideline superseding Q1A-Q1F & Q5C)",
+          "version_or_status": "Adopted (November 2026); regional FDA/EMA implementation ongoing",
+          "effective_or_issue_date": "2026-11-01",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "2ca65b144190f47747dc524cc144de92b0c02bedb7a5518f8c1b42ce359dc2c8"
+        },
+        {
+          "guidance_id": "ICH-Q3C-R8",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q3C(R8) / Maintenance R9-R10",
+          "title": "Impurities: Guideline for Residual Solvents",
+          "version_or_status": "Final Harmonised Guideline (Step 4 1997; maintenance revisions through R8/R9/R10)",
+          "effective_or_issue_date": "2021-04-22",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+        },
+        {
+          "guidance_id": "ICH-Q6B",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q6B",
+          "title": "Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "1999-03-10",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "6bf23c7fc8f36357d324d419638e75b5a8b173624853fccaab253eaec7a2b6c4"
+        },
+        {
+          "guidance_id": "ICH-S6-R1",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH S6(R1)",
+          "title": "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline (Addendum R1)",
+          "effective_or_issue_date": "2012-05-18",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s6r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "b61a811bcf663243667bf3e306c43737083593b609b9b7a1c08df1619f5d6786"
+        },
+        {
+          "guidance_id": "ICH-M3-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M3(R2)",
+          "title": "Guidance on Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "2010-01-21",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "f4e5cdc9b09e1eea337b39ae480a652ce4258166b1a8310509f483d4f0aaebbf"
+        },
+        {
+          "guidance_id": "USP-COMPENDIAL-2024",
+          "authority": "USP / Ph. Eur.",
+          "document_code": "USP <61>, <71>, <85>, <788>, <790>, <921> + USP Draft mRNA Guidelines (2023/2024)",
+          "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+          "version_or_status": "Compendial chapters (2023/2024) + Draft mRNA Analytical Procedures (non-final)",
+          "effective_or_issue_date": "2024-05-01",
+          "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+        }
+      ],
+      "pathway_classification": {
+        "fda_center": "CBER or CDER (confirm jurisdiction at Pre-IND; therapeutic protein-encoding mRNA often CBER/CDER case-by-case)",
+        "fda_application_pathway": "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+        "ema_pathway": "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA",
+        "combination_product_note": "IV LNP infusion vial (21 CFR Part 4 triggered only if co-packaged device is added)."
+      },
+      "pending_wp09_summary": {
+        "total_pending_wp09_items": 5,
+        "resolved_by_source": 4,
+        "still_pending": 1,
+        "not_applicable": 0,
+        "all_require_human_qa_and_experimental_measurement": true
+      },
+      "pending_wp09_mappings": [
+        {
+          "attribute": "Residual Solvents",
+          "wp08_target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "wp08_reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Harmonised ICH Q3C Class 2/3 PDE concentration limits are publicly defined (e.g., ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm); actual lot testing remains pending_measurement and QA confirmation.",
+          "cited_guidances": [
+            {
+              "guidance_id": "ICH-Q3C-R8",
+              "title": "Impurities: Guideline for Residual Solvents",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+              "effective_date": "2021-04-22",
+              "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report actual residual solvents (GC-HS) on tox batch; avoid Class 1 solvents.",
+            "pre_ind_cta": "Propose ICH Q3C Class 2/3 limits aligned with maximum clinical daily dose.",
+            "ind_cta": "Validated/qualified GC-HS release test meeting ICH Q3C limits on GMP clinical batch.",
+            "bla_maa": "Full ICH Q2(R2) method validation and routine commercial control / skip-lot justification."
+          }
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "wp08_target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "wp08_reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Parenteral systemic endotoxin threshold (<5 EU/kg/h) is defined in USP <85> / Ph. Eur. 2.6.14; product-specific maximum dose calculation & LNP interference recovery check remain pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Screen tox lot for endotoxin to avoid confounding innate cytokine/LNP reactogenicity.",
+            "pre_ind_cta": "Calculate K/M endotoxin limit from planned FIH maximum dose (and intravitreal cap if ophthalmic).",
+            "ind_cta": "Compendial USP <85> / rFC release with product-specific inhibition/enhancement validation.",
+            "bla_maa": "Validated routine release test per USP <85> / Ph. Eur. 2.6.14."
+          }
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "wp08_target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "wp08_reference": "USP <71> (2024) Sterility Tests / USP <61>",
+          "resolution_status": "resolved_by_source",
+          "rationale": "USP <71> sterility (parenteral DP) and USP <61> pre-filtration bioburden (DS) are standard compendial requirements; not_applicable as final sterility for non-clinical research material, mandatory for human parenteral DP.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "not_applicable (non-GMP research lot; sterile filtration + bioburden control recommended for in vivo).",
+            "pre_ind_cta": "Define aseptic processing, 0.22 um filter integrity & USP <71> method suitability plan.",
+            "ind_cta": "USP <71> Sterile DP release (with bacteriostasis/fungistasis verification) + DS bioburden <=10 CFU/100 mL.",
+            "bla_maa": "Validated aseptic process simulation (media fills) + routine USP <71> commercial release."
+          }
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "wp08_target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "wp08_reference": "USP <788> (2024) Particulate Matter in Injections",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Systemic parenteral subvisible particle limits (>=10 um & >=25 um) are defined in USP <788>; actual lot data pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Characterization check for visible particulates / aggregation (USP <790>).",
+            "pre_ind_cta": "Confirm USP <788> (or USP <789> if intravitreal) applicability with agency.",
+            "ind_cta": "Compendial release testing per container on GMP DP.",
+            "bla_maa": "Routine commercial DP release + stability trend monitoring."
+          }
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "wp08_target": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "wp08_reference": "USP Draft mRNA Analytical Procedures (2023/2024)",
+          "resolution_status": "still_pending",
+          "rationale": "USP mRNA analytical procedures remain draft and EMA mRNA quality guidance covers vaccines; exact acceptable residual linearized pDNA (<10 ng/mg or per dose) and residual T7 RNAP limits for repeat systemic therapeutic mRNA/circRNA/editor doses require direct FDA pre-IND / EMA Scientific Advice agreement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            },
+            {
+              "guidance_id": "FDA-GT-CMC-2020",
+              "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+              "effective_date": "2020-01-30",
+              "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+            },
+            {
+              "guidance_id": "EMA-MRNA-Q-2025",
+              "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+              "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+              "effective_date": "2025-01-01",
+              "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report qPCR residual pDNA and T7 RNAP ELISA on research/tox batches.",
+            "pre_ind_cta": "Submit proposed limit and DNase I clearance justification in pre-IND / EMA SA briefing book.",
+            "ind_cta": "Agency-aligned interim Phase 1 clinical release specification.",
+            "bla_maa": "Validated release specification supported by multi-lot GMP clearance data."
+          }
+        }
+      ],
+      "pre_ind_scientific_advice_outline": {
+        "not_submittable_without_human_review": true,
+        "skill_source": "researchfw-translational-regulatory-strategy (steps 1-3, 6-7)",
+        "product_profile_summary": {
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "circrna",
+          "delivery_route_class": "lnp_formulation",
+          "intended_stage": "Pre-IND / EMA ITF or Scientific Advice (pre-G7 in silico planning)",
+          "jurisdictions_targeted": [
+            "US (FDA)",
+            "EU (EMA / CTIS)"
+          ]
+        },
+        "proposed_regulatory_interactions": [
+          "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+          "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA"
+        ],
+        "briefing_book_sections": [
+          "1. Executive Summary, Product Description & Target Product Profile (TPP)",
+          "2. Quality / CMC Summary (Module 3.2.S & 3.2.P descriptors from WP-08 + pending_measurement gaps)",
+          "3. Nonclinical Pharmacology, PBPK/PD (WP-07) & Proposed GLP Toxicology Plan (ICH M3/S6/S9)",
+          "4. Preliminary First-in-Human (FIH) Clinical Protocol Synopsis & Biomarker Strategy",
+          "5. Specific Agency Questions & Sponsor Position Statements"
+        ],
+        "questions_for_agency": [
+          "Does the agency concur with the proposed pharmacologically relevant nonclinical species selection under ICH S6(R1)/M3(R2) for human FGF21 (circrna) in MASLD?",
+          "Does the agency agree with the proposed FIH starting-dose derivation (MABEL/NOAEL) and translational biomarker panel prior to GLP tox initiation?",
+          "Does the agency concur with the phase-appropriate Phase 1 CMC release specifications and control strategy for delivery platform 'lnp_formulation'?",
+          "Confirm agency expectations for unresolved specification items: Residual Template pDNA & T7 RNAP.",
+          "Confirm regulatory review division (CBER vs CDER) and repeat-dose dsRNA/residual pDNA/lipid-adduct thresholds for chronic systemic therapeutic RNA (outside infectious vaccine scope)."
+        ],
+        "cdisc_send_readiness": {
+          "status": "not_started",
+          "standard": "CDISC SENDIG v3.1.1 / SENDIG-Gene Therapy (where applicable) + SDTM/ADaM for future clinical",
+          "gaps": [
+            "No GLP toxicology studies executed (G7 pending); define SEND dataset validation rules & MedDRA/SEND controlled terminology before CRO contracting.",
+            "Traceability from raw CRO laboratory outputs to WP-01 SHA-256 ledger not yet bound to wet-lab assay files."
+          ]
+        },
+        "three_rs_plan": {
+          "status": "in_silico_only",
+          "replacement": "Prioritize primary human hepatocytes / human pancreatic islets / human iPSC organoids and in silico PBPK/off-target triage (WP-04..WP-07) to eliminate non-viable candidates prior to any animal study.",
+          "reduction": "Confirm single pharmacologically relevant species justification under ICH S6(R1) when sequence specificity precludes rodent cross-reactivity; use sparse PK sampling & adaptive power calculations.",
+          "refinement": "Apply non-invasive PD biomarkers (MRI-PDFF, plasma ALT/AST/cytokines/FGF21/HbA1c) and humane endpoints."
+        },
+        "guidances_referenced": [
+          "FDA-GT-CMC-2020",
+          "EMA-MRNA-Q-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6B",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "USP-COMPENDIAL-2024"
+        ]
+      },
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "guidance_map_sha256": "6c56ca8b611b9a6ca94fb84092c3271e5b4f23240c93059b2716d4bd2d709a3f"
+    },
+    "RNA-FGF21-SARNA-SUBGENOMIC": {
+      "schema_version": "craftbio-wp09-guidance-map/1.0",
+      "descriptor_only": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "sarna",
+      "delivery_route_class": "lnp_formulation",
+      "source_qc_spec_sha256": "46198a4b01c584fd7497d74b19f7b86522cd9911181a358f3c66c76711a7805a",
+      "catalog_version": "1.0.0",
+      "catalog_sha256": "22e5bf29472cc23fd98ccb58cb0b9decddc7673ba58bf7017cf98ca08fe61853",
+      "consulted_date": "2026-12-25",
+      "applicable_guidances_count": 8,
+      "applicable_guidances": [
+        {
+          "guidance_id": "FDA-GT-CMC-2020",
+          "authority": "FDA (CBER)",
+          "document_code": "FDA-2008-D-0205 / CBER GT CMC",
+          "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+          "version_or_status": "Final Guidance",
+          "effective_or_issue_date": "2020-01-30",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+        },
+        {
+          "guidance_id": "EMA-MRNA-Q-2025",
+          "authority": "EMA (CHMP/BWP)",
+          "document_code": "EMA mRNA Quality Guideline Initiative",
+          "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+          "version_or_status": "In development / Consultation tracker (human vaccines scope)",
+          "effective_or_issue_date": "2025-01-01",
+          "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+        },
+        {
+          "guidance_id": "ICH-Q1-2026",
+          "authority": "ICH",
+          "document_code": "ICH Q1 (Consolidated 2026; historical Q1A(R2) 2003 & Q5C 1996)",
+          "title": "ICH Q1 Stability Testing of Drug Substances and Drug Products (Consolidated Guideline superseding Q1A-Q1F & Q5C)",
+          "version_or_status": "Adopted (November 2026); regional FDA/EMA implementation ongoing",
+          "effective_or_issue_date": "2026-11-01",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "2ca65b144190f47747dc524cc144de92b0c02bedb7a5518f8c1b42ce359dc2c8"
+        },
+        {
+          "guidance_id": "ICH-Q3C-R8",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q3C(R8) / Maintenance R9-R10",
+          "title": "Impurities: Guideline for Residual Solvents",
+          "version_or_status": "Final Harmonised Guideline (Step 4 1997; maintenance revisions through R8/R9/R10)",
+          "effective_or_issue_date": "2021-04-22",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+        },
+        {
+          "guidance_id": "ICH-Q6B",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q6B",
+          "title": "Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "1999-03-10",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "6bf23c7fc8f36357d324d419638e75b5a8b173624853fccaab253eaec7a2b6c4"
+        },
+        {
+          "guidance_id": "ICH-S6-R1",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH S6(R1)",
+          "title": "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline (Addendum R1)",
+          "effective_or_issue_date": "2012-05-18",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s6r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "b61a811bcf663243667bf3e306c43737083593b609b9b7a1c08df1619f5d6786"
+        },
+        {
+          "guidance_id": "ICH-M3-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M3(R2)",
+          "title": "Guidance on Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "2010-01-21",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "f4e5cdc9b09e1eea337b39ae480a652ce4258166b1a8310509f483d4f0aaebbf"
+        },
+        {
+          "guidance_id": "USP-COMPENDIAL-2024",
+          "authority": "USP / Ph. Eur.",
+          "document_code": "USP <61>, <71>, <85>, <788>, <790>, <921> + USP Draft mRNA Guidelines (2023/2024)",
+          "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+          "version_or_status": "Compendial chapters (2023/2024) + Draft mRNA Analytical Procedures (non-final)",
+          "effective_or_issue_date": "2024-05-01",
+          "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+        }
+      ],
+      "pathway_classification": {
+        "fda_center": "CBER or CDER (confirm jurisdiction at Pre-IND; therapeutic protein-encoding mRNA often CBER/CDER case-by-case)",
+        "fda_application_pathway": "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+        "ema_pathway": "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA",
+        "combination_product_note": "IV LNP infusion vial (21 CFR Part 4 triggered only if co-packaged device is added)."
+      },
+      "pending_wp09_summary": {
+        "total_pending_wp09_items": 5,
+        "resolved_by_source": 4,
+        "still_pending": 1,
+        "not_applicable": 0,
+        "all_require_human_qa_and_experimental_measurement": true
+      },
+      "pending_wp09_mappings": [
+        {
+          "attribute": "Residual Solvents",
+          "wp08_target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "wp08_reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Harmonised ICH Q3C Class 2/3 PDE concentration limits are publicly defined (e.g., ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm); actual lot testing remains pending_measurement and QA confirmation.",
+          "cited_guidances": [
+            {
+              "guidance_id": "ICH-Q3C-R8",
+              "title": "Impurities: Guideline for Residual Solvents",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+              "effective_date": "2021-04-22",
+              "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report actual residual solvents (GC-HS) on tox batch; avoid Class 1 solvents.",
+            "pre_ind_cta": "Propose ICH Q3C Class 2/3 limits aligned with maximum clinical daily dose.",
+            "ind_cta": "Validated/qualified GC-HS release test meeting ICH Q3C limits on GMP clinical batch.",
+            "bla_maa": "Full ICH Q2(R2) method validation and routine commercial control / skip-lot justification."
+          }
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "wp08_target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "wp08_reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Parenteral systemic endotoxin threshold (<5 EU/kg/h) is defined in USP <85> / Ph. Eur. 2.6.14; product-specific maximum dose calculation & LNP interference recovery check remain pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Screen tox lot for endotoxin to avoid confounding innate cytokine/LNP reactogenicity.",
+            "pre_ind_cta": "Calculate K/M endotoxin limit from planned FIH maximum dose (and intravitreal cap if ophthalmic).",
+            "ind_cta": "Compendial USP <85> / rFC release with product-specific inhibition/enhancement validation.",
+            "bla_maa": "Validated routine release test per USP <85> / Ph. Eur. 2.6.14."
+          }
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "wp08_target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "wp08_reference": "USP <71> (2024) Sterility Tests / USP <61>",
+          "resolution_status": "resolved_by_source",
+          "rationale": "USP <71> sterility (parenteral DP) and USP <61> pre-filtration bioburden (DS) are standard compendial requirements; not_applicable as final sterility for non-clinical research material, mandatory for human parenteral DP.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "not_applicable (non-GMP research lot; sterile filtration + bioburden control recommended for in vivo).",
+            "pre_ind_cta": "Define aseptic processing, 0.22 um filter integrity & USP <71> method suitability plan.",
+            "ind_cta": "USP <71> Sterile DP release (with bacteriostasis/fungistasis verification) + DS bioburden <=10 CFU/100 mL.",
+            "bla_maa": "Validated aseptic process simulation (media fills) + routine USP <71> commercial release."
+          }
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "wp08_target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "wp08_reference": "USP <788> (2024) Particulate Matter in Injections",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Systemic parenteral subvisible particle limits (>=10 um & >=25 um) are defined in USP <788>; actual lot data pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Characterization check for visible particulates / aggregation (USP <790>).",
+            "pre_ind_cta": "Confirm USP <788> (or USP <789> if intravitreal) applicability with agency.",
+            "ind_cta": "Compendial release testing per container on GMP DP.",
+            "bla_maa": "Routine commercial DP release + stability trend monitoring."
+          }
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "wp08_target": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "wp08_reference": "USP Draft mRNA Analytical Procedures (2023/2024)",
+          "resolution_status": "still_pending",
+          "rationale": "USP mRNA analytical procedures remain draft and EMA mRNA quality guidance covers vaccines; exact acceptable residual linearized pDNA (<10 ng/mg or per dose) and residual T7 RNAP limits for repeat systemic therapeutic mRNA/circRNA/editor doses require direct FDA pre-IND / EMA Scientific Advice agreement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            },
+            {
+              "guidance_id": "FDA-GT-CMC-2020",
+              "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+              "effective_date": "2020-01-30",
+              "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+            },
+            {
+              "guidance_id": "EMA-MRNA-Q-2025",
+              "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+              "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+              "effective_date": "2025-01-01",
+              "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report qPCR residual pDNA and T7 RNAP ELISA on research/tox batches.",
+            "pre_ind_cta": "Submit proposed limit and DNase I clearance justification in pre-IND / EMA SA briefing book.",
+            "ind_cta": "Agency-aligned interim Phase 1 clinical release specification.",
+            "bla_maa": "Validated release specification supported by multi-lot GMP clearance data."
+          }
+        }
+      ],
+      "pre_ind_scientific_advice_outline": {
+        "not_submittable_without_human_review": true,
+        "skill_source": "researchfw-translational-regulatory-strategy (steps 1-3, 6-7)",
+        "product_profile_summary": {
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "sarna",
+          "delivery_route_class": "lnp_formulation",
+          "intended_stage": "Pre-IND / EMA ITF or Scientific Advice (pre-G7 in silico planning)",
+          "jurisdictions_targeted": [
+            "US (FDA)",
+            "EU (EMA / CTIS)"
+          ]
+        },
+        "proposed_regulatory_interactions": [
+          "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+          "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA"
+        ],
+        "briefing_book_sections": [
+          "1. Executive Summary, Product Description & Target Product Profile (TPP)",
+          "2. Quality / CMC Summary (Module 3.2.S & 3.2.P descriptors from WP-08 + pending_measurement gaps)",
+          "3. Nonclinical Pharmacology, PBPK/PD (WP-07) & Proposed GLP Toxicology Plan (ICH M3/S6/S9)",
+          "4. Preliminary First-in-Human (FIH) Clinical Protocol Synopsis & Biomarker Strategy",
+          "5. Specific Agency Questions & Sponsor Position Statements"
+        ],
+        "questions_for_agency": [
+          "Does the agency concur with the proposed pharmacologically relevant nonclinical species selection under ICH S6(R1)/M3(R2) for human FGF21 (sarna) in MASLD?",
+          "Does the agency agree with the proposed FIH starting-dose derivation (MABEL/NOAEL) and translational biomarker panel prior to GLP tox initiation?",
+          "Does the agency concur with the phase-appropriate Phase 1 CMC release specifications and control strategy for delivery platform 'lnp_formulation'?",
+          "Confirm agency expectations for unresolved specification items: Residual Template pDNA & T7 RNAP.",
+          "Confirm regulatory review division (CBER vs CDER) and repeat-dose dsRNA/residual pDNA/lipid-adduct thresholds for chronic systemic therapeutic RNA (outside infectious vaccine scope)."
+        ],
+        "cdisc_send_readiness": {
+          "status": "not_started",
+          "standard": "CDISC SENDIG v3.1.1 / SENDIG-Gene Therapy (where applicable) + SDTM/ADaM for future clinical",
+          "gaps": [
+            "No GLP toxicology studies executed (G7 pending); define SEND dataset validation rules & MedDRA/SEND controlled terminology before CRO contracting.",
+            "Traceability from raw CRO laboratory outputs to WP-01 SHA-256 ledger not yet bound to wet-lab assay files."
+          ]
+        },
+        "three_rs_plan": {
+          "status": "in_silico_only",
+          "replacement": "Prioritize primary human hepatocytes / human pancreatic islets / human iPSC organoids and in silico PBPK/off-target triage (WP-04..WP-07) to eliminate non-viable candidates prior to any animal study.",
+          "reduction": "Confirm single pharmacologically relevant species justification under ICH S6(R1) when sequence specificity precludes rodent cross-reactivity; use sparse PK sampling & adaptive power calculations.",
+          "refinement": "Apply non-invasive PD biomarkers (MRI-PDFF, plasma ALT/AST/cytokines/FGF21/HbA1c) and humane endpoints."
+        },
+        "guidances_referenced": [
+          "FDA-GT-CMC-2020",
+          "EMA-MRNA-Q-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6B",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "USP-COMPENDIAL-2024"
+        ]
+      },
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "guidance_map_sha256": "952a50187a0d9fd59040a220d4d790501476a495ff087ab85655a8f1ecd25720"
+    },
+    "RNA-FGF21-MRNA-NEG-UNCAPPED": {
+      "schema_version": "craftbio-wp09-guidance-map/1.0",
+      "descriptor_only": true,
+      "not_legal_regulatory_or_investment_advice": true,
+      "regulatory_submission_enabled": false,
+      "purchasing_enabled": false,
+      "shipping_enabled": false,
+      "wet_execution_enabled": false,
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "indication": "MASLD",
+      "human_target": "FGF21",
+      "modality": "mrna_linear",
+      "delivery_route_class": "lnp_formulation",
+      "source_qc_spec_sha256": "07f650b354c84c64442604e175abff1a1d4b82434be7c26f29b5e2235da342e5",
+      "catalog_version": "1.0.0",
+      "catalog_sha256": "22e5bf29472cc23fd98ccb58cb0b9decddc7673ba58bf7017cf98ca08fe61853",
+      "consulted_date": "2026-12-25",
+      "applicable_guidances_count": 9,
+      "applicable_guidances": [
+        {
+          "guidance_id": "FDA-GT-CMC-2020",
+          "authority": "FDA (CBER)",
+          "document_code": "FDA-2008-D-0205 / CBER GT CMC",
+          "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+          "version_or_status": "Final Guidance",
+          "effective_or_issue_date": "2020-01-30",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+        },
+        {
+          "guidance_id": "EMA-MRNA-Q-2025",
+          "authority": "EMA (CHMP/BWP)",
+          "document_code": "EMA mRNA Quality Guideline Initiative",
+          "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+          "version_or_status": "In development / Consultation tracker (human vaccines scope)",
+          "effective_or_issue_date": "2025-01-01",
+          "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+        },
+        {
+          "guidance_id": "ICH-Q1-2026",
+          "authority": "ICH",
+          "document_code": "ICH Q1 (Consolidated 2026; historical Q1A(R2) 2003 & Q5C 1996)",
+          "title": "ICH Q1 Stability Testing of Drug Substances and Drug Products (Consolidated Guideline superseding Q1A-Q1F & Q5C)",
+          "version_or_status": "Adopted (November 2026); regional FDA/EMA implementation ongoing",
+          "effective_or_issue_date": "2026-11-01",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "2ca65b144190f47747dc524cc144de92b0c02bedb7a5518f8c1b42ce359dc2c8"
+        },
+        {
+          "guidance_id": "ICH-Q3C-R8",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q3C(R8) / Maintenance R9-R10",
+          "title": "Impurities: Guideline for Residual Solvents",
+          "version_or_status": "Final Harmonised Guideline (Step 4 1997; maintenance revisions through R8/R9/R10)",
+          "effective_or_issue_date": "2021-04-22",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+        },
+        {
+          "guidance_id": "ICH-Q6B",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH Q6B",
+          "title": "Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "1999-03-10",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "6bf23c7fc8f36357d324d419638e75b5a8b173624853fccaab253eaec7a2b6c4"
+        },
+        {
+          "guidance_id": "ICH-S6-R1",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH S6(R1)",
+          "title": "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline (Addendum R1)",
+          "effective_or_issue_date": "2012-05-18",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s6r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "b61a811bcf663243667bf3e306c43737083593b609b9b7a1c08df1619f5d6786"
+        },
+        {
+          "guidance_id": "ICH-M3-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M3(R2)",
+          "title": "Guidance on Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+          "version_or_status": "Final Harmonised Guideline",
+          "effective_or_issue_date": "2010-01-21",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "f4e5cdc9b09e1eea337b39ae480a652ce4258166b1a8310509f483d4f0aaebbf"
+        },
+        {
+          "guidance_id": "ICH-M7-R2",
+          "authority": "ICH / FDA / EMA",
+          "document_code": "ICH M7(R2)",
+          "title": "Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals to Limit Potential Carcinogenic Risk",
+          "version_or_status": "Final Harmonised Guideline (Step 4 April 2023)",
+          "effective_or_issue_date": "2023-04-03",
+          "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals-limit-potential",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "43d4fdc2ff364929b662dddbc34157c8aff89b0ac319cee20d2d52032d69424b"
+        },
+        {
+          "guidance_id": "USP-COMPENDIAL-2024",
+          "authority": "USP / Ph. Eur.",
+          "document_code": "USP <61>, <71>, <85>, <788>, <790>, <921> + USP Draft mRNA Guidelines (2023/2024)",
+          "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+          "version_or_status": "Compendial chapters (2023/2024) + Draft mRNA Analytical Procedures (non-final)",
+          "effective_or_issue_date": "2024-05-01",
+          "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+          "consulted_date": "2026-12-25",
+          "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+        }
+      ],
+      "pathway_classification": {
+        "fda_center": "CBER or CDER (confirm jurisdiction at Pre-IND; therapeutic protein-encoding mRNA often CBER/CDER case-by-case)",
+        "fda_application_pathway": "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+        "ema_pathway": "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA",
+        "combination_product_note": "IV LNP infusion vial (21 CFR Part 4 triggered only if co-packaged device is added)."
+      },
+      "pending_wp09_summary": {
+        "total_pending_wp09_items": 5,
+        "resolved_by_source": 4,
+        "still_pending": 1,
+        "not_applicable": 0,
+        "all_require_human_qa_and_experimental_measurement": true
+      },
+      "pending_wp09_mappings": [
+        {
+          "attribute": "Residual Solvents",
+          "wp08_target": "Within ICH Q3C Class 2/3 permitted limits (e.g. ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)",
+          "wp08_reference": "ICH Q3C(R8) (2021) Impurities: Guideline for Residual Solvents",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Harmonised ICH Q3C Class 2/3 PDE concentration limits are publicly defined (e.g., ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm); actual lot testing remains pending_measurement and QA confirmation.",
+          "cited_guidances": [
+            {
+              "guidance_id": "ICH-Q3C-R8",
+              "title": "Impurities: Guideline for Residual Solvents",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+              "effective_date": "2021-04-22",
+              "snapshot_sha256": "3a64f16b030944d95a46be00a431efb943791dd9eee639a204c7de728e7c23bf"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report actual residual solvents (GC-HS) on tox batch; avoid Class 1 solvents.",
+            "pre_ind_cta": "Propose ICH Q3C Class 2/3 limits aligned with maximum clinical daily dose.",
+            "ind_cta": "Validated/qualified GC-HS release test meeting ICH Q3C limits on GMP clinical batch.",
+            "bla_maa": "Full ICH Q2(R2) method validation and routine commercial control / skip-lot justification."
+          }
+        },
+        {
+          "attribute": "Bacterial Endotoxins",
+          "wp08_target": "< 5 EU/kg maximum clinical dose (or stricter per route/product)",
+          "wp08_reference": "USP <85> (2024) / Ph. Eur. 2.6.14 / ICH Q6B",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Parenteral systemic endotoxin threshold (<5 EU/kg/h) is defined in USP <85> / Ph. Eur. 2.6.14; product-specific maximum dose calculation & LNP interference recovery check remain pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Screen tox lot for endotoxin to avoid confounding innate cytokine/LNP reactogenicity.",
+            "pre_ind_cta": "Calculate K/M endotoxin limit from planned FIH maximum dose (and intravitreal cap if ophthalmic).",
+            "ind_cta": "Compendial USP <85> / rFC release with product-specific inhibition/enhancement validation.",
+            "bla_maa": "Validated routine release test per USP <85> / Ph. Eur. 2.6.14."
+          }
+        },
+        {
+          "attribute": "Bioburden / Sterility",
+          "wp08_target": "Sterile (for parenteral DP) or bioburden <= 10 CFU/100 mL pre-filtration (DS)",
+          "wp08_reference": "USP <71> (2024) Sterility Tests / USP <61>",
+          "resolution_status": "resolved_by_source",
+          "rationale": "USP <71> sterility (parenteral DP) and USP <61> pre-filtration bioburden (DS) are standard compendial requirements; not_applicable as final sterility for non-clinical research material, mandatory for human parenteral DP.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "not_applicable (non-GMP research lot; sterile filtration + bioburden control recommended for in vivo).",
+            "pre_ind_cta": "Define aseptic processing, 0.22 um filter integrity & USP <71> method suitability plan.",
+            "ind_cta": "USP <71> Sterile DP release (with bacteriostasis/fungistasis verification) + DS bioburden <=10 CFU/100 mL.",
+            "bla_maa": "Validated aseptic process simulation (media fills) + routine USP <71> commercial release."
+          }
+        },
+        {
+          "attribute": "Subvisible Particulate Matter (parenteral DP)",
+          "wp08_target": "Meets parenteral particle thresholds (>=10 um and >=25 um per container)",
+          "wp08_reference": "USP <788> (2024) Particulate Matter in Injections",
+          "resolution_status": "resolved_by_source",
+          "rationale": "Systemic parenteral subvisible particle limits (>=10 um & >=25 um) are defined in USP <788>; actual lot data pending_measurement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Characterization check for visible particulates / aggregation (USP <790>).",
+            "pre_ind_cta": "Confirm USP <788> (or USP <789> if intravitreal) applicability with agency.",
+            "ind_cta": "Compendial release testing per container on GMP DP.",
+            "bla_maa": "Routine commercial DP release + stability trend monitoring."
+          }
+        },
+        {
+          "attribute": "Residual Template pDNA & T7 RNAP",
+          "wp08_target": "Residual pDNA <= 10 ng/mg RNA; T7 RNAP below LOQ",
+          "wp08_reference": "USP Draft mRNA Analytical Procedures (2023/2024)",
+          "resolution_status": "still_pending",
+          "rationale": "USP mRNA analytical procedures remain draft and EMA mRNA quality guidance covers vaccines; exact acceptable residual linearized pDNA (<10 ng/mg or per dose) and residual T7 RNAP limits for repeat systemic therapeutic mRNA/circRNA/editor doses require direct FDA pre-IND / EMA Scientific Advice agreement.",
+          "cited_guidances": [
+            {
+              "guidance_id": "USP-COMPENDIAL-2024",
+              "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+              "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+              "effective_date": "2024-05-01",
+              "snapshot_sha256": "57303a933d72168816f8630f5b3faa5844a038b1105440009634e7189b0eb9cc"
+            },
+            {
+              "guidance_id": "FDA-GT-CMC-2020",
+              "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+              "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+              "effective_date": "2020-01-30",
+              "snapshot_sha256": "617415f32172990fca8b44eb146b6decca0495e7bab2ecb02829f1f7768431a5"
+            },
+            {
+              "guidance_id": "EMA-MRNA-Q-2025",
+              "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+              "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+              "effective_date": "2025-01-01",
+              "snapshot_sha256": "df3d43a68b7584eda28e59af0b645461cf0457f14640ed6efd7252f2b341022f"
+            }
+          ],
+          "phase_criteria": {
+            "preclinical": "Report qPCR residual pDNA and T7 RNAP ELISA on research/tox batches.",
+            "pre_ind_cta": "Submit proposed limit and DNase I clearance justification in pre-IND / EMA SA briefing book.",
+            "ind_cta": "Agency-aligned interim Phase 1 clinical release specification.",
+            "bla_maa": "Validated release specification supported by multi-lot GMP clearance data."
+          }
+        }
+      ],
+      "pre_ind_scientific_advice_outline": {
+        "not_submittable_without_human_review": true,
+        "skill_source": "researchfw-translational-regulatory-strategy (steps 1-3, 6-7)",
+        "product_profile_summary": {
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "delivery_route_class": "lnp_formulation",
+          "intended_stage": "Pre-IND / EMA ITF or Scientific Advice (pre-G7 in silico planning)",
+          "jurisdictions_targeted": [
+            "US (FDA)",
+            "EU (EMA / CTIS)"
+          ]
+        },
+        "proposed_regulatory_interactions": [
+          "INTERACT/Pre-IND -> IND -> BLA/NDA (confirm with FDA OCP/CBER/CDER)",
+          "EMA ITF / Scientific Advice (CHMP/BWP; therapeutic mRNA/circRNA outside infectious vaccine guideline scope) -> CTA (CTIS) -> Centralised MAA"
+        ],
+        "briefing_book_sections": [
+          "1. Executive Summary, Product Description & Target Product Profile (TPP)",
+          "2. Quality / CMC Summary (Module 3.2.S & 3.2.P descriptors from WP-08 + pending_measurement gaps)",
+          "3. Nonclinical Pharmacology, PBPK/PD (WP-07) & Proposed GLP Toxicology Plan (ICH M3/S6/S9)",
+          "4. Preliminary First-in-Human (FIH) Clinical Protocol Synopsis & Biomarker Strategy",
+          "5. Specific Agency Questions & Sponsor Position Statements"
+        ],
+        "questions_for_agency": [
+          "Does the agency concur with the proposed pharmacologically relevant nonclinical species selection under ICH S6(R1)/M3(R2) for human FGF21 (mrna_linear) in MASLD?",
+          "Does the agency agree with the proposed FIH starting-dose derivation (MABEL/NOAEL) and translational biomarker panel prior to GLP tox initiation?",
+          "Does the agency concur with the phase-appropriate Phase 1 CMC release specifications and control strategy for delivery platform 'lnp_formulation'?",
+          "Confirm agency expectations for unresolved specification items: Residual Template pDNA & T7 RNAP.",
+          "Confirm regulatory review division (CBER vs CDER) and repeat-dose dsRNA/residual pDNA/lipid-adduct thresholds for chronic systemic therapeutic RNA (outside infectious vaccine scope)."
+        ],
+        "cdisc_send_readiness": {
+          "status": "not_started",
+          "standard": "CDISC SENDIG v3.1.1 / SENDIG-Gene Therapy (where applicable) + SDTM/ADaM for future clinical",
+          "gaps": [
+            "No GLP toxicology studies executed (G7 pending); define SEND dataset validation rules & MedDRA/SEND controlled terminology before CRO contracting.",
+            "Traceability from raw CRO laboratory outputs to WP-01 SHA-256 ledger not yet bound to wet-lab assay files."
+          ]
+        },
+        "three_rs_plan": {
+          "status": "in_silico_only",
+          "replacement": "Prioritize primary human hepatocytes / human pancreatic islets / human iPSC organoids and in silico PBPK/off-target triage (WP-04..WP-07) to eliminate non-viable candidates prior to any animal study.",
+          "reduction": "Confirm single pharmacologically relevant species justification under ICH S6(R1) when sequence specificity precludes rodent cross-reactivity; use sparse PK sampling & adaptive power calculations.",
+          "refinement": "Apply non-invasive PD biomarkers (MRI-PDFF, plasma ALT/AST/cytokines/FGF21/HbA1c) and humane endpoints."
+        },
+        "guidances_referenced": [
+          "FDA-GT-CMC-2020",
+          "EMA-MRNA-Q-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6B",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ]
+      },
+      "allowlist_version": "1.0.0",
+      "allowlist_sha256": "046cd260488eb8696fc1e67c39148ac5ffef20eb4075278ed14f85d0c48b40ba",
+      "guidance_map_sha256": "e67e802769e4a2a20dd99fb541382d4f94a91d7cb6fe8cac197fc690a5c330ef"
+    }
+  }
+}

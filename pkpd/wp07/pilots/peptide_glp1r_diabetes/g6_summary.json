@@ -1,0 +1,27 @@
+{
+  "schema_version": "craftbio-wp07-g6-summary/1.0",
+  "pilot_slug": "peptide_glp1r_diabetes",
+  "human_targets": [
+    "GLP1R"
+  ],
+  "indications": [
+    "diabetes"
+  ],
+  "campaign_g6_decision": "conditional_pass",
+  "counts": {
+    "total": 16,
+    "g6_pass": 0,
+    "g6_conditional_pass": 9,
+    "g6_fail": 7
+  },
+  "handoff_wp08_sha256": "20706fc320266db81b66bec62b941ab4a897671cf79aa13047bf82e95c151ace",
+  "ledger": {
+    "path": "g6_pkpd_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 34,
+    "negative_results_preserved": 14,
+    "gate_decisions_preserved": 17,
+    "final_chain_sha256": "76b3691ef0edff61e32b6c60ebefbb7cf4a167e5757023f76564d1055a9a109d"
+  },
+  "summary_sha256": "d1a45d63be03fbecc57cb776e5f6b1c06fa35fe360eb5fa0370c5cdd57b30102"
+}

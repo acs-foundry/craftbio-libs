@@ -1,0 +1,51 @@
+{
+  "schema_version": "craftbio-wp09-g9-summary/1.0",
+  "descriptor_only": true,
+  "not_legal_regulatory_or_investment_advice": true,
+  "regulatory_submission_enabled": false,
+  "purchasing_enabled": false,
+  "shipping_enabled": false,
+  "wet_execution_enabled": false,
+  "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+  "pilot_slug": "somatic_editing_pnpla3_masld",
+  "human_targets": [
+    "PNPLA3"
+  ],
+  "indications": [
+    "MASLD"
+  ],
+  "campaign_g8_decision": "conditional_pass",
+  "campaign_g9_decision": "conditional_pass",
+  "counts": {
+    "total": 9,
+    "g9_pass": 0,
+    "g9_conditional_pass": 8,
+    "g9_fail": 1
+  },
+  "lead_candidate_id": "EDIT-PNPLA3-CAS9-FE-01",
+  "lead_modality": "somatic_crispr_cas9",
+  "lead_fto_risk_label": "high",
+  "lead_pending_wp09_summary": {
+    "total_pending_wp09_items": 5,
+    "resolved_by_source": 4,
+    "still_pending": 1,
+    "not_applicable": 0,
+    "all_require_human_qa_and_experimental_measurement": true
+  },
+  "ectd_module3_status_counts": {
+    "in_silico_only": 3,
+    "requires_experimental_wp07_g7": 4,
+    "not_started": 2
+  },
+  "tpp_sha256": "31bd55aec7c21522b616277b0bd68f0cdec311c95e6e3b2e8408d658bd5509b9",
+  "ectd_checklist_sha256": "343f904eb22544f251df9b9cc797bcd6aee1f0e6da361126a880a42ae0876eee",
+  "ledger": {
+    "path": "g9_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 29,
+    "negative_results_preserved": 11,
+    "gate_decisions_preserved": 10,
+    "final_chain_sha256": "ce221f4976446be0f1e2e5a4d646e30298d0d76ed13a10d103186dba898b4a32"
+  },
+  "summary_sha256": "07646536c8fb8904781983ee7d60a9292e1c3f1a5ac8a031b5731c931353d45c"
+}

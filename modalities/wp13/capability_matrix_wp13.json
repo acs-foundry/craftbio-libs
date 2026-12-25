@@ -1,0 +1,161 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-CAPABILITY-MATRIX",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GIPR",
+      "GLP1R",
+      "HSD17B13",
+      "INS",
+      "KRAS",
+      "PCSK9",
+      "PNPLA3",
+      "PTPN1",
+      "TP53",
+      "TXNIP",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "circrna",
+      "peptide_lipopeptide",
+      "sarna",
+      "sirna_galnac",
+      "somatic_adar",
+      "somatic_cas12_cas13",
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-capability-matrix/1.0",
+    "url_or_path": "modalities/wp13/capability_matrix_wp13.json",
+    "version": "1.0.0",
+    "sha256": "82d3ea70cc3bf85b1eb13ce1465a50e65d934c8755d24d78f45cd4196f5fdd21",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-capability-matrix/1.0",
+    "original_sha256": "82d3ea70cc3bf85b1eb13ce1465a50e65d934c8755d24d78f45cd4196f5fdd21"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-wp13-capability-matrix/1.0",
+    "generated_at": "2026-12-25T21:00:00Z",
+    "additive_extension_only": true,
+    "historical_wp02_wp04_matrices_untouched": true,
+    "n_modalities_added": 6,
+    "modalities": [
+      {
+        "modality_family_id": "circrna_sarna_advanced",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (circrna_sarna_advanced)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "gene_and_seed_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for circrna_sarna_advanced (Gate G7 / public cohort) before WP-02 calibration."
+      },
+      {
+        "modality_family_id": "aptamers",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (aptamers)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "gene_and_seed_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for aptamers (Gate G7 / public cohort) before WP-02 calibration."
+      },
+      {
+        "modality_family_id": "aav_cassettes_governed",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (aav_cassettes_governed)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "gene_and_seed_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for aav_cassettes_governed (Gate G7 / public cohort) before WP-02 calibration."
+      },
+      {
+        "modality_family_id": "rna_editing_adar_cas13",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (rna_editing_adar_cas13)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "gene_and_seed_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for rna_editing_adar_cas13 (Gate G7 / public cohort) before WP-02 calibration."
+      },
+      {
+        "modality_family_id": "conjugated_peptides",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (conjugated_peptides)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for conjugated_peptides (Gate G7 / public cohort) before WP-02 calibration."
+      },
+      {
+        "modality_family_id": "combinatorial_libraries",
+        "design_sheet_present": true,
+        "engine_module": "craftbio_modalities.engines (combinatorial_libraries)",
+        "anti_leakage_harness_verified": true,
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+        "zero_leakage_verified": true,
+        "dataset_tier": "synthetic_labeled_v1 (pipeline check ONLY)",
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics_available": false,
+        "missing_reason": "Requires experimental labeled data for combinatorial_libraries (Gate G7 / public cohort) before WP-02 calibration."
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "unquantified",
+    "summary": "Additive WP-13 capability matrix: all 6 expanded modalities have design sheets, engines & verified anti-leakage harness, with real experimental status=`not_evaluated`.",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "not_evaluated",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "d9865690835b11f928288dc2fad65d6d9ac9fd7ad694727fe1a575fff6b2a1b2"
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "craftbio-wp06-before-after-g4/1.0",
+  "pilot_slug": "aptamer_vegfa_diabetes",
+  "indications": [
+    "diabetes"
+  ],
+  "human_targets": [
+    "VEGFA"
+  ],
+  "before": {
+    "delivery_criterion": "pending_wp06",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 6,
+      "g4_pass": 0,
+      "g4_conditional_pass": 3,
+      "g4_fail": 3
+    }
+  },
+  "after": {
+    "delivery_criterion": "wp06_evaluated_mixed_conditional_and_fail",
+    "campaign_g4_decision": "conditional_pass",
+    "counts": {
+      "total": 6,
+      "g4_pass": 0,
+      "g4_conditional_pass": 3,
+      "g4_fail": 3
+    }
+  },
+  "n_candidates_g4_decision_changed": 0,
+  "candidate_diffs": [
+    {
+      "candidate_id": "APT-VEGFA-SL-FULL-01",
+      "modality": "aptamer",
+      "before_g4_decision": "fail",
+      "after_g4_decision": "fail",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity"
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-SL-TRUNC-02",
+      "modality": "aptamer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-SL-STAB-03",
+      "modality": "aptamer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-G4-04",
+      "modality": "aptamer",
+      "before_g4_decision": "conditional_pass",
+      "after_g4_decision": "conditional_pass",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "peg_aptamer_conjugate",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "flag"
+      },
+      "after_reasons": [
+        "Zero hard failures, but unconditional G4 pass blocked by: flagged endpoints (nuc_grch38_offtarget_specificity, deliv_conjugate_targeting_uptake); uncalibrated endpoints (deliv_conjugate_targeting_uptake, nuc_genotoxicity_reactogenicity); delivery/formulation criterion (wp06_conditional_uncalibrated)"
+      ]
+    },
+    {
+      "candidate_id": "APT-VEGFA-NEG-UNMOD-UNFOLDED",
+      "modality": "aptamer",
+      "before_g4_decision": "fail",
+      "after_g4_decision": "fail",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_fail",
+      "delivery_route_class": "unconjugated_reference",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_conjugate_targeting_uptake": "fail"
+      },
+      "after_reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity, nuc_serum_stability_chemistry, deliv_conjugate_targeting_uptake",
+        "Hard G4 failure on WP-06 delivery/formulation criterion (wp06_fail)"
+      ]
+    },
+    {
+      "candidate_id": "CASS-VEGFA-LNP_CPG_DEPLETED_PDNA",
+      "modality": "plasmid_dna_vector",
+      "before_g4_decision": "fail",
+      "after_g4_decision": "fail",
+      "g4_decision_changed": false,
+      "before_delivery_criterion": "pending_wp06",
+      "after_delivery_criterion": "wp06_conditional_uncalibrated",
+      "delivery_route_class": "lnp_plus_governed_pdna_vector",
+      "target_tissue": "pancreas",
+      "delivery_endpoint_verdicts": {
+        "deliv_vector_governance_packaging": "flag",
+        "deliv_lnp_stoichiometry_encapsulation": "pass",
+        "deliv_lnp_endosomal_tropism_safety": "flag"
+      },
+      "after_reasons": [
+        "Hard G4 failure on endpoint(s): nuc_innate_immunogenicity"
+      ]
+    }
+  ],
+  "handoff_bundle_sha256": "809f64adc935836e70d45e0803e3717584587d3032c7fd7d9593e589011296d3",
+  "assessment_canonical_sha256": "b31da763a364783fc06fc0a4259cbde94c38786e1e8c77152c025dc588212bef",
+  "ledger": {
+    "path": "g4_delivery_ledger.jsonl",
+    "verified": true,
+    "entries_checked": 14,
+    "negative_results_preserved": 6,
+    "gate_decisions_preserved": 7,
+    "final_chain_sha256": "0516db1f2014edab99c8883c83e3e531ff4d0236be923a906be62f6e003c8c81"
+  },
+  "summary_sha256": "49a4cec4f26a1871ca7e6fbcec667fdbf38ebd0692f6c086426f37c6627bbca3"
+}
