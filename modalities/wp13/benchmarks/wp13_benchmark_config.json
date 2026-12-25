@@ -1,0 +1,67 @@
+{
+  "schema_version": "craftbio-wp13-benchmark-config/1.0",
+  "seed": 20261225,
+  "harness": "craftbio-bench (WP-02 reused without duplication)",
+  "tracks": [
+    {
+      "track_id": "wp13_circrna_sarna_advanced_track",
+      "modality_family_id": "circrna_sarna_advanced",
+      "dataset_id": "wp13_circrna_sarna_advanced_synthetic_v1",
+      "split_strategy": "gene_and_seed_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    },
+    {
+      "track_id": "wp13_aptamers_track",
+      "modality_family_id": "aptamers",
+      "dataset_id": "wp13_aptamers_synthetic_v1",
+      "split_strategy": "gene_and_seed_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    },
+    {
+      "track_id": "wp13_aav_cassettes_governed_track",
+      "modality_family_id": "aav_cassettes_governed",
+      "dataset_id": "wp13_aav_cassettes_governed_synthetic_v1",
+      "split_strategy": "gene_and_seed_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    },
+    {
+      "track_id": "wp13_rna_editing_adar_cas13_track",
+      "modality_family_id": "rna_editing_adar_cas13",
+      "dataset_id": "wp13_rna_editing_adar_cas13_synthetic_v1",
+      "split_strategy": "gene_and_seed_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    },
+    {
+      "track_id": "wp13_conjugated_peptides_track",
+      "modality_family_id": "conjugated_peptides",
+      "dataset_id": "wp13_conjugated_peptides_synthetic_v1",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    },
+    {
+      "track_id": "wp13_combinatorial_libraries_track",
+      "modality_family_id": "combinatorial_libraries",
+      "dataset_id": "wp13_combinatorial_libraries_synthetic_v1",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "seed": 20261225,
+      "operating_threshold": 0.5,
+      "conformal_alpha": 0.1,
+      "synthetic_pipeline_check_only": true
+    }
+  ]
+}

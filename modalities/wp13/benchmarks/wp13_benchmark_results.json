@@ -1,0 +1,672 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-WP13-BENCHMARKS-ALL6",
+  "created_at": "2026-12-25T21:00:00Z",
+  "source": {
+    "component": "craftbio_modalities",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GIPR",
+      "GLP1R",
+      "HSD17B13",
+      "INS",
+      "KRAS",
+      "PCSK9",
+      "PNPLA3",
+      "PTPN1",
+      "TP53",
+      "TXNIP",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "circrna",
+      "peptide_lipopeptide",
+      "sarna",
+      "sirna_galnac",
+      "somatic_adar",
+      "somatic_cas12_cas13",
+      "viral_vector_aav"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "native_wp13_craftbio_modalities:craftbio-wp13-benchmark-results/1.0",
+    "url_or_path": "modalities/wp13/benchmarks/wp13_benchmark_results.json",
+    "version": "1.0.0",
+    "sha256": "87ac4c538a6b24876bbc3e46de72862fceded94f79e7cc4f430b941bcbfbecbe",
+    "date": "2026-12-25T21:00:00Z",
+    "original_schema_version": "craftbio-wp13-benchmark-results/1.0",
+    "original_sha256": "87ac4c538a6b24876bbc3e46de72862fceded94f79e7cc4f430b941bcbfbecbe"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-wp13-benchmark-results/1.0",
+    "generated_at": "2026-12-25T21:00:00Z",
+    "seed": 20261225,
+    "manifest_sha256": "a9d2f13676a549e7739b297f19c27695ab3aa93e8ff577f6acbf0e5957632b8e",
+    "all_zero_leakage_verified": true,
+    "all_real_experimental_status_not_evaluated": true,
+    "tracks": [
+      {
+        "track_id": "wp13_circrna_sarna_advanced_track",
+        "modality_family_id": "circrna_sarna_advanced",
+        "dataset_id": "wp13_circrna_sarna_advanced_synthetic_v1",
+        "dataset_sha256": "a34f128dc62b55580f89e80d0e48f515721db0139dfecf1e868ba29866214f16",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "gene_and_seed_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 7,
+          "n_test": 11,
+          "n_clusters_total": 12,
+          "split_sha256": "fe8f7049b2b588a6ab6298309d61d2ad483b787220fa90e29d3ff7c53282de6a"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for circrna_sarna_advanced; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 7,
+          "n_test": 11,
+          "calibration": {
+            "ece": 0.248364,
+            "brier_score": 0.064596,
+            "brier_ci95": [
+              0.046757,
+              0.081001
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.181818,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.3344,
+              "conformal_coverage_pct": 100.0,
+              "conformal_abstention_rate": 0.0,
+              "conformal_singleton_rate": 1.0
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 0,
+              "Borderline": 9,
+              "OutOfDomain": 2,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 0.0,
+              "Borderline": 81.82,
+              "OutOfDomain": 18.18,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 6,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 5,
+            "top_k_hits": 5,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 1.833333
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      },
+      {
+        "track_id": "wp13_aptamers_track",
+        "modality_family_id": "aptamers",
+        "dataset_id": "wp13_aptamers_synthetic_v1",
+        "dataset_sha256": "f3354d22b8c03fbf80ebe38e652110c390caee7d85a5f8c748381ef459c3c2f0",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "gene_and_seed_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 7,
+          "n_test": 11,
+          "n_clusters_total": 12,
+          "split_sha256": "895a254a8ad9abab75ff701474889e2e04cad26de304fb0dc31eb0f18723b466"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for aptamers; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 7,
+          "n_test": 11,
+          "calibration": {
+            "ece": 0.287645,
+            "brier_score": 0.094498,
+            "brier_ci95": [
+              0.06,
+              0.129038
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.3993,
+              "conformal_coverage_pct": 81.82,
+              "conformal_abstention_rate": 0.181818,
+              "conformal_singleton_rate": 0.818182
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 9,
+              "Borderline": 2,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 81.82,
+              "Borderline": 18.18,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 6,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 5,
+            "top_k_hits": 5,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 1.833333
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      },
+      {
+        "track_id": "wp13_aav_cassettes_governed_track",
+        "modality_family_id": "aav_cassettes_governed",
+        "dataset_id": "wp13_aav_cassettes_governed_synthetic_v1",
+        "dataset_sha256": "d39a257a0a8f298527893a72cacecd3956c0555f7862a4d6219c15cfd045577d",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "gene_and_seed_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 7,
+          "n_test": 11,
+          "n_clusters_total": 12,
+          "split_sha256": "d19b7bfd21d50cbbcac2eb7566aa0369ff3b1038deff25b00d289c62dcc4c22a"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for aav_cassettes_governed; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 7,
+          "n_test": 11,
+          "calibration": {
+            "ece": 0.271336,
+            "brier_score": 0.085167,
+            "brier_ci95": [
+              0.053688,
+              0.116423
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.4144,
+              "conformal_coverage_pct": 90.91,
+              "conformal_abstention_rate": 0.090909,
+              "conformal_singleton_rate": 0.909091
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 9,
+              "Borderline": 2,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 81.82,
+              "Borderline": 18.18,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 6,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 5,
+            "top_k_hits": 5,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 1.833333
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      },
+      {
+        "track_id": "wp13_rna_editing_adar_cas13_track",
+        "modality_family_id": "rna_editing_adar_cas13",
+        "dataset_id": "wp13_rna_editing_adar_cas13_synthetic_v1",
+        "dataset_sha256": "2b963461f14fc2d59fa5f1c04fff5d9d98777de6d73535fc58836aadad19f8a0",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "gene_and_seed_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 7,
+          "n_test": 11,
+          "n_clusters_total": 12,
+          "split_sha256": "96eb00261db9a330bc8c3d5dc97837079dff7692768cc6e88489882301b6d046"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for rna_editing_adar_cas13; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 7,
+          "n_test": 11,
+          "calibration": {
+            "ece": 0.223591,
+            "brier_score": 0.062413,
+            "brier_ci95": [
+              0.026202,
+              0.099971
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.4106,
+              "conformal_coverage_pct": 90.91,
+              "conformal_abstention_rate": 0.090909,
+              "conformal_singleton_rate": 0.909091
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 9,
+              "Borderline": 2,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 81.82,
+              "Borderline": 18.18,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 6,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 5,
+            "top_k_hits": 5,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 1.833333
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      },
+      {
+        "track_id": "wp13_conjugated_peptides_track",
+        "modality_family_id": "conjugated_peptides",
+        "dataset_id": "wp13_conjugated_peptides_synthetic_v1",
+        "dataset_sha256": "dcba5e0a2711e2e6d8e9a71699b819ede8f6905331cb104f0ea90d94d2cbc004",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.1176,
+          "n_calibration": 7,
+          "n_test": 11,
+          "n_clusters_total": 12,
+          "split_sha256": "0ed2c078a91be01a91e64713daeb03df67fe6fb8bf671bb3487cc0662097f618"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for conjugated_peptides; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 7,
+          "n_test": 11,
+          "calibration": {
+            "ece": 0.234891,
+            "brier_score": 0.067915,
+            "brier_ci95": [
+              0.035351,
+              0.101165
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.4558,
+              "conformal_coverage_pct": 100.0,
+              "conformal_abstention_rate": 0.0,
+              "conformal_singleton_rate": 1.0
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 9,
+              "Borderline": 2,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 81.82,
+              "Borderline": 18.18,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 6,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 5,
+            "top_k_hits": 5,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 1.833333
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      },
+      {
+        "track_id": "wp13_combinatorial_libraries_track",
+        "modality_family_id": "combinatorial_libraries",
+        "dataset_id": "wp13_combinatorial_libraries_synthetic_v1",
+        "dataset_sha256": "87380e65e4c1bcda12991d433aa8bc02f36e026bd4f2885f77087ab179ecaa26",
+        "synthetic_labeled_v1": true,
+        "real_experimental_data": false,
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+        "split_audit": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.3333,
+          "n_calibration": 15,
+          "n_test": 3,
+          "n_clusters_total": 3,
+          "split_sha256": "88d96f764c40cab002901ed4a1f94064c573961afeb89a38c1cd595e95a8f510"
+        },
+        "real_experimental_benchmark_status": "not_evaluated",
+        "calibration_status": "uncalibrated_pending_wp02",
+        "real_experimental_metrics": {
+          "ece": null,
+          "brier_score": null,
+          "conformal_coverage_pct": null,
+          "f1": null,
+          "mae": null,
+          "missing_reason": "No labeled experimental dataset mounted for combinatorial_libraries; requires G7 or curated public experimental cohort."
+        },
+        "pipeline_synthetic_smoke_metrics_NOT_REAL_VALIDATION": {
+          "n_calibration": 15,
+          "n_test": 3,
+          "calibration": {
+            "ece": 0.172167,
+            "brier_score": 0.035743,
+            "brier_ci95": [
+              0.004122,
+              0.054607
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 1.0,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.4233,
+              "conformal_coverage_pct": 100.0,
+              "conformal_abstention_rate": 0.0,
+              "conformal_singleton_rate": 1.0
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 2,
+              "Borderline": 1,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 66.67,
+              "Borderline": 33.33,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 2,
+            "fp": 0,
+            "tn": 1,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "f1_ci95": [
+              0.0,
+              1.0
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 1.0,
+            "roc_auc_ci95": [
+              1.0,
+              1.0
+            ],
+            "pr_auc": 1.0,
+            "k": 3,
+            "top_k_hits": 2,
+            "top_k_precision": 0.666667,
+            "enrichment_factor_top_k": 1.0
+          }
+        },
+        "gate_decision_honest": "not_evaluated_pending_real_data"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "unquantified",
+    "summary": "Anti-leakage `craftbio-bench` splits & metrics verified on `synthetic_labeled_v1` fixtures; real experimental benchmark status is strictly `not_evaluated` (`uncalibrated_pending_wp02`).",
+    "applicability_domain_status": "unknown"
+  },
+  "calibration_status": "not_evaluated",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": true,
+  "content_sha256": "a7d19acf9c24c2984eb800a49a12e1bc10b6c0bc8eba37fad38c12046b0d18d5"
+}

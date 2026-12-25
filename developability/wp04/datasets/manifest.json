@@ -1,0 +1,306 @@
+{
+  "schema_version": "craftbio-wp02-dataset-manifest/1.0",
+  "version": "1.0.0",
+  "created_utc": "2026-12-25T12:15:00Z",
+  "scope": {
+    "indications": [
+      "diabetes",
+      "MASLD",
+      "cancer"
+    ],
+    "species": "Homo sapiens",
+    "privacy_policy": "Public benign reference sequences and clearly labeled synthetic controls only; zero identifiable clinical data."
+  },
+  "datasets": [
+    {
+      "dataset_id": "wp04_peptide_serum_stability_v1",
+      "version": "1.0.0",
+      "file": "wp04_peptide_serum_stability_v1.jsonl",
+      "sha256": "5702460cd1dda4d3adde383df24975b8cc1fafe25184ebb377d7ce288ebc1f30",
+      "modality": "peptide",
+      "n_records": 26,
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_params": {
+        "k": 3,
+        "jaccard_threshold": 0.35,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Published human peptide serum stability anchors (GLP-1, Semaglutide, GIP, Glucagon, Insulin, FGF21, SOCS1, p53, BIM) + synthetic modified analogs",
+      "license": "MIT OR Apache-2.0 (synthetic) / CC-BY-4.0 & Public-Domain (literature)",
+      "citation": "Lau et al. J Med Chem 2015; Deacon 2004; Duckworth 1998; Kharitonenkov 2007; Bernal 2007; Walensky 2004; CraftBio WP-04 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "ADIPOQ",
+        "BCL2",
+        "CD274",
+        "DPP4",
+        "FGF21",
+        "GCGR",
+        "GIPR",
+        "GLP1R",
+        "INSR",
+        "KRAS",
+        "MDM2",
+        "NR1H4",
+        "PCSK9",
+        "SOCS1",
+        "STAT3",
+        "THRB"
+      ],
+      "n_synthetic": 17,
+      "n_public_literature": 9
+    },
+    {
+      "dataset_id": "wp04_peptide_hemolysis_v1",
+      "version": "1.0.0",
+      "file": "wp04_peptide_hemolysis_v1.jsonl",
+      "sha256": "1d4849f28238c299ed1dbdf8f0929d2fce51836276a7e839269db90c3fcb41d3",
+      "modality": "peptide",
+      "n_records": 26,
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_params": {
+        "k": 3,
+        "jaccard_threshold": 0.35,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Non-hemolytic human therapeutic peptides + Gramicidin S / DBAASP-class cationic amphipathic hemolytic stress controls",
+      "license": "MIT OR Apache-2.0 (synthetic) / CC-BY-4.0 & Public-Domain (literature)",
+      "citation": "Pirtskhalava et al. NAR 2021 (DBAASP v3); PubChem Gramicidin S; CraftBio WP-04 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "ADIPOQ",
+        "BCL2",
+        "CD274",
+        "DPP4",
+        "FGF21",
+        "GCGR",
+        "GIPR",
+        "GLP1R",
+        "INSR",
+        "JAK2",
+        "KRAS",
+        "MDM2",
+        "PCSK9",
+        "SOCS1",
+        "STAT3"
+      ],
+      "n_synthetic": 19,
+      "n_public_literature": 7
+    },
+    {
+      "dataset_id": "wp04_iedb_mhc2_peptides_v1",
+      "version": "1.0.0",
+      "file": "wp04_iedb_mhc2_peptides_v1.jsonl",
+      "sha256": "6e1da4a74187328aa77463a9fef6a9a6f18d987b94ef78710955c2a4ff8d46bc",
+      "modality": "peptide",
+      "n_records": 26,
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_params": {
+        "k": 3,
+        "jaccard_threshold": 0.35,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Human endogenous self-tolerized hormone/protein peptides (UniProt) vs IEDB-class promiscuous HLA-DRB1 binder motifs",
+      "license": "MIT OR Apache-2.0 (synthetic) / CC0-1.0 & CC-BY-4.0 (UniProt/IEDB-class motifs)",
+      "citation": "Vita et al. NAR 2019 (IEDB); Sturniolo et al. Nat Biotechnol 1999 (TepitoPe); UniProtKB; CraftBio WP-04 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "ADIPOQ",
+        "BCL2",
+        "CD274",
+        "DPP4",
+        "FGF21",
+        "GCGR",
+        "GIPR",
+        "GLP1R",
+        "INS",
+        "INSR",
+        "KRAS",
+        "MDM2",
+        "PCSK9",
+        "SOCS1",
+        "STAT3",
+        "THRB"
+      ],
+      "n_synthetic": 18,
+      "n_public_literature": 8
+    },
+    {
+      "dataset_id": "wp04_nucleic_innate_immunity_v1",
+      "version": "1.0.0",
+      "file": "wp04_nucleic_innate_immunity_v1.jsonl",
+      "sha256": "b8e912c6d5df4b37feb01d040d720b89cf5fccc20a70d7a16668fb20fa07a121",
+      "modality": "nucleic_acid",
+      "n_records": 24,
+      "split_strategy": "gene_and_seed_cluster",
+      "split_params": {
+        "seed_len": 7,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Inclisiran/Kariko m1Psi/Hornung TLR7 literature motifs + synthetic TLR7/8, TLR9 CpG, RIG-I, PKR, OAS, dsRNA controls on in-scope human genes",
+      "license": "MIT OR Apache-2.0 (synthetic) / CC-BY-4.0 (literature motifs)",
+      "citation": "Kariko et al. Immunity 2005; Hornung et al. Nat Med 2005; Ray et al. NEJM 2020; CraftBio WP-04 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "APOC3",
+        "DGAT2",
+        "EGFR",
+        "HSD17B13",
+        "INS",
+        "KRAS",
+        "MYC",
+        "PCSK9",
+        "PNPLA3",
+        "PTPN1",
+        "TP53",
+        "TXNIP"
+      ],
+      "n_synthetic": 20,
+      "n_public_literature": 4
+    },
+    {
+      "dataset_id": "wp04_nucleic_serum_stability_v1",
+      "version": "1.0.0",
+      "file": "wp04_nucleic_serum_stability_v1.jsonl",
+      "sha256": "b4b5b7d518d81a219c80a5dfabf7c2a8d18f359c7931d7449e87bc5aa44f2154",
+      "modality": "nucleic_acid",
+      "n_records": 24,
+      "split_strategy": "gene_and_seed_cluster",
+      "split_params": {
+        "seed_len": 7,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Clinical ESC GalNAc-siRNA, 2'-MOE/LNA PS gapmer, Cap1/m1Psi mRNA, PIE circRNA, and MS end-modified sgRNA vs unmodified RNase-labile controls",
+      "license": "MIT OR Apache-2.0 (synthetic) / CC-BY-4.0 (literature classes)",
+      "citation": "Ray et al. NEJM 2020; Hendel et al. Nat Biotechnol 2015; Wesselhoeft et al. Nat Commun 2018; CraftBio WP-04 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "APOC3",
+        "BCL2",
+        "DGAT2",
+        "EGFR",
+        "HSD17B13",
+        "INS",
+        "KRAS",
+        "MYC",
+        "PCSK9",
+        "PNPLA3",
+        "PTPN1",
+        "TP53",
+        "TXNIP"
+      ],
+      "n_synthetic": 12,
+      "n_public_literature": 12
+    },
+    {
+      "dataset_id": "wp04_somatic_editing_safety_v1",
+      "version": "1.0.0",
+      "file": "wp04_somatic_editing_safety_v1.jsonl",
+      "sha256": "be2fd693636e01c5a6ea315c48d06ce17f6e46903e5da9dbf387304854c6ed2b",
+      "modality": "somatic_editing",
+      "n_records": 22,
+      "split_strategy": "gene_and_seed_cluster",
+      "split_params": {
+        "seed_len": 7,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Benign human somatic exon spacers (KRAS, TP53, EGFR) + synthetic bystander/microhomology/poly-T/off-target-DSB controls (strictly somatic_only)",
+      "license": "MIT OR Apache-2.0 / Public-Domain (RefSeq)",
+      "citation": "NCBI RefSeq Homo sapiens; CraftBio WP-04 somatic editing safety controls (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "ANGPTL3",
+        "EGFR",
+        "HSD17B13",
+        "KRAS",
+        "MYC",
+        "PCSK9",
+        "PNPLA3",
+        "PTPN1",
+        "STAT3",
+        "TP53",
+        "TXNIP"
+      ],
+      "n_synthetic": 19,
+      "n_public_literature": 3
+    },
+    {
+      "dataset_id": "peptides_proteolysis_bro5_v1",
+      "version": "1.0.0",
+      "file": "../../../benchmarks/wp02/datasets/peptides_proteolysis_bro5_v1.jsonl",
+      "sha256": "c1ddfec1f71c4fd05e41d8e2c02766fef9bd8e14c421d72cb602a6476229430c",
+      "modality": "peptide",
+      "n_records": 28,
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster",
+      "split_params": {
+        "k": 3,
+        "jaccard_threshold": 0.35,
+        "calibration_fraction": 0.35,
+        "seed": 20261225
+      },
+      "source": "Reused WP-02 benchmark dataset for Platt recalibration of bRo5 oral permeability",
+      "license": "MIT OR Apache-2.0 / Public-Domain & CC-BY-4.0",
+      "citation": "CraftBio WP-02 peptides_proteolysis_bro5_v1 (2026).",
+      "data_tier": "synthetic",
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "BCL2",
+        "CD274",
+        "DPP4",
+        "FGF21",
+        "GCGR",
+        "GIPR",
+        "GLP1R",
+        "INSR",
+        "JAK2",
+        "KRAS",
+        "MDM2",
+        "PCSK9",
+        "SOCS1",
+        "STAT3"
+      ],
+      "n_synthetic": 20,
+      "n_public_literature": 8
+    }
+  ]
+}

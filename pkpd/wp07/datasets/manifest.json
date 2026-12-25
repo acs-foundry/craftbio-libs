@@ -1,0 +1,53 @@
+{
+  "schema_version": "craftbio-wp07-pk-dataset-manifest/1.0",
+  "version": "1.0.0",
+  "created_utc": "2026-12-25T14:00:00Z",
+  "scope": {
+    "indications": [
+      "diabetes",
+      "MASLD",
+      "cancer"
+    ],
+    "species": "Homo sapiens",
+    "privacy_policy": "Published FDA/EMA label & peer-reviewed PK literature anchors + synthetic fixtures only; zero identifiable clinical data."
+  },
+  "datasets": [
+    {
+      "dataset_id": "pk_modality_literature_anchors_v1",
+      "version": "1.0.0",
+      "file": "pk_modality_literature_anchors_v1.jsonl",
+      "sha256": "92f869aa3993b7e6392406717afbfbd929b9f3879ec0d43c4fb3ecd86d16cec2",
+      "n_records": 14,
+      "n_public_literature": 11,
+      "n_synthetic": 3,
+      "indications": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets": [
+        "APOC3",
+        "FGF21",
+        "GIPR",
+        "GLP1R",
+        "INSR",
+        "KRAS",
+        "MDM2",
+        "PCSK9",
+        "VEGFA"
+      ],
+      "modalities": [
+        "aptamer",
+        "aso_gapmer",
+        "mrna_linear",
+        "peptide_cyclic",
+        "peptide_linear",
+        "peptide_lipopeptide",
+        "sirna_galnac"
+      ],
+      "split_strategy": "gene_and_seed_cluster",
+      "source": "FDA/EMA clinical pharmacology labels (Semaglutide, Liraglutide, Tirzepatide, Exenatide, Inclisiran, Volanesorsen, Pegaptanib) + peer-reviewed human PK literature + synthetic fixtures",
+      "license": "Public-Literature / MIT OR Apache-2.0"
+    }
+  ]
+}

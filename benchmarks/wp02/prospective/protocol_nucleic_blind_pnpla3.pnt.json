@@ -1,0 +1,92 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "PNT-PROSP-NUC-001",
+  "title": "Blind Prospective Pilot Protocol: Hepatic GalNAc-siRNA Triage Against Human PNPLA3 in MASLD",
+  "version": "1.0.0",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "modality": "sirna_galnac",
+  "status": "borrador",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Protocol Pre-Registration and Blinding Assignment",
+      "instruction": "Assign anonymized codes BLIND-NUC-01..06, fix off-target reference panel and stopping criteria in WP-01 ledger prior to scoring.",
+      "critical_control_point": true,
+      "expected_output": "Sealed ProtocolPNT entry in prospective_ledger.jsonl."
+    },
+    {
+      "step_number": 2,
+      "name": "Locked In Silico Prediction Generation",
+      "instruction": "Run biomolcraft-cli design-oligo, biomolcraft-cli rna-fold, and seqcraft-cli offtarget on blinded descriptors; seal SHA-256 in WP-01 ledger.",
+      "critical_control_point": true,
+      "expected_output": "Immutable locked_predictions.json + WP-01 EvidenceItem entries."
+    },
+    {
+      "step_number": 3,
+      "name": "Separate Unblinded Evaluation (External Outcomes Only)",
+      "instruction": "Upon receipt of human-approved hepatocyte RT-qPCR knockdown outcomes, verify locked ledger hash and score precision@3, ECE, Brier, and off-target recall.",
+      "critical_control_point": true,
+      "expected_output": "Audited prospective report preserving all inactive/toxic duplexes."
+    }
+  ],
+  "parameters": {
+    "panel_size": {
+      "value": 6,
+      "unit": "candidates"
+    },
+    "primary_endpoint": {
+      "value": "hepatocyte_mrna_knockdown_and_offtarget_rank_concordance"
+    },
+    "top_k": {
+      "value": 3,
+      "unit": "candidates"
+    },
+    "blinding_mode": {
+      "value": "pre_registered_hash_locked_before_outcomes"
+    }
+  },
+  "responsible": "Human Study Lead (unblinding custodian)",
+  "equipment": [
+    "CraftBio offline workstation (WP-01 craftbio-pnt + WP-02 craftbio-bench)",
+    "External human-approved validation assay (deferred; never executed by harness)"
+  ],
+  "success_criteria": [
+    {
+      "metric": "Top-3 precision for >= 80% PNPLA3 mRNA knockdown (10 nM)",
+      "threshold": ">= 0.67 (at least 2/3 active duplexes)",
+      "unit": "precision_at_3",
+      "action_on_failure": "Log negative prospective verdict in ledger and redesign scoring features in WP-04/WP-05."
+    },
+    {
+      "metric": "Off-target stress control (BLIND-NUC-06) detection",
+      "threshold": "Flagged with non_target_hits_le_2mm >= 1",
+      "unit": "boolean_detection",
+      "action_on_failure": "Stop progression immediately; escalate off-target auditor defect."
+    },
+    {
+      "metric": "Stopping criterion (innate/cytotoxicity safety)",
+      "threshold": "Reject panel progression if top-ranked duplexes trigger TLR7/8/G4 liabilities unflagged",
+      "action_on_failure": "Record G7 hold and revise triage filter."
+    }
+  ],
+  "gate_ref": "G7",
+  "provenance": {
+    "author": "CraftBio WP-02 Prospective Custodian",
+    "date": "2026-12-25T11:30:00Z",
+    "source": "wp02_prospective_prereg:masld_pnpla3_sirna",
+    "sha256": "f276f363d75884e890202e022d8f1e0640c4ee88925536eff8e345f549005dfd",
+    "tool": "craftbio-bench",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true,
+  "notes": "Pre-registered blind prospective protocol (WP-02); predictions locked prior to any experimental outcome."
+}

@@ -1,0 +1,474 @@
+{
+  "schema_version": "craftbio-wp02-blind-predictions/1.0",
+  "locked_utc": "2026-12-25T11:30:00Z",
+  "outcomes_status": "blinded_pending_external_validation",
+  "in_silico_only": true,
+  "descriptor_only": true,
+  "human_approval_required": true,
+  "synthetic_pilot": true,
+  "protocols": {
+    "peptide": {
+      "protocol_id": "PNT-PROSP-PEP-001",
+      "protocol_sha256": "1cb0dc270983fcb9f4669cceca40c93cffba08ed76205db570466a3c7fa48d88",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide"
+    },
+    "nucleic_acid": {
+      "protocol_id": "PNT-PROSP-NUC-001",
+      "protocol_sha256": "ac33c3e3eb298d0e6b40bbff5b0a5856fe13266a957c387537e037f25501062c",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac"
+    }
+  },
+  "tool_versions": {
+    "genecraft-cli": "genecraft-cli 0.4.2",
+    "seqcraft-cli": "seqcraft-cli 1.1.0",
+    "biomolcraft-cli": "biomolcraft-cli 1.3.0",
+    "admetcraft-cli": "admetcraft-cli 1.4.0"
+  },
+  "peptide_predictions": [
+    {
+      "blind_id": "BLIND-PEP-03",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_cyclic",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.678,
+        "bro5_verdict": "Borderline Oral (Permeation Enhancer / NMe-Optimization Recommended)",
+        "active_protease_sites": 0,
+        "shielded_protease_sites": 3,
+        "protease_shield_ratio": 1.0,
+        "average_mw": 844.84,
+        "tpsa": 376.54,
+        "charge_ph74": -1.96,
+        "is_cyclic": true
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.19,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": -0.94
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "Borderline",
+        "bioavailability_prob": 0.425,
+        "bioavailability_conformal_call": "Negative (90% Conf.)",
+        "bioavailability_ad": "Borderline",
+        "half_life_log10_h": 0.785,
+        "half_life_ci90": [
+          -0.021,
+          1.59
+        ],
+        "half_life_ad": "InDomain",
+        "abstention_recommended": false
+      },
+      "composite_rank_score": 0.7414,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 1
+    },
+    {
+      "blind_id": "BLIND-PEP-05",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_n_methylated",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.385,
+        "bro5_verdict": "Parenteral / SC Preferred (High Polarity, Charge, or Linear Liability)",
+        "active_protease_sites": 1,
+        "shielded_protease_sites": 4,
+        "protease_shield_ratio": 0.8,
+        "average_mw": 1132.2,
+        "tpsa": 480.48,
+        "charge_ph74": -1.96,
+        "is_cyclic": false
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.12,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": -0.4
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "OutOfDomain",
+        "bioavailability_prob": 0.623,
+        "bioavailability_conformal_call": "Uncertain (Both)",
+        "bioavailability_ad": "OutOfDomain",
+        "half_life_log10_h": 0.971,
+        "half_life_ci90": [
+          -0.035,
+          1.978
+        ],
+        "half_life_ad": "Borderline",
+        "abstention_recommended": true
+      },
+      "composite_rank_score": 0.5395,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 2
+    },
+    {
+      "blind_id": "BLIND-PEP-02",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_d_amino",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.383,
+        "bro5_verdict": "Parenteral / SC Preferred (High Polarity, Charge, or Linear Liability)",
+        "active_protease_sites": 2,
+        "shielded_protease_sites": 3,
+        "protease_shield_ratio": 0.6,
+        "average_mw": 1104.14,
+        "tpsa": 498.06,
+        "charge_ph74": -1.96,
+        "is_cyclic": false
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.12,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": -0.4
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "OutOfDomain",
+        "bioavailability_prob": 0.541,
+        "bioavailability_conformal_call": "Uncertain (Both)",
+        "bioavailability_ad": "OutOfDomain",
+        "half_life_log10_h": 0.951,
+        "half_life_ci90": [
+          -0.055,
+          1.958
+        ],
+        "half_life_ad": "Borderline",
+        "abstention_recommended": true
+      },
+      "composite_rank_score": 0.4389,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 3
+    },
+    {
+      "blind_id": "BLIND-PEP-01",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.405,
+        "bro5_verdict": "Parenteral / SC Preferred (High Polarity, Charge, or Linear Liability)",
+        "active_protease_sites": 3,
+        "shielded_protease_sites": 2,
+        "protease_shield_ratio": 0.4,
+        "average_mw": 1076.13,
+        "tpsa": 494.98,
+        "charge_ph74": -1.16,
+        "is_cyclic": false
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.12,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": -0.4
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "OutOfDomain",
+        "bioavailability_prob": 0.532,
+        "bioavailability_conformal_call": "Uncertain (Both)",
+        "bioavailability_ad": "OutOfDomain",
+        "half_life_log10_h": 0.872,
+        "half_life_ci90": [
+          -0.134,
+          1.879
+        ],
+        "half_life_ad": "Borderline",
+        "abstention_recommended": true
+      },
+      "composite_rank_score": 0.3455,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 4
+    },
+    {
+      "blind_id": "BLIND-PEP-06",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.537,
+        "bro5_verdict": "Borderline Oral (Permeation Enhancer / NMe-Optimization Recommended)",
+        "active_protease_sites": 9,
+        "shielded_protease_sites": 0,
+        "protease_shield_ratio": 0.0,
+        "average_mw": 1220.57,
+        "tpsa": 341.01,
+        "charge_ph74": -0.2,
+        "is_cyclic": false
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.05,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": 3.15
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "OutOfDomain",
+        "bioavailability_prob": 0.644,
+        "bioavailability_conformal_call": "Uncertain (Both)",
+        "bioavailability_ad": "OutOfDomain",
+        "half_life_log10_h": 1.064,
+        "half_life_ci90": [
+          0.058,
+          2.071
+        ],
+        "half_life_ad": "Borderline",
+        "abstention_recommended": true
+      },
+      "composite_rank_score": 0.1711,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 5
+    },
+    {
+      "blind_id": "BLIND-PEP-04",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "genecraft": {
+        "tool_version": "genecraft-cli 0.4.2",
+        "bro5_oral_score": 0.38,
+        "bro5_verdict": "Parenteral / SC Preferred (High Polarity, Charge, or Linear Liability)",
+        "active_protease_sites": 6,
+        "shielded_protease_sites": 0,
+        "protease_shield_ratio": 0.0,
+        "average_mw": 1063.09,
+        "tpsa": 489.19,
+        "charge_ph74": -2.16,
+        "is_cyclic": false
+      },
+      "seqcraft": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "solubility_score_0_1": 0.12,
+        "solubility_verdict": "Inclusion-Body / Aggregation Risk (Redesign Hydrophobic Patches or Use Eukaryotic Host)",
+        "gravy": -0.4
+      },
+      "admetcraft_domain_audit": {
+        "tool_version": "admetcraft-cli 1.4.0",
+        "overall_ad": "OutOfDomain",
+        "bioavailability_prob": 0.532,
+        "bioavailability_conformal_call": "Uncertain (Both)",
+        "bioavailability_ad": "OutOfDomain",
+        "half_life_log10_h": 0.858,
+        "half_life_ci90": [
+          -0.148,
+          1.865
+        ],
+        "half_life_ad": "Borderline",
+        "abstention_recommended": true
+      },
+      "composite_rank_score": 0.138,
+      "applicability_domain_note": "GeneCraft/SeqCraft outputs are deterministic heuristics without native CI; AdmetCraft flags OutOfDomain for peptides (abstention recommended on small-mol QSAR).",
+      "predicted_rank": 6
+    }
+  ],
+  "nucleic_acid_predictions": [
+    {
+      "blind_id": "BLIND-NUC-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 89.0,
+        "target_local_unpaired_pct": 47.4,
+        "five_prime_asymmetry_ok": true,
+        "guide_self_mfe_kcal_mol": -10.41,
+        "tlr7_8_flag": false,
+        "g4_flag": false
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -10.41,
+        "gc_percent": 42.9,
+        "uridine_percent": 23.8,
+        "tlr7_8_motifs_count": 0,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 0,
+        "offtarget_alert": false
+      },
+      "composite_rank_score": 0.89,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 1
+    },
+    {
+      "blind_id": "BLIND-NUC-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 89.0,
+        "target_local_unpaired_pct": 47.4,
+        "five_prime_asymmetry_ok": true,
+        "guide_self_mfe_kcal_mol": -7.98,
+        "tlr7_8_flag": false,
+        "g4_flag": false
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -6.03,
+        "gc_percent": 38.1,
+        "uridine_percent": 33.3,
+        "tlr7_8_motifs_count": 0,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 0,
+        "offtarget_alert": false
+      },
+      "composite_rank_score": 0.89,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 2
+    },
+    {
+      "blind_id": "BLIND-NUC-03",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 89.0,
+        "target_local_unpaired_pct": 47.4,
+        "five_prime_asymmetry_ok": true,
+        "guide_self_mfe_kcal_mol": -8.27,
+        "tlr7_8_flag": false,
+        "g4_flag": false
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -8.96,
+        "gc_percent": 33.3,
+        "uridine_percent": 47.6,
+        "tlr7_8_motifs_count": 0,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 0,
+        "offtarget_alert": false
+      },
+      "composite_rank_score": 0.89,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 3
+    },
+    {
+      "blind_id": "BLIND-NUC-06",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 100.0,
+        "target_local_unpaired_pct": 63.2,
+        "five_prime_asymmetry_ok": true,
+        "guide_self_mfe_kcal_mol": -4.37,
+        "tlr7_8_flag": false,
+        "g4_flag": false
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -4.64,
+        "gc_percent": 38.1,
+        "uridine_percent": 52.4,
+        "tlr7_8_motifs_count": 3,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 1,
+        "offtarget_alert": true
+      },
+      "composite_rank_score": 0.31,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 4
+    },
+    {
+      "blind_id": "BLIND-NUC-05",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 89.0,
+        "target_local_unpaired_pct": 100.0,
+        "five_prime_asymmetry_ok": true,
+        "guide_self_mfe_kcal_mol": -4.05,
+        "tlr7_8_flag": true,
+        "g4_flag": false
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -4.05,
+        "gc_percent": 38.1,
+        "uridine_percent": 61.9,
+        "tlr7_8_motifs_count": 11,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 0,
+        "offtarget_alert": false
+      },
+      "composite_rank_score": 0.14,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 5
+    },
+    {
+      "blind_id": "BLIND-NUC-04",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "biomolcraft_design_oligo": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "top_design_score": 0.0,
+        "target_local_unpaired_pct": 42.1,
+        "five_prime_asymmetry_ok": false,
+        "guide_self_mfe_kcal_mol": -12.11,
+        "tlr7_8_flag": false,
+        "g4_flag": true
+      },
+      "biomolcraft_rna_fold": {
+        "tool_version": "biomolcraft-cli 1.3.0",
+        "guide_mfe_kcal_mol": -12.11,
+        "gc_percent": 90.5,
+        "uridine_percent": 9.5,
+        "tlr7_8_motifs_count": 0,
+        "g_quadruplex_count": 0
+      },
+      "seqcraft_offtarget": {
+        "tool_version": "seqcraft-cli 1.1.0",
+        "records_scanned": 10,
+        "non_target_hits_le_2mm": 0,
+        "offtarget_alert": false
+      },
+      "composite_rank_score": 0.0,
+      "applicability_domain_note": "BiomolCraft uses an in-house 2D stacking scale (not Turner-2004); SeqCraft off-target scan covers only the local reference panel (0 hits != full transcriptome).",
+      "predicted_rank": 6
+    }
+  ],
+  "lock_sha256": "4edcddb3248d62885916dad2fe3e389be2c8286b1709ff3014b95ebaaf0d8bf0"
+}

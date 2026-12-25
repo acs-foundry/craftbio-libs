@@ -1,0 +1,295 @@
+{
+  "schema_version": "craftbio-wp09-regulatory-catalog/1.0",
+  "catalog_version": "1.0.0",
+  "consulted_date": "2026-12-25",
+  "not_legal_regulatory_or_investment_advice": true,
+  "skill_alignment": {
+    "skill_name": "researchfw-translational-regulatory-strategy",
+    "mode": "programmatic_checklist_replication_with_wp01_wp08_integration",
+    "note": "Replicates steps 1-8 of researchfw-translational-regulatory-strategy (product/intended use, official guidances with version & date, FDA/EMA pathway, USPTO/EPO/Google Patents landscape, preliminary claim chart & design-around, CDISC/SEND readiness, 3Rs quantification, competition & translational milestones) without duplicating interactive ResearchFW SQLite lock orchestration (deferred to WP-10)."
+  },
+  "entries": [
+    {
+      "guidance_id": "FDA-GT-CMC-2020",
+      "authority": "FDA (CBER)",
+      "document_code": "FDA-2008-D-0205 / CBER GT CMC",
+      "title": "Chemistry, Manufacturing, and Control (CMC) Information for Human Gene Therapy Investigational New Drug Applications (INDs) - Guidance for Industry",
+      "version_or_status": "Final Guidance",
+      "effective_or_issue_date": "2020-01-30",
+      "modalities": ["viral_vector_aav", "plasmid_dna_vector", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-for-human-gene-therapy-investigational-new-drug",
+      "license_or_tos": "US Federal Government Work (Public Domain / FDA Terms of Use)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Module 3.2.S/3.2.P structure for gene therapy vectors and nucleic acid products",
+        "Replication-competent virus testing (rcAAV <1 rcAAV per lot/dose specification, mandatory biosafety release test)",
+        "Residual host-cell DNA (<10 ng/dose, <=200 bp target where applicable), residual pDNA, HCP, sterility USP <71>, endotoxin USP <85>"
+      ]
+    },
+    {
+      "guidance_id": "FDA-GE-2024",
+      "authority": "FDA (CBER)",
+      "document_code": "FDA-2021-D-0398",
+      "title": "Human Gene Therapy Products Incorporating Human Genome Editing - Guidance for Industry",
+      "version_or_status": "Final Guidance",
+      "effective_or_issue_date": "2024-01-30",
+      "modalities": ["somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "viral_vector_aav"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/human-gene-therapy-products-incorporating-human-genome-editing",
+      "license_or_tos": "US Federal Government Work (Public Domain / FDA Terms of Use)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Comprehensive on-target editing efficiency, bystander edits, large deletions, chromosomal translocations, and unbiased genome-wide off-target assay battery (e.g., GUIDE-seq / CHANGE-seq / hybrid capture)",
+        "Long-term follow-up (LTFU) risk assessment for durable somatic genome editing",
+        "Strict CMC control of both nuclease mRNA/protein and synthetic guide RNA components when delivered via LNP"
+      ]
+    },
+    {
+      "guidance_id": "FDA-OLIGO-CP-2024",
+      "authority": "FDA (CDER)",
+      "document_code": "FDA-2022-D-0219",
+      "title": "Clinical Pharmacology Considerations for the Development of Oligonucleotide Therapeutics - Guidance for Industry",
+      "version_or_status": "Final Guidance",
+      "effective_or_issue_date": "2024-06-27",
+      "modalities": ["sirna_galnac", "sirna", "aso_gapmer", "aso_splice_switching", "aptamer", "mirna_mimic", "antagomir", "decoy_odn"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-development-oligonucleotide-therapeutics",
+      "license_or_tos": "US Federal Government Work (Public Domain / FDA Terms of Use)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "QTc prolongation risk assessment, immunogenicity (ADA / innate cytokines), hepatic/renal impairment dosing considerations, and CYP/transporter DDI evaluation",
+        "Requires justification of liver-targeted GalNAc PD durability vs plasma clearance"
+      ]
+    },
+    {
+      "guidance_id": "FDA-PEPTIDE-ANDA-2021-HIST",
+      "authority": "FDA (CDER)",
+      "document_code": "FDA-2017-D-5767 (WITHDRAWN 2026-07-28)",
+      "title": "ANDAs for Certain Highly Purified Synthetic Peptide Drug Products That Refer to Listed Drugs of rDNA Origin (Historical Reference Only - Withdrawn July 28, 2026)",
+      "version_or_status": "Withdrawn (2026-07-28); historical impurity/immunogenicity reference only",
+      "effective_or_issue_date": "2021-05-20",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "miniprotein"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "http://resource.nlm.nih.gov/9918350982606676",
+      "license_or_tos": "US Federal Government Archived Publication (NLM Digital Collections)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Historical context for synthetic peptide impurity control and comparative immunogenicity risk assessment; withdrawn by FDA on July 28, 2026, so novel NCE peptides must seek current pre-IND agency advice"
+      ]
+    },
+    {
+      "guidance_id": "FDA-COMB-2022",
+      "authority": "FDA (OCP)",
+      "document_code": "FDA-2019-D-0078",
+      "title": "Principles of Premarket Pathways for Combination Products - Guidance for Industry and FDA Staff",
+      "version_or_status": "Final Guidance",
+      "effective_or_issue_date": "2022-01-25",
+      "modalities": ["peptide_lipopeptide", "peptide_cyclic", "sirna_galnac", "aptamer"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/principles-premarket-pathways-combination-products",
+      "license_or_tos": "US Federal Government Work (Public Domain / FDA Terms of Use)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Applies if SC autoinjector/pen (GLP1R/GalNAc) or intravitreal pre-filled syringe (VEGFA aptamer) is co-packaged as a drug-device combination product (21 CFR Part 4)"
+      ]
+    },
+    {
+      "guidance_id": "EMA-PEPTIDES-2025",
+      "authority": "EMA (CHMP/CVMP/QWP)",
+      "document_code": "EMA/CHMP/CVMP/QWP/367182/2025",
+      "title": "Guideline on the Development and Manufacture of Synthetic Peptides",
+      "version_or_status": "Adopted (2025-12-09), Effective 2026-06-01",
+      "effective_or_issue_date": "2026-06-01",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "miniprotein"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.ema.europa.eu/en/development-and-manufacture-of-synthetic-peptides-scientific-guideline",
+      "license_or_tos": "European Medicines Agency Public Legal Notice (reuse with attribution)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "SPPS starting materials, fragment condensation, deletion/insertion/epimerization/oxidation impurity control, TFA/acetate counterion stoichiometry, and aggregation/immunogenicity risk",
+        "Directly supersedes generic chemical substance gaps for synthetic peptides in EU CTA/MAA dossiers"
+      ]
+    },
+    {
+      "guidance_id": "EMA-OLIGOS-2024",
+      "authority": "EMA (CHMP/CVMP/QWP)",
+      "document_code": "EMA/CHMP/CVMP/QWP/262313/2024",
+      "title": "Guideline on the Development and Manufacture of Oligonucleotides",
+      "version_or_status": "Draft Guideline (Public consultation closed 2025-01-31; finalization pending)",
+      "effective_or_issue_date": "2025-01-31",
+      "modalities": ["sirna_galnac", "sirna", "aso_gapmer", "aso_splice_switching", "aptamer", "mirna_mimic", "antagomir", "decoy_odn"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.ema.europa.eu/en/development-and-manufacture-of-oligonucleotides-scientific-guideline",
+      "license_or_tos": "European Medicines Agency Public Legal Notice (reuse with attribution)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Phosphoramidite starting materials, stereoisomeric PS diastereomers, n-1/n+1 shortmers/longmers, P=O/P=S impurities, GalNAc/PEG conjugate control, and duplex annealing specifications",
+        "Explicitly excludes mRNA; final impurity reporting/qualification thresholds remain subject to finalization & Scientific Advice"
+      ]
+    },
+    {
+      "guidance_id": "EMA-MRNA-Q-2025",
+      "authority": "EMA (CHMP/BWP)",
+      "document_code": "EMA mRNA Quality Guideline Initiative",
+      "title": "Guideline on the Quality Aspects of mRNA Vaccines (extrapolated by analogy to therapeutic mRNA pending dedicated guidance)",
+      "version_or_status": "In development / Consultation tracker (human vaccines scope)",
+      "effective_or_issue_date": "2025-01-01",
+      "modalities": ["mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.ema.europa.eu/en/development-guideline-quality-aspects-mrna-vaccines",
+      "license_or_tos": "European Medicines Agency Public Legal Notice (reuse with attribution)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Control of linearized pDNA template, IVT enzymes, 5'-capping, poly(A), dsRNA impurities, RNA integrity, and LNP excipient/encapsulation quality",
+        "Scope is infectious-disease vaccines (including saRNA); repeat-dose therapeutic mRNA/circRNA requires EMA Scientific Advice / ITF consultation"
+      ]
+    },
+    {
+      "guidance_id": "ICH-Q1-2026",
+      "authority": "ICH",
+      "document_code": "ICH Q1 (Consolidated 2026; historical Q1A(R2) 2003 & Q5C 1996)",
+      "title": "ICH Q1 Stability Testing of Drug Substances and Drug Products (Consolidated Guideline superseding Q1A-Q1F & Q5C)",
+      "version_or_status": "Adopted (November 2026); regional FDA/EMA implementation ongoing",
+      "effective_or_issue_date": "2026-11-01",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "aptamer", "viral_vector_aav", "plasmid_dna_vector"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products",
+      "license_or_tos": "ICH Public Harmonised Guideline (Public Access)",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Long-term, intermediate, accelerated, photostability, thermal cycling, and biological/cold-chain stability protocols for Module 3.2.S.7 and 3.2.P.8"
+      ]
+    },
+    {
+      "guidance_id": "ICH-Q3C-R8",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH Q3C(R8) / Maintenance R9-R10",
+      "title": "Impurities: Guideline for Residual Solvents",
+      "version_or_status": "Final Harmonised Guideline (Step 4 1997; maintenance revisions through R8/R9/R10)",
+      "effective_or_issue_date": "2021-04-22",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "aptamer", "viral_vector_aav", "plasmid_dna_vector"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Class 2/3 Permitted Daily Exposure (PDE) and concentration limits (e.g., ACN <=410 ppm, DMF <=880 ppm, EtOH <=5000 ppm)"
+      ]
+    },
+    {
+      "guidance_id": "ICH-Q6A",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH Q6A (Q6(R1) modernization in progress)",
+      "title": "Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances",
+      "version_or_status": "Final (2000-05; Q6(R1) ongoing modernization)",
+      "effective_or_issue_date": "2000-05-01",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "aptamer"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.ema.europa.eu/en/ich-q6a-specifications-test-procedures-and-acceptance-criteria-new-drug-substances-and-new-drug-products-chemical-substances-scientific-guideline",
+      "license_or_tos": "ICH / EMA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Universal tests (description, identification, assay, impurities) and parenteral drug product tests; synthetic peptides/oligos require supplemental modality-specific criteria"
+      ]
+    },
+    {
+      "guidance_id": "ICH-Q6B",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH Q6B",
+      "title": "Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+      "version_or_status": "Final Harmonised Guideline",
+      "effective_or_issue_date": "1999-03-10",
+      "modalities": ["mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "viral_vector_aav", "plasmid_dna_vector", "miniprotein"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Physicochemical characterization, biological potency assay, purity/impurities (process- and product-related), quantity, and lot-to-lot consistency"
+      ]
+    },
+    {
+      "guidance_id": "ICH-S6-R1",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH S6(R1)",
+      "title": "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals",
+      "version_or_status": "Final Harmonised Guideline (Addendum R1)",
+      "effective_or_issue_date": "2012-05-18",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "viral_vector_aav", "aptamer"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s6r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Pharmacologically relevant species selection (critical for human-specific siRNA/ASO/gRNA sequences and species-restricted receptors/FGF21), ADA impact on PK/PD, and tissue cross-reactivity"
+      ]
+    },
+    {
+      "guidance_id": "ICH-M3-R2",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH M3(R2)",
+      "title": "Guidance on Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+      "version_or_status": "Final Harmonised Guideline",
+      "effective_or_issue_date": "2010-01-21",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "mrna_linear", "circrna", "sarna", "aptamer"],
+      "indications": ["diabetes", "MASLD"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Timing of GLP repeat-dose toxicology (2 species: rodent + non-rodent/NHP where relevant), safety pharmacology (ICH S7A/S7B), genotoxicity (ICH S2(R1)), and FIH dose justification (NOAEL/MABEL)"
+      ]
+    },
+    {
+      "guidance_id": "ICH-S9",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH S9 + Q&A (2018)",
+      "title": "Nonclinical Evaluation for Anticancer Pharmaceuticals",
+      "version_or_status": "Final Harmonised Guideline (2010-03; Q&A 2018-06)",
+      "effective_or_issue_date": "2010-03-08",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_stapled", "sirna_galnac", "aso_gapmer", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "aptamer", "viral_vector_aav"],
+      "indications": ["cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s9-nonclinical-evaluation-anticancer-pharmaceuticals",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "Tailored nonclinical toxicology package for advanced oncology indications (STD10/HNSTD, flexible timing of genotoxicity/reproductive tox)"
+      ]
+    },
+    {
+      "guidance_id": "ICH-M7-R2",
+      "authority": "ICH / FDA / EMA",
+      "document_code": "ICH M7(R2)",
+      "title": "Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals to Limit Potential Carcinogenic Risk",
+      "version_or_status": "Final Harmonised Guideline (Step 4 April 2023)",
+      "effective_or_issue_date": "2023-04-03",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "aptamer", "mrna_linear"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals-limit-potential",
+      "license_or_tos": "ICH / FDA Public Access",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "TTC-based control of mutagenic synthetic reagents/byproducts (coupling agents, protecting-group scavengers, phosphoramidite/LNP ionizable lipid synthetic intermediates)"
+      ]
+    },
+    {
+      "guidance_id": "USP-COMPENDIAL-2024",
+      "authority": "USP / Ph. Eur.",
+      "document_code": "USP <61>, <71>, <85>, <788>, <790>, <921> + USP Draft mRNA Guidelines (2023/2024)",
+      "title": "Compendial Microbiological, Endotoxin, Particulate, Moisture and Draft mRNA Analytical Procedures",
+      "version_or_status": "Compendial chapters (2023/2024) + Draft mRNA Analytical Procedures (non-final)",
+      "effective_or_issue_date": "2024-05-01",
+      "modalities": ["peptide_linear", "peptide_cyclic", "peptide_d_amino", "peptide_n_methylated", "peptide_stapled", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "mrna_linear", "circrna", "sarna", "somatic_crispr_cas9", "somatic_base_editing", "somatic_prime_editing", "aptamer", "viral_vector_aav", "plasmid_dna_vector"],
+      "indications": ["diabetes", "MASLD", "cancer"],
+      "official_url": "https://www.usp.org/biologics/mrna-vaccines",
+      "license_or_tos": "USP Public Overview / Compendial Standards require licensed USP-NF access for full text",
+      "consulted_date": "2026-12-25",
+      "key_cmc_provisions": [
+        "USP <85> / Ph. Eur. 2.6.14 bacterial endotoxins (<5 EU/kg/h parenteral general limit; stricter for intrathecal/intravitreal)",
+        "USP <71> sterility for parenteral DP, USP <61> bioburden for DS, USP <788> subvisible particles (>=10 um & >=25 um)",
+        "USP Draft mRNA procedures (non-binding draft): CGE integrity, J2 ELISA dsRNA, RNase H Cap1 LC-MS, qPCR residual pDNA"
+      ]
+    }
+  ]
+}

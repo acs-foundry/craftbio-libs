@@ -1,0 +1,92 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "PNT-PROSP-PEP-001",
+  "title": "Blind Prospective Pilot Protocol: Acylated/Modified GLP1R Peptide Triage in Diabetes",
+  "version": "1.0.0",
+  "indication": "diabetes",
+  "human_target": "GLP1R",
+  "modality": "peptide_lipopeptide",
+  "status": "borrador",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Protocol Pre-Registration and Blinding Assignment",
+      "instruction": "Assign anonymized codes BLIND-PEP-01..06, pre-register endpoints, thresholds, and stopping rules in WP-01 ledger before computing predictions.",
+      "critical_control_point": true,
+      "expected_output": "Sealed ProtocolPNT entry in prospective_ledger.jsonl."
+    },
+    {
+      "step_number": 2,
+      "name": "Locked In Silico Prediction Generation",
+      "instruction": "Run genecraft-cli, seqcraft-cli, and admetcraft-cli (domain audit) on blinded descriptors; record ranked predictions and canonical SHA-256 in ledger.",
+      "critical_control_point": true,
+      "expected_output": "Immutable locked_predictions.json + WP-01 EvidenceItem entries."
+    },
+    {
+      "step_number": 3,
+      "name": "Separate Unblinded Evaluation (External Outcomes Only)",
+      "instruction": "Only after human-approved assays complete, run `craftbio-bench prospective-evaluate` verifying ledger hashes prior to computing Spearman rho, Top-3 enrichment, ECE, and Brier.",
+      "critical_control_point": true,
+      "expected_output": "Audited prospective evaluation report preserving all negative outcomes."
+    }
+  ],
+  "parameters": {
+    "panel_size": {
+      "value": 6,
+      "unit": "candidates"
+    },
+    "primary_endpoint": {
+      "value": "proteolytic_stability_and_bro5_rank_concordance"
+    },
+    "top_k": {
+      "value": 3,
+      "unit": "candidates"
+    },
+    "blinding_mode": {
+      "value": "pre_registered_hash_locked_before_outcomes"
+    }
+  },
+  "responsible": "Human Study Lead (unblinding custodian)",
+  "equipment": [
+    "CraftBio offline workstation (WP-01 craftbio-pnt + WP-02 craftbio-bench)",
+    "External human-approved validation assay (deferred; never executed by harness)"
+  ],
+  "success_criteria": [
+    {
+      "metric": "Rank correlation (Spearman rho) vs experimental stability/activity rank",
+      "threshold": ">= 0.60",
+      "unit": "rho",
+      "action_on_failure": "Record negative prospective result in ledger and trigger model recalibration (WP-04)."
+    },
+    {
+      "metric": "Top-3 hit enrichment vs random panel baseline",
+      "threshold": ">= 1.5x",
+      "unit": "enrichment_factor",
+      "action_on_failure": "Do not promote scoring weights; retain failure record at G7/G10."
+    },
+    {
+      "metric": "Stopping criterion (honest abstention & safety)",
+      "threshold": "Zero unflagged OutOfDomain overconfident errors or ComplianceGate blocks",
+      "action_on_failure": "Halt progression immediately and log G7 hold decision."
+    }
+  ],
+  "gate_ref": "G7",
+  "provenance": {
+    "author": "CraftBio WP-02 Prospective Custodian",
+    "date": "2026-12-25T11:30:00Z",
+    "source": "wp02_prospective_prereg:diabetes_glp1r_peptide",
+    "sha256": "3ae6422a65cafdc2de966322ed3aa6a7b49cc3b7f42e7ab07b6db63c77f3d915",
+    "tool": "craftbio-bench",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true,
+  "notes": "Pre-registered blind prospective protocol (WP-02); predictions locked prior to any experimental outcome."
+}

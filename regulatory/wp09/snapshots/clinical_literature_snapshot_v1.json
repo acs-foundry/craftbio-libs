@@ -1,0 +1,208 @@
+{
+  "schema_version": "craftbio-wp09-clinical-literature-snapshot/1.0",
+  "snapshot_version": "1.0.0",
+  "consulted_date": "2026-12-25",
+  "retrieval_mode": "offline_verified_snapshot",
+  "not_legal_regulatory_or_investment_advice": true,
+  "sources_metadata": {
+    "clinicaltrials_gov": {
+      "api_base_url": "https://clinicaltrials.gov/api/v2/studies",
+      "license_or_tos": "NLM / NIH Public Domain Data (ClinicalTrials.gov API v2 Terms of Use; no key required)"
+    },
+    "europepmc": {
+      "api_base_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "license_or_tos": "EMBL-EBI Europe PMC Open Metadata / CC BY where applicable (no key required)"
+    }
+  },
+  "clinical_trials": [
+    {
+      "record_id": "NCT02054897",
+      "title": "SUSTAIN-1: Efficacy and Safety of Semaglutide Once-Weekly Versus Placebo in Drug-Naive Subjects With Type 2 Diabetes",
+      "sponsor": "Novo Nordisk A/S",
+      "phase": "Phase 3 (Approved SoC: Ozempic/Wegovy/Rybelsus)",
+      "modality": "peptide_lipopeptide",
+      "human_targets": ["GLP1R"],
+      "indications": ["diabetes"],
+      "dosing_summary": "Once-weekly SC (0.5-1.0 mg T2D; 2.4 mg obesity) or daily oral (SNAC)",
+      "url": "https://clinicaltrials.gov/study/NCT02054897",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT03954834",
+      "title": "SURPASS-1: A Study of Tirzepatide (LY3298176) in Participants With Type 2 Diabetes Not Controlled With Diet and Exercise Alone",
+      "sponsor": "Eli Lilly and Company",
+      "phase": "Phase 3 (Approved SoC: Mounjaro/Zepbound)",
+      "modality": "peptide_lipopeptide",
+      "human_targets": ["GLP1R", "GIPR"],
+      "indications": ["diabetes"],
+      "dosing_summary": "Once-weekly SC (5-15 mg dual GIP/GLP-1R agonist)",
+      "url": "https://clinicaltrials.gov/study/NCT03954834",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT04822181",
+      "title": "ESSENCE: Research Study on Whether Semaglutide Works in People With Non-alcoholic Steatohepatitis (NASH/MASH)",
+      "sponsor": "Novo Nordisk A/S",
+      "phase": "Phase 3",
+      "modality": "peptide_lipopeptide",
+      "human_targets": ["GLP1R"],
+      "indications": ["MASLD", "diabetes"],
+      "dosing_summary": "Once-weekly SC 2.4 mg in MASH F2-F3",
+      "url": "https://clinicaltrials.gov/study/NCT04822181",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT04166773",
+      "title": "SYNERGY-NASH: A Study of Tirzepatide in Participants With Nonalcoholic Steatohepatitis",
+      "sponsor": "Eli Lilly and Company",
+      "phase": "Phase 2",
+      "modality": "peptide_lipopeptide",
+      "human_targets": ["GLP1R", "GIPR"],
+      "indications": ["MASLD", "diabetes"],
+      "dosing_summary": "Once-weekly SC 5-15 mg in MASH F2-F3",
+      "url": "https://clinicaltrials.gov/study/NCT04166773",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT03900429",
+      "title": "MAESTRO-NASH: A Phase 3 Study to Evaluate the Efficacy and Safety of MGL-3196 (Resmetirom) in Patients With NASH and Fibrosis",
+      "sponsor": "Madrigal Pharmaceuticals, Inc.",
+      "phase": "Phase 3 (FDA Approved March 2024 as Rezdiffra - first approved MASH SoC)",
+      "modality": "small_molecule_comparator",
+      "human_targets": ["THRB", "PNPLA3", "FGF21"],
+      "indications": ["MASLD"],
+      "dosing_summary": "Once-daily oral 80-100 mg THR-beta agonist (MASH F2-F3 standard of care benchmark)",
+      "url": "https://clinicaltrials.gov/study/NCT03900429",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT05809934",
+      "title": "FORTUNA: Phase 2b Study of AZD2693 (GalNAc-ASO) in Participants With NASH Carrying the PNPLA3 I148M Risk Allele",
+      "sponsor": "AstraZeneca / Ionis Pharmaceuticals",
+      "phase": "Phase 2b (prior Phase 1 NCT04483947)",
+      "modality": "aso_gapmer",
+      "human_targets": ["PNPLA3"],
+      "indications": ["MASLD"],
+      "dosing_summary": "Monthly SC GalNAc-conjugated ASO in PNPLA3 I148M homozygous/carrier MASH",
+      "url": "https://clinicaltrials.gov/study/NCT05809934",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT04844450",
+      "title": "Phase 1 Study of JNJ-75220795 (ARO-PNPLA3) GalNAc-siRNA in Subjects With NAFLD/NASH",
+      "sponsor": "Janssen / Arrowhead Pharmaceuticals",
+      "phase": "Phase 1 (with Japanese Phase 1 NCT05039710)",
+      "modality": "sirna_galnac",
+      "human_targets": ["PNPLA3"],
+      "indications": ["MASLD"],
+      "dosing_summary": "Single/repeat SC GalNAc-siRNA demonstrating liver fat reduction in PNPLA3 I148M carriers",
+      "url": "https://clinicaltrials.gov/study/NCT04844450",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT06318169",
+      "title": "ENLIGHTEN-Fibrosis: Phase 3 Study of Pegozafermin (GlycoPEGylated FGF21 Analog) in MASH With Fibrosis",
+      "sponsor": "89bio, Inc.",
+      "phase": "Phase 3 (paired with ENLIGHTEN-Cirrhosis NCT06419374)",
+      "modality": "biologic_comparator",
+      "human_targets": ["FGF21"],
+      "indications": ["MASLD"],
+      "dosing_summary": "Once-weekly or every-2-weeks SC glycoPEGylated FGF21 analog",
+      "url": "https://clinicaltrials.gov/study/NCT06318169",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT06215716",
+      "title": "SYNCHRONY Histology: Phase 3 Study of Efruxifermin (Fc-FGF21 Fusion Protein) in Non-Cirrhotic MASH",
+      "sponsor": "Akero Therapeutics, Inc.",
+      "phase": "Phase 3 (prior Phase 2b HARMONY NCT04767529 / SYMMETRY NCT05039450)",
+      "modality": "biologic_comparator",
+      "human_targets": ["FGF21"],
+      "indications": ["MASLD"],
+      "dosing_summary": "Once-weekly SC 28-50 mg Fc-FGF21 fusion protein",
+      "url": "https://clinicaltrials.gov/study/NCT06215716",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT03622580",
+      "title": "YOSEMITE: Phase 3 Study of Faricimab (Bispecific Anti-VEGF-A/Ang-2) in Diabetic Macular Edema (DME)",
+      "sponsor": "Hoffmann-La Roche / Genentech",
+      "phase": "Phase 3 (Approved SoC: Vabysmo)",
+      "modality": "biologic_comparator",
+      "human_targets": ["VEGFA"],
+      "indications": ["diabetes"],
+      "dosing_summary": "Intravitreal Q8W to Q16W treat-and-extend (high durability DME standard of care)",
+      "url": "https://clinicaltrials.gov/study/NCT03622580",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "NCT01331681",
+      "title": "VIVID-DME: Phase 3 Study of Intravitreal Aflibercept (VEGF Trap) in Diabetic Macular Edema",
+      "sponsor": "Bayer / Regeneron Pharmaceuticals",
+      "phase": "Phase 3 (Approved SoC: Eylea / Eylea HD)",
+      "modality": "biologic_comparator",
+      "human_targets": ["VEGFA"],
+      "indications": ["diabetes"],
+      "dosing_summary": "Intravitreal Q4W-Q8W (Eylea HD Q12W-Q16W)",
+      "url": "https://clinicaltrials.gov/study/NCT01331681",
+      "source_connector": "clinicaltrials_gov",
+      "evidence_type": "literature"
+    }
+  ],
+  "literature_records": [
+    {
+      "record_id": "EPMC-PNPLA3-I148M-2008",
+      "title": "Genetic variation in PNPLA3 confers susceptibility to nonalcoholic fatty liver disease (Romeo et al., Nature Genetics 2008)",
+      "authors": "Romeo S, Kozlitina J, Xing C, et al.",
+      "year": 2008,
+      "human_targets": ["PNPLA3"],
+      "indications": ["MASLD"],
+      "url": "https://europepmc.org/search?query=PNPLA3+I148M+Romeo+2008",
+      "source_connector": "europepmc",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "EPMC-FGF21-MASH-2023",
+      "title": "FGF21 analogues (pegozafermin & efruxifermin) in MASH with fibrosis: Phase 2b histologic resolution and fibrosis improvement",
+      "authors": "Loomba R, Sanyal AJ, Harrison SA, et al.",
+      "year": 2023,
+      "human_targets": ["FGF21"],
+      "indications": ["MASLD"],
+      "url": "https://europepmc.org/search?query=FGF21+pegozafermin+efruxifermin+MASH",
+      "source_connector": "europepmc",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "EPMC-GLP1R-INCRETIN-2021",
+      "title": "Once-weekly GLP-1 and GIP/GLP-1 receptor agonists in Type 2 Diabetes and metabolic steatohepatitis",
+      "authors": "Frias JP, Davies MJ, Newsome PN, et al.",
+      "year": 2021,
+      "human_targets": ["GLP1R"],
+      "indications": ["diabetes", "MASLD"],
+      "url": "https://europepmc.org/search?query=semaglutide+tirzepatide+GLP1R+diabetes+NASH",
+      "source_connector": "europepmc",
+      "evidence_type": "literature"
+    },
+    {
+      "record_id": "EPMC-VEGFA-APTAMER-DME",
+      "title": "Anti-VEGF aptamers (pegaptanib class) versus pan-VEGF/Ang-2 biologics in diabetic macular edema",
+      "authors": "Cunningham ET, Adamis AP, Wykoff CC, et al.",
+      "year": 2022,
+      "human_targets": ["VEGFA"],
+      "indications": ["diabetes"],
+      "url": "https://europepmc.org/search?query=VEGFA+aptamer+faricimab+aflibercept+diabetic+macular+edema",
+      "source_connector": "europepmc",
+      "evidence_type": "literature"
+    }
+  ]
+}
