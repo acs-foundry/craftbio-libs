@@ -1,0 +1,941 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-OPTION-B-CAL-1db2649111ac",
+  "created_at": "2026-12-26T13:15:00Z",
+  "source": {
+    "component": "craftbio_bench.option_b_calibration",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PCSK9",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "peptide_cyclic",
+      "peptide_linear",
+      "sirna_galnac",
+      "somatic_crispr_cas9",
+      "mrna_linear"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "6 public experimental cohorts (NIH IEDB, CycPeptMPDB, HAPPENN-RR90, Huesken 2005, Doench 2016, LNPDB HepG2)",
+    "url_or_path": "benchmarks/option_b/datasets/manifest.json",
+    "version": "1.0.0",
+    "sha256": "aa76b7c79d666c52ad1e49ce417f870fa7833b42406770eafe35640e393ff14f",
+    "date": "2026-12-26T13:15:00Z"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-option-b-real-calibration/1.0",
+    "generated_at": "2026-12-26T13:15:00Z",
+    "seed": 20261226,
+    "real_experimental_data": true,
+    "synthetic_pilot": false,
+    "summary": {
+      "n_real_cohorts": 6,
+      "total_experimental_assays": 4459,
+      "total_held_out_test_assays": 2423,
+      "all_zero_leakage_verified": true,
+      "cohorts_conditional_wp02": 4,
+      "cohorts_weak_signal": 2,
+      "n_unconditional_clinical_pass": 0
+    },
+    "tracks": [
+      {
+        "track_id": "B0_iedb_human_mhci_9mer",
+        "title": "NIH IEDB Human MHC Class I 9-mer Binding (3 Canonical Alleles)",
+        "modality": "peptide",
+        "endpoint_ref": "pep_mhc1_immunogenicity (3-allele baseline)",
+        "dataset_file": "iedb_human_mhci_9mer_v1.jsonl",
+        "dataset_sha256": "51e3b0ff689d73199b9ba90faaba43b162facfd482d60399891071abee2bb32b",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 199,
+        "n_positive": 87,
+        "n_negative": 112,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.2727,
+          "n_calibration": 70,
+          "n_test": 129,
+          "n_clusters_total": 80,
+          "split_sha256": "c2162414d84c29de86c7497cd16da4c033282b16e3416ff5bc2861fd65ffad67"
+        },
+        "calibration_verdict": "conditional_wp02",
+        "held_out_classification": {
+          "n_calibration": 70,
+          "n_test": 129,
+          "calibration": {
+            "ece": 0.114481,
+            "brier_score": 0.150146,
+            "brier_ci95": [
+              0.121906,
+              0.182446
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.648649,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.681208,
+              "conformal_coverage_pct": 93.8,
+              "conformal_abstention_rate": 0.403101,
+              "conformal_singleton_rate": 0.596899
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 129,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 48,
+            "fp": 26,
+            "tn": 49,
+            "fn": 6,
+            "precision": 0.648649,
+            "recall": 0.888889,
+            "specificity": 0.653333,
+            "f1": 0.75,
+            "balanced_accuracy": 0.771111,
+            "f1_ci95": [
+              0.653061,
+              0.827068
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.886543,
+            "roc_auc_ci95": [
+              0.832532,
+              0.939933
+            ],
+            "pr_auc": 0.877359,
+            "k": 10,
+            "top_k_hits": 10,
+            "top_k_precision": 1.0,
+            "enrichment_factor_top_k": 2.388889
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": null,
+        "held_out_regression": null,
+        "linked_envelope_sha256": "d7a68524f9bf5d06f15fd4a1f16c8c8e4cedc07eab3758dd1ea2a958f06b40e7"
+      },
+      {
+        "track_id": "B1_cycpeptmpdb_pampa_permeability",
+        "title": "CycPeptMPDB Cyclic Peptide Experimental PAMPA Permeability",
+        "modality": "peptide",
+        "endpoint_ref": "pep_bro5_permeability",
+        "dataset_file": "cycpeptmpdb_pampa_v1.jsonl",
+        "dataset_sha256": "0565e738fa6ae061cdd3e0fd483dcdf9d987a8d997a226aa5529083b74b4b191",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 800,
+        "n_positive": 441,
+        "n_negative": 359,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.8333,
+          "n_calibration": 315,
+          "n_test": 485,
+          "n_clusters_total": 39,
+          "split_sha256": "f676a3806005992d6eb83fe9a542ce40505da19e470946f17e782728499b5cd6"
+        },
+        "calibration_verdict": "uncalibrated_weak_signal",
+        "held_out_classification": {
+          "n_calibration": 315,
+          "n_test": 485,
+          "calibration": {
+            "ece": 0.14642,
+            "brier_score": 0.255978,
+            "brier_ci95": [
+              0.242639,
+              0.272828
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.655602,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.646874,
+              "conformal_coverage_pct": 82.27,
+              "conformal_abstention_rate": 0.546392,
+              "conformal_singleton_rate": 0.453608
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 485,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 158,
+            "fp": 83,
+            "tn": 116,
+            "fn": 128,
+            "precision": 0.655602,
+            "recall": 0.552448,
+            "specificity": 0.582915,
+            "f1": 0.59962,
+            "balanced_accuracy": 0.567681,
+            "f1_ci95": [
+              0.552529,
+              0.649541
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.598464,
+            "roc_auc_ci95": [
+              0.546159,
+              0.651824
+            ],
+            "pr_auc": 0.683247,
+            "k": 20,
+            "top_k_hits": 15,
+            "top_k_precision": 0.75,
+            "enrichment_factor_top_k": 1.271853
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": {
+          "n_calibration": 315,
+          "n_test": 485,
+          "calibration": {
+            "ece": 0.205785,
+            "brier_score": 0.284003,
+            "brier_ci95": [
+              0.259098,
+              0.310608
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.603687,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.85,
+              "conformal_coverage_pct": 97.73,
+              "conformal_abstention_rate": 0.96701,
+              "conformal_singleton_rate": 0.03299
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 485,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 262,
+            "fp": 172,
+            "tn": 27,
+            "fn": 24,
+            "precision": 0.603687,
+            "recall": 0.916084,
+            "specificity": 0.135678,
+            "f1": 0.727778,
+            "balanced_accuracy": 0.525881,
+            "f1_ci95": [
+              0.695527,
+              0.765499
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.559599,
+            "roc_auc_ci95": [
+              0.507569,
+              0.612336
+            ],
+            "pr_auc": 0.647815,
+            "k": 20,
+            "top_k_hits": 10,
+            "top_k_precision": 0.5,
+            "enrichment_factor_top_k": 0.847902
+          }
+        },
+        "held_out_regression": {
+          "target_field": "pampa_log_papp",
+          "n": 485,
+          "mae": 0.966819,
+          "rmse": 1.248531,
+          "spearman_rho": 0.177994,
+          "pearson_r": 0.237043,
+          "interval_coverage_pct": 89.28,
+          "conformal_90_halfwidth": 2.0033,
+          "spearman_rho_ci95": [
+            0.077945,
+            0.267533
+          ]
+        },
+        "fitted_logistic_params": {
+          "n_features": 10,
+          "weights": [
+            -0.158437,
+            0.094608,
+            -0.188232,
+            -0.175922,
+            -0.179774,
+            -0.113297,
+            0.156011,
+            -0.239321,
+            -0.290237,
+            0.0
+          ],
+          "bias": -0.051227
+        }
+      },
+      {
+        "track_id": "B2_happenn_peptide_hemolysis",
+        "title": "HAPPENN-RR90 Experimental Peptide Erythrocyte Hemolysis",
+        "modality": "peptide",
+        "endpoint_ref": "pep_hemolysis_risk",
+        "dataset_file": "happenn_rr90_hemolysis_v1.jsonl",
+        "dataset_sha256": "a42dcc77faecf4b6030784765f777baed081a36d90ecc888a5e6d1e1e3ca2797",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 800,
+        "n_positive": 400,
+        "n_negative": 400,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.3478,
+          "n_calibration": 284,
+          "n_test": 516,
+          "n_clusters_total": 516,
+          "split_sha256": "276938081e50d67055acc8e2e4175c6782258e85b6cb334ffcb753a6187dbf15"
+        },
+        "calibration_verdict": "conditional_wp02",
+        "held_out_classification": {
+          "n_calibration": 284,
+          "n_test": 516,
+          "calibration": {
+            "ece": 0.082496,
+            "brier_score": 0.210945,
+            "brier_ci95": [
+              0.194176,
+              0.225058
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.64794,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.643112,
+              "conformal_coverage_pct": 86.24,
+              "conformal_abstention_rate": 0.432171,
+              "conformal_singleton_rate": 0.567829
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 516,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 173,
+            "fp": 94,
+            "tn": 151,
+            "fn": 98,
+            "precision": 0.64794,
+            "recall": 0.638376,
+            "specificity": 0.616327,
+            "f1": 0.643123,
+            "balanced_accuracy": 0.627351,
+            "f1_ci95": [
+              0.590226,
+              0.682143
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.720363,
+            "roc_auc_ci95": [
+              0.67479,
+              0.759532
+            ],
+            "pr_auc": 0.759025,
+            "k": 20,
+            "top_k_hits": 19,
+            "top_k_precision": 0.95,
+            "enrichment_factor_top_k": 1.808856
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": {
+          "n_calibration": 284,
+          "n_test": 516,
+          "calibration": {
+            "ece": 0.134965,
+            "brier_score": 0.27762,
+            "brier_ci95": [
+              0.261986,
+              0.295053
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.555147,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.732533,
+              "conformal_coverage_pct": 87.79,
+              "conformal_abstention_rate": 0.742248,
+              "conformal_singleton_rate": 0.257752
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 516,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 151,
+            "fp": 121,
+            "tn": 124,
+            "fn": 120,
+            "precision": 0.555147,
+            "recall": 0.557196,
+            "specificity": 0.506122,
+            "f1": 0.556169,
+            "balanced_accuracy": 0.531659,
+            "f1_ci95": [
+              0.503731,
+              0.609009
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.527434,
+            "roc_auc_ci95": [
+              0.477805,
+              0.573408
+            ],
+            "pr_auc": 0.555025,
+            "k": 20,
+            "top_k_hits": 10,
+            "top_k_precision": 0.5,
+            "enrichment_factor_top_k": 0.95203
+          }
+        },
+        "held_out_regression": null,
+        "fitted_logistic_params": {
+          "n_features": 13,
+          "weights": [
+            -0.195624,
+            -0.445156,
+            -0.385028,
+            0.288329,
+            -0.149171,
+            0.286272,
+            -0.30882,
+            0.047872,
+            -0.436909,
+            0.009137,
+            -0.1734,
+            -0.284113,
+            0.038952
+          ],
+          "bias": -0.183392
+        }
+      },
+      {
+        "track_id": "B3_huesken_human_sirna_efficacy",
+        "title": "Huesken (2005) Experimental Human Cellular siRNA Knockdown",
+        "modality": "nucleic_acid",
+        "endpoint_ref": "sirna_cellular_knockdown_efficacy",
+        "dataset_file": "huesken_2005_sirna_v1.jsonl",
+        "dataset_sha256": "8f26dddf621481e146aa2b5599a0aa97c5095a084ca0470aa1f0fc94dd1d5972",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 900,
+        "n_positive": 450,
+        "n_negative": 450,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 315,
+          "n_test": 585,
+          "n_clusters_total": 859,
+          "split_sha256": "ba669bcca3a32ffdc2b46fd0370df5bd6be682788b9aa737d3ae1ef118479e6d"
+        },
+        "calibration_verdict": "conditional_wp02",
+        "held_out_classification": {
+          "n_calibration": 315,
+          "n_test": 585,
+          "calibration": {
+            "ece": 0.068916,
+            "brier_score": 0.181629,
+            "brier_ci95": [
+              0.169179,
+              0.1958
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.734628,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.667358,
+              "conformal_coverage_pct": 89.91,
+              "conformal_abstention_rate": 0.444444,
+              "conformal_singleton_rate": 0.555556
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 585,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 227,
+            "fp": 82,
+            "tn": 215,
+            "fn": 61,
+            "precision": 0.734628,
+            "recall": 0.788194,
+            "specificity": 0.723906,
+            "f1": 0.760469,
+            "balanced_accuracy": 0.75605,
+            "f1_ci95": [
+              0.722317,
+              0.797297
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.807379,
+            "roc_auc_ci95": [
+              0.76807,
+              0.840047
+            ],
+            "pr_auc": 0.789003,
+            "k": 20,
+            "top_k_hits": 19,
+            "top_k_precision": 0.95,
+            "enrichment_factor_top_k": 1.929687
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": null,
+        "held_out_regression": {
+          "target_field": "knockdown_activity",
+          "n": 585,
+          "mae": 0.099212,
+          "rmse": 0.124761,
+          "spearman_rho": 0.585081,
+          "pearson_r": 0.56536,
+          "interval_coverage_pct": 90.26,
+          "conformal_90_halfwidth": 0.2029,
+          "spearman_rho_ci95": [
+            0.531635,
+            0.632724
+          ]
+        },
+        "fitted_logistic_params": {
+          "n_features": 19,
+          "weights": [
+            -0.259344,
+            -0.279555,
+            0.221395,
+            -0.083817,
+            0.226849,
+            -0.173922,
+            0.135476,
+            0.278509,
+            -0.053525,
+            -0.200871,
+            0.319295,
+            -0.157877,
+            0.002632,
+            0.029751,
+            -0.184057,
+            -0.12931,
+            0.055892,
+            0.146793,
+            0.079543
+          ],
+          "bias": 0.056374
+        }
+      },
+      {
+        "track_id": "B4_doench_human_spcas9_activity",
+        "title": "Doench (2016) Experimental Human Cellular SpCas9 Editing Activity",
+        "modality": "somatic_editing",
+        "endpoint_ref": "spcas9_cellular_editing_efficiency",
+        "dataset_file": "doench_2016_human_spcas9_v1.jsonl",
+        "dataset_sha256": "9ffba0a5da3d449d1593b6e916c7fe5992d7e9850384a8480ff69d6fffd51915",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 960,
+        "n_positive": 199,
+        "n_negative": 761,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.175,
+          "n_calibration": 360,
+          "n_test": 600,
+          "n_clusters_total": 16,
+          "split_sha256": "63dea3d67cf3063a186abecdf4f6e1ff2cd0d6bf28084e2abac015b57986cc3a"
+        },
+        "calibration_verdict": "conditional_wp02_moderate_signal",
+        "held_out_classification": {
+          "n_calibration": 360,
+          "n_test": 600,
+          "calibration": {
+            "ece": 0.061888,
+            "brier_score": 0.159643,
+            "brier_ci95": [
+              0.141059,
+              0.180347
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.384615,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.673485,
+              "conformal_coverage_pct": 86.5,
+              "conformal_abstention_rate": 0.213333,
+              "conformal_singleton_rate": 0.786667
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 600,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 10,
+            "fp": 16,
+            "tn": 462,
+            "fn": 112,
+            "precision": 0.384615,
+            "recall": 0.081967,
+            "specificity": 0.966527,
+            "f1": 0.135135,
+            "balanced_accuracy": 0.524247,
+            "f1_ci95": [
+              0.059701,
+              0.211921
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.643323,
+            "roc_auc_ci95": [
+              0.588177,
+              0.701422
+            ],
+            "pr_auc": 0.315694,
+            "k": 20,
+            "top_k_hits": 10,
+            "top_k_precision": 0.5,
+            "enrichment_factor_top_k": 2.459016
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": null,
+        "held_out_regression": {
+          "target_field": "activity_rank",
+          "n": 600,
+          "mae": 0.218055,
+          "rmse": 0.263243,
+          "spearman_rho": 0.39877,
+          "pearson_r": 0.405004,
+          "interval_coverage_pct": 83.83,
+          "conformal_90_halfwidth": 0.3801,
+          "spearman_rho_ci95": [
+            0.320967,
+            0.460904
+          ]
+        },
+        "fitted_logistic_params": {
+          "n_features": 18,
+          "weights": [
+            0.003089,
+            -0.352242,
+            -0.082895,
+            0.089569,
+            0.234012,
+            -0.325173,
+            -0.197319,
+            0.024147,
+            0.193813,
+            -0.227933,
+            0.23844,
+            0.046015,
+            -0.028669,
+            -0.155252,
+            0.0,
+            -0.239241,
+            0.120057,
+            -0.320981
+          ],
+          "bias": -1.527866
+        }
+      },
+      {
+        "track_id": "B5_lnpdb_hepg2_mrna_transfection",
+        "title": "LNPDB Experimental Human HepG2 Hepatocyte mRNA LNP Transfection",
+        "modality": "delivery_lnp",
+        "endpoint_ref": "wp06_lnp_hepatocyte_mrna_transfection",
+        "dataset_file": "lnpdb_hepg2_mrna_transfection_v1.jsonl",
+        "dataset_sha256": "35beaa4010e0211939d3f6487b39ab0f2c823a800065d98d0274049ee16d7012",
+        "real_experimental_data": true,
+        "synthetic": false,
+        "n_total": 800,
+        "n_positive": 297,
+        "n_negative": 503,
+        "anti_leakage_split": {
+          "zero_leakage_verified": true,
+          "id_overlap_count": 0,
+          "cluster_overlap_count": 0,
+          "scaffold_overlap_count": 0,
+          "gene_overlap_count": 0,
+          "max_cross_split_kmer_jaccard": 0.0,
+          "n_calibration": 692,
+          "n_test": 108,
+          "n_clusters_total": 5,
+          "split_sha256": "d3c3db35643beb602f15fb3bb1ea274d2daf1dae064ee7fc62de8cb682f79bc7"
+        },
+        "calibration_verdict": "uncalibrated_weak_signal",
+        "held_out_classification": {
+          "n_calibration": 692,
+          "n_test": 108,
+          "calibration": {
+            "ece": 0.237862,
+            "brier_score": 0.2955,
+            "brier_ci95": [
+              0.235844,
+              0.369583
+            ]
+          },
+          "coverage_and_abstention": {
+            "native_abstention_rate": 0.0,
+            "native_conformal_coverage_pct": null,
+            "selective_precision_non_abstained": 0.585366,
+            "harness_split_conformal": {
+              "alpha": 0.1,
+              "q_hat": 0.691348,
+              "conformal_coverage_pct": 75.93,
+              "conformal_abstention_rate": 0.351852,
+              "conformal_singleton_rate": 0.648148
+            }
+          },
+          "applicability_domain": {
+            "counts": {
+              "InDomain": 108,
+              "Borderline": 0,
+              "OutOfDomain": 0,
+              "Undeclared": 0
+            },
+            "pct": {
+              "InDomain": 100.0,
+              "Borderline": 0.0,
+              "OutOfDomain": 0.0,
+              "Undeclared": 0.0
+            }
+          },
+          "operating_threshold_metrics": {
+            "operating_threshold": 0.5,
+            "tp": 48,
+            "fp": 34,
+            "tn": 19,
+            "fn": 7,
+            "precision": 0.585366,
+            "recall": 0.872727,
+            "specificity": 0.358491,
+            "f1": 0.70073,
+            "balanced_accuracy": 0.615609,
+            "f1_ci95": [
+              0.604651,
+              0.780142
+            ]
+          },
+          "ranking_and_enrichment": {
+            "roc_auc": 0.62916,
+            "roc_auc_ci95": [
+              0.52769,
+              0.737461
+            ],
+            "pr_auc": 0.598245,
+            "k": 10,
+            "top_k_hits": 6,
+            "top_k_precision": 0.6,
+            "enrichment_factor_top_k": 1.178182
+          }
+        },
+        "held_out_uncalibrated_wp04_baseline": null,
+        "held_out_regression": {
+          "target_field": "transfection_norm",
+          "n": 108,
+          "mae": 1.080483,
+          "rmse": 1.308404,
+          "spearman_rho": 0.152667,
+          "pearson_r": 0.152734,
+          "interval_coverage_pct": 77.78,
+          "conformal_90_halfwidth": 1.5185,
+          "spearman_rho_ci95": [
+            -0.010573,
+            0.330748
+          ]
+        },
+        "fitted_logistic_params": {
+          "n_features": 17,
+          "weights": [
+            -0.106616,
+            0.321763,
+            -0.056815,
+            -0.332731,
+            -0.116503,
+            0.289463,
+            0.36621,
+            -0.019879,
+            0.11313,
+            0.250622,
+            0.031306,
+            -0.11402,
+            -0.014044,
+            0.046698,
+            -0.019241,
+            0.0,
+            0.0
+          ],
+          "bias": -0.642397
+        }
+      }
+    ],
+    "explicit_remaining_gaps": [
+      "NIH IEDB HLA-DRB1 MHC-II live query returned HTTP 429 rate-limit during fetch; BiomolCraft TepitoPe remains calibrated on WP-04 v1 dataset until DRB1 bulk dump is mirrored.",
+      "LNPDB HepG2 luminescence validates in vitro hepatocyte transfection trends only; LNP DLS/PDI/EE% batch stability, anti-PEG CARPA, GalNAc ASGPR kinetics, AAV NAb titers, circRNA translation, ADAR/Cas13 editing, and aptamer Kd remain uncalibrated_pending_wp02.",
+      "Gate G7 wet-lab measurements on the specific CraftBio pilot candidates (GLP1R, PNPLA3, PCSK9, VEGFA, FGF21, KRAS) remain pending_experimental (0 unconditional passes)."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Zero-leakage held-out empirical calibration across 6 real public experimental cohorts (4,459 total assays, 2,423 held-out test assays, zero_leakage=True). Moves peptide permeability/hemolysis/MHC-I, siRNA efficacy, SpCas9 editing, and HepG2 LNP transfection from synthetic/proxy baselines to genuine empirical calibration; Gate G7 on specific pilot candidates remains pending_experimental.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Real public experimental benchmark calibration (synthetic=False); establishes empirical out-of-sample performance bounds on public cohorts but does NOT replace Gate G7 wet-lab assays on specific clinical candidates."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "ee3c03f6abda0d71fe22f218ee20c69dd4115d31ed0e816541b7e49a40c3cdd1"
+}

@@ -197,3 +197,19 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
   - `developability/wp04/grch38_redesign/`: `14` candidatos limpios (`on_target >= 1`, **`0` off-targets `<=2mm`** en 465 769 transcritos, `nuc_grch38_offtarget_specificity = pass`, `G4 = conditional_pass`) + `28` descartes reales preservados como evidencia negativa (incluidos choques con `NRAS`/`KRASP1` en `KRAS` y `PTPN1`/`AKT1`/`AXIN1` en `PNPLA3`).
   - Tests y CI: `python/tests/test_option_a_grch38_redesign.py` + Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
 - **Verificación (`./scripts/ci_verify_all.sh`):** 8/8 etapas verdes (`175/175` pytest, `37/37` Rust, `0` warnings clippy, `44/44` ledgers Rust, todos los `ContractEnvelope` Rust, `0` cachés).
+
+---
+
+## 2026-12-26 · Antigravity (`agy`) · Opción B: Calibración empírica real sobre 6 cohortes experimentales públicas (`feat/option-b-real-empirical-calibration`)
+
+- **Rama lista para revisión / fusión:** `feat/option-b-real-empirical-calibration` (acumula Opción A + Opción B sobre `main` `e0dd164`; sin commit directo en `main` ni `git push`).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` 6/6 SHA-256 intactos; 100% aditivo).
+- **Entregables verificados (`benchmarks/option_b/`, `1.8 MB`, `real_experimental_data=True`, `synthetic=False`):**
+  - `python/craftbio_bench/option_b_calibration.py`: curador offline reproducible + calibración sin fuga (`Platt-smoothed L2 logistic` + `split-conformal` + `ridge` estrictamente en split de calibración) sobre **`6` cohortes experimentales públicas reales** (`4 459` ensayos totales, **`2 423` en test independiente**, `all_zero_leakage_verified=True`):
+    - **B0 (`NIH IEDB MHC-I`, `n=199`):** `ROC AUC=0.8865`, `ECE=0.1145`, cobertura conformal `93.8%` → `conditional_wp02`.
+    - **B1 (`CycPeptMPDB PAMPA`, `n=800`, split por estudio):** `ROC AUC=0.5985`, `ECE=0.1464`, cobertura `82.3%`, Spearman `ρ=0.178` → `uncalibrated_weak_signal` (hallazgo negativo preservado: bRo5 2D es insuficiente sin conformación 3D camaleónica).
+    - **B2 (`HAPPENN-RR90 hemólisis`, `n=800`, split Jaccard 3-mer):** sube desde regla WP-04 sin calibrar (`AUC 0.5274`) a **`ROC AUC=0.7204`**, `ECE=0.0825`, cobertura `86.2%` → `conditional_wp02`.
+    - **B3 (`Huesken 2005 siRNA`, `n=900`, split semilla 7-mer):** **`ROC AUC=0.8074`**, `PR AUC=0.7890`, `ECE=0.0689`, cobertura `89.9%`, Spearman `ρ=0.5851` (IC90% `90.3%`) → `conditional_wp02`.
+    - **B4 (`Doench 2016 SpCas9`, `n=960`, 16 genes humanos sin `H2-K`, split por gen):** `ROC AUC=0.6433`, `ECE=0.0619`, cobertura `86.5%`, `EF@top-k=2.46x`, Spearman `ρ=0.3988` → `conditional_wp02_moderate_signal`.
+    - **B5 (`LNPDB HepG2 mRNA`, `n=800`, split por cabeza lipídica):** `ROC AUC=0.6292`, `ECE=0.2379`, cobertura `75.9%`, Spearman `ρ=0.1527` → `uncalibrated_weak_signal` (hallazgo negativo preservado: cambio de dominio entre familias lipídicas).
+  - Artefactos sellados: `benchmarks/option_b/option_b_calibration_results.json` (`ContractEnvelope` Python + Rust), `option_b_calibration_report.md`, `option_b_calibration_ledger.jsonl` (verificado en Rust con negativos B1/B5 preservados) y `python/tests/test_option_b_real_calibration.py`.
