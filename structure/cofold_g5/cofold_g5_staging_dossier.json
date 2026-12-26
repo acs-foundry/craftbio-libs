@@ -1,7 +1,7 @@
 {
   "schema_version": "craftbio-contract/1.0",
   "kind": "handoff",
-  "envelope_id": "ENV-G5-COFOLD-STAGE-2f8ebee89b2d",
+  "envelope_id": "ENV-G5-COFOLD-STAGE-21a850514abd",
   "created_at": "2026-12-26T16:30:00Z",
   "source": {
     "component": "craftbio_struct.cofold_bundles",
@@ -29,7 +29,7 @@
     "source": "Ensembl GRCh38 receptors (AGO2/GLP1R/VEGFA) + PNPLA3 I148M Pre-G7 leads + Clinical benchmarks -> craft-compute/1.0 Boltz-2/Chai-1 bundles",
     "url_or_path": "structure/cofold_g5/snapshots/ensembl_grch38_human_receptors.json",
     "version": "1.0.0",
-    "sha256": "2f8ebee89b2d8a3c93edc6afd491ce07e71f6078361c0f09e0527dc0a409d1ff",
+    "sha256": "21a850514abd0c666902a9a030b4343c183ba82dba41637d83717b8769243f62",
     "date": "2026-12-26T16:30:00Z"
   },
   "evidence_type": "predicted",
@@ -38,14 +38,14 @@
     "generated_at": "2026-12-26T16:30:00Z",
     "synthetic_pilot": false,
     "summary": {
-      "n_bundles_staged": 6,
-      "n_boltz2_bundles": 5,
+      "n_bundles_staged": 8,
+      "n_boltz2_bundles": 7,
       "n_chai1_bundles": 1,
-      "n_pnpla3_i148m_bundles": 4,
+      "n_pnpla3_i148m_bundles": 6,
       "n_clinical_positive_benchmarks": 2,
       "craft_compute_schema_version": "craft-compute/1.0",
       "colab_notebook_rel_path": "structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb",
-      "colab_notebook_sha256": "09f197e9668712b571836f9bb6ac95326b2a9ecdc49e888ba816c051ae4bb3ff",
+      "colab_notebook_sha256": "4dca3cfdadf377499dd98a252d22e133cba9fd58fea8c14b319724adbaf8311e",
       "n_unconditional_pass": 0
     },
     "g5_ingestion_thresholds": {
@@ -104,7 +104,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5aa6134081cc413b9e1e2b6c878043889a3484931a96da501205ea41be3eeb75",
-        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
         "job_spec_sha256": "bc43180840256f9281ac3686c6f5b19b094f8da8aba5eac47f34d84ad2a3d328",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
@@ -159,7 +159,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "ec8add3c3af5523bcc5229008fa4409ebd10f6ce464c312c4ed3d993b4a0f73e",
-        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
         "job_spec_sha256": "a514017d4db3228541ed362a8ae01c8ceac533f23bb44101605ca344c68ce289",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
@@ -214,7 +214,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5f4c3124fcc29f23af4bf5ac019518f6d9f1983be89f7ef5320c546d2408769a",
-        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
         "job_spec_sha256": "1174ca1afe66d80a08e6df867ef9d0d3082ad9460324251445ad03dcbaeb389a",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
@@ -306,7 +306,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5972b4b485265e9a1fa75d78ef04f3c7758e69ba2f825543e7dde774dbaa735d",
-        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
         "job_spec_sha256": "a3942902040328f6193de343314b80a991242d0bc01be147ad45957923f975b0",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
@@ -349,12 +349,122 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "36ceb0754c6216d31853f34d55d6ab912a5dcaaffc56aa21920a3f75c0302bca",
-        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
         "job_spec_sha256": "678b54174a7b5211e39bba0ecf478427a6798133985386d88ada7fe1a6616aa5",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Clinical RNA aptamer positive control: 27-nt stem-loop aptamer docks against the positively charged heparin-binding domain (HBD, exons 7-8) of mature human VEGF165 homodimer.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "title": "12-16 GB GPU Catalytic Lobe: Human AGO2 MID-PIWI (aa 440-859) + PNPLA3-I148M-POS12-5U + Pathogenic I148M mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "pathogenic_i148m_matched_midpiwi_12gb",
+        "paired_control_bundle_id": "G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS12-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_I148M_c444G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "31f185b58229ed146b03938cf616c3c8189e3ea58b15c37da7d8661e599c9b4b",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "4fbdb3e45a29849933c5e8b69aed4e16228289e92c710277044305f4b6318da0",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Self-contained human AGO2 MID-PIWI lobe (aa 440-859: 5'-P MID anchor + PIWI DEDH catalytic slicer core) engages the perfectly matched c.444G:C pos-12 I148M duplex over the Mg2+ A/B active site (N-PAZ 3'-overhang lobe omitted for 12-16 GB VRAM tractability).",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "title": "12-16 GB GPU Paired WT Control: Human AGO2 MID-PIWI (aa 440-859) + PNPLA3-I148M-POS12-5U + WT Ile148 mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "wt_ile148_mismatch_negative_control",
+        "paired_control_bundle_id": "G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS12-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_WT_c444C_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "f1b513b0147440e28dd95ced3cc7f25d99e3c4f07b74bc2d1d657dd6bf21c249",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "18ee25987021e1f30c55fc62454a37010adc95fe4e8a5ea3085edce355ef9406",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Paired WT Ile148 (c.444C) negative control on the exact same AGO2 MID-PIWI catalytic lobe (aa 440-859) introduces a C:C mismatch at guide pos 12 adjacent to the PIWI DEDH Mg2+ site to quantify delta_ipTM.",
         "execution_status": "staged_ready_for_gpu_submission"
       }
     ],
@@ -367,7 +477,7 @@
   },
   "uncertainty": {
     "level": "high",
-    "summary": "Staged 6 real `craft-compute/1.0` Boltz-2/Chai-1 co-folding job bundles (4 PNPLA3 I148M AGO2+RNA+Mg2+ complexes including paired WT control and Chai-1 consensus, plus GLP1R+Semaglutide and VEGF165+Pegaptanib benchmarks) ready for Colab L4 or local RTX 4080 execution and SHA-256 verified Gate G5 ingestion. Zero fabricated 3D coordinates; Gate G7 remains mandatory.",
+    "summary": "Staged 8 real `craft-compute/1.0` Boltz-2/Chai-1 co-folding job bundles (4 PNPLA3 I148M AGO2+RNA+Mg2+ complexes including paired WT control and Chai-1 consensus, plus GLP1R+Semaglutide and VEGF165+Pegaptanib benchmarks) ready for Colab L4 or local RTX 4080 execution and SHA-256 verified Gate G5 ingestion. Zero fabricated 3D coordinates; Gate G7 remains mandatory.",
     "applicability_domain_status": "borderline"
   },
   "calibration_status": "uncalibrated_pending_wp02",
@@ -386,5 +496,5 @@
     "compliance_gate_verified": true
   },
   "synthetic_pilot": false,
-  "content_sha256": "862272694a742825d7c4321680fb24db0b4dd6de29ae9191a366c65583e87061"
+  "content_sha256": "7dd8556c31c03fa7d930108477f69e1953886227fdc2b777008d33f5252d95ba"
 }

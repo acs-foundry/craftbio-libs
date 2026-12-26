@@ -131,6 +131,7 @@ def assess_candidates(
     delivery_status: str = "pending_wp06",
     evaluate_delivery: bool = False,
     use_empirical_option_b_models: bool = False,
+    use_track2_calibrated_models: bool = False,
     author: str = "CraftBio WP-04 Developability Triage",
     date: str = "2026-12-25T12:30:00Z",
 ) -> dict[str, Any]:
@@ -152,6 +153,12 @@ def assess_candidates(
         from craftbio_develop.empirical_scorers import evaluate_empirical_option_b_endpoints as _eval_emp
 
         assess_empirical_fn = _eval_emp
+
+    assess_track2a_fn = None
+    if use_track2_calibrated_models:
+        from craftbio_develop.empirical_scorers import score_peptide_hla_drb1_iedb_calibrated as _eval_t2a
+
+        assess_track2a_fn = _eval_t2a
 
     assessed: list[dict[str, Any]] = []
     delivery_dossiers: dict[str, dict[str, Any]] = {}
@@ -178,6 +185,16 @@ def assess_candidates(
             ep_results = list(ep_results) + list(
                 assess_empirical_fn(cand, allowlist_path=allowlist_path)
             )
+        if assess_track2a_fn is not None and _is_peptide_modality(mod):
+            ep_results = list(ep_results) + [
+                assess_track2a_fn(
+                    str(cand.get("sequence_or_structure") or ""),
+                    target=str(cand["human_target"]),
+                    indication=str(cand["indication"]),
+                    modality=mod,
+                    allowlist_path=allowlist_path,
+                )
+            ]
 
         cand_delivery_status = delivery_status
         if assess_delivery_fn is not None:

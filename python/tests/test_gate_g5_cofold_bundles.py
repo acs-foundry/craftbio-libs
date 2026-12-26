@@ -40,10 +40,10 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
 
     payload = committed_env["payload"]
     sm = payload["summary"]
-    assert sm["n_bundles_staged"] == 6
-    assert sm["n_boltz2_bundles"] == 5
+    assert sm["n_bundles_staged"] == 8
+    assert sm["n_boltz2_bundles"] == 7
     assert sm["n_chai1_bundles"] == 1
-    assert sm["n_pnpla3_i148m_bundles"] == 4
+    assert sm["n_pnpla3_i148m_bundles"] == 6
     assert sm["n_clinical_positive_benchmarks"] == 2
     assert sm["n_unconditional_pass"] == 0
     assert sm["craft_compute_schema_version"] == CRAFT_COMPUTE_SCHEMA_VERSION
@@ -102,8 +102,8 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
     ledger_p = committed_dir / "cofold_g5_staging_ledger.jsonl"
     lrep = verify_ledger_file(ledger_p)
     assert lrep.valid, f"Staging ledger invalid: {lrep}"
-    assert lrep.entries_checked == 6
-    assert lrep.negative_results_preserved == 1
+    assert lrep.entries_checked == 8
+    assert lrep.negative_results_preserved == 2
     assert lrep.gate_decisions_preserved == 0
     for line in ledger_p.read_text(encoding="utf-8").splitlines():
         assert json.loads(line)["entity_type"] == "EvidenceItem"
@@ -301,3 +301,53 @@ def test_live_rust_compute_and_fw_compute_dry_run_parity_if_installed() -> None:
         assert parsed["guard"]["allowed"] is True
         assert parsed["runbook_check"]["ok"] is True
         assert parsed["runbook_check"]["runbook"] == "boltz2"
+
+
+def test_committed_real_gpu_pnpla3_g5_ingestion_dossier_and_ledger() -> None:
+    """Validate committed SHA-256-ingested real Boltz-2 GPU Gate G5 dossier (RTX 4080 + Colab T4)."""
+    ing_dir = default_cofold_g5_dir() / "ingested"
+    dossier_p = ing_dir / "g5_pnpla3_i148m_vs_wt_ingestion_dossier.json"
+    ledger_p = ing_dir / "g5_pnpla3_i148m_vs_wt_ledger.jsonl"
+    report_p = ing_dir / "g5_pnpla3_i148m_vs_wt_report.md"
+
+    assert dossier_p.is_file()
+    assert ledger_p.is_file()
+    assert report_p.is_file()
+
+    env = json.loads(dossier_p.read_text(encoding="utf-8"))
+    vrep = validate_contract_envelope(env)
+    assert vrep["valid"], f"Real-GPU ingested G5 envelope invalid: {vrep['errors']}"
+    assert env["synthetic_pilot"] is False
+    assert env["evidence_type"] == "predicted"
+    assert env["calibration_status"] == "uncalibrated_pending_wp02"
+
+    p = env["payload"]
+    sm = p["summary"]
+    assert sm["n_real_gpu_runs_ingested"] == 3
+    assert sm["colab_t4_end_to_end_verified"] is True
+    assert sm["i148m_g5_decision"] == "conditional_pass"
+    assert sm["unconditional_pass_issued"] is False
+
+    # Verify pathogenic I148M vs paired WT control structural honesty
+    i148m = p["i148m_pathogenic_matched_rtx4080"]
+    wt_rtx = p["wt_ile148_mismatch_control_rtx4080"]
+    wt_colab = p["wt_ile148_mismatch_control_colab_t4_replica"]
+    assert i148m["g5_decision"] == "conditional_pass"
+    assert i148m["unconditional_pass_issued"] is False
+    assert i148m["geometry_clash_audit"]["inter_chain_clashes_lt_2a"] == 0
+    assert wt_rtx["geometry_clash_audit"]["inter_chain_clashes_lt_2a"] == 3
+    assert wt_colab["geometry_clash_audit"]["inter_chain_clashes_lt_2a"] == 3
+    assert i148m["ligand_iptm"] > wt_rtx["ligand_iptm"]
+    assert i148m["catalytic_mg_geometry"]["min_mg_to_target_backbone_a"] < 5.5
+    assert wt_rtx["catalytic_mg_geometry"]["min_mg_to_target_backbone_a"] > 9.0
+    assert wt_colab["catalytic_mg_geometry"]["min_mg_to_target_backbone_a"] > 9.0
+
+    # Verify SHA-256 ledger integrity (3 EvidenceItem + 1 GateDecision, 0 ModelCard)
+    lrep = verify_ledger_file(ledger_p)
+    assert lrep.valid, f"Real-GPU G5 ledger invalid: {lrep}"
+    assert lrep.entries_checked == 4
+    assert lrep.negative_results_preserved == 2
+    assert lrep.gate_decisions_preserved == 1
+    for line in ledger_p.read_text(encoding="utf-8").splitlines():
+        assert json.loads(line)["entity_type"] in ("EvidenceItem", "GateDecision")
+

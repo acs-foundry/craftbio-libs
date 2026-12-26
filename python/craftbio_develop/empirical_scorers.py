@@ -693,3 +693,249 @@ def build_option_b_empirical_model_cards(*, date: str = "2026-12-26T16:00:00Z") 
             raise ValueError(f"Promoted ModelCard '{sp['id']}' invalid: {rep.errors}")
         cards.append(card)
     return cards
+
+
+# ---------------------------------------------------------------------------
+# Track 2 Promoted Calibrators (2A: NIH IEDB 8-Allele HLA-DRB1; 2B: Clinical PBPK t1/2)
+# ---------------------------------------------------------------------------
+@functools.lru_cache(maxsize=1)
+def load_promoted_track2_models() -> dict[str, Any]:
+    """Load exact zero-leakage Track 2A (HLA-DRB1) & Track 2B (PBPK t1/2) parameters from committed artifact."""
+    res_path = _repo_root() / "benchmarks" / "track2_calibration" / "track2_calibration_results.json"
+    env = json.loads(res_path.read_text(encoding="utf-8"))
+    p = env["payload"]
+    return {
+        "benchmark_sha256": env["content_sha256"],
+        "track2a": p["track2a_hla_drb1_mhcii"],
+        "track2b": p["track2b_clinical_human_pbpk_thalf"],
+    }
+
+
+def score_peptide_hla_drb1_iedb_calibrated(
+    sequence_or_spec: str,
+    *,
+    target: str,
+    indication: str,
+    modality: str = "peptide_linear",
+    self_tolerance: bool = True,
+    allowlist_path: Any = None,
+) -> EndpointResult:
+    """Productive Track 2A NIH IEDB 8-allele HLA-DRB1 calibrator (Platt 1D ECE=0.0770, AUC=0.7045; L2 conf90=86.8%)."""
+    from craftbio_bench.track2_calibration import _extract_hla_drb1_features
+    from craftbio_develop.peptide_endpoints import (
+        BIOMOLCRAFT_HLA_DRB1_ALLELES,
+        HUMAN_SELF_9MERS,
+        score_9mer_hla_drb1,
+    )
+
+    enforce_scope(target, indication, allowlist_path=allowlist_path)
+    t2 = load_promoted_track2_models()
+    t2a = t2["track2a"]
+    platt = t2a["platt_1d_recalibrated_tepitope"]["platt_weights"]
+    pocket = t2a["pocket_calibrated_tepitope_l2"]["model_parameters"]
+    q_conf = float(t2a["pocket_calibrated_tepitope_l2"]["conformal_90_q_hat"])
+
+    aa_seq, is_mod, n_res = _extract_aa_from_helm_or_spec(sequence_or_spec)
+    if n_res < 9:
+        return make_endpoint_result(
+            endpoint_id="pep_mhc2_hla_drb1_iedb_calibrated",
+            modality=modality,
+            indication=indication,
+            human_target=target,
+            value=None,
+            unit="low_immunogenicity_prob_0_1",
+            evidence_type="predicted",
+            uncertainty={
+                "method": "track2a_platt1d_plus_l2_split_conformal",
+                "conformal_90_coverage_pct": 86.81,
+                "benchmark_sha256": t2["benchmark_sha256"],
+                "summary": f"Canonical peptide length {n_res} < 9 aa; below MHC-II binding groove minimum (OOD abstain).",
+            },
+            ad_status="out_of_domain",
+            abstain=True,
+            verdict="abstain",
+            reason=f"Peptide length {n_res} < 9 aa (outside HLA-DRB1 9-mer core domain; OOD abstain).",
+            tool="craftbio_develop.empirical_scorers.track2a_hla_drb1",
+            tool_version="track2a-iedb-1.0.0",
+            calibration_status="conditional_wp02",
+            details={"canonical_aa_length": n_res, "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1"},
+        )
+
+    per_allele: dict[str, dict[str, Any]] = {}
+    worst_non_self_platt = 0.0
+    n_high_risk_alleles = 0
+    tolerized_windows = 0
+
+    for aidx, allele in enumerate(BIOMOLCRAFT_HLA_DRB1_ALLELES):
+        # Evaluate all non-self-tolerized 9-mer windows for this allele
+        non_self_scores: list[float] = []
+        for i in range(len(aa_seq) - 8):
+            w = aa_seq[i : i + 9]
+            if self_tolerance and (w in HUMAN_SELF_9MERS):
+                tolerized_windows += 1
+                continue
+            non_self_scores.append(score_9mer_hla_drb1(w, aidx))
+        max_raw = max(non_self_scores) if non_self_scores else -2.0
+        p_platt = _predict_logistic([[max_raw]], platt["w"], platt["b"], platt["means"], platt["stds"])[0]
+        _, fv = _extract_hla_drb1_features(aa_seq, allele)
+        p_l2 = _predict_logistic([fv], pocket["w"], pocket["b"], pocket["means"], pocket["stds"])[0]
+        pset, conf_abs = _conformal_set_binary(p_l2, q_conf)
+        if not non_self_scores:
+            p_platt = 0.05
+        per_allele[allele] = {
+            "max_non_self_tepitope_score": round(max_raw, 3),
+            "platt1d_bind_prob": round(p_platt, 4),
+            "pocket_l2_bind_prob": round(p_l2, 4),
+            "conformal_90_set": pset,
+            "conformal_abstain": conf_abs,
+        }
+        if p_platt > worst_non_self_platt:
+            worst_non_self_platt = p_platt
+        if p_platt >= 0.65:
+            n_high_risk_alleles += 1
+
+    low_imm_prob = round(max(0.0, min(1.0, 1.0 - worst_non_self_platt)), 4)
+    ad_st = "borderline" if is_mod else "in_domain"
+    if n_high_risk_alleles >= 4 and worst_non_self_platt >= 0.72:
+        verdict = "fail"
+    elif n_high_risk_alleles >= 2 or worst_non_self_platt >= 0.62:
+        verdict = "flag"
+    else:
+        verdict = "pass"
+
+    return make_endpoint_result(
+        endpoint_id="pep_mhc2_hla_drb1_iedb_calibrated",
+        modality=modality,
+        indication=indication,
+        human_target=target,
+        value=low_imm_prob,
+        unit="low_immunogenicity_prob_0_1",
+        evidence_type="predicted",
+        uncertainty={
+            "method": "track2a_platt1d_ece0077_plus_l2_split_conformal",
+            "held_out_roc_auc": float(t2a["platt_1d_recalibrated_tepitope"]["roc_auc"]),
+            "held_out_ece_platt1d": float(t2a["platt_1d_recalibrated_tepitope"]["ece"]),
+            "conformal_90_coverage_pct": round(100.0 * float(t2a["pocket_calibrated_tepitope_l2"]["conformal_90_empirical_coverage"]), 2),
+            "benchmark_sha256": t2["benchmark_sha256"],
+            "summary": (
+                "Calibrated on 1,200 real NIH IEDB HLA-DRB1 assays (zero 9-mer/antigen leakage; ECE 0.1427 -> 0.0770); "
+                "predicts MHC-II binding precursor only — Gate G7 PBMC/MAPPs assays remain mandatory for clinical ADA."
+            ),
+        },
+        ad_status=ad_st,
+        abstain=False,
+        verdict=verdict,
+        reason=(
+            f"Track 2A IEDB-calibrated HLA-DRB1: low_immuno_prob={low_imm_prob:.3f} "
+            f"(worst_non_self_platt1d={worst_non_self_platt:.3f}, alleles>=0.65={n_high_risk_alleles}/8, "
+            f"self_tolerized_windows={tolerized_windows}, ad={ad_st})"
+        ),
+        tool="craftbio_develop.empirical_scorers.track2a_hla_drb1",
+        tool_version="track2a-iedb-1.0.0",
+        calibration_status="conditional_wp02",
+        details={
+            "canonical_aa_length": n_res,
+            "max_non_self_platt1d_bind_prob": round(worst_non_self_platt, 4),
+            "n_high_risk_alleles_ge_0_65": n_high_risk_alleles,
+            "self_tolerized_windows": tolerized_windows,
+            "per_allele_calibrated": per_allele,
+            "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1",
+        },
+    )
+
+
+def build_track2_empirical_model_cards(*, date: str = "2026-12-26T17:00:00Z") -> list[dict[str, Any]]:
+    """Build 2 strict WP-01 schema-validated ModelCards for promoted Track 2A (HLA-DRB1) & Track 2B (PBPK t1/2)."""
+    t2 = load_promoted_track2_models()
+    t2a = t2["track2a"]
+    t2b = t2["track2b"]
+    al = load_allowlist()
+
+    cards = [
+        {
+            "schema_version": PNT_SCHEMA_VERSION,
+            "id": "MC-TRACK2A-IEDB-HLA-DRB1",
+            "engine": "craftbio_develop.empirical_scorers.track2a_hla_drb1 (BiomolCraft TepitoPe + Platt 1D + L2 Split-Conformal)",
+            "version": "1.0.0",
+            "dataset": {
+                "name": t2a["dataset_file"],
+                "version": "1.0.0",
+                "source": "NIH/NIAID Immune Epitope Database 8-allele HLA-DRB1 MHC-II (CC0-1.0, real experimental assays)",
+                "data_tier": "public_only",
+                "split_strategy": t2a["split_audit"]["strategy"],
+                "sha256": t2a["dataset_sha256"],
+            },
+            "applicability_domain": {
+                "modalities": ["peptide_linear", "peptide_cyclic", "peptide_lipopeptide", "peptide_conjugate"],
+                "indications": ["diabetes", "MASLD", "cancer"],
+                "description": "Peptides >= 9 canonical aa across 8 HLA-DRB1 alleles (DRB1*01:01..15:01); non-canonical modifications marked borderline; <9 aa abstains.",
+                "out_of_domain_policy": "abstain",
+            },
+            "calibration_coverage": {
+                "calibrated": True,
+                "method": "Zero-leakage Platt 1D + L2 pocket split-conformal (alpha=0.10) on 1,200 real IEDB MHC-II assays",
+                "coverage_pct": round(100.0 * float(t2a["pocket_calibrated_tepitope_l2"]["conformal_90_empirical_coverage"]), 2),
+                "ece": float(t2a["platt_1d_recalibrated_tepitope"]["ece"]),
+                "abstention_rate": float(t2a["pocket_calibrated_tepitope_l2"]["abstention_rate"]),
+                "benchmark_ref": "benchmarks/track2_calibration/track2_calibration_results.json#track2a_hla_drb1_mhcii",
+            },
+            "limits": [
+                "Measures HLA-DRB1 MHC-II binding affinity (ROC AUC=0.7045, ECE 0.1427 -> 0.0770), not direct clinical ADA or T-cell activation.",
+                "Non-canonical residues (Aib, D-AA, fatty-acid acylation) map to canonical backbone and remain borderline AD; Gate G7 PBMC/MAPPs assays mandatory.",
+            ],
+            "gate_ref": "G4",
+            "provenance": {
+                "author": "CraftBio Empirical Model Promotion (Track 2A -> WP-04)",
+                "date": date,
+                "source": "benchmarks/track2_calibration/track2_calibration_results.json",
+                "sha256": t2["benchmark_sha256"],
+            },
+            "synthetic_pilot": False,
+        },
+        {
+            "schema_version": PNT_SCHEMA_VERSION,
+            "id": "MC-TRACK2B-CLINICAL-PBPK-THALF",
+            "engine": "craftbio_pkpd.calibration.track2b_pbpk_thalf (WP-07 PBPK + Shrinkage Modality Residual + LOFO Split-Conformal)",
+            "version": "1.0.0",
+            "dataset": {
+                "name": t2b["dataset_file"],
+                "version": "1.0.0",
+                "source": "42 FDA Prescribing Information / EMA EPAR human clinical terminal plasma t1/2 anchors across 24 drug families",
+                "data_tier": "public_only",
+                "split_strategy": t2b["split_audit"]["strategy"],
+                "sha256": t2b["dataset_sha256"],
+            },
+            "applicability_domain": {
+                "modalities": ["peptide_linear", "peptide_cyclic", "peptide_lipopeptide", "sirna_galnac", "aso_gapmer", "aptamer"],
+                "indications": ["diabetes", "MASLD", "cancer"],
+                "description": "Human 70 kg systemic plasma terminal t1/2 across peptides, GalNAc-siRNAs, PS-ASOs, and 40 kDa PEG aptamers; novel carriers marked borderline.",
+                "out_of_domain_policy": "flag_and_warn",
+            },
+            "calibration_coverage": {
+                "calibrated": True,
+                "method": "Zero-leakage modality-stratified empirical-Bayes shrinkage bias + LOFO split-conformal 90% intervals (alpha=0.10)",
+                "coverage_pct": float(t2b["residual_calibrated_pbpk_held_out"]["interval_coverage_pct"]),
+                "ece": None,
+                "abstention_rate": 0.0,
+                "benchmark_ref": "benchmarks/track2_calibration/track2_calibration_results.json#track2b_clinical_human_pbpk_thalf",
+            },
+            "limits": [
+                "Held-out MAE improves from 0.6224 to 0.4608 log10(h) (Spearman rho=0.8766, n_test=23, 0 shared drug families).",
+                "Calibrates systemic plasma terminal t1/2 only (NOT hepatic Ago2-RISC tissue durability or extrahepatic tumor penetration); Gate G7 PK assays mandatory.",
+            ],
+            "gate_ref": "G6",
+            "provenance": {
+                "author": "CraftBio Empirical Model Promotion (Track 2B -> WP-07)",
+                "date": date,
+                "source": "benchmarks/track2_calibration/track2_calibration_results.json",
+                "sha256": t2["benchmark_sha256"],
+            },
+            "synthetic_pilot": False,
+        },
+    ]
+
+    for card in cards:
+        rep = validate_entity(card, "ModelCard", allowlist=al)
+        if not rep.valid:
+            raise ValueError(f"Promoted Track 2 ModelCard '{card['id']}' invalid: {rep.errors}")
+    return cards

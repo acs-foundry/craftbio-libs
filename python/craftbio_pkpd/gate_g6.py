@@ -23,7 +23,10 @@ from craftbio_pkpd.admet_adapter import (
     CURATED_COMPONENT_SMILES,
     evaluate_small_mol_component_admet,
 )
-from craftbio_pkpd.calibration import run_wp07_pk_calibration
+from craftbio_pkpd.calibration import (
+    predict_pbpk_thalf_track2_calibrated,
+    run_wp07_pk_calibration,
+)
 from craftbio_pkpd.pbpk import simulate_modality_pbpk_pd
 from craftbio_pkpd.registry import EndpointResult, make_endpoint_result, validate_endpoint_result
 from craftbio_pkpd.scaling_sensitivity import (
@@ -95,6 +98,7 @@ def assess_candidate_pkpd(
     g4_candidate_eval: dict[str, Any] | None = None,
     allowlist_path: Any = None,
     probe_admetcraft_component: bool = True,
+    use_track2_pk_calibration: bool = False,
 ) -> dict[str, Any]:
     """Run complete WP-07 PBPK/TMDD/PD, scaling, sensitivity, AdmetCraft component & G6 triage for 1 candidate."""
     cid = str(candidate["id"])
@@ -489,6 +493,13 @@ def assess_candidate_pkpd(
         "experimental_validation_plan": validation_plan,
         "wp08_cmc_handoff": wp08_handoff,
     }
+    if use_track2_pk_calibration:
+        alb_flag = bool(w6_inputs.get("albumin_binding_flag", False)) or modality == "peptide_lipopeptide"
+        dossier["track2b_calibrated_thalf"] = predict_pbpk_thalf_track2_calibrated(
+            raw_t_half_h=th_h,
+            modality=modality,
+            albumin_binding_flag=alb_flag,
+        )
     dossier["dossier_sha256"] = canonical_sha256_hex(dossier)
     return dossier
 

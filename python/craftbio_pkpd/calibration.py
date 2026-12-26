@@ -428,3 +428,57 @@ def run_wp07_pk_calibration(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return summary
+
+
+# ---------------------------------------------------------------------------
+# Track 2B Promoted Calibrator (42 FDA/EMA Human Clinical Drugs, Zero-Leakage)
+# ---------------------------------------------------------------------------
+def predict_pbpk_thalf_track2_calibrated(
+    *,
+    raw_t_half_h: float,
+    modality: str,
+    albumin_binding_flag: bool = False,
+) -> dict[str, Any]:
+    """Apply promoted Track 2B modality shrinkage bias + LOFO 90% split-conformal interval to WP-07 PBPK t1/2."""
+    res_p = _repo_root() / "benchmarks" / "track2_calibration" / "track2_calibration_results.json"
+    env = json.loads(res_p.read_text(encoding="utf-8"))
+    t2b = env["payload"]["track2b_clinical_human_pbpk_thalf"]
+    cal = t2b["residual_calibrated_pbpk_held_out"]
+    bias_map: dict[str, float] = dict(cal["shrinkage_group_bias_log10_h"])
+    q_hat = float(cal["conformal_90_q_hat_log10_h"])
+
+    if modality == "aso_gapmer" and not albumin_binding_flag:
+        grp = "aso_neutral_pmo_non_ps"
+    elif modality in ("peptide_cyclic", "peptide_d_amino", "peptide_n_methylated"):
+        grp = "peptide_cyclic_or_modified"
+    else:
+        grp = modality
+
+    in_cal_groups = grp in bias_map
+    bias_log10 = float(bias_map.get(grp, 0.0))
+    raw_h = max(1e-4, float(raw_t_half_h))
+    raw_log10 = math.log10(raw_h)
+    cal_log10 = raw_log10 + bias_log10
+    cal_h = 10.0 ** cal_log10
+    lo_log10 = cal_log10 - q_hat
+    hi_log10 = cal_log10 + q_hat
+
+    return {
+        "model_card_ref": "MC-TRACK2B-CLINICAL-PBPK-THALF",
+        "benchmark_sha256": env["content_sha256"],
+        "calibration_status": "conditional_wp02",
+        "calibration_group": grp,
+        "group_in_calibration_domain": in_cal_groups,
+        "ad_status": "in_domain" if in_cal_groups else "borderline",
+        "raw_t_half_h": round(raw_h, 4),
+        "raw_log10_h": round(raw_log10, 4),
+        "shrinkage_bias_log10_h": round(bias_log10, 4),
+        "calibrated_t_half_h": round(cal_h, 4),
+        "calibrated_log10_h": round(cal_log10, 4),
+        "conformal_90_q_hat_log10_h": round(q_hat, 4),
+        "conformal_90_ci_log10_h": [round(lo_log10, 4), round(hi_log10, 4)],
+        "conformal_90_ci_h": [round(10.0 ** lo_log10, 4), round(10.0 ** hi_log10, 4)],
+        "held_out_mae_log10_h": float(cal["mae"]),
+        "held_out_spearman_rho": float(cal["spearman_rho"]),
+        "held_out_interval_coverage_pct": float(cal["interval_coverage_pct"]),
+    }

@@ -1,0 +1,275 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-G5-REAL-PNPLA3-007dd8ab6b0b",
+  "created_at": "2026-12-26T17:15:00Z",
+  "source": {
+    "component": "craftbio_struct.cofold_bundles.real_g5_ingestion",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Real Boltz-2 v2.2.1 3D co-folding runs (Local RTX 4080 + Google Colab T4) verified via SHA-256",
+    "url_or_path": "structure/cofold_g5/ingested/g5_pnpla3_i148m_vs_wt_ingestion_dossier.json",
+    "version": "1.0.0",
+    "sha256": "007dd8ab6b0b42be253aabb672d32410339d93422c41915857d3ef4c3aaa11d9",
+    "date": "2026-12-26T17:15:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-g5-real-cofold-comparison/1.0",
+    "generated_at": "2026-12-26T17:15:00Z",
+    "synthetic_pilot": false,
+    "candidate_id": "PNPLA3-I148M-POS12-5U",
+    "human_target": "PNPLA3",
+    "indication": "MASLD",
+    "modality": "sirna_galnac",
+    "structural_domain_modeled": "Human AGO2 catalytic MID-PIWI lobe (aa 440-859, ENST00000220592.10; 464 tokens total; full-length 859-aa AGO2 [903 tokens] empirically confirmed >12 GB RTX 4080 / >16 GB no-kernel T4 VRAM and staged for 24 GB L4/A100)",
+    "i148m_pathogenic_matched_rtx4080": {
+      "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+      "g5_decision": "conditional_pass",
+      "unconditional_pass_issued": false,
+      "confidence_metrics": {
+        "iptm": 0.9612,
+        "ptm": 0.9734,
+        "complex_plddt_0_100": 93.59,
+        "delta_iptm_vs_wt_control": 0.004
+      },
+      "ligand_iptm": 0.9311,
+      "complex_ipde_a": 0.4799,
+      "guide_target_iptm": 0.9779,
+      "geometry_clash_audit": {
+        "n_atoms_parsed": 4225,
+        "chains_found": [
+          "A",
+          "M",
+          "N",
+          "R",
+          "T"
+        ],
+        "inter_chain_clashes_lt_2a": 0
+      },
+      "catalytic_mg_geometry": {
+        "mg_M_closest_target_P_pos": 12,
+        "mg_M_closest_target_P_dist_a": 4.6,
+        "mg_N_closest_target_P_pos": 11,
+        "mg_N_closest_target_P_dist_a": 10.63,
+        "min_mg_to_target_backbone_a": 4.6
+      },
+      "verified_artifacts": [
+        {
+          "path": "complex_model_0.cif",
+          "sha256": "8c592c5c8caafd934c4c27d4cd09b097b4a92e6eba2f47129159334b7e57dee9",
+          "size_bytes": 363685
+        },
+        {
+          "path": "complex_model_1.cif",
+          "sha256": "8c7409785a677cdad5be731e2850a4d04612afdaf1015452ebc281bbe30dfe85",
+          "size_bytes": 363689
+        },
+        {
+          "path": "complex_model_2.cif",
+          "sha256": "a31fce6abb313acb30ef188651c368c849d0e02cd123c73abbb1074f5df8b0dc",
+          "size_bytes": 364006
+        },
+        {
+          "path": "confidence_complex_model_0.json",
+          "sha256": "edd24c6d781dc39bce0965f097954ad2f1cc05134dc467b90fb179a9ce3e94cc",
+          "size_bytes": 1427
+        },
+        {
+          "path": "confidence_complex_model_1.json",
+          "sha256": "d166e6c6d7f66bae3b5915c6745dcd5c6361a3d6cf3f208680cbbeec28113c1c",
+          "size_bytes": 1427
+        },
+        {
+          "path": "confidence_complex_model_2.json",
+          "sha256": "9697837c603a9aefcf78edd1a5a16c207fee0645eeb74aa3469e3c89c45bfd57",
+          "size_bytes": 1426
+        }
+      ],
+      "envelope_sha256": "c8e5246a543ce8d6ed7c9d604af52f80cc34ad0ea3d6b4cb87982711850c4585"
+    },
+    "wt_ile148_mismatch_control_rtx4080": {
+      "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, identical seed=42 & identical AGO2 MID-PIWI MSA)",
+      "g5_decision": "conditional_pass",
+      "unconditional_pass_issued": false,
+      "confidence_metrics": {
+        "iptm": 0.9572,
+        "ptm": 0.9716,
+        "complex_plddt_0_100": 93.07,
+        "delta_iptm_vs_wt_control": null
+      },
+      "ligand_iptm": 0.8891,
+      "complex_ipde_a": 0.5457,
+      "guide_target_iptm": 0.9722,
+      "geometry_clash_audit": {
+        "n_atoms_parsed": 4222,
+        "chains_found": [
+          "A",
+          "M",
+          "N",
+          "R",
+          "T"
+        ],
+        "inter_chain_clashes_lt_2a": 3
+      },
+      "catalytic_mg_geometry": {
+        "mg_M_closest_target_P_pos": 15,
+        "mg_M_closest_target_P_dist_a": 11.06,
+        "mg_N_closest_target_P_pos": 5,
+        "mg_N_closest_target_P_dist_a": 9.95,
+        "min_mg_to_target_backbone_a": 9.95
+      },
+      "verified_artifacts": [
+        {
+          "path": "complex_model_0.cif",
+          "sha256": "39398fafae4b0cc2c836ed832a87cad946301f91bb47139c8f47c2b00942e148",
+          "size_bytes": 363529
+        },
+        {
+          "path": "complex_model_1.cif",
+          "sha256": "3163f907e6a35031c1d2539ec723b68e8733e59131c401a38b5d147518f89873",
+          "size_bytes": 363586
+        },
+        {
+          "path": "complex_model_2.cif",
+          "sha256": "edafcab201a04bef7df33e6ced3a0bd9103737f92dfc5043a6326e49cbd59483",
+          "size_bytes": 363367
+        },
+        {
+          "path": "confidence_complex_model_0.json",
+          "sha256": "8a596f03b057c420737b92a634700ba27863911525cfd46a9fdc69e45be9a528",
+          "size_bytes": 1426
+        },
+        {
+          "path": "confidence_complex_model_1.json",
+          "sha256": "da821c554db7ffc0f6c9a80ed30b8767366a625a546c3f87156ad21483376c8e",
+          "size_bytes": 1424
+        },
+        {
+          "path": "confidence_complex_model_2.json",
+          "sha256": "18fbc0fc839c5acc41e99d7d4495cea2c77733625435e2768d0d7b9ac26cdf63",
+          "size_bytes": 1428
+        }
+      ],
+      "envelope_sha256": "6e21348defbc0aa66f7722f109ea41aacdc2de40868bce3b57258e89967a633e"
+    },
+    "wt_ile148_mismatch_control_colab_t4_replica": {
+      "hardware": "Google Colab Tesla T4 (15.64 GB VRAM, via fw compute submit --target colab-t4 --gpu T4)",
+      "g5_decision": "conditional_pass",
+      "confidence_metrics": {
+        "iptm": 0.9575,
+        "ptm": 0.9721,
+        "complex_plddt_0_100": 93.15,
+        "delta_iptm_vs_wt_control": null
+      },
+      "ligand_iptm": 0.8849,
+      "complex_ipde_a": 0.5516,
+      "guide_target_iptm": 0.9723,
+      "geometry_clash_audit": {
+        "n_atoms_parsed": 4222,
+        "chains_found": [
+          "A",
+          "M",
+          "N",
+          "R",
+          "T"
+        ],
+        "inter_chain_clashes_lt_2a": 3
+      },
+      "catalytic_mg_geometry": {
+        "mg_M_closest_target_P_pos": 15,
+        "mg_M_closest_target_P_dist_a": 11.08,
+        "mg_N_closest_target_P_pos": 5,
+        "mg_N_closest_target_P_dist_a": 9.95,
+        "min_mg_to_target_backbone_a": 9.95
+      },
+      "verified_artifacts": [
+        {
+          "path": "complex_model_0.cif",
+          "sha256": "bf6d237d51ba93c651dd1064886c2e042e5d191cfda70ce9809f5e2bfe73e182",
+          "size_bytes": 363533
+        },
+        {
+          "path": "complex_model_1.cif",
+          "sha256": "38d24519dd479327486c7d30da7a86d445134157df4aaacc8b4ca899199ef430",
+          "size_bytes": 363585
+        },
+        {
+          "path": "complex_model_2.cif",
+          "sha256": "9f4d926e5dbde809f45ba3949ce2fa254170963e7b937786a01661a2f9f770fc",
+          "size_bytes": 363360
+        },
+        {
+          "path": "confidence_complex_model_0.json",
+          "sha256": "be8b0b0b853d353c4d35237c521c3bac8a5e27d684dbd39b840efccbf65e1827",
+          "size_bytes": 1426
+        },
+        {
+          "path": "confidence_complex_model_1.json",
+          "sha256": "62b8a33d40f592f1c05e9dd948280853feb97f58f3ddb828679f731c525cb312",
+          "size_bytes": 1420
+        },
+        {
+          "path": "confidence_complex_model_2.json",
+          "sha256": "a8ac8698dfcacf4fd6e31ada6732beb98f7575a941dc125e69fe603f6ff25151",
+          "size_bytes": 1425
+        }
+      ],
+      "envelope_sha256": "a942f9d9934876947fe26e0a660873be856652fe53396ece275ceff2e66eedb8"
+    },
+    "paired_allele_selectivity_structural_deltas_rtx4080": {
+      "delta_iptm_i148m_minus_wt": 0.004,
+      "delta_ligand_iptm_i148m_minus_wt": 0.0419,
+      "delta_guide_target_iptm_i148m_minus_wt": 0.0058,
+      "delta_complex_ipde_a_i148m_minus_wt": -0.0658,
+      "catalytic_mg_displacement_wt_minus_i148m_a": 5.35,
+      "inter_chain_clashes_i148m_vs_wt": [
+        0,
+        3
+      ],
+      "honest_interpretation": "Real Boltz-2 3D co-folding favors pathogenic I148M over WT mismatch across all 3 diffusion samples (0 vs 3 inter-chain clashes, ligand_ipTM +0.0419, catalytic Mg2+ closer to target scissile backbone by 5.35 A in I148M vs displaced to 9.95 A in WT). However, global ipTM shifts by only +0.0040 because 20 matched nucleotides + AGO2 dominate global ipTM; therefore AI co-folding is strictly `predicted` (`uncalibrated_pending_wp02`), caps Gate G5 at `conditional_pass`, and CANNOT replace Gate G7 wet-lab hepatocyte allele-selectivity RT-qPCR (>=10x IC50 ratio)."
+    },
+    "summary": {
+      "n_real_gpu_runs_ingested": 3,
+      "colab_t4_end_to_end_verified": true,
+      "i148m_g5_decision": "conditional_pass",
+      "unconditional_pass_issued": false
+    }
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Real Boltz-2 3D co-folding favors pathogenic I148M over WT mismatch across all 3 diffusion samples (0 vs 3 inter-chain clashes, ligand_ipTM +0.0419, catalytic Mg2+ closer to target scissile backbone by 5.35 A in I148M vs displaced to 9.95 A in WT). However, global ipTM shifts by only +0.0040 because 20 matched nucleotides + AGO2 dominate global ipTM; therefore AI co-folding is strictly `predicted` (`uncalibrated_pending_wp02`), caps Gate G5 at `conditional_pass`, and CANNOT replace Gate G7 wet-lab hepatocyte allele-selectivity RT-qPCR (>=10x IC50 ratio).",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Real GPU Boltz-2 3D co-folding ingestion (`synthetic_pilot=False`): strictly `evidence_type='predicted'` and `uncalibrated_pending_wp02`. Gate G5 capped at `conditional_pass`; Gate G7 hepatocyte assays remain mandatory."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "0f46b40350858539f27b7c75ddb5e808d9edb58a9238261c1a7f78ece13ac912"
+}

@@ -55,6 +55,7 @@ for envf in \
   benchmarks/track2_calibration/track2_calibration_results.json \
   structure/option_d/option_d_hardening_dossier.json \
   structure/cofold_g5/cofold_g5_staging_dossier.json \
+  structure/cofold_g5/ingested/g5_pnpla3_i148m_vs_wt_ingestion_dossier.json \
   programs/pnpla3_i148m_masld/pnpla3_i148m_pre_g7_dossier.json \
   programs/kras_g12dv_cancer/kras_g12dv_pre_g7_dossier.json \
   interoperability/wp11/handoff_wp12.json \
