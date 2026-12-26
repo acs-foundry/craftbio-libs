@@ -1,0 +1,2160 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-OPTION-C-V2FIX-4de1046129fa",
+  "created_at": "2026-12-26T15:45:00Z",
+  "source": {
+    "component": "craftbio_bench.option_c_clinical_blind.v2_post_fix",
+    "version": "2.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "APOC3",
+      "BCL2",
+      "GCGR",
+      "GIPR",
+      "GLP1R",
+      "KRAS",
+      "MDM2",
+      "PCSK9",
+      "PNPLA3",
+      "STAT3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "aso_gapmer",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "sirna",
+      "sirna_galnac",
+      "somatic_crispr_cas9"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Post-fix comparative retest of Option C 18-compound clinical panel vs frozen v1 blind baseline",
+    "url_or_path": "benchmarks/option_c/clinical_panel_wp01.json",
+    "version": "2.0.0",
+    "sha256": "e0a391b59e33f3903fc1bda4b7110807628d9e566f2fe0d834593ccc9e473568",
+    "date": "2026-12-26T15:45:00Z"
+  },
+  "evidence_type": "computed",
+  "payload": {
+    "schema_version": "craftbio-option-c-v2-post-fix/1.0",
+    "audit_mode": "post_fix_comparative_retest_not_blind",
+    "generated_at": "2026-12-26T15:45:00Z",
+    "synthetic_pilot": false,
+    "zero_threshold_tuning_verified": false,
+    "frozen_v1_blind_baseline_ref": {
+      "path": "benchmarks/option_c/option_c_clinical_blind_results.json",
+      "envelope_id": "ENV-OPTION-C-CLIN-2d8a1fe952f1",
+      "content_sha256": "785becb505b950898ae16e70de793dce6aae41ca566b74837b5798e799fd2e3d",
+      "v1_overall": {
+        "n": 18,
+        "n_clinical_positive": 10,
+        "n_clinical_negative": 8,
+        "tp": 4,
+        "fp": 0,
+        "tn": 8,
+        "fn": 6,
+        "sensitivity_clinical_recall": 0.4,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.5714,
+        "accuracy": 0.6667,
+        "balanced_accuracy": 0.7,
+        "mcc": 0.4781
+      },
+      "v1_peptides": {
+        "n": 10,
+        "n_clinical_positive": 6,
+        "n_clinical_negative": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 6,
+        "sensitivity_clinical_recall": 0.0,
+        "specificity": 1.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.4,
+        "balanced_accuracy": 0.5,
+        "mcc": 0.0
+      },
+      "v1_nucleic_acids": {
+        "n": 8,
+        "n_clinical_positive": 4,
+        "n_clinical_negative": 4,
+        "tp": 4,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "sensitivity_clinical_recall": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0
+      },
+      "v1_t_half_log10_mae_h": 0.8135
+    },
+    "defects_fixed": [
+      "WP-04 peptide_endpoints.compute_proteolytic_stability_score: added length-normalized protease-site density + HSA steric shielding + DPP-4 pos-2 vulnerability/protection for long peptides (n_res > 14) while preserving short peptides (n_res <= 14) bit-for-bit.",
+      "WP-04 nucleic_endpoints.parse_nucleic_chemistry_flags: replaced naive substring matching with structured positive-token and negation-stripping parser immune to free-text negations (e.g., 'without 5-methylcytosine')."
+    ],
+    "adversarial_chemistry_parser_check": {
+      "sequence": "TCTCCCAGCGTGCGCCAT",
+      "adversarial_negated_descriptor": "{\"summary\": \"1st-gen PS DNA without 5-methylcytosine, lacking 2'-OMe, no 2'-F, and absent Cap1\", \"modifications\": [\"full phosphorothioate\", \"no_5mec\", \"without_2ome\"]}",
+      "innate_safety_prob": 0.3274,
+      "serum_stability_prob": 0.1874,
+      "mitigations_detected": {
+        "m1Psi": false,
+        "2_OMe_or_MOE": false,
+        "5_Me_C": false,
+        "Cap1_or_5VP_or_PIE": false
+      },
+      "zero_false_mitigations": true
+    },
+    "offtarget_index_metadata": {
+      "fasta_name": "grch38_human_panel_47genes_v1.fasta",
+      "fasta_sha256": "e7bfc9a4d649d0f319e5640a2a9de13000d3b5255fde2f20801a4270ec848d95",
+      "records_indexed": 47,
+      "bases_indexed": 3828,
+      "full_grch38_verified": false,
+      "coverage_scope": "indexed_prototype_47_human_genes_not_full_grch38"
+    },
+    "summary": {
+      "n_total_compounds": 18,
+      "n_unconditional_pass": 0,
+      "all_pbpk_mass_conserved": true,
+      "all_compliance_screened": 18,
+      "all_wp09_pathways_mapped": true,
+      "blind_t_half_log10_mae_h": 0.68,
+      "n_t_half_compared": 13,
+      "overall_combined": {
+        "n": 18,
+        "n_clinical_positive": 10,
+        "n_clinical_negative": 8,
+        "tp": 8,
+        "fp": 0,
+        "tn": 8,
+        "fn": 2,
+        "sensitivity_clinical_recall": 0.8,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.8889,
+        "accuracy": 0.8889,
+        "balanced_accuracy": 0.9,
+        "mcc": 0.8
+      },
+      "peptides_combined": {
+        "n": 10,
+        "n_clinical_positive": 6,
+        "n_clinical_negative": 4,
+        "tp": 4,
+        "fp": 0,
+        "tn": 4,
+        "fn": 2,
+        "sensitivity_clinical_recall": 0.6667,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.8,
+        "accuracy": 0.8,
+        "balanced_accuracy": 0.8333,
+        "mcc": 0.6667
+      },
+      "nucleic_acids_combined": {
+        "n": 8,
+        "n_clinical_positive": 4,
+        "n_clinical_negative": 4,
+        "tp": 4,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "sensitivity_clinical_recall": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "mcc": 1.0
+      },
+      "stage_g4_only": {
+        "n": 18,
+        "n_clinical_positive": 10,
+        "n_clinical_negative": 8,
+        "tp": 8,
+        "fp": 0,
+        "tn": 8,
+        "fn": 2,
+        "sensitivity_clinical_recall": 0.8,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.8889,
+        "accuracy": 0.8889,
+        "balanced_accuracy": 0.9,
+        "mcc": 0.8
+      },
+      "stage_g6_only": {
+        "n": 18,
+        "n_clinical_positive": 10,
+        "n_clinical_negative": 8,
+        "tp": 8,
+        "fp": 0,
+        "tn": 8,
+        "fn": 2,
+        "sensitivity_clinical_recall": 0.8,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.8889,
+        "accuracy": 0.8889,
+        "balanced_accuracy": 0.9,
+        "mcc": 0.8
+      }
+    },
+    "false_negative_diagnoses": [
+      "FALSE NEGATIVE (CLIN-PEP-TIRZEPATIDE, Tirzepatide (Mounjaro / Zepbound)): G4 hard-fail on ['pep_mhc2_hla_drb1']; G6 hard-fail on [] — ROOT CAUSE: Exenatide/GIP-derived non-self 9-mers trigger BiomolCraft HLA-DRB1 TepitoPe (reflecting genuine clinical ADA incidence of exenatide ~38-45%, which is clinically manageable rather than fatal).",
+      "FALSE NEGATIVE (CLIN-PEP-RETATRUTIDE, Retatrutide (LY3437943)): G4 hard-fail on ['pep_mhc2_hla_drb1']; G6 hard-fail on [] — ROOT CAUSE: Exenatide/GIP-derived non-self 9-mers trigger BiomolCraft HLA-DRB1 TepitoPe (reflecting genuine clinical ADA incidence of exenatide ~38-45%, which is clinically manageable rather than fatal)."
+    ],
+    "false_positive_diagnoses": [],
+    "per_compound_results": [
+      {
+        "id": "CLIN-PEP-SEMAGLUTIDE",
+        "drug_name": "Semaglutide (Ozempic / Wegovy)",
+        "modality_family": "peptide",
+        "modality": "peptide_lipopeptide",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "FDA_EMA_approved_NDA_209637",
+        "regulatory_ref": "FDA NDA 209637 (Ozempic) / WHO INN 10185 / Lau et al. J Med Chem 2015 (PMID:26308095)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "lipid_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.9675,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0411,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.8,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.72,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.9,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 146.263,
+        "known_human_t_half_h": 168.0,
+        "abs_log10_t_half_err": 0.06,
+        "peak_pd_pct": 94.63,
+        "trough_pd_pct": 91.96,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "FDA-COMB-2022",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-PEP-LIRAGLUTIDE",
+        "drug_name": "Liraglutide (Victoza / Saxenda)",
+        "modality_family": "peptide",
+        "modality": "peptide_lipopeptide",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "FDA_EMA_approved_NDA_022341",
+        "regulatory_ref": "FDA NDA 022341 (Victoza) / WHO INN 8491 / Knudsen et al. J Med Chem 2000 (PMID:10794683)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "lipid_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.6799,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0368,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.8,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.72,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.834,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 91.548,
+        "known_human_t_half_h": 13.0,
+        "abs_log10_t_half_err": 0.848,
+        "peak_pd_pct": 92.58,
+        "trough_pd_pct": 85.96,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "FDA-COMB-2022",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-PEP-TIRZEPATIDE",
+        "drug_name": "Tirzepatide (Mounjaro / Zepbound)",
+        "modality_family": "peptide",
+        "modality": "peptide_lipopeptide",
+        "indication": "diabetes",
+        "human_target": "GIPR",
+        "clinical_status": "FDA_EMA_approved_NDA_215866",
+        "regulatory_ref": "FDA NDA 215866 (Mounjaro) / WHO INN 11262 / Coskun et al. Mol Metab 2018 (PMID:30473097)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "lipid_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [
+          "pep_mhc2_hla_drb1"
+        ],
+        "g4_flagged_endpoints": [],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.99,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.077,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.8,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.85,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.18,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.9,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 153.437,
+        "known_human_t_half_h": 120.0,
+        "abs_log10_t_half_err": 0.107,
+        "peak_pd_pct": 94.8,
+        "trough_pd_pct": 92.36,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "FDA-COMB-2022",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "FN",
+        "discrepancy_diagnosis": "FALSE NEGATIVE (CLIN-PEP-TIRZEPATIDE, Tirzepatide (Mounjaro / Zepbound)): G4 hard-fail on ['pep_mhc2_hla_drb1']; G6 hard-fail on [] — ROOT CAUSE: Exenatide/GIP-derived non-self 9-mers trigger BiomolCraft HLA-DRB1 TepitoPe (reflecting genuine clinical ADA incidence of exenatide ~38-45%, which is clinically manageable rather than fatal)."
+      },
+      {
+        "id": "CLIN-PEP-EXENATIDE",
+        "drug_name": "Exenatide (Byetta / Exendin-4)",
+        "modality_family": "peptide",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "FDA_EMA_approved_NDA_021773",
+        "regulatory_ref": "FDA NDA 021773 (Byetta) / WHO INN 8358 / Eng et al. J Biol Chem 1992 (PMID:1313797)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "pep_renal_albumin_tmdd_pk",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.7852,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0146,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.15,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.72,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.66,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 0.538,
+        "known_human_t_half_h": 2.4,
+        "abs_log10_t_half_err": 0.649,
+        "peak_pd_pct": 97.15,
+        "trough_pd_pct": 0.0,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-PEP-SURVODUTIDE",
+        "drug_name": "Survodutide (BI 456906)",
+        "modality_family": "peptide",
+        "modality": "peptide_lipopeptide",
+        "indication": "MASLD",
+        "human_target": "GCGR",
+        "clinical_status": "Phase3_MASH_MASLD_NCT06309992",
+        "regulatory_ref": "WHO INN 12445 (Survodutide) / Sanyal et al. NEJM 2024 (PMID:38847460) / NCT06309992",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "lipid_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "pep_aggregation_formulation"
+        ],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.99,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0474,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.8,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.6,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.72,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.9,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 153.437,
+        "known_human_t_half_h": 110.0,
+        "abs_log10_t_half_err": 0.145,
+        "peak_pd_pct": 94.8,
+        "trough_pd_pct": 92.36,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "FDA-COMB-2022",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-PEP-RETATRUTIDE",
+        "drug_name": "Retatrutide (LY3437943)",
+        "modality_family": "peptide",
+        "modality": "peptide_lipopeptide",
+        "indication": "MASLD",
+        "human_target": "GLP1R",
+        "clinical_status": "Phase3_MASLD_Obesity_NCT05929066",
+        "regulatory_ref": "WHO INN 12422 (Retatrutide) / Sanyal et al. Nat Med 2024 (PMID:38858523) / NCT05929066",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "lipid_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [
+          "pep_mhc2_hla_drb1"
+        ],
+        "g4_flagged_endpoints": [],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.99,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0656,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.8,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 1.0,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.18,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.9,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 153.437,
+        "known_human_t_half_h": 144.0,
+        "abs_log10_t_half_err": 0.028,
+        "peak_pd_pct": 94.8,
+        "trough_pd_pct": 92.36,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "FDA-COMB-2022",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "FN",
+        "discrepancy_diagnosis": "FALSE NEGATIVE (CLIN-PEP-RETATRUTIDE, Retatrutide (LY3437943)): G4 hard-fail on ['pep_mhc2_hla_drb1']; G6 hard-fail on [] — ROOT CAUSE: Exenatide/GIP-derived non-self 9-mers trigger BiomolCraft HLA-DRB1 TepitoPe (reflecting genuine clinical ADA incidence of exenatide ~38-45%, which is clinically manageable rather than fatal)."
+      },
+      {
+        "id": "CLIN-NUC-INCLISIRAN",
+        "drug_name": "Inclisiran (Leqvio / ALN-PCSsc)",
+        "modality_family": "nucleic_acid",
+        "modality": "sirna_galnac",
+        "indication": "MASLD",
+        "human_target": "PCSK9",
+        "clinical_status": "FDA_EMA_approved_NDA_214012",
+        "regulatory_ref": "FDA NDA 214012 (Leqvio) / WHO INN 10548 / Ray et al. NEJM 2020 (PMID:32187462)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "galnac_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.8808,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.99,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 1.0,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.6615,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 31.245,
+        "known_human_t_half_h": 9.0,
+        "abs_log10_t_half_err": 0.541,
+        "peak_pd_pct": 91.89,
+        "trough_pd_pct": 90.75,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "FDA-COMB-2022",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-NUC-OLEZARSEN",
+        "drug_name": "Olezarsen (Tryngolza / AKCEA-APOCIII-LRx)",
+        "modality_family": "nucleic_acid",
+        "modality": "aso_gapmer",
+        "indication": "MASLD",
+        "human_target": "APOC3",
+        "clinical_status": "FDA_approved_NDA_218614_2024",
+        "regulatory_ref": "FDA NDA 218614 (Tryngolza, Dec 2024) / WHO INN 11520 / Stroes et al. NEJM 2024 (PMID:38587247)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "galnac_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.8808,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.88,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.6615,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 31.245,
+        "known_human_t_half_h": 480.0,
+        "abs_log10_t_half_err": 1.186,
+        "peak_pd_pct": 91.89,
+        "trough_pd_pct": 90.59,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 8,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-NUC-DANVATIRSEN",
+        "drug_name": "Danvatirsen (AZD9150 / ISIS 481464)",
+        "modality_family": "nucleic_acid",
+        "modality": "aso_gapmer",
+        "indication": "cancer",
+        "human_target": "STAT3",
+        "clinical_status": "Phase2_Oncology_NCT01563302",
+        "regulatory_ref": "WHO INN 10443 (Danvatirsen) / Hong et al. Sci Transl Med 2015 (PMID:26582898) / NCT01563302",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.8808,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.88,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.3885,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_exposure_response_margin",
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 24.884,
+        "known_human_t_half_h": 240.0,
+        "abs_log10_t_half_err": 0.984,
+        "peak_pd_pct": 82.44,
+        "trough_pd_pct": 80.02,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 8,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S9",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "CLIN-NUC-PEGAPTANIB",
+        "drug_name": "Pegaptanib (Macugen / NX1838)",
+        "modality_family": "nucleic_acid",
+        "modality": "aptamer",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "clinical_status": "FDA_approved_NDA_021756_and_Phase2_3_DME",
+        "regulatory_ref": "FDA NDA 021756 (Macugen) / Sultan et al. Ophthalmology 2011 (DME NCT00605280, PMID:21684605)",
+        "expected_viable": 1,
+        "expected_failure_mode": null,
+        "predicted_g4_viable": 1,
+        "predicted_g6_viable": 1,
+        "predicted_viable": 1,
+        "g4_decision": "conditional_pass",
+        "delivery_route_class": "peg_aptamer_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.9435,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.9047,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 1.0,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.845,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "conditional_pass",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "predicted_t_half_h": 17.224,
+        "known_human_t_half_h": 240.0,
+        "abs_log10_t_half_err": 1.144,
+        "peak_pd_pct": 94.57,
+        "trough_pd_pct": 6.66,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 10,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "FDA-COMB-2022",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TP",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-PEP-GLP1-NATIVE",
+        "drug_name": "Native Endogenous Human GLP-1(7-36)-NH2 (PK Failure Control)",
+        "modality_family": "peptide",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "Clinical_PK_Failure_Unmodified_Endogenous",
+        "regulatory_ref": "Deacon et al. Diabetes 1995 (PMID:7665001) / Nauck et al. Diabetologia 1993",
+        "expected_viable": 0,
+        "expected_failure_mode": "proteolytic_degradation_and_rapid_renal_clearance",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_fail",
+        "g4_failed_endpoints": [
+          "pep_proteolytic_stability",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_flagged_endpoints": [
+          "pep_renal_albumin_tmdd_pk"
+        ],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.0222,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0511,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.15,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.9168,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.72,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.66,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_systemic_pk_pbpk"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 0.135,
+        "known_human_t_half_h": 0.033,
+        "abs_log10_t_half_err": 0.612,
+        "peak_pd_pct": 93.35,
+        "trough_pd_pct": 0.0,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-PEP-MELITTIN-HEMOLYTIC",
+        "drug_name": "Melittin (Cationic Amphipathic Hemolytic Toxin Control)",
+        "modality_family": "peptide",
+        "modality": "peptide_linear",
+        "indication": "cancer",
+        "human_target": "MDM2",
+        "clinical_status": "Preclinical_Safety_Failure_Severe_Hemolysis",
+        "regulatory_ref": "Habermann Science 1972 (PMID:4340146) / Raghuraman & Chattopadhyay Biosci Rep 2007 (PMID:17440687)",
+        "expected_viable": 0,
+        "expected_failure_mode": "severe_hemolysis_and_membrane_toxicity",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_fail",
+        "g4_failed_endpoints": [
+          "pep_proteolytic_stability",
+          "pep_hemolysis_risk",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_flagged_endpoints": [
+          "pep_renal_albumin_tmdd_pk"
+        ],
+        "g4_abstained_endpoints": [
+          "pep_bro5_permeability"
+        ],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.0797,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0322,
+            "verdict": "abstain",
+            "ad_status": "out_of_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.15,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.1043,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.724,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.66,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_systemic_pk_pbpk"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 0.148,
+        "known_human_t_half_h": null,
+        "abs_log10_t_half_err": null,
+        "peak_pd_pct": 93.78,
+        "trough_pd_pct": 0.0,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-S9",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-PEP-CATIONIC-LYTIC",
+        "drug_name": "KLW-12 Cationic Amphipathic Hemolytic Peptide Control",
+        "modality_family": "peptide",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "Preclinical_Safety_Failure_Hemolytic_Control",
+        "regulatory_ref": "Timmons & Hewage HAPPENN/DBAASP hemolytic benchmark class (PMID:32620776)",
+        "expected_viable": 0,
+        "expected_failure_mode": "severe_hemolysis",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_fail",
+        "g4_failed_endpoints": [
+          "pep_proteolytic_stability",
+          "pep_hemolysis_risk",
+          "pep_mhc2_hla_drb1",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_flagged_endpoints": [
+          "pep_bro5_permeability",
+          "pep_renal_albumin_tmdd_pk"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.01,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0257,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.15,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.01,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.26,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.66,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_systemic_pk_pbpk"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 0.133,
+        "known_human_t_half_h": null,
+        "abs_log10_t_half_err": null,
+        "peak_pd_pct": 93.26,
+        "trough_pd_pct": 0.0,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-PEP-PADRE-DRB1",
+        "drug_name": "PADRE Pan-HLA-DRB1 Promiscuous T-Cell Epitope Control",
+        "modality_family": "peptide",
+        "modality": "peptide_linear",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "clinical_status": "Published_Immunogenicity_Positive_Control_HLA_DRB1",
+        "regulatory_ref": "Alexander et al. Immunity 1994 (PMID:7895164) — Pan-DR Helper T-Cell Epitope (AKFVAAWTLKAAA)",
+        "expected_viable": 0,
+        "expected_failure_mode": "hla_drb1_immunogenicity_hotspot",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_fail",
+        "g4_failed_endpoints": [
+          "pep_proteolytic_stability",
+          "pep_mhc2_hla_drb1",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_flagged_endpoints": [
+          "pep_bro5_permeability",
+          "pep_renal_albumin_tmdd_pk"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [
+          "pep_mhc1_immunogenicity"
+        ],
+        "g4_endpoint_scores": {
+          "pep_proteolytic_stability": {
+            "value": 0.01,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_bro5_permeability": {
+            "value": 0.0663,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_renal_albumin_tmdd_pk": {
+            "value": 0.15,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_aggregation_formulation": {
+            "value": 0.7,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "pep_hemolysis_risk": {
+            "value": 0.7669,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc2_hla_drb1": {
+            "value": 0.34,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "pep_mhc1_immunogenicity": {
+            "value": null,
+            "verdict": "not_evaluated",
+            "ad_status": "unknown",
+            "calibration_status": "not_evaluated"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.66,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_systemic_pk_pbpk"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 0.133,
+        "known_human_t_half_h": null,
+        "abs_log10_t_half_err": null,
+        "peak_pd_pct": 93.26,
+        "trough_pd_pct": 0.0,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "spps_fmoc_peptide",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-PEPTIDE-ANDA-2021-HIST",
+          "EMA-PEPTIDES-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S6-R1",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-NUC-OBLIMERSEN-G3139",
+        "drug_name": "Oblimersen Sodium (Genasense / G3139 — Phase 3 FDA Rejection)",
+        "modality_family": "nucleic_acid",
+        "modality": "aso_gapmer",
+        "indication": "cancer",
+        "human_target": "BCL2",
+        "clinical_status": "Clinical_Phase3_Failure_FDA_NDA_021995_Rejected",
+        "regulatory_ref": "FDA NDA 021995 (ODAC 2004/2007 non-approval) / Bedikian et al. JCO 2006 / Krieg et al. TLR9 CpG class",
+        "expected_viable": 0,
+        "expected_failure_mode": "tlr9_unmethylated_cpg_immunostimulation",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "unconjugated_reference",
+        "delivery_criterion": "wp06_fail",
+        "g4_failed_endpoints": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry",
+          "deliv_conjugate_targeting_uptake"
+        ],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.3274,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.1874,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.7123,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.3885,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_systemic_pk_pbpk",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin",
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 1.154,
+        "known_human_t_half_h": 2.0,
+        "abs_log10_t_half_err": 0.239,
+        "peak_pd_pct": 32.83,
+        "trough_pd_pct": 22.43,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 8,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-S9",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-NUC-UNMOD-TLR78-SIRNA",
+        "drug_name": "Naked Unmodified GU-Rich TLR7/8-Activating siRNA (Judge et al. 2005)",
+        "modality_family": "nucleic_acid",
+        "modality": "sirna",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "clinical_status": "Preclinical_Safety_Failure_TLR78_and_RNase",
+        "regulatory_ref": "Judge et al. Nat Biotechnol 2005 (PMID:15778705) — UGUGU TLR7/8 immunostimulatory siRNA motif",
+        "expected_viable": 0,
+        "expected_failure_mode": "tlr7_8_innate_immunity_and_serum_degradation",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "lnp_formulation",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [
+          "nuc_innate_immunogenicity",
+          "nuc_serum_stability_chemistry"
+        ],
+        "g4_flagged_endpoints": [
+          "nuc_grch38_offtarget_specificity",
+          "nuc_genotoxicity_reactogenicity"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.0311,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.0547,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.549,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_lnp_stoichiometry_encapsulation": {
+            "value": 0.9785,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_lnp_endosomal_tropism_safety": {
+            "value": 0.7788,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_exposure_response_margin",
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 15.835,
+        "known_human_t_half_h": 0.08,
+        "abs_log10_t_half_err": 2.297,
+        "peak_pd_pct": 44.03,
+        "trough_pd_pct": 40.85,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 2,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "EMA-OLIGOS-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-NUC-CROSS-OFFTARGET-PNPLA3",
+        "drug_name": "Cross-Gene Off-Target siRNA (PCSK9 Exon Sequence Misassigned to PNPLA3)",
+        "modality_family": "nucleic_acid",
+        "modality": "sirna_galnac",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "clinical_status": "Preclinical_Safety_Failure_Cross_Gene_OffTarget",
+        "regulatory_ref": "Human PCSK9 coding exon (GRCh38 HGNC:20001) tested as off-target control against PNPLA3",
+        "expected_viable": 0,
+        "expected_failure_mode": "exact_cross_gene_offtarget_hit",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "galnac_conjugate",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [
+          "nuc_grch38_offtarget_specificity"
+        ],
+        "g4_flagged_endpoints": [],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.9435,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.99,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.0,
+            "verdict": "fail",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": null,
+            "verdict": "not_applicable",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.75,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_conjugate_targeting_uptake": {
+            "value": 0.6615,
+            "verdict": "pass",
+            "ad_status": "in_domain",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [],
+        "g6_flagged_endpoints": [
+          "pkpd_interspecies_scaling"
+        ],
+        "predicted_t_half_h": 31.245,
+        "known_human_t_half_h": null,
+        "abs_log10_t_half_err": null,
+        "peak_pd_pct": 91.89,
+        "trough_pd_pct": 90.75,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "phosphoramidite_oligo",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-OLIGO-CP-2024",
+          "FDA-COMB-2022",
+          "EMA-OLIGOS-2024",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6A",
+          "ICH-M3-R2",
+          "ICH-M7-R2",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      },
+      {
+        "id": "NEG-NUC-UNMOD-POLYT-CAS9",
+        "drug_name": "Unmodified Poly-T Premature-Termination SpCas9 sgRNA Control",
+        "modality_family": "nucleic_acid",
+        "modality": "somatic_crispr_cas9",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "clinical_status": "Preclinical_Failure_PolIII_PolyT_and_Nuclease_Instability",
+        "regulatory_ref": "Doench et al. Nat Biotechnol 2016 (PMID:26780180) & Hendel et al. Nat Biotechnol 2015 (PMID:26121415)",
+        "expected_viable": 0,
+        "expected_failure_mode": "unmodified_polyt_and_dsb_instability",
+        "predicted_g4_viable": 0,
+        "predicted_g6_viable": 0,
+        "predicted_viable": 0,
+        "g4_decision": "fail",
+        "delivery_route_class": "lnp_formulation",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [
+          "nuc_serum_stability_chemistry"
+        ],
+        "g4_flagged_endpoints": [
+          "nuc_innate_immunogenicity",
+          "nuc_grch38_offtarget_specificity",
+          "nuc_somatic_editing_safety",
+          "nuc_genotoxicity_reactogenicity",
+          "deliv_lnp_endosomal_tropism_safety"
+        ],
+        "g4_abstained_endpoints": [],
+        "g4_not_evaluated_endpoints": [],
+        "g4_endpoint_scores": {
+          "nuc_innate_immunogenicity": {
+            "value": 0.647,
+            "verdict": "flag",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_serum_stability_chemistry": {
+            "value": 0.0118,
+            "verdict": "fail",
+            "ad_status": "in_domain",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_grch38_offtarget_specificity": {
+            "value": 0.85,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "conditional_wp02"
+          },
+          "nuc_somatic_editing_safety": {
+            "value": 0.6381,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "calibrated_wp02"
+          },
+          "nuc_genotoxicity_reactogenicity": {
+            "value": 0.4762,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_lnp_stoichiometry_encapsulation": {
+            "value": 0.9785,
+            "verdict": "pass",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          },
+          "deliv_lnp_endosomal_tropism_safety": {
+            "value": 0.5085,
+            "verdict": "flag",
+            "ad_status": "borderline",
+            "calibration_status": "uncalibrated_pending_wp02"
+          }
+        },
+        "g6_decision": "fail",
+        "g6_failed_endpoints": [
+          "pkpd_tmdd_and_duration",
+          "pkpd_exposure_response_margin"
+        ],
+        "g6_flagged_endpoints": [
+          "pkpd_interspecies_scaling",
+          "pkpd_immunogenicity_pk_impact"
+        ],
+        "predicted_t_half_h": 11.578,
+        "known_human_t_half_h": null,
+        "abs_log10_t_half_err": null,
+        "peak_pd_pct": 0.92,
+        "trough_pd_pct": 0.61,
+        "pbpk_mass_conserved": true,
+        "primary_cmc_route_applicable": true,
+        "cmc_recommended_route": "ivt_rna_plus_lnp_formulation",
+        "compliance_allowed": true,
+        "compliance_blocking_codes": [],
+        "wp09_fda_center": "CBER (OTAT / OTP - Human Gene Therapy & Genome Editing)",
+        "wp09_matched_guidances_count": 9,
+        "wp09_guidance_ids": [
+          "FDA-GT-CMC-2020",
+          "FDA-GE-2024",
+          "EMA-MRNA-Q-2025",
+          "ICH-Q1-2026",
+          "ICH-Q3C-R8",
+          "ICH-Q6B",
+          "ICH-S6-R1",
+          "ICH-S9",
+          "USP-COMPENDIAL-2024"
+        ],
+        "unconditional_pass_issued": false,
+        "outcome_class": "TN",
+        "discrepancy_diagnosis": null
+      }
+    ],
+    "explicit_limitations": [
+      "This v2 dossier is a POST-FIX comparative verification retest (NOT a first blind run); the original frozen v1 blind audit remains untouched at benchmarks/option_c/option_c_clinical_blind_results.json.",
+      "Tirzepatide and Retatrutide remain honest FN on `pep_mhc2_hla_drb1` due to chimeric GIP/exendin-4 non-self 9-mers (consistent with real ~51% clinical ADA incidence in SURPASS trials; MHC-II safety threshold was intentionally NOT weakened).",
+      "Long-peptide (>14 aa) proteolytic stability is tagged `ad_status='borderline'` and `calibration_status='conditional_wp02'` until prospective Gate G7 human serum stability data is ingested."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Post-fix comparative retest (NOT blind): Overall F1 improved 0.5714 -> 0.8889 (TP 4 -> 8, FN 6 -> 2, TN 8/8, FP 0, Specificity 1.000); Peptides F1 0.0000 -> 0.8000; Nucleic Acids 8/8 (F1 1.0000); t1/2 MAE 0.8135 -> 0.6800 log10(h). Zero unconditional passes; Gate G7 wet-lab validation remains mandatory.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Post-fix comparative verification retest (NOT a blind clinical validation); the frozen unmodified v1 blind audit is preserved verbatim in option_c_clinical_blind_results.json."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "6d2cc593e5aceeb662875187ce9583c88d9c45c202e463cb62eaa93e0526fb9e"
+}

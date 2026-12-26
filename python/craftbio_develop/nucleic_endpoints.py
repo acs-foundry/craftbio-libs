@@ -60,22 +60,135 @@ def _max_self_complement_run(seq_dna: str) -> int:
     return best
 
 
+_NEGATED_CLAUSE_RE = re.compile(
+    r"\b(?:without|no|lacking|absent|free\s+of|devoid\s+of|sin)\s+[^.,;()\[\]{}]+",
+    re.IGNORECASE,
+)
+
+
+def _strip_negated_clauses(text: str) -> str:
+    """Remove negated free-text clauses (e.g. 'without 5-methylcytosine', 'no 2\'-OMe') prior to flag parsing."""
+    return _NEGATED_CLAUSE_RE.sub(" ", text)
+
+
+def parse_nucleic_chemistry_flags(chem: dict[str, Any] | str | None) -> dict[str, bool]:
+    """Parse structured positive nucleic-acid chemistry flags safely without false positives from negations.
+
+    Addresses the Option C parser-fragility finding:
+    - Inspects structured `modifications` tokens first, ignoring negated tokens (`no_*`, `without_*`, `unmethylated_*`).
+    - Strips negated free-text clauses (`without ...`, `no ...`, `lacking ...`) before scanning `summary`/`backbone`/`termini_or_cap`.
+    - When `unmodified` / `naked` is declared without explicit positive sugar/base modification tokens,
+      disables `m1Psi`, `2'-OMe`, `2'-F`, `2'-MOE/LNA`, and `5-Me-C` mitigation flags consistently across
+      both innate immunogenicity and serum stability endpoints.
+    """
+    if not chem:
+        return {
+            "has_m1psi": False,
+            "has_2ome": False,
+            "has_2f": False,
+            "has_2moe_lna": False,
+            "has_5mec": False,
+            "has_cpg_depleted": False,
+            "has_full_ps": False,
+            "has_term_ps": False,
+            "has_end_cap": False,
+            "is_unmodified": False,
+        }
+
+    obj: dict[str, Any] | None = None
+    if isinstance(chem, dict):
+        obj = chem
+    elif isinstance(chem, str):
+        s = chem.strip()
+        if s.startswith("{") and s.endswith("}"):
+            try:
+                parsed = json.loads(s)
+                if isinstance(parsed, dict):
+                    obj = parsed
+            except Exception:
+                obj = None
+
+    if obj is not None:
+        raw_mods = [str(m).strip().lower() for m in (obj.get("modifications") or []) if str(m).strip()]
+        pos_mods = [
+            m
+            for m in raw_mods
+            if not m.startswith(("no_", "no-", "without_", "without-", "lacking_", "absent_"))
+        ]
+        other_fields = " ".join(
+            _strip_negated_clauses(str(obj.get(k) or ""))
+            for k in ("summary", "backbone", "conjugate", "termini_or_cap")
+        ).lower()
+        positive_corpus = (" ".join(pos_mods) + " " + other_fields).strip()
+        unmod_marker = any(
+            k in (" ".join(raw_mods) + " " + str(obj.get("backbone") or "").lower() + " " + str(obj.get("summary") or "").lower())
+            for k in ("unmodified", "naked")
+        )
+        mod_tokens_str = " ".join(pos_mods)
+    else:
+        raw_str = str(chem)
+        positive_corpus = _strip_negated_clauses(raw_str).lower()
+        unmod_marker = any(k in raw_str.lower() for k in ("unmodified", "naked"))
+        mod_tokens_str = ""
+
+    has_m1psi = any(k in positive_corpus for k in ("m1psi", "n1-methylpseudouridine", "pseudouridine", "methylpseudouridine"))
+    has_2ome = any(k in positive_corpus for k in ("2'-ome", "2-ome", "2ome", "uniform_2'-moe"))
+    has_2f = any(k in positive_corpus for k in ("2'-f", "2-f"))
+    has_2moe_lna = any(k in positive_corpus for k in ("2'-moe", "2-moe", "lna", "cet"))
+    has_5mec = any(k in positive_corpus for k in ("5-methylcytosine", "5-me-c", "5-mec", "5mec"))
+    has_cpg_depleted = "cpg_depleted" in positive_corpus or "cpg-depleted" in positive_corpus
+    has_full_ps = "full phosphorothioate" in positive_corpus or "full_ps" in positive_corpus or (
+        "phosphorothioate" in positive_corpus and "terminal" not in positive_corpus
+    )
+    has_term_ps = any(
+        k in positive_corpus for k in ("terminal_ps", "ps_terminal", "terminal phosphorothioate", "*")
+    )
+    has_end_cap = any(
+        k in positive_corpus
+        for k in ("5'-vp", "vinylphosphonate", "5vp", "cap1", "cleancap", "3'-inverted_dt", "idt", "pie", "circrna", "segmented_polya")
+    )
+
+    # Explicit unmodified/naked marker without positive sugar/base tokens suppresses false mitigations
+    explicit_pos_sugar_or_base = any(
+        k in mod_tokens_str for k in ("2'-ome", "2-ome", "2'-f", "2-f", "2'-moe", "lna", "cet", "m1psi", "5-methylcytosine", "5-me-c")
+    )
+    if unmod_marker and not explicit_pos_sugar_or_base:
+        has_m1psi = False
+        has_2ome = False
+        has_2f = False
+        has_2moe_lna = False
+        has_5mec = False
+
+    return {
+        "has_m1psi": has_m1psi,
+        "has_2ome": has_2ome,
+        "has_2f": has_2f,
+        "has_2moe_lna": has_2moe_lna,
+        "has_5mec": has_5mec,
+        "has_cpg_depleted": has_cpg_depleted,
+        "has_full_ps": has_full_ps,
+        "has_term_ps": has_term_ps,
+        "has_end_cap": has_end_cap,
+        "is_unmodified": unmod_marker and not explicit_pos_sugar_or_base,
+    }
+
+
 def compute_innate_immunogenicity_score(
     *,
     seq: str,
     modality: str,
-    chem_text: str,
+    chem_text: str | dict[str, Any],
     fold_out: dict[str, Any] | None,
 ) -> tuple[float, dict[str, Any]]:
     """Compute multi-sensor innate safety probability (1.0 = silent/safe, 0.0 = high innate activation)."""
     s_rna = re.sub(r"[^ACGU]", "", seq.upper().replace("T", "U"))
     s_dna = s_rna.replace("U", "T")
-    chem_l = chem_text.lower()
+    flags = parse_nucleic_chemistry_flags(chem_text)
 
-    has_m1psi = any(k in chem_l for k in ("m1psi", "n1-methylpseudouridine", "pseudouridine"))
-    has_2ome = "2'-ome" in chem_l or "2-ome" in chem_l or "2'-moe" in chem_l or "uniform_2'-moe" in chem_l
-    has_5mec = "5-methylcytosine" in chem_l or "5-me-c" in chem_l
-    has_cap1_or_vp = any(k in chem_l for k in ("cap1", "cleancap", "5'-vp", "vinylphosphonate", "5vp", "circrna", "pie"))
+    has_m1psi = flags["has_m1psi"]
+    has_2ome = flags["has_2ome"] or flags["has_2moe_lna"]
+    has_5mec = flags["has_5mec"]
+    has_cap1_or_vp = flags["has_end_cap"]
 
     # 1. TLR7/8 (ssRNA GU/UGUGU + uridine richness)
     tlr78_raw = int((fold_out or {}).get("tlr7_8_motifs_count", 0))
@@ -90,7 +203,7 @@ def compute_innate_immunogenicity_score(
     # 2. TLR9 (unmethylated CpG dinucleotides in DNA / ASO / vector)
     is_dna_like = modality in ("aso_gapmer", "aso_splice_switching", "decoy_odn", "plasmid_dna_vector", "viral_vector_aav")
     cpg_count = s_dna.count("CG")
-    tlr9_mit = 0.15 if (has_5mec or "cpg_depleted" in chem_l) else (1.0 if is_dna_like else 0.1)
+    tlr9_mit = 0.15 if (has_5mec or flags["has_cpg_depleted"]) else (1.0 if is_dna_like else 0.1)
     tlr9_risk = min(1.0, 0.30 * cpg_count * tlr9_mit)
 
     # 3. RIG-I (uncapped 5'-triphosphate IVT RNA or blunt dsRNA)
@@ -137,20 +250,20 @@ def compute_nucleic_serum_stability_score(
     *,
     seq: str,
     modality: str,
-    chem_text: str,
+    chem_text: str | dict[str, Any],
 ) -> tuple[float, dict[str, Any]]:
     """Chemistry-aware nuclease/serum stability probability (1.0 = stabilized, 0.0 = rapidly degraded)."""
     s_rna = re.sub(r"[^ACGU]", "", seq.upper().replace("T", "U"))
-    chem_l = chem_text.lower()
+    flags = parse_nucleic_chemistry_flags(chem_text)
 
-    has_2ome = "2'-ome" in chem_l or "2-ome" in chem_l
-    has_2f = "2'-f" in chem_l or "2-f" in chem_l
-    has_2moe_lna = "2'-moe" in chem_l or "lna" in chem_l
-    has_full_ps = "full phosphorothioate" in chem_l or ("phosphorothioate" in chem_l and "terminal" not in chem_l)
-    has_term_ps = "terminal_ps" in chem_l or "ps_terminal" in chem_l or "terminal phosphorothioate" in chem_l or "*" in chem_l
-    has_end_cap = any(k in chem_l for k in ("5'-vp", "vinylphosphonate", "cap1", "cleancap", "3'-inverted_dt", "idt", "pie", "circrna", "segmented_polya"))
-    has_m1psi = "m1psi" in chem_l or "methylpseudouridine" in chem_l
-    is_unmodified = "unmodified" in chem_l or "naked" in chem_l
+    has_2ome = flags["has_2ome"]
+    has_2f = flags["has_2f"]
+    has_2moe_lna = flags["has_2moe_lna"]
+    has_full_ps = flags["has_full_ps"]
+    has_term_ps = flags["has_term_ps"]
+    has_end_cap = flags["has_end_cap"]
+    has_m1psi = flags["has_m1psi"]
+    is_unmodified = flags["is_unmodified"]
 
     # RNase A cleaves preferentially at pyrimidine-A dinucleotides (UA, CA) in unmodified ssRNA
     rnase_sites = len(re.findall(r"UA|CA", s_rna))

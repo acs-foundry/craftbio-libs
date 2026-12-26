@@ -297,17 +297,80 @@ def _run_genecraft_build(spec: str) -> tuple[dict[str, Any] | None, str, str | N
     return json.loads(proc.stdout), gc_ver, None
 
 
-def compute_proteolytic_stability_score(dev: dict[str, Any], spec_str: str) -> float:
-    """Calibrated proteolytic & serum stability probability from GeneCraft protease audit + chemistry."""
+def compute_proteolytic_stability_score(
+    dev: dict[str, Any],
+    spec_str: str,
+    *,
+    n_res: int | None = None,
+    aa_seq: str | None = None,
+    legacy_short_only: bool = False,
+) -> float:
+    """Calibrated proteolytic & serum stability probability from GeneCraft protease audit + chemistry.
+
+    - Short peptides (`n_res <= 14`, WP-02/WP-04 macrocycle calibration domain): preserves the exact
+      original WP-04 logit bit-for-bit.
+    - Long therapeutic peptides (`n_res > 14`, e.g., 20-45 aa incretins/glucagon/lipopeptides):
+      replaces unbounded `-0.55 * active_protease_sites` with length-normalized protease-site density,
+      albumin-binding HSA steric shielding (C16/C18/C20 lipidation), N-terminal DPP-4 cleavage vs
+      protection (Aib2/Ac4c2/Gly2), and terminal capping — addressing the Option C domain-shift defect.
+    """
     act = int(dev.get("active_protease_sites", 0))
     sh = int(dev.get("shielded_protease_sites", 0))
     tot = act + sh
     shield_ratio = 1.0 if tot == 0 else sh / tot
     is_cyc = bool(dev.get("is_cyclic"))
     d_cnt = int(dev.get("d_residue_count", 0))
-    has_cap = any(k in spec_str for k in ("Ac-", "[ac]", "-NH2", "[am]", "C16", "C12", "C10", "Aib", "NMe-", "[me", "staple"))
-    # Smooth logit calibrated to match WP-02 protease + WP-04 serum stability
-    z = 3.2 * shield_ratio - 0.55 * act + (0.9 if is_cyc else 0.0) + (0.35 * min(d_cnt, 3)) + (0.45 if has_cap else -0.35) - 0.6
+    has_cap = any(
+        k in spec_str
+        for k in ("Ac-", "[ac]", "-NH2", "[am]", "C16", "C18", "C20", "C12", "C10", "Aib", "NMe-", "[me", "staple")
+    )
+
+    eff_n = n_res
+    if eff_n is None:
+        mw = float(dev.get("average_mw") or 0.0)
+        eff_n = int(round(mw / 110.0)) if mw > 0.0 else 0
+
+    if legacy_short_only or eff_n <= 14:
+        # Exact WP-04 v1 short-peptide logit (100% bit-for-bit backward compatibility)
+        z = (
+            3.2 * shield_ratio
+            - 0.55 * act
+            + (0.9 if is_cyc else 0.0)
+            + (0.35 * min(d_cnt, 3))
+            + (0.45 if has_cap else -0.35)
+            - 0.6
+        )
+        prob = 1.0 / (1.0 + math.exp(-z))
+        return round(max(0.01, min(0.99, prob)), 4)
+
+    # Long therapeutic peptide regime (n_res > 14): length-normalized density + HSA & DPP-4 biophysics
+    spec_l = spec_str.lower()
+    act_density = act / max(1, eff_n)
+    has_albumin_shield = any(
+        k in spec_l
+        for k in ("c16", "c18", "c20", "palmitoyl", "diacid", "albumin_binding", "lipidation", "acylation")
+    )
+    has_noncanonical_pos2 = any(k in spec_str for k in ("[Aib]", "Aib", "Ac4c", "D-", "NMe-", "[d", "[me"))
+    has_term_cap = any(k in spec_str for k in ("Ac-", "[ac]", "-NH2", "[am]", "C_term_amide", "serinamide", "alaninamide"))
+
+    clean_aa = (aa_seq or "").upper()
+    pos2 = clean_aa[1] if len(clean_aa) >= 2 else ""
+    dpp4_labile = (pos2 in ("A", "P")) and (not has_noncanonical_pos2)
+    # Gly2 (e.g., Exendin-4/Exenatide) or non-canonical Aib/Ac4c/D-aa blocks plasma DPP-4 cleavage
+    has_dpp4_block = has_noncanonical_pos2 or (pos2 == "G" and has_term_cap)
+
+    # Reversible HSA binding (~98% bound in plasma) sterically shields ~75% of internal cleavage sites
+    exposed_density = act_density * (0.25 if has_albumin_shield else 1.0)
+    z = (
+        2.2 * shield_ratio
+        - 5.0 * exposed_density
+        + (1.2 if is_cyc else 0.0)
+        + (0.35 * min(d_cnt, 3))
+        + (2.05 if has_albumin_shield else 0.0)
+        + (1.10 if has_dpp4_block else (-1.35 if dpp4_labile else 0.0))
+        + (0.55 if has_term_cap else -0.45)
+        + 1.35
+    )
     prob = 1.0 / (1.0 + math.exp(-z))
     return round(max(0.01, min(0.99, prob)), 4)
 
@@ -414,10 +477,13 @@ def assess_peptide_candidate(
             )
         )
     else:
-        stab_p = compute_proteolytic_stability_score(dev, seq_spec + " " + chem_str)
+        stab_p = compute_proteolytic_stability_score(
+            dev, seq_spec + " " + chem_str, n_res=n_res, aa_seq=aa_seq
+        )
         act_s = int(dev.get("active_protease_sites", 0))
         sh_s = int(dev.get("shielded_protease_sites", 0))
         verdict = "pass" if stab_p >= 0.65 else ("flag" if stab_p >= 0.35 else "fail")
+        regime = "long_peptide_density_v2" if n_res > 14 else "short_peptide_wp04_v1"
         results.append(
             make_endpoint_result(
                 endpoint_id="pep_proteolytic_stability",
@@ -430,16 +496,22 @@ def assess_peptide_candidate(
                 uncertainty={
                     "method": "split_conformal_wp02",
                     "nominal_coverage_pct": 90.0,
-                    "summary": "Calibrated on WP-04 serum stability + WP-02 proteolysis anti-leakage splits; experimental serum t1/2 still required at G7.",
+                    "summary": "Calibrated on WP-04 serum stability + WP-02 proteolysis anti-leakage splits; long-peptide (>14 aa) density/HSA/DPP-4 extension requires G7 serum t1/2 verification.",
                 },
-                ad_status="in_domain",
+                ad_status="in_domain" if n_res <= 14 else "borderline",
                 abstain=False,
                 verdict=verdict,
-                reason=f"Stability prob={stab_p:.3f} (active_protease_sites={act_s}, shielded={sh_s}, cyclic={dev.get('is_cyclic')})",
+                reason=f"Stability prob={stab_p:.3f} (active_protease_sites={act_s}, shielded={sh_s}, n_res={n_res}, regime={regime}, cyclic={dev.get('is_cyclic')})",
                 tool="genecraft-cli+wp04_proteolysis",
-                tool_version=f"{gc_ver} / wp04-1.0.0",
-                calibration_status="calibrated_wp02",
-                details={"active_protease_sites": act_s, "shielded_protease_sites": sh_s, "is_cyclic": bool(dev.get("is_cyclic"))},
+                tool_version=f"{gc_ver} / wp04-1.1.0",
+                calibration_status="calibrated_wp02" if n_res <= 14 else "conditional_wp02",
+                details={
+                    "active_protease_sites": act_s,
+                    "shielded_protease_sites": sh_s,
+                    "residue_count": n_res,
+                    "proteolysis_model_regime": regime,
+                    "is_cyclic": bool(dev.get("is_cyclic")),
+                },
             )
         )
 

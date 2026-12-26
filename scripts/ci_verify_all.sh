@@ -50,6 +50,7 @@ for envf in \
   developability/wp04/grch38_redesign/grch38_redesign_dossier.json \
   benchmarks/option_b/option_b_calibration_results.json \
   benchmarks/option_c/option_c_clinical_blind_results.json \
+  benchmarks/option_c/option_c_v2_post_fix_results.json \
   structure/option_d/option_d_hardening_dossier.json \
   interoperability/wp11/handoff_wp12.json \
   structure/wp12/pilots_wp12_index.json \

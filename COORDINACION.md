@@ -243,3 +243,17 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
     3. `BiomolCraft` (`feat/wp12-rna-duplex-gbsa-hairpin` `77911c2`, instalado en `~/.local/bin/biomolcraft-cli`): `--dot-bracket` hairpin + dúplex A-form sin choques con carga GB/SA `-24.0 e` y dipolo `11.68 D`.
     4. `DockCraft` (`feat/wp12-nucleic-typing-cofold` `a77d6fa`, corregido en esta ronda tras detectar campos faltantes en la prueba live y reinstalado en `~/.local/bin/dockcraft-cli`): `co-fold --dry-run --rna-seq` emite `cofold_contract_envelope.json` válido con SHA-256 canónico verificado tanto en Python como en Rust `craftbio-pnt`.
   - Tests y CI: `python/tests/test_option_d_struct_and_live_mcp.py` + Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
+
+---
+
+## 2026-12-26 · Antigravity (`agy`) · Corrección de defectos WP-04 (Opción C v2 post-fix) y cierre autorizado de fusión/push (`wp01-wp13-in-silico-v1.2.0`)
+
+- **Autorización expresa de SM (2026-12-26):** «Si a todo» (corregir los dos defectos revelados por Opción C preservando la instantánea ciega v1 intacta, y fusionar a `main` + `git push` + etiquetar `v1.2.0` en `craftbio-libs`, `BiomolCraft` y `DockCraft`).
+- **Rama dedicada de corrección:** `feat/fix-wp04-peptide-scaling-and-chem-parser` (acumula A + B + C + D + correcciones WP-04 antes de fast-forward en `main`).
+- **Defectos reales corregidos (sin debilitar ninguna guarda ni tocar `pbpk.py` ni HLA-DRB1):**
+  1. `python/craftbio_develop/peptide_endpoints.py` (`compute_proteolytic_stability_score`): mantiene 100 % idéntica bit a bit la fórmula WP-04 v1 para péptidos cortos (`n_res <= 14`) y añade régimen biofísico normalizado por longitud (`n_res > 14`) con densidad de sitios proteolíticos, apantallamiento estérico por albúmina (C16/C18/C20) y vulnerabilidad/bloqueo DPP-4 en posición 2 (`Ala/Pro` vs `Aib/Ac4c/Gly2`).
+  2. `python/craftbio_develop/nucleic_endpoints.py` (`parse_nucleic_chemistry_flags`): sustituye la búsqueda de subcadenas brutas por un parser estructurado que elimina cláusulas negadas (`without ...`, `no ...`, `lacking ...`) y respeta tokens negativos (`no_*`, `without_*`) y estado `unmodified`/`naked`.
+- **Comparativa honesta Antes (v1 ciego congelado intacto) vs Después (`benchmarks/option_c/option_c_v2_post_fix_*`, `audit_mode=post_fix_comparative_retest_not_blind`):**
+  - Global (`n=18`): `TP 4 → 8`, `FN 6 → 2`, `TN 8/8`, `FP 0`, Sensibilidad `0.400 → 0.800`, Especificidad `1.000`, F1 `0.5714 → 0.8889`, Balanced Acc `0.7000 → 0.9000`, MCC `0.4781 → 0.8000`; MAE $t_{1/2}$ PBPK `0.8135 → 0.6800 log10(h)` (Semaglutide `146.3 h` vs `168 h` real; Tirzepatide/Survodutide/Retatrutide `153.4 h` vs `110–144 h` real).
+  - Péptidos (`n=10`): `TP 0 → 4`, `FN 6 → 2` (solo Tirzepatide y Retatrutide siguen `FN` en `pep_mhc2_hla_drb1`, coherente con su ADA clínica real ~51 % en SURPASS), `TN 4/4`, `FP 0`, F1 `0.0000 → 0.8000`.
+  - Ácidos nucleicos (`n=8`): `8/8` intacto (`F1=1.000`, `MCC=1.000`); prueba adversarial negada en Oblimersen (`without 5-methylcytosine, lacking 2'-OMe, no 2'-F, absent Cap1`) → `zero_false_mitigations=True`.
