@@ -270,3 +270,22 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
   - Extraído el transcrito canónico humano **Ensembl GRCh38 MANE Select `ENST00000216180.8`** (`481 aa`, `ENSG00000100344.13`, exón 3 `rs738409 c.444C>G`, codón 148 `ATC → ATG`, conservado en `10/29` isoformas codificantes).
   - Cribadas **`30` propuestas** contra los **`465 769` transcritos humanos Ensembl GRCh38** (`1 276 790 359` pb, `full_grch38_verified=True`): descartadas colisiones off-target reales severas (ej. `POS10-5U` con `29` hits, `POS11-NAT` con `80`, `POS12-NAT` con `94`) y seleccionados **`5` leads finales con `0` off-targets `<=2mm`** (`3` alelo-específicos I148M: `PNPLA3-I148M-POS06-5U` `B3=0.785`, `PNPLA3-I148M-POS12-5U` `B3=0.878`, `PNPLA3-I148M-POS07-5U` `B3=0.703`, todos con $\Delta\Delta G_{\text{WT}-\text{I148M}}=+7.13\text{ kcal/mol}$ y asimetría RISC positiva; + `2` comparadores pan-`PNPLA3`), todos `G4/G6=conditional_pass`, `0` `pass` incondicionales, `ComplianceGate=True`, PBPK conservativo y `phosphoramidite_oligo`.
   - Integrados snapshots reales en vivo de **ClinicalTrials.gov v2** (`ALN-PNP` `NCT07527910`/`NCT05648214`/`NCT06024408`, `AZD2693` `NCT05809934`/`NCT04483947`, `LY3849891` `NCT05395481`) y **EuropePMC** (`290` artículos + `WO2010028110`/`US2010056384`) con evaluación FTO honesta (`HIGH` / `unclear_requires_patent_counsel_sequence_search`) y plan mínimo de 4 niveles Gate G7.
+
+---
+
+## 2026-12-26 · Antigravity (`agy`) · Track 3: Paquetes reales de co-folding 3D `Boltz-2`/`Chai-1` (`fw compute` / Colab L4 / RTX local) e ingesta verificada Gate G5 (`feat/gate-g5-cofold-bundles-and-ingestion`)
+
+- **Rama lista para revisión / fusión:** `feat/gate-g5-cofold-bundles-and-ingestion` (desde `main` `a2d83e8` / `wp01-wp13-in-silico-v1.3.0`; sin commit directo en `main` ni `git push`).
+- **Cambios de contrato:** aditivos y 100 % retrocompatibles (`craftbio-contract/1.0` `6/6` SHA-256 intactos; `craft-compute/1.0` intacto; `CoFoldEntitySpec` en `crates/compute/src/adapters.rs` amplía soporte aditivo para `Rna` y `Dna` en YAML Boltz-2 y FASTA Chai-1; 48 `ModelCard` congelados de WP-10 intactos).
+- **Entregables verificados (`structure/cofold_g5/`, `synthetic_pilot=False`):**
+  1. **Soporte nativo Rust `Rna`/`Dna` en `craftbio-compute`** (`crates/compute/src/adapters.rs` + test `cofold_bundle_supports_rna_dna_protein_and_ions` en `crates/compute/src/lib.rs`).
+  2. **Receptores humanos reales extraídos de Ensembl GRCh38 (`snapshots/ensembl_grch38_human_receptors.json`):** `AGO2` (`ENST00000220592.10`, `859 aa`), `GLP1R` (`ENST00000373256.5`, `463 aa`, maduro `24–429`), `VEGFA165` (`ENST00000425836.9`, `191 aa`, maduro `27–191`).
+  3. **6 paquetes `craft-compute/1.0` listos para GPU** (`structure/cofold_g5/bundles/*`) + cuaderno listo para Google Colab (`CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb`) + runner portátil Colab/RTX local (`run_cofold.py`):
+     - `G5-PNPLA3-POS12-I148M-BOLTZ2` (`AGO2` + `PNPLA3-I148M-POS12-5U` + ARNm `I148M` + `2× Mg2+`)
+     - `G5-PNPLA3-POS12-WTCTRL-BOLTZ2` (control negativo apareado WT `Ile148` para selectividad alélica $\Delta\text{ipTM}$)
+     - `G5-PNPLA3-POS06-I148M-BOLTZ2` (`AGO2` + `PNPLA3-I148M-POS06-5U` semilla pos. 6 + ARNm `I148M` + `2× Mg2+`)
+     - `G5-PNPLA3-POS12-I148M-CHAI1` (consenso independiente Apache-2.0 `Chai-1` sobre lead #1)
+     - `G5-GLP1R-SEMAGLUTIDE-BOLTZ2` (control clínico positivo `GLP1R` maduro + backbone 31-aa de Semaglutide)
+     - `G5-VEGFA-PEGAPTANIB-BOLTZ2` (control clínico aptámero homodímero `VEGF165` + aptámero 27-nt Pegaptanib)
+  4. **Ingestor verificador SHA-256 Gate G5 (`python/craftbio_struct/cofold_bundles.py::ingest_cofold_g5_result`):** soporta `cofold_run_summary.json` y `provenance.json` (`fw compute fetch`), detecta manipulación de 1 byte por SHA-256, audita `ipTM`/`pTM`/`complex_pLDDT` y choques estéricos inter-cadena `< 2.0 Å` en PDB/mmCIF, emite `ContractEnvelope` verificado en Python y Rust y mantiene Gate G5 estrictamente acotado a `conditional_pass` (`predicted`, `uncalibrated_pending_wp02`; 0 `pass` incondicionales, 0 coordenadas 3D simuladas).
+  5. **Verificación live y CI (`scripts/ci_verify_all.sh`):** 6/6 bundles verificados por `craft-compute-cli verify-bundle` (Rust) y en vivo por `fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold <bundle>` (`ok=true`, `guard.allowed=true`, `runbook_check.ok=true`, `binary_found=true`).

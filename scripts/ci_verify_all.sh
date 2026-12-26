@@ -21,13 +21,14 @@ echo "[1/8] Verifying frozen craftbio-contract/1.0 SHA-256 seal..."
 sha256sum -c schemas/contract/v1/CHECKSUMS.sha256
 "$PY_BIN" scripts/verify_environment.py --check
 
-echo "[2/8] Verifying Rust 2024 formatting on WP-01..WP-13 Rust files..."
-rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs
+echo "[2/8] Verifying Rust 2024 formatting on WP-01..WP-13 + craftbio-compute Rust files..."
+rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs crates/compute/src/adapters.rs crates/compute/src/lib.rs
 
 echo "[3/8] Running Rust tests & clippy (-D warnings)..."
-cargo test -p craftbio-kb --offline
-cargo clippy -p craftbio-kb --all-targets --offline -- -D warnings
+cargo test -p craftbio-kb -p craftbio-compute --offline
+cargo clippy -p craftbio-kb -p craftbio-compute --all-targets --offline -- -D warnings
 cargo build -p craftbio-kb --bin craftbio-pnt --offline
+cargo build -p craftbio-compute --bin craft-compute-cli --offline
 
 echo "[4/8] Running full WP-01..WP-13 + live binary parity pytest suite..."
 "$PYTEST_BIN" -q -o cache_dir=/tmp/pytest_cache_ci python/tests
@@ -52,6 +53,7 @@ for envf in \
   benchmarks/option_c/option_c_clinical_blind_results.json \
   benchmarks/option_c/option_c_v2_post_fix_results.json \
   structure/option_d/option_d_hardening_dossier.json \
+  structure/cofold_g5/cofold_g5_staging_dossier.json \
   programs/pnpla3_i148m_masld/pnpla3_i148m_pre_g7_dossier.json \
   interoperability/wp11/handoff_wp12.json \
   structure/wp12/pilots_wp12_index.json \
@@ -64,7 +66,10 @@ for envf in \
   modalities/wp13/design_sheets/*.json; do
   ./target/debug/craftbio-pnt validate "$envf" --schema ContractEnvelope >/dev/null
 done
-echo "OK: All frozen ContractEnvelopes verified in Rust."
+for bdir in structure/cofold_g5/bundles/*; do
+  ./target/debug/craft-compute-cli verify-bundle "$bdir" >/dev/null
+done
+echo "OK: All frozen ContractEnvelopes & Gate G5 co-fold bundles verified in Rust."
 
 echo "[8/8] Verifying zero Python cache artifacts inside repository..."
 CACHES="$(find . -maxdepth 6 \( -name "__pycache__" -o -name ".pytest_cache" -o -name "*.pyc" \) ! -path "./target/*")"

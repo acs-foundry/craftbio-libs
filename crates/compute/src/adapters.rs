@@ -13,6 +13,8 @@ use crate::{
 #[derive(Debug, Clone)]
 pub enum CoFoldEntitySpec {
     Protein { chain_id: String, sequence: String },
+    Rna { chain_id: String, sequence: String },
+    Dna { chain_id: String, sequence: String },
     LigandSmiles { chain_id: String, smiles: String },
     IonOrCcd { chain_id: String, ccd_code: String },
 }
@@ -63,6 +65,20 @@ pub fn build_dockcraft_cofold_bundle(
                 let seq = sanitize_single_line(sequence)?;
                 let _ = writeln!(yaml, "  - protein:\n      id: {cid}\n      sequence: {seq}");
             }
+            CoFoldEntitySpec::Rna { chain_id, sequence } => {
+                let cid = sanitize_single_line(chain_id)?;
+                let seq = sanitize_single_line(sequence)?
+                    .to_ascii_uppercase()
+                    .replace('T', "U");
+                let _ = writeln!(yaml, "  - rna:\n      id: {cid}\n      sequence: {seq}");
+            }
+            CoFoldEntitySpec::Dna { chain_id, sequence } => {
+                let cid = sanitize_single_line(chain_id)?;
+                let seq = sanitize_single_line(sequence)?
+                    .to_ascii_uppercase()
+                    .replace('U', "T");
+                let _ = writeln!(yaml, "  - dna:\n      id: {cid}\n      sequence: {seq}");
+            }
             CoFoldEntitySpec::LigandSmiles { chain_id, smiles } => {
                 let cid = sanitize_single_line(chain_id)?;
                 let smi = sanitize_single_line(smiles)?;
@@ -97,6 +113,20 @@ pub fn build_dockcraft_cofold_bundle(
                     let seq = sanitize_single_line(sequence)?;
                     let _ = writeln!(fasta, ">protein|name=chain_{cid}\n{seq}");
                 }
+                CoFoldEntitySpec::Rna { chain_id, sequence } => {
+                    let cid = sanitize_single_line(chain_id)?;
+                    let seq = sanitize_single_line(sequence)?
+                        .to_ascii_uppercase()
+                        .replace('T', "U");
+                    let _ = writeln!(fasta, ">rna|name=rna_{cid}\n{seq}");
+                }
+                CoFoldEntitySpec::Dna { chain_id, sequence } => {
+                    let cid = sanitize_single_line(chain_id)?;
+                    let seq = sanitize_single_line(sequence)?
+                        .to_ascii_uppercase()
+                        .replace('U', "T");
+                    let _ = writeln!(fasta, ">dna|name=dna_{cid}\n{seq}");
+                }
                 CoFoldEntitySpec::LigandSmiles { chain_id, smiles } => {
                     let cid = sanitize_single_line(chain_id)?;
                     let smi = sanitize_single_line(smiles)?;
@@ -104,8 +134,14 @@ pub fn build_dockcraft_cofold_bundle(
                 }
                 CoFoldEntitySpec::IonOrCcd { chain_id, ccd_code } => {
                     let cid = sanitize_single_line(chain_id)?;
-                    let ccd = sanitize_single_line(ccd_code)?;
-                    let _ = writeln!(fasta, ">ligand|name=ion_{cid}\n{ccd}");
+                    let ccd = sanitize_single_line(ccd_code)?.to_ascii_uppercase();
+                    let ion_smi = match ccd.as_str() {
+                        "MG" => "[Mg+2]",
+                        "ZN" => "[Zn+2]",
+                        "CA" => "[Ca+2]",
+                        _ => ccd.as_str(),
+                    };
+                    let _ = writeln!(fasta, ">ligand|name=ion_{cid}\n{ion_smi}");
                 }
             }
         }

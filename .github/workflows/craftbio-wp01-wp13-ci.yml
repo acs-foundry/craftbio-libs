@@ -28,14 +28,15 @@ jobs:
         with:
           components: rustfmt, clippy
 
-      - name: Verify Rust formatting on WP-01..WP-13 files
-        run: rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs
+      - name: Verify Rust formatting on WP-01..WP-13 + craftbio-compute files
+        run: rustfmt --edition 2024 --check crates/kb/src/pnt.rs crates/kb/src/bin/craftbio_pnt.rs crates/kb/tests/pnt_ledger.rs crates/compute/src/adapters.rs crates/compute/src/lib.rs
 
-      - name: Run craftbio-kb Rust tests & clippy (-D warnings)
+      - name: Run craftbio-kb & craftbio-compute Rust tests & clippy (-D warnings)
         run: |
-          cargo test -p craftbio-kb
-          cargo clippy -p craftbio-kb --all-targets -- -D warnings
+          cargo test -p craftbio-kb -p craftbio-compute
+          cargo clippy -p craftbio-kb -p craftbio-compute --all-targets -- -D warnings
           cargo build -p craftbio-kb --bin craftbio-pnt
+          cargo build -p craftbio-compute --bin craft-compute-cli
 
       - name: Verify frozen craftbio-contract/1.0 SHA-256 seal & environment manifest
         run: |
@@ -68,6 +69,7 @@ jobs:
             benchmarks/option_c/option_c_clinical_blind_results.json \
             benchmarks/option_c/option_c_v2_post_fix_results.json \
             structure/option_d/option_d_hardening_dossier.json \
+            structure/cofold_g5/cofold_g5_staging_dossier.json \
             programs/pnpla3_i148m_masld/pnpla3_i148m_pre_g7_dossier.json \
             interoperability/wp11/handoff_wp12.json \
             structure/wp12/pilots_wp12_index.json \
@@ -79,4 +81,7 @@ jobs:
             modalities/wp13/benchmarks/wp13_benchmark_results.json \
             modalities/wp13/design_sheets/*.json; do
             ./target/debug/craftbio-pnt validate "$envf" --schema ContractEnvelope
+          done
+          for bdir in structure/cofold_g5/bundles/*; do
+            ./target/debug/craft-compute-cli verify-bundle "$bdir" >/dev/null
           done

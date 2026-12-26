@@ -551,4 +551,68 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         Ok(())
     }
+
+    #[test]
+    fn cofold_bundle_supports_rna_dna_protein_and_ions() -> Result<(), ComputeError> {
+        let dir = temp_dir("cofold_rna_dna");
+        let entities = vec![
+            CoFoldEntitySpec::Protein {
+                chain_id: "A".to_string(),
+                sequence: "MYSGAGPALAPPAPPPPIQGYAFK".to_string(),
+            },
+            CoFoldEntitySpec::Rna {
+                chain_id: "R".to_string(),
+                sequence: "UUCUGGAAUUCCATGGCAUUU".to_string(),
+            },
+            CoFoldEntitySpec::Dna {
+                chain_id: "D".to_string(),
+                sequence: "ATGCATGCAUGC".to_string(),
+            },
+            CoFoldEntitySpec::IonOrCcd {
+                chain_id: "M".to_string(),
+                ccd_code: "mg".to_string(),
+            },
+        ];
+
+        // 1. Boltz-2 YAML emission + on-disk bundle roundtrip
+        let boltz_req = CoFoldBundleRequest {
+            job_id: "J-g5-ago2-boltz2".to_string(),
+            name: "g5-ago2-pnpla3".to_string(),
+            project_ref: Some("craftbio/gate-g5-cofold".to_string()),
+            backend: "boltz".to_string(),
+            entities: entities.clone(),
+            predict_affinity_binder: None,
+            use_msa_server: true,
+            diffusion_samples: 3,
+            timeout_s: 3600,
+            data_tier: DataTier::PublicOnly,
+            ip_tier: IpTier::Public,
+        };
+        let (boltz_spec, boltz_files) = adapters::build_dockcraft_cofold_bundle(&boltz_req)?;
+        emit_job_bundle(&dir.join("boltz"), boltz_spec, &boltz_files)?;
+        let loaded = load_and_verify_bundle(&dir.join("boltz"))?;
+        assert_eq!(loaded.runbook.as_deref(), Some("boltz2"));
+        let yaml_txt = fs::read_to_string(dir.join("boltz/inputs/complex.yaml"))?;
+        assert!(
+            yaml_txt.contains("  - rna:\n      id: R\n      sequence: UUCUGGAAUUCCAUGGCAUUU\n")
+        );
+        assert!(yaml_txt.contains("  - dna:\n      id: D\n      sequence: ATGCATGCATGC\n"));
+        assert!(yaml_txt.contains("  - ligand:\n      id: M\n      ccd: mg\n"));
+
+        // 2. Chai-1 FASTA emission
+        let mut chai_req = boltz_req;
+        chai_req.job_id = "J-g5-ago2-chai1".to_string();
+        chai_req.backend = "chai".to_string();
+        let (chai_spec, chai_files) = adapters::build_dockcraft_cofold_bundle(&chai_req)?;
+        emit_job_bundle(&dir.join("chai"), chai_spec, &chai_files)?;
+        let chai_loaded = load_and_verify_bundle(&dir.join("chai"))?;
+        assert_eq!(chai_loaded.runbook.as_deref(), Some("chai1"));
+        let fasta_txt = fs::read_to_string(dir.join("chai/inputs/complex.fasta"))?;
+        assert!(fasta_txt.contains(">rna|name=rna_R\nUUCUGGAAUUCCAUGGCAUUU\n"));
+        assert!(fasta_txt.contains(">dna|name=dna_D\nATGCATGCATGC\n"));
+        assert!(fasta_txt.contains(">ligand|name=ion_M\n[Mg+2]\n"));
+
+        let _ = fs::remove_dir_all(&dir);
+        Ok(())
+    }
 }

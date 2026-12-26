@@ -1,0 +1,390 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-G5-COFOLD-STAGE-df684e890a3f",
+  "created_at": "2026-12-26T16:30:00Z",
+  "source": {
+    "component": "craftbio_struct.cofold_bundles",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "peptide_lipopeptide",
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Ensembl GRCh38 receptors (AGO2/GLP1R/VEGFA) + PNPLA3 I148M Pre-G7 leads + Clinical benchmarks -> craft-compute/1.0 Boltz-2/Chai-1 bundles",
+    "url_or_path": "structure/cofold_g5/snapshots/ensembl_grch38_human_receptors.json",
+    "version": "1.0.0",
+    "sha256": "df684e890a3f1e7eb2dfc6f799ab11b6032daa1347369e981a54d21d4dc38f41",
+    "date": "2026-12-26T16:30:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-g5-cofold-staging/1.0",
+    "generated_at": "2026-12-26T16:30:00Z",
+    "synthetic_pilot": false,
+    "summary": {
+      "n_bundles_staged": 6,
+      "n_boltz2_bundles": 5,
+      "n_chai1_bundles": 1,
+      "n_pnpla3_i148m_bundles": 4,
+      "n_clinical_positive_benchmarks": 2,
+      "craft_compute_schema_version": "craft-compute/1.0",
+      "colab_notebook_rel_path": "structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb",
+      "colab_notebook_sha256": "09f197e9668712b571836f9bb6ac95326b2a9ecdc49e888ba816c051ae4bb3ff",
+      "n_unconditional_pass": 0
+    },
+    "g5_ingestion_thresholds": {
+      "min_iptm_conditional_pass": 0.65,
+      "min_ptm_conditional_pass": 0.7,
+      "min_complex_plddt_conditional_pass": 75.0,
+      "max_severe_steric_clashes_lt_2a": 5,
+      "allele_selectivity_expected_delta_iptm": "> +0.05 (I148M matched > WT mismatch control)",
+      "max_allowed_g5_decision_without_g7": "conditional_pass"
+    },
+    "staged_bundles": [
+      {
+        "bundle_id": "G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "job_id": "J-G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "title": "Human AGO2 + PNPLA3-I148M-POS12-5U Guide + Pathogenic I148M Target mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "pathogenic_i148m_matched",
+        "paired_control_bundle_id": "G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "gpu_recommendation": "L4 (24 GB) or local RTX 4080 (12 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_ENST00000220592",
+            "length": 859
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS12-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_I148M_c444G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "5aa6134081cc413b9e1e2b6c878043889a3484931a96da501205ea41be3eeb75",
+        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "job_spec_sha256": "bc43180840256f9281ac3686c6f5b19b094f8da8aba5eac47f34d84ad2a3d328",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Pathogenic c.444G forms a Watson-Crick G:C pair with guide pos 12 adjacent to the Ago2 PIWI DEDH catalytic slicer site (Mg2+ A/B), yielding high AGO2-guide-target ipTM and intact cleavage geometry.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "job_id": "J-G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "title": "Paired WT Allele Control: Human AGO2 + PNPLA3-I148M-POS12-5U + Healthy WT Ile148 mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "wt_ile148_mismatch_negative_control",
+        "paired_control_bundle_id": "G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "gpu_recommendation": "L4 (24 GB) or local RTX 4080 (12 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_ENST00000220592",
+            "length": 859
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS12-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_WT_c444C_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "ec8add3c3af5523bcc5229008fa4409ebd10f6ce464c312c4ed3d993b4a0f73e",
+        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "job_spec_sha256": "a514017d4db3228541ed362a8ae01c8ceac533f23bb44101605ca344c68ce289",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "C:C mismatch at guide pos 12 against healthy WT Ile148 mRNA distorts the central duplex geometry near Ago2 DEDH Mg2+ catalytic core -> lower target-guide ipTM / increased PAE relative to I148M.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-PNPLA3-POS06-I148M-BOLTZ2",
+        "job_id": "J-G5-PNPLA3-POS06-I148M-BOLTZ2",
+        "candidate_id": "PNPLA3-I148M-POS06-5U",
+        "title": "Human AGO2 + PNPLA3-I148M-POS06-5U (Seed Pos 6) + Pathogenic I148M Target mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "pathogenic_i148m_seed_matched",
+        "paired_control_bundle_id": null,
+        "gpu_recommendation": "L4 (24 GB) or local RTX 4080 (12 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_ENST00000220592",
+            "length": 859
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS06-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_I148M_c444G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "5f4c3124fcc29f23af4bf5ac019518f6d9f1983be89f7ef5320c546d2408769a",
+        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "job_spec_sha256": "1174ca1afe66d80a08e6df867ef9d0d3082ad9460324251445ad03dcbaeb389a",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Seed-region pos-6 G:C complementarity anchors pre-organized A-form seed helix in the AGO2 MID/PIWI groove.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-PNPLA3-POS12-I148M-CHAI1",
+        "job_id": "J-G5-PNPLA3-POS12-I148M-CHAI1",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "title": "Cross-Engine Consensus (Chai-1): Human AGO2 + PNPLA3-I148M-POS12-5U + Pathogenic I148M mRNA + 2x Mg2+",
+        "backend": "chai",
+        "runbook": "chai1",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "allele_role": "cross_engine_consensus_chai1",
+        "paired_control_bundle_id": "G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "gpu_recommendation": "L4 (24 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_ENST00000220592",
+            "length": 859
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "PNPLA3-I148M-POS12-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "PNPLA3_I148M_c444G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1/inputs/complex.fasta",
+        "manifest_sha256": "2c87a1a84aa3cfafd6797f79ddee5c1c494473f06322acf99674edfd370aef5d",
+        "runner_sha256": "c2da564d6830b347a2caf2c32888d85d41fa40d146d195111909234ef399a426",
+        "job_spec_sha256": "fc597543f88e3ca246360cc8d2398d43584a12a4490d91383e268760a25e01e5",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1/run_cofold.py",
+        "g5_hypothesis": "Independent Apache-2.0 Chai-1 structural consensus check against Boltz-2 on lead #1 to detect single-model hallucinations.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "job_id": "J-G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "candidate_id": "CLIN-PEP-SEMAGLUTIDE",
+        "title": "Clinical Positive Benchmark: Human Mature GLP1R (aa 24-429) + Semaglutide 31-aa Peptide Backbone (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "diabetes",
+        "human_target": "GLP1R",
+        "modality": "peptide_lipopeptide",
+        "allele_role": "clinical_peptide_positive_benchmark",
+        "paired_control_bundle_id": null,
+        "gpu_recommendation": "T4 (16 GB) / L4 (24 GB) / local RTX 4080 (12 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_GLP1R_mature_24_429_ENST00000373256",
+            "length": 406
+          },
+          {
+            "kind": "protein",
+            "chain_id": "B",
+            "label": "Semaglutide_canonical_31aa_backbone",
+            "length": 31
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "5972b4b485265e9a1fa75d78ef04f3c7758e69ba2f825543e7dde774dbaa735d",
+        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "job_spec_sha256": "a3942902040328f6193de343314b80a991242d0bc01be147ad45957923f975b0",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Clinical positive control (compare predicted complex against experimental cryo-EM PDB 7KI0 / 6X18): N-terminal His7 inserts into TMD orthosteric bundle while C-terminal helix engages ECD.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "job_id": "J-G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "candidate_id": "CLIN-NUC-PEGAPTANIB",
+        "title": "Clinical Aptamer Benchmark: Human Mature VEGF165 Homodimer + Pegaptanib 27-nt RNA Aptamer (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "modality": "aptamer",
+        "allele_role": "clinical_aptamer_positive_benchmark",
+        "paired_control_bundle_id": null,
+        "gpu_recommendation": "T4 (16 GB) / L4 (24 GB) / local RTX 4080 (12 GB)",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_VEGF165_monomerA_ENST00000425836",
+            "length": 165
+          },
+          {
+            "kind": "protein",
+            "chain_id": "B",
+            "label": "Human_VEGF165_monomerB_ENST00000425836",
+            "length": 165
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "Pegaptanib_27nt_RNA_aptamer",
+            "length": 27
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "36ceb0754c6216d31853f34d55d6ab912a5dcaaffc56aa21920a3f75c0302bca",
+        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "job_spec_sha256": "678b54174a7b5211e39bba0ecf478427a6798133985386d88ada7fe1a6616aa5",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Clinical RNA aptamer positive control: 27-nt stem-loop aptamer docks against the positively charged heparin-binding domain (HBD, exons 7-8) of mature human VEGF165 homodimer.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      }
+    ],
+    "explicit_limitations": [
+      "Bundles are staged offline (`execution_status='staged_ready_for_gpu_submission'`); zero fabricated 3D coordinates or synthetic confidence scores are generated here.",
+      "Even after GPU execution on Colab L4 / local RTX 4080 and SHA-256 ingestion, Boltz-2/Chai-1 outputs remain `evidence_type='predicted'` and `calibration_status='uncalibrated_pending_wp02'` (Gate G5 capped at `conditional_pass`; Gate G7 experimental validation remains mandatory).",
+      "Semaglutide is modeled as its canonical 31-aa peptide backbone (Aib2 and Lys26 C18-diacid acylation omitted from canonical protein sequence; lipidated binding effects are not captured by standard Boltz-2 protein-only co-folding).",
+      "Pegaptanib is modeled as unmodified canonical 27-nt RNA (2'-F / 2'-OMe / 40 kDa PEG modifications are represented at the sequence level only)."
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Staged 6 real `craft-compute/1.0` Boltz-2/Chai-1 co-folding job bundles (4 PNPLA3 I148M AGO2+RNA+Mg2+ complexes including paired WT control and Chai-1 consensus, plus GLP1R+Semaglutide and VEGF165+Pegaptanib benchmarks) ready for Colab L4 or local RTX 4080 execution and SHA-256 verified Gate G5 ingestion. Zero fabricated 3D coordinates; Gate G7 remains mandatory.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Offline 3D co-folding job staging descriptor (`synthetic_pilot=False`): zero fabricated coordinates, zero wet-lab execution; post-GPU predictions remain `predicted` (`uncalibrated_pending_wp02`)."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "80fdd64ae9e26f59348b4176ac0256642a3e381bff30ff82e11e8a8064b1c190"
+}
