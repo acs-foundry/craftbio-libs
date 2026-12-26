@@ -1,0 +1,821 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-TRACK2-CAL-28e5c944d6e1",
+  "created_at": "2026-12-26T16:50:00Z",
+  "source": {
+    "component": "craftbio_bench.track2_calibration",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "APOC3",
+      "GCGR",
+      "GIPR",
+      "GLP1R",
+      "INSR",
+      "KRAS",
+      "PCSK9",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "aso_gapmer",
+      "peptide_cyclic",
+      "peptide_linear",
+      "peptide_lipopeptide",
+      "sirna",
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "NIH IEDB 8-allele HLA-DRB1 MHC-II (CC0-1.0) + 42 FDA/EMA Human Clinical PK Labels",
+    "url_or_path": "benchmarks/track2_calibration/datasets/manifest.json",
+    "version": "1.0.0",
+    "sha256": "28e5c944d6e14462f6f3e746bd97548cbfb39f962ae16f62e03218b938cf0543",
+    "date": "2026-12-26T16:50:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-track2-empirical-calibration/1.0",
+    "generated_at": "2026-12-26T16:50:00Z",
+    "real_experimental_data": true,
+    "synthetic": false,
+    "summary": {
+      "n_tracks": 2,
+      "all_zero_leakage_verified": true,
+      "track2a_n_total": 1200,
+      "track2a_n_test": 720,
+      "track2a_raw_roc_auc": 0.704495,
+      "track2a_raw_ece": 0.14269,
+      "track2a_calibrated_roc_auc": 0.701841,
+      "track2a_calibrated_ece": 0.088339,
+      "track2a_conformal_90_coverage": 0.8681,
+      "track2a_status": "conditional_wp02",
+      "track2b_n_total_drugs": 42,
+      "track2b_n_test": 23,
+      "track2b_raw_pbpk_mae_log10_h": 0.622426,
+      "track2b_calibrated_pbpk_mae_log10_h": 0.460804,
+      "track2b_calibrated_spearman_rho": 0.876614,
+      "track2b_conformal_90_coverage": 100.0,
+      "track2b_status": "conditional_wp02",
+      "n_unconditional_pass": 0
+    },
+    "track2a_hla_drb1_mhcii": {
+      "track_id": "TRACK2A_IEDB_HLA_DRB1_MHCII",
+      "dataset_file": "iedb_human_hla_drb1_8allele_v1.jsonl",
+      "dataset_sha256": "5e1f8b522ae5c7f0ad7062dbe89ac3ad6294661ebc768fe8a03b3a58e19c1485",
+      "license": "CC0-1.0 (NIH / NIAID Immune Epitope Database)",
+      "real_experimental_data": true,
+      "synthetic": false,
+      "n_total": 1200,
+      "n_calibration": 480,
+      "n_test": 720,
+      "split_audit": {
+        "strategy": "union_find_parent_antigen_and_9mer_disjoint",
+        "n_clusters": 260,
+        "shared_parent_antigens_cal_vs_test": 0,
+        "shared_9mers_cal_vs_test": 0,
+        "zero_leakage_verified": true
+      },
+      "raw_biomolcraft_tepitope_baseline": {
+        "roc_auc": 0.704495,
+        "pr_auc": 0.664267,
+        "ece": 0.14269,
+        "brier_score": 0.239004,
+        "f1": 0.546448,
+        "precision": 0.738916,
+        "recall": 0.433526
+      },
+      "platt_1d_recalibrated_tepitope": {
+        "roc_auc": 0.704495,
+        "pr_auc": 0.664267,
+        "ece": 0.077008,
+        "brier_score": 0.225315,
+        "f1": 0.669211,
+        "platt_weights": {
+          "w": [
+            0.639862
+          ],
+          "b": 0.125085,
+          "means": [
+            3.8825
+          ],
+          "stds": [
+            1.423796
+          ]
+        }
+      },
+      "pocket_calibrated_tepitope_l2": {
+        "roc_auc": 0.701841,
+        "roc_auc_ci95": [
+          0.662642,
+          0.736049
+        ],
+        "pr_auc": 0.639668,
+        "ece": 0.088339,
+        "brier_score": 0.225424,
+        "f1": 0.672897,
+        "precision": 0.564706,
+        "recall": 0.83237,
+        "conformal_90_q_hat": 0.63091,
+        "conformal_90_empirical_coverage": 0.8681,
+        "abstention_rate": 0.0,
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 720,
+            "Borderline": 0,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 100.0,
+            "Borderline": 0.0,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        },
+        "model_parameters": {
+          "w": [
+            0.205746,
+            0.213208,
+            0.14947,
+            0.187277,
+            0.026743,
+            0.110893,
+            -0.064863,
+            0.193803,
+            0.177212,
+            0.214573,
+            0.179117,
+            0.009112,
+            -0.047878,
+            0.027175,
+            0.086675,
+            0.091598,
+            -0.090097,
+            0.018086,
+            0.099939,
+            0.019353,
+            -0.200463
+          ],
+          "b": 0.108947,
+          "means": [
+            3.8825,
+            3.201458,
+            1.614167,
+            0.6025,
+            0.70375,
+            0.34375,
+            0.618333,
+            1.033192,
+            -0.408607,
+            -0.040473,
+            0.088004,
+            0.090726,
+            0.240766,
+            0.068621,
+            0.085417,
+            0.095833,
+            0.1375,
+            0.152083,
+            0.14375,
+            0.152083,
+            0.114583
+          ],
+          "stds": [
+            1.423796,
+            1.205015,
+            0.848778,
+            0.785728,
+            0.626088,
+            0.415184,
+            0.676201,
+            0.189097,
+            0.856777,
+            0.317022,
+            0.140486,
+            0.066887,
+            0.116968,
+            0.07606,
+            0.279501,
+            0.294363,
+            0.344374,
+            0.359102,
+            0.350836,
+            0.359102,
+            0.318518
+          ]
+        }
+      },
+      "per_allele_held_out_breakdown": {
+        "DRB1*01:01": {
+          "n_test": 93,
+          "n_pos": 44,
+          "raw_tepitope_roc_auc": 0.846475,
+          "raw_tepitope_ece": 0.129805,
+          "calibrated_roc_auc": 0.857607,
+          "calibrated_ece": 0.182913,
+          "calibrated_brier": 0.188992
+        },
+        "DRB1*03:01": {
+          "n_test": 109,
+          "n_pos": 50,
+          "raw_tepitope_roc_auc": 0.724068,
+          "raw_tepitope_ece": 0.137188,
+          "calibrated_roc_auc": 0.661017,
+          "calibrated_ece": 0.195467,
+          "calibrated_brier": 0.263509
+        },
+        "DRB1*04:01": {
+          "n_test": 104,
+          "n_pos": 45,
+          "raw_tepitope_roc_auc": 0.73823,
+          "raw_tepitope_ece": 0.183095,
+          "calibrated_roc_auc": 0.770245,
+          "calibrated_ece": 0.189923,
+          "calibrated_brier": 0.226679
+        },
+        "DRB1*07:01": {
+          "n_test": 84,
+          "n_pos": 41,
+          "raw_tepitope_roc_auc": 0.773681,
+          "raw_tepitope_ece": 0.126697,
+          "calibrated_roc_auc": 0.820193,
+          "calibrated_ece": 0.181214,
+          "calibrated_brier": 0.188879
+        },
+        "DRB1*08:01": {
+          "n_test": 77,
+          "n_pos": 36,
+          "raw_tepitope_roc_auc": 0.512873,
+          "raw_tepitope_ece": 0.26593,
+          "calibrated_roc_auc": 0.562331,
+          "calibrated_ece": 0.154984,
+          "calibrated_brier": 0.24953
+        },
+        "DRB1*11:01": {
+          "n_test": 81,
+          "n_pos": 33,
+          "raw_tepitope_roc_auc": 0.724747,
+          "raw_tepitope_ece": 0.132804,
+          "calibrated_roc_auc": 0.844697,
+          "calibrated_ece": 0.208562,
+          "calibrated_brier": 0.205513
+        },
+        "DRB1*13:01": {
+          "n_test": 77,
+          "n_pos": 40,
+          "raw_tepitope_roc_auc": 0.505405,
+          "raw_tepitope_ece": 0.325314,
+          "calibrated_roc_auc": 0.508784,
+          "calibrated_ece": 0.085465,
+          "calibrated_brier": 0.265923
+        },
+        "DRB1*15:01": {
+          "n_test": 95,
+          "n_pos": 57,
+          "raw_tepitope_roc_auc": 0.748846,
+          "raw_tepitope_ece": 0.215055,
+          "calibrated_roc_auc": 0.731764,
+          "calibrated_ece": 0.244116,
+          "calibrated_brier": 0.212945
+        }
+      },
+      "clinical_peptide_diagnostic_checks": [
+        {
+          "peptide": "PADRE (universal HLA-DRB1 positive control)",
+          "max_calibrated_bind_prob": 0.8375,
+          "mean_8allele_bind_prob": 0.738,
+          "n_alleles_ge_0_65": 7
+        },
+        {
+          "peptide": "Semaglutide backbone",
+          "max_calibrated_bind_prob": 0.9282,
+          "mean_8allele_bind_prob": 0.8272,
+          "n_alleles_ge_0_65": 8
+        },
+        {
+          "peptide": "Tirzepatide backbone",
+          "max_calibrated_bind_prob": 0.9588,
+          "mean_8allele_bind_prob": 0.8976,
+          "n_alleles_ge_0_65": 8
+        },
+        {
+          "peptide": "Exenatide",
+          "max_calibrated_bind_prob": 0.9403,
+          "mean_8allele_bind_prob": 0.8451,
+          "n_alleles_ge_0_65": 8
+        }
+      ],
+      "calibration_status": "conditional_wp02"
+    },
+    "track2b_clinical_human_pbpk_thalf": {
+      "track_id": "TRACK2B_CLINICAL_HUMAN_PBPK_THALF",
+      "dataset_file": "clinical_human_pk_halflife_42drugs_v1.jsonl",
+      "dataset_sha256": "5d53a2ebe0d230238943c8667d1f155f1084c06e619c91ca5b19a05f62c84c81",
+      "license": "Public FDA Prescribing Information / EMA EPAR / peer-reviewed clinical PK labels",
+      "real_experimental_data": true,
+      "synthetic": false,
+      "n_total_drugs": 42,
+      "n_calibration": 19,
+      "n_test": 23,
+      "split_audit": {
+        "strategy": "modality_stratified_drug_family_grouped_anti_leakage",
+        "n_drug_families": 24,
+        "shared_drug_families_cal_vs_test": 0,
+        "zero_leakage_verified": true
+      },
+      "raw_wp07_pbpk_held_out": {
+        "n": 23,
+        "mae": 0.622426,
+        "rmse": 0.733009,
+        "spearman_rho": 0.685351,
+        "pearson_r": 0.736633,
+        "interval_coverage_pct": 100.0,
+        "mae_bootstrap_95ci": [
+          0.469291,
+          0.7704
+        ],
+        "conformal_90_q_hat_log10_h": 1.4757,
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 22,
+            "Borderline": 1,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 95.65,
+            "Borderline": 4.35,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        }
+      },
+      "residual_calibrated_pbpk_held_out": {
+        "n": 23,
+        "mae": 0.460804,
+        "rmse": 0.552758,
+        "spearman_rho": 0.876614,
+        "pearson_r": 0.862096,
+        "interval_coverage_pct": 100.0,
+        "mae_bootstrap_95ci": [
+          0.345887,
+          0.598139
+        ],
+        "conformal_90_q_hat_log10_h": 1.4757,
+        "shrinkage_group_bias_log10_h": {
+          "aso_gapmer": 1.0249,
+          "peptide_cyclic_or_modified": -0.0024,
+          "peptide_linear": 0.0723,
+          "peptide_lipopeptide": -0.2951,
+          "sirna_galnac": -0.4398
+        },
+        "applicability_domain": {
+          "counts": {
+            "InDomain": 22,
+            "Borderline": 1,
+            "OutOfDomain": 0,
+            "Undeclared": 0
+          },
+          "pct": {
+            "InDomain": 95.65,
+            "Borderline": 4.35,
+            "OutOfDomain": 0.0,
+            "Undeclared": 0.0
+          }
+        }
+      },
+      "per_drug_held_out_test": [
+        {
+          "record_id": "CLPK-03",
+          "drug_name": "Glucagon (GlucaGen)",
+          "drug_family": "native_glucagon",
+          "modality": "peptide_linear",
+          "observed_t_half_h": 0.15,
+          "observed_log10_h": -0.8239,
+          "raw_pbpk_log10_h": -0.8268,
+          "calibrated_pbpk_log10_h": -0.7545,
+          "abs_err_raw_log10": 0.0029,
+          "abs_err_cal_log10": 0.0694,
+          "conformal_90ci_cal": [
+            -2.2302,
+            0.7212
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-04",
+          "drug_name": "Somatostatin-14 native",
+          "drug_family": "native_somatostatin",
+          "modality": "peptide_linear",
+          "observed_t_half_h": 0.05,
+          "observed_log10_h": -1.301,
+          "raw_pbpk_log10_h": -0.857,
+          "calibrated_pbpk_log10_h": -0.7847,
+          "abs_err_raw_log10": 0.444,
+          "abs_err_cal_log10": 0.5163,
+          "conformal_90ci_cal": [
+            -2.2604,
+            0.691
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-07",
+          "drug_name": "Pramlintide (Symlin)",
+          "drug_family": "amylin_analog",
+          "modality": "peptide_linear",
+          "observed_t_half_h": 0.8,
+          "observed_log10_h": -0.0969,
+          "raw_pbpk_log10_h": -0.5346,
+          "calibrated_pbpk_log10_h": -0.4623,
+          "abs_err_raw_log10": 0.4377,
+          "abs_err_cal_log10": 0.3654,
+          "conformal_90ci_cal": [
+            -1.938,
+            1.0134
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-08",
+          "drug_name": "Teriparatide (Forteo)",
+          "drug_family": "pth_analog",
+          "modality": "peptide_linear",
+          "observed_t_half_h": 1.0,
+          "observed_log10_h": 0.0,
+          "raw_pbpk_log10_h": -0.4486,
+          "calibrated_pbpk_log10_h": -0.3763,
+          "abs_err_raw_log10": 0.4486,
+          "abs_err_cal_log10": 0.3763,
+          "conformal_90ci_cal": [
+            -1.852,
+            1.0994
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-09",
+          "drug_name": "Abaloparatide (Tymlos)",
+          "drug_family": "pth_analog",
+          "modality": "peptide_linear",
+          "observed_t_half_h": 1.7,
+          "observed_log10_h": 0.2304,
+          "raw_pbpk_log10_h": -0.3904,
+          "calibrated_pbpk_log10_h": -0.3181,
+          "abs_err_raw_log10": 0.6208,
+          "abs_err_cal_log10": 0.5485,
+          "conformal_90ci_cal": [
+            -1.7938,
+            1.1576
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-12",
+          "drug_name": "Octreotide (Sandostatin)",
+          "drug_family": "somatostatin_cyclic",
+          "modality": "peptide_cyclic",
+          "observed_t_half_h": 1.8,
+          "observed_log10_h": 0.2553,
+          "raw_pbpk_log10_h": 0.4513,
+          "calibrated_pbpk_log10_h": 0.4489,
+          "abs_err_raw_log10": 0.196,
+          "abs_err_cal_log10": 0.1936,
+          "conformal_90ci_cal": [
+            -1.0268,
+            1.9246
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-13",
+          "drug_name": "Lanreotide IV/free",
+          "drug_family": "somatostatin_cyclic",
+          "modality": "peptide_cyclic",
+          "observed_t_half_h": 2.0,
+          "observed_log10_h": 0.301,
+          "raw_pbpk_log10_h": 0.4577,
+          "calibrated_pbpk_log10_h": 0.4553,
+          "abs_err_raw_log10": 0.1567,
+          "abs_err_cal_log10": 0.1543,
+          "conformal_90ci_cal": [
+            -1.0204,
+            1.931
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-14",
+          "drug_name": "Desmopressin (DDAVP)",
+          "drug_family": "vasopressin_d_amino",
+          "modality": "peptide_d_amino",
+          "observed_t_half_h": 2.8,
+          "observed_log10_h": 0.4472,
+          "raw_pbpk_log10_h": 0.4707,
+          "calibrated_pbpk_log10_h": 0.4683,
+          "abs_err_raw_log10": 0.0235,
+          "abs_err_cal_log10": 0.0211,
+          "conformal_90ci_cal": [
+            -1.0074,
+            1.944
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-15",
+          "drug_name": "Pasireotide (Signifor)",
+          "drug_family": "somatostatin_cyclic",
+          "modality": "peptide_cyclic",
+          "observed_t_half_h": 12.0,
+          "observed_log10_h": 1.0792,
+          "raw_pbpk_log10_h": 0.5122,
+          "calibrated_pbpk_log10_h": 0.5098,
+          "abs_err_raw_log10": 0.567,
+          "abs_err_cal_log10": 0.5694,
+          "conformal_90ci_cal": [
+            -0.9659,
+            1.9855
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-17",
+          "drug_name": "Cyclosporine A (Sandimmune)",
+          "drug_family": "calcineurin_nme_cyclic",
+          "modality": "peptide_n_methylated",
+          "observed_t_half_h": 8.4,
+          "observed_log10_h": 0.9243,
+          "raw_pbpk_log10_h": 0.527,
+          "calibrated_pbpk_log10_h": 0.5246,
+          "abs_err_raw_log10": 0.3973,
+          "abs_err_cal_log10": 0.3997,
+          "conformal_90ci_cal": [
+            -0.9511,
+            2.0003
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-18",
+          "drug_name": "Voclosporin (Lupkynis)",
+          "drug_family": "calcineurin_nme_cyclic",
+          "modality": "peptide_n_methylated",
+          "observed_t_half_h": 30.0,
+          "observed_log10_h": 1.4771,
+          "raw_pbpk_log10_h": 0.5345,
+          "calibrated_pbpk_log10_h": 0.5321,
+          "abs_err_raw_log10": 0.9426,
+          "abs_err_cal_log10": 0.945,
+          "conformal_90ci_cal": [
+            -0.9436,
+            2.0078
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-22",
+          "drug_name": "Liraglutide (Victoza)",
+          "drug_family": "acylated_glp1_c16",
+          "modality": "peptide_lipopeptide",
+          "observed_t_half_h": 13.0,
+          "observed_log10_h": 1.1139,
+          "raw_pbpk_log10_h": 2.0926,
+          "calibrated_pbpk_log10_h": 1.7975,
+          "abs_err_raw_log10": 0.9787,
+          "abs_err_cal_log10": 0.6836,
+          "conformal_90ci_cal": [
+            0.3218,
+            3.2732
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-27",
+          "drug_name": "Zilucoplan (Zilbrysq)",
+          "drug_family": "lipidated_macrocycle_c16",
+          "modality": "peptide_lipopeptide",
+          "observed_t_half_h": 172.0,
+          "observed_log10_h": 2.2355,
+          "raw_pbpk_log10_h": 2.1674,
+          "calibrated_pbpk_log10_h": 1.8723,
+          "abs_err_raw_log10": 0.0681,
+          "abs_err_cal_log10": 0.3632,
+          "conformal_90ci_cal": [
+            0.3966,
+            3.348
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-28",
+          "drug_name": "Givosiran (Givlaari)",
+          "drug_family": "galnac_sirna_esc",
+          "modality": "sirna_galnac",
+          "observed_t_half_h": 6.0,
+          "observed_log10_h": 0.7782,
+          "raw_pbpk_log10_h": 1.4948,
+          "calibrated_pbpk_log10_h": 1.055,
+          "abs_err_raw_log10": 0.7166,
+          "abs_err_cal_log10": 0.2768,
+          "conformal_90ci_cal": [
+            -0.4207,
+            2.5307
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-29",
+          "drug_name": "Lumasiran (Oxlumo)",
+          "drug_family": "galnac_sirna_esc",
+          "modality": "sirna_galnac",
+          "observed_t_half_h": 5.2,
+          "observed_log10_h": 0.716,
+          "raw_pbpk_log10_h": 1.4948,
+          "calibrated_pbpk_log10_h": 1.055,
+          "abs_err_raw_log10": 0.7788,
+          "abs_err_cal_log10": 0.339,
+          "conformal_90ci_cal": [
+            -0.4207,
+            2.5307
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-32",
+          "drug_name": "Nedosiran (Rivfloza)",
+          "drug_family": "galnac_sirna_tetraloop",
+          "modality": "sirna_galnac",
+          "observed_t_half_h": 13.8,
+          "observed_log10_h": 1.1399,
+          "raw_pbpk_log10_h": 1.4948,
+          "calibrated_pbpk_log10_h": 1.055,
+          "abs_err_raw_log10": 0.3549,
+          "abs_err_cal_log10": 0.0849,
+          "conformal_90ci_cal": [
+            -0.4207,
+            2.5307
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-33",
+          "drug_name": "Fitusiran (Qfitlia)",
+          "drug_family": "galnac_sirna_esc",
+          "modality": "sirna_galnac",
+          "observed_t_half_h": 5.0,
+          "observed_log10_h": 0.699,
+          "raw_pbpk_log10_h": 1.4948,
+          "calibrated_pbpk_log10_h": 1.055,
+          "abs_err_raw_log10": 0.7958,
+          "abs_err_cal_log10": 0.356,
+          "conformal_90ci_cal": [
+            -0.4207,
+            2.5307
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-37",
+          "drug_name": "Eplontersen (Wainua)",
+          "drug_family": "galnac_moe_ps_aso",
+          "modality": "aso_gapmer",
+          "observed_t_half_h": 552.0,
+          "observed_log10_h": 2.7419,
+          "raw_pbpk_log10_h": 1.3959,
+          "calibrated_pbpk_log10_h": 2.4208,
+          "abs_err_raw_log10": 1.346,
+          "abs_err_cal_log10": 0.3211,
+          "conformal_90ci_cal": [
+            0.9451,
+            3.8965
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-38",
+          "drug_name": "Olezarsen (Tryngolza)",
+          "drug_family": "galnac_moe_ps_aso",
+          "modality": "aso_gapmer",
+          "observed_t_half_h": 480.0,
+          "observed_log10_h": 2.6812,
+          "raw_pbpk_log10_h": 1.3959,
+          "calibrated_pbpk_log10_h": 2.4208,
+          "abs_err_raw_log10": 1.2853,
+          "abs_err_cal_log10": 0.2604,
+          "conformal_90ci_cal": [
+            0.9451,
+            3.8965
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-39",
+          "drug_name": "Eteplirsen (Exondys 51, neutral PMO)",
+          "drug_family": "neutral_pmo_oligo",
+          "modality": "aso_gapmer",
+          "observed_t_half_h": 3.3,
+          "observed_log10_h": 0.5185,
+          "raw_pbpk_log10_h": 1.3959,
+          "calibrated_pbpk_log10_h": 1.3959,
+          "abs_err_raw_log10": 0.8774,
+          "abs_err_cal_log10": 0.8774,
+          "conformal_90ci_cal": [
+            -0.0798,
+            2.8716
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-40",
+          "drug_name": "Patisiran (Onpattro, LNP-siRNA)",
+          "drug_family": "lnp_sirna_onpattro",
+          "modality": "sirna",
+          "observed_t_half_h": 76.8,
+          "observed_log10_h": 1.8854,
+          "raw_pbpk_log10_h": 1.1996,
+          "calibrated_pbpk_log10_h": 1.1996,
+          "abs_err_raw_log10": 0.6858,
+          "abs_err_cal_log10": 0.6858,
+          "conformal_90ci_cal": [
+            -0.2761,
+            2.6753
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-41",
+          "drug_name": "Pegaptanib (Macugen, 40kDa PEG)",
+          "drug_family": "peg40_aptamer",
+          "modality": "aptamer",
+          "observed_t_half_h": 240.0,
+          "observed_log10_h": 2.3802,
+          "raw_pbpk_log10_h": 1.2361,
+          "calibrated_pbpk_log10_h": 1.2361,
+          "abs_err_raw_log10": 1.1441,
+          "abs_err_cal_log10": 1.1441,
+          "conformal_90ci_cal": [
+            -0.2396,
+            2.7118
+          ],
+          "covered_90ci": true
+        },
+        {
+          "record_id": "CLPK-42",
+          "drug_name": "Avacincaptad pegol (Izervay, 40kDa PEG)",
+          "drug_family": "peg40_aptamer",
+          "modality": "aptamer",
+          "observed_t_half_h": 192.0,
+          "observed_log10_h": 2.2833,
+          "raw_pbpk_log10_h": 1.2361,
+          "calibrated_pbpk_log10_h": 1.2361,
+          "abs_err_raw_log10": 1.0472,
+          "abs_err_cal_log10": 1.0472,
+          "conformal_90ci_cal": [
+            -0.2396,
+            2.7118
+          ],
+          "covered_90ci": true
+        }
+      ],
+      "calibration_status": "conditional_wp02"
+    },
+    "explicit_limitations": [
+      "Track 2A measures HLA-DRB1 peptide-MHC-II binding affinity (NIH IEDB), which is a necessary precursor to CD4+ T-cell activation but does NOT directly measure clinical anti-drug antibody (ADA) incidence or central T-cell self-tolerance.",
+      "Non-canonical peptide modifications (Aib, D-amino acids, fatty-acid lipidation) are mapped to their canonical amino-acid backbone and remain borderline AD.",
+      "Track 2B calibrates systemic human plasma terminal t1/2 across 42 FDA/EMA drugs; tissue-compartment PD half-life (e.g., hepatic Ago2-RISC durability of GalNAc-siRNA lasting months despite ~6-9 h plasma clearance) and neutral PMO vs PS-ASO renal differences still require modality-specific mechanistic PK/PD parameters and Gate G7 verification."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Zero-leakage empirical calibration across NIH IEDB HLA-DRB1 (n=1200, AUC 0.704495 -> 0.701841, ECE 0.14269 -> 0.088339) and 42 FDA/EMA human clinical PK drugs (MAE 0.622426 -> 0.460804 log10 h, rho=0.876614).",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Empirical benchmark & calibration report (`synthetic=False`); results remain `conditional_wp02` and do NOT substitute for clinical PK/immunogenicity or Gate G7 experimental assays."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "1c223d0cb9789e8c2eb2696e9ce61614523bce00766f537f5b4bf1d00bfb4cf0"
+}

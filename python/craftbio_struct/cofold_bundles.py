@@ -122,7 +122,7 @@ def _render_portable_runner_script(backend: str, *, diffusion_samples: int = 3, 
             "\"\"\"Portable Chai-1 Gate G5 co-folding runner (Google Colab L4/T4 OR local CUDA GPU).\"\"\"\n"
             "import hashlib, json, shutil, subprocess, sys\n"
             "from pathlib import Path\n\n"
-            "HERE = Path(__file__).resolve().parent\n"
+            "HERE = Path(__file__).resolve().parent if '__file__' in globals() else Path.cwd()\n"
             "IS_COLAB = Path('/content/inputs/complex.fasta').is_file()\n"
             "MANIFEST = Path('/content/inputs/complex.fasta') if IS_COLAB else (HERE / 'inputs' / 'complex.fasta')\n"
             "OUT_DIR = Path('/content/outputs') if IS_COLAB else (HERE / 'outputs')\n"
@@ -145,7 +145,8 @@ def _render_portable_runner_script(backend: str, *, diffusion_samples: int = 3, 
             "(OUT_DIR / 'cofold_run_summary.json').write_text(\n"
             "    json.dumps({'backend': 'chai', 'rc': rc, 'cmd': cmd, 'artifacts': artifacts}, indent=2) + '\\n', encoding='utf-8'\n"
             ")\n"
-            "sys.exit(rc)\n"
+            "if rc != 0:\n"
+            "    raise SystemExit(rc)\n"
         )
 
     msa_flag = "--use_msa_server" if use_msa_server else ""
@@ -154,7 +155,7 @@ def _render_portable_runner_script(backend: str, *, diffusion_samples: int = 3, 
         "\"\"\"Portable Boltz-2 Gate G5 co-folding runner (Google Colab L4/T4 OR local CUDA GPU).\"\"\"\n"
         "import hashlib, importlib.util, json, shutil, subprocess, sys\n"
         "from pathlib import Path\n\n"
-        "HERE = Path(__file__).resolve().parent\n"
+        "HERE = Path(__file__).resolve().parent if '__file__' in globals() else Path.cwd()\n"
         "IS_COLAB = Path('/content/inputs/complex.yaml').is_file()\n"
         "MANIFEST = Path('/content/inputs/complex.yaml') if IS_COLAB else (HERE / 'inputs' / 'complex.yaml')\n"
         "WORK_DIR = Path('/content/boltz_work') if IS_COLAB else (HERE / 'boltz_work')\n"
@@ -208,7 +209,8 @@ def _render_portable_runner_script(backend: str, *, diffusion_samples: int = 3, 
         "(OUT_DIR / 'cofold_run_summary.json').write_text(\n"
         "    json.dumps({'backend': 'boltz', 'rc': rc, 'cmd': cmd, 'artifacts': artifacts}, indent=2) + '\\n', encoding='utf-8'\n"
         ")\n"
-        "sys.exit(rc)\n"
+        "if rc != 0:\n"
+        "    raise SystemExit(rc)\n"
     )
 
 

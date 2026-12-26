@@ -1,0 +1,392 @@
+{
+  "schema_version": "craftbio-kras-g12dv-leads/1.0",
+  "generated_at": "2026-12-26T16:40:00Z",
+  "synthetic_pilot": false,
+  "n_leads": 4,
+  "candidates": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "KRAS-G12D-SIRNA-P15-NAT",
+      "indication": "cancer",
+      "human_target": "KRAS",
+      "modality": "sirna",
+      "sequence_or_structure": "UCUUGCCUACGCCAUCAGCUC",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ stabilized tumor-LNP siRNA antisense guide (5VP-mU*-fC*-mU-mU-mG-fC-mC-mU-mA-mC-mG-mC-mC-fA-mU-fC-mA-mG-mC*-mU*-mC); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS encapsulated in solid-tumor LNP (NO GalNAc)",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "None (extrahepatic ionizable LNP / lipophilic tumor carrier; hepatocyte GalNAc excluded)",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of oncogenic human KRAS G12D (c.35G>A, SNP at guide pos 15) sparing WT Gly12 KRAS and paralogs HRAS/NRAS in KRAS-mutant solid tumors",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "IV extrahepatic/tumor-tropic ionizable LNP (or engineered exosome/lipophilic carrier); hepatic GalNAc explicitly excluded for solid-tumor PDAC/NSCLC/CRC indication."
+      },
+      "TPP": {
+        "id": "TPP-KRAS-G12D-SIRNA-P15-NAT",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "weekly_or_biweekly",
+        "potency_target": "KRAS G12D mRNA/protein knockdown >=70% with >=10x WT KRAS selectivity in PDAC/NSCLC cells",
+        "selectivity_target": "0 Ensembl GRCh38 off-targets <=2mm; zero HRAS/NRAS/KRASP1 cross-silencing",
+        "safety_margin_target": "Spare WT KRAS in normal epithelium; manage extrahepatic LNP infusion/innate reactivity"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-KRAS-GRCH38-KRAS-G12D-SIRNA-P15-NAT",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "type": "predicted",
+          "value": 0,
+          "unit": "off_target_hits_le2mm_in_465769_ensembl_grch38_transcripts",
+          "source": "Ensembl GRCh38 full human transcriptome (Homo_sapiens.GRCh38.cdna.all.fa.gz, 465,769 transcripts)",
+          "tool": "craftbio_develop.offtarget_index",
+          "tool_version": "1.1.0",
+          "sha256": "418cbc57381b6c58312c33297ca90907e7de19bdf75427e2d8be8fa6e4859244",
+          "date": "2026-12-26T16:40:00Z",
+          "interpretation": "Exact full-GRCh38 scan: 0 non-target transcripts <=2mm (0 HRAS/NRAS/KRASP1 hits); allele=G12D (c.35G>A), ddG(WT-mut)=0.56 kcal/mol.",
+          "model_card_ref": "MC-WP04-OFFTARGET-GRCH38",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio KRAS G12D/G12V Oncology Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "high",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Full-GRCh38 sequence specificity verified offline (0 off-targets <=2mm) and empirical cellular scoring applied where calibrated; however extrahepatic solid-tumor LNP/ASO penetration and true WT-vs-mutant IC50 selectivity require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 allele-selective IC50 in AsPC-1/PANC-1 (G12D), Capan-2/SW480 (G12V), and BxPC-3 (WT KRAS)",
+          "Tumor-to-liver LNP biodistribution ratio in vivo (extrahepatic tropism bottleneck)"
+        ]
+      },
+      "next_action": {
+        "action": "Advance KRAS-G12D-SIRNA-P15-NAT to Gate G7 Tier-1 KRAS G12D vs WT dual-cell selectivity & pERK knockdown assay",
+        "falsification_criterion": "FAIL if KRAS mutant KD <60% at 10 nM, WT/mut selectivity <5x, or innate cytokine induction >3x control",
+        "target_gate": "G7",
+        "owner": "CraftBio Oncology Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio KRAS G12D/G12V Oncology Program",
+        "date": "2026-12-26T16:40:00Z",
+        "source": "Ensembl GRCh38 ENST00000311936.8 (KRAS4B) + ENST00000256078.10 (KRAS4A)",
+        "sha256": "418cbc57381b6c58312c33297ca90907e7de19bdf75427e2d8be8fa6e4859244",
+        "tool": "craftbio_rna.kras_g12dv_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Real Ensembl GRCh38 KRAS G12D (c.35G>A) solid-tumor candidate; descriptor-only."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "KRAS-G12D-SIRNA-P14-5U",
+      "indication": "cancer",
+      "human_target": "KRAS",
+      "modality": "sirna",
+      "sequence_or_structure": "UUUGCCUACGCCAUCAGCUCC",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ stabilized tumor-LNP siRNA antisense guide (5VP-mU*-fU*-mU-mG-mC-fC-mU-mA-mC-mG-mC-mC-mA-fU-mC-fA-mG-mC-mU*-mC*-mC); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS encapsulated in solid-tumor LNP (NO GalNAc)",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "None (extrahepatic ionizable LNP / lipophilic tumor carrier; hepatocyte GalNAc excluded)",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of oncogenic human KRAS G12D (c.35G>A, SNP at guide pos 14) sparing WT Gly12 KRAS and paralogs HRAS/NRAS in KRAS-mutant solid tumors",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "IV extrahepatic/tumor-tropic ionizable LNP (or engineered exosome/lipophilic carrier); hepatic GalNAc explicitly excluded for solid-tumor PDAC/NSCLC/CRC indication."
+      },
+      "TPP": {
+        "id": "TPP-KRAS-G12D-SIRNA-P14-5U",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "weekly_or_biweekly",
+        "potency_target": "KRAS G12D mRNA/protein knockdown >=70% with >=10x WT KRAS selectivity in PDAC/NSCLC cells",
+        "selectivity_target": "0 Ensembl GRCh38 off-targets <=2mm; zero HRAS/NRAS/KRASP1 cross-silencing",
+        "safety_margin_target": "Spare WT KRAS in normal epithelium; manage extrahepatic LNP infusion/innate reactivity"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-KRAS-GRCH38-KRAS-G12D-SIRNA-P14-5U",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "type": "predicted",
+          "value": 0,
+          "unit": "off_target_hits_le2mm_in_465769_ensembl_grch38_transcripts",
+          "source": "Ensembl GRCh38 full human transcriptome (Homo_sapiens.GRCh38.cdna.all.fa.gz, 465,769 transcripts)",
+          "tool": "craftbio_develop.offtarget_index",
+          "tool_version": "1.1.0",
+          "sha256": "4fe62200003f5c36ce4febf656c2f02bebd775b2a77e171c80080f39f8fcf008",
+          "date": "2026-12-26T16:40:00Z",
+          "interpretation": "Exact full-GRCh38 scan: 0 non-target transcripts <=2mm (0 HRAS/NRAS/KRASP1 hits); allele=G12D (c.35G>A), ddG(WT-mut)=0.56 kcal/mol.",
+          "model_card_ref": "MC-WP04-OFFTARGET-GRCH38",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio KRAS G12D/G12V Oncology Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "high",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Full-GRCh38 sequence specificity verified offline (0 off-targets <=2mm) and empirical cellular scoring applied where calibrated; however extrahepatic solid-tumor LNP/ASO penetration and true WT-vs-mutant IC50 selectivity require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 allele-selective IC50 in AsPC-1/PANC-1 (G12D), Capan-2/SW480 (G12V), and BxPC-3 (WT KRAS)",
+          "Tumor-to-liver LNP biodistribution ratio in vivo (extrahepatic tropism bottleneck)"
+        ]
+      },
+      "next_action": {
+        "action": "Advance KRAS-G12D-SIRNA-P14-5U to Gate G7 Tier-1 KRAS G12D vs WT dual-cell selectivity & pERK knockdown assay",
+        "falsification_criterion": "FAIL if KRAS mutant KD <60% at 10 nM, WT/mut selectivity <5x, or innate cytokine induction >3x control",
+        "target_gate": "G7",
+        "owner": "CraftBio Oncology Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio KRAS G12D/G12V Oncology Program",
+        "date": "2026-12-26T16:40:00Z",
+        "source": "Ensembl GRCh38 ENST00000311936.8 (KRAS4B) + ENST00000256078.10 (KRAS4A)",
+        "sha256": "4fe62200003f5c36ce4febf656c2f02bebd775b2a77e171c80080f39f8fcf008",
+        "tool": "craftbio_rna.kras_g12dv_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Real Ensembl GRCh38 KRAS G12D (c.35G>A) solid-tumor candidate; descriptor-only."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "KRAS-G12V-SIRNA-P16-5U",
+      "indication": "cancer",
+      "human_target": "KRAS",
+      "modality": "sirna",
+      "sequence_or_structure": "UUCUUGCCUACGCCAACAGCU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ stabilized tumor-LNP siRNA antisense guide (5VP-mU*-fU*-mC-mU-mU-fG-mC-mC-mU-mA-mC-mG-mC-fC-mA-fA-mC-mA-mG*-mC*-mU); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS encapsulated in solid-tumor LNP (NO GalNAc)",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "None (extrahepatic ionizable LNP / lipophilic tumor carrier; hepatocyte GalNAc excluded)",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of oncogenic human KRAS G12V (c.35G>T, SNP at guide pos 16) sparing WT Gly12 KRAS and paralogs HRAS/NRAS in KRAS-mutant solid tumors",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "IV extrahepatic/tumor-tropic ionizable LNP (or engineered exosome/lipophilic carrier); hepatic GalNAc explicitly excluded for solid-tumor PDAC/NSCLC/CRC indication."
+      },
+      "TPP": {
+        "id": "TPP-KRAS-G12V-SIRNA-P16-5U",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "weekly_or_biweekly",
+        "potency_target": "KRAS G12V mRNA/protein knockdown >=70% with >=10x WT KRAS selectivity in PDAC/NSCLC cells",
+        "selectivity_target": "0 Ensembl GRCh38 off-targets <=2mm; zero HRAS/NRAS/KRASP1 cross-silencing",
+        "safety_margin_target": "Spare WT KRAS in normal epithelium; manage extrahepatic LNP infusion/innate reactivity"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-KRAS-GRCH38-KRAS-G12V-SIRNA-P16-5U",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "type": "predicted",
+          "value": 0,
+          "unit": "off_target_hits_le2mm_in_465769_ensembl_grch38_transcripts",
+          "source": "Ensembl GRCh38 full human transcriptome (Homo_sapiens.GRCh38.cdna.all.fa.gz, 465,769 transcripts)",
+          "tool": "craftbio_develop.offtarget_index",
+          "tool_version": "1.1.0",
+          "sha256": "d4a4735180ab4dc9b69dd1ae9eccb22f56f751ef4a04aff9dd65e5493fda65e1",
+          "date": "2026-12-26T16:40:00Z",
+          "interpretation": "Exact full-GRCh38 scan: 0 non-target transcripts <=2mm (0 HRAS/NRAS/KRASP1 hits); allele=G12V (c.35G>T), ddG(WT-mut)=4.93 kcal/mol.",
+          "model_card_ref": "MC-WP04-OFFTARGET-GRCH38",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio KRAS G12D/G12V Oncology Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "high",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Full-GRCh38 sequence specificity verified offline (0 off-targets <=2mm) and empirical cellular scoring applied where calibrated; however extrahepatic solid-tumor LNP/ASO penetration and true WT-vs-mutant IC50 selectivity require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 allele-selective IC50 in AsPC-1/PANC-1 (G12D), Capan-2/SW480 (G12V), and BxPC-3 (WT KRAS)",
+          "Tumor-to-liver LNP biodistribution ratio in vivo (extrahepatic tropism bottleneck)"
+        ]
+      },
+      "next_action": {
+        "action": "Advance KRAS-G12V-SIRNA-P16-5U to Gate G7 Tier-1 KRAS G12V vs WT dual-cell selectivity & pERK knockdown assay",
+        "falsification_criterion": "FAIL if KRAS mutant KD <60% at 10 nM, WT/mut selectivity <5x, or innate cytokine induction >3x control",
+        "target_gate": "G7",
+        "owner": "CraftBio Oncology Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio KRAS G12D/G12V Oncology Program",
+        "date": "2026-12-26T16:40:00Z",
+        "source": "Ensembl GRCh38 ENST00000311936.8 (KRAS4B) + ENST00000256078.10 (KRAS4A)",
+        "sha256": "d4a4735180ab4dc9b69dd1ae9eccb22f56f751ef4a04aff9dd65e5493fda65e1",
+        "tool": "craftbio_rna.kras_g12dv_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Real Ensembl GRCh38 KRAS G12V (c.35G>T) solid-tumor candidate; descriptor-only."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "KRAS-G12V-SIRNA-P15-NAT",
+      "indication": "cancer",
+      "human_target": "KRAS",
+      "modality": "sirna",
+      "sequence_or_structure": "UCUUGCCUACGCCAACAGCUC",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ stabilized tumor-LNP siRNA antisense guide (5VP-mU*-fC*-mU-mU-mG-fC-mC-mU-mA-mC-mG-mC-mC-fA-mA-fC-mA-mG-mC*-mU*-mC); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS encapsulated in solid-tumor LNP (NO GalNAc)",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "None (extrahepatic ionizable LNP / lipophilic tumor carrier; hepatocyte GalNAc excluded)",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of oncogenic human KRAS G12V (c.35G>T, SNP at guide pos 15) sparing WT Gly12 KRAS and paralogs HRAS/NRAS in KRAS-mutant solid tumors",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "IV extrahepatic/tumor-tropic ionizable LNP (or engineered exosome/lipophilic carrier); hepatic GalNAc explicitly excluded for solid-tumor PDAC/NSCLC/CRC indication."
+      },
+      "TPP": {
+        "id": "TPP-KRAS-G12V-SIRNA-P15-NAT",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "weekly_or_biweekly",
+        "potency_target": "KRAS G12V mRNA/protein knockdown >=70% with >=10x WT KRAS selectivity in PDAC/NSCLC cells",
+        "selectivity_target": "0 Ensembl GRCh38 off-targets <=2mm; zero HRAS/NRAS/KRASP1 cross-silencing",
+        "safety_margin_target": "Spare WT KRAS in normal epithelium; manage extrahepatic LNP infusion/innate reactivity"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-KRAS-GRCH38-KRAS-G12V-SIRNA-P15-NAT",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "type": "predicted",
+          "value": 0,
+          "unit": "off_target_hits_le2mm_in_465769_ensembl_grch38_transcripts",
+          "source": "Ensembl GRCh38 full human transcriptome (Homo_sapiens.GRCh38.cdna.all.fa.gz, 465,769 transcripts)",
+          "tool": "craftbio_develop.offtarget_index",
+          "tool_version": "1.1.0",
+          "sha256": "3214706a543267f47624da8dcb51fbd78e89902f98324ade0862e4748a7c6f05",
+          "date": "2026-12-26T16:40:00Z",
+          "interpretation": "Exact full-GRCh38 scan: 0 non-target transcripts <=2mm (0 HRAS/NRAS/KRASP1 hits); allele=G12V (c.35G>T), ddG(WT-mut)=4.93 kcal/mol.",
+          "model_card_ref": "MC-WP04-OFFTARGET-GRCH38",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio KRAS G12D/G12V Oncology Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "high",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Full-GRCh38 sequence specificity verified offline (0 off-targets <=2mm) and empirical cellular scoring applied where calibrated; however extrahepatic solid-tumor LNP/ASO penetration and true WT-vs-mutant IC50 selectivity require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 allele-selective IC50 in AsPC-1/PANC-1 (G12D), Capan-2/SW480 (G12V), and BxPC-3 (WT KRAS)",
+          "Tumor-to-liver LNP biodistribution ratio in vivo (extrahepatic tropism bottleneck)"
+        ]
+      },
+      "next_action": {
+        "action": "Advance KRAS-G12V-SIRNA-P15-NAT to Gate G7 Tier-1 KRAS G12V vs WT dual-cell selectivity & pERK knockdown assay",
+        "falsification_criterion": "FAIL if KRAS mutant KD <60% at 10 nM, WT/mut selectivity <5x, or innate cytokine induction >3x control",
+        "target_gate": "G7",
+        "owner": "CraftBio Oncology Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio KRAS G12D/G12V Oncology Program",
+        "date": "2026-12-26T16:40:00Z",
+        "source": "Ensembl GRCh38 ENST00000311936.8 (KRAS4B) + ENST00000256078.10 (KRAS4A)",
+        "sha256": "3214706a543267f47624da8dcb51fbd78e89902f98324ade0862e4748a7c6f05",
+        "tool": "craftbio_rna.kras_g12dv_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Real Ensembl GRCh38 KRAS G12V (c.35G>T) solid-tumor candidate; descriptor-only."
+    }
+  ]
+}

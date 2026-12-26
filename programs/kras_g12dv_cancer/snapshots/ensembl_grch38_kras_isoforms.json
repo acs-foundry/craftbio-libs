@@ -1,0 +1,203 @@
+{
+  "source_fasta_name": "Homo_sapiens.GRCh38.cdna.all.fa.gz",
+  "source_fasta_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+  "gene_symbol": "KRAS",
+  "ensembl_gene_id": "ENSG00000133703.16",
+  "hgnc_id": "HGNC:6407",
+  "mane_select_kras4b_transcript": "ENST00000311936.8",
+  "kras4a_transcript": "ENST00000256078.10",
+  "mane_header": ">ENST00000311936.8 cdna chromosome:GRCh38:12:25205246:25250929:-1 gene:ENSG00000133703.16 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:KRAS description:KRAS proto-oncogene, GTPase [Source:HGNC Symbol;Acc:HGNC:6407]",
+  "mane_length_bp": 5306,
+  "orf_start_0based": 190,
+  "c35_cdna_pos_0based": 224,
+  "codon12_wt": "GGT (Gly12)",
+  "codon12_g12d": "GAT (Asp12, c.35G>A)",
+  "codon12_g12v": "GTT (Val12, c.35G>T)",
+  "exon2_flank_63nt_wt": "ATGACTGAATATAAACTTGTGGTAGTTGGAGCTGGTGGCGTAGGCAAGAGTGCCTTGACGATA",
+  "exon2_flank_63nt_g12d": "ATGACTGAATATAAACTTGTGGTAGTTGGAGCTGATGGCGTAGGCAAGAGTGCCTTGACGATA",
+  "exon2_flank_63nt_g12v": "ATGACTGAATATAAACTTGTGGTAGTTGGAGCTGTTGGCGTAGGCAAGAGTGCCTTGACGATA",
+  "n_total_ensembl_kras_transcripts": 30,
+  "n_protein_coding_with_exon2_codon12": 19,
+  "isoforms": [
+    {
+      "transcript_id": "ENST00000690406.1",
+      "length_bp": 4919,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": false
+    },
+    {
+      "transcript_id": "ENST00000256078.10",
+      "length_bp": 5430,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000311936.8",
+      "length_bp": 5306,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000686877.1",
+      "length_bp": 5420,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000685328.2",
+      "length_bp": 5317,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000693229.2",
+      "length_bp": 5255,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000687356.1",
+      "length_bp": 5101,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000692768.2",
+      "length_bp": 5172,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": false
+    },
+    {
+      "transcript_id": "ENST00000688940.2",
+      "length_bp": 5317,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000690804.1",
+      "length_bp": 2721,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000557334.7",
+      "length_bp": 4991,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000688228.1",
+      "length_bp": 1163,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": false
+    },
+    {
+      "transcript_id": "ENST00000686969.2",
+      "length_bp": 2981,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000556131.3",
+      "length_bp": 2961,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000894155.2",
+      "length_bp": 5317,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000940422.2",
+      "length_bp": 5252,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000982952.1",
+      "length_bp": 1509,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000982953.1",
+      "length_bp": 1433,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000982954.1",
+      "length_bp": 1562,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00000982955.1",
+      "length_bp": 1135,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001023996.1",
+      "length_bp": 5516,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001084871.1",
+      "length_bp": 5240,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001084872.1",
+      "length_bp": 5450,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001084873.1",
+      "length_bp": 1371,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001102901.1",
+      "length_bp": 1169,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001102902.1",
+      "length_bp": 825,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001106839.1",
+      "length_bp": 809,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001106840.1",
+      "length_bp": 6429,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001138253.1",
+      "length_bp": 5454,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    },
+    {
+      "transcript_id": "ENST00001138254.1",
+      "length_bp": 5330,
+      "biotype": "protein_coding",
+      "contains_exact_exon2_codon12_wt": true
+    }
+  ]
+}

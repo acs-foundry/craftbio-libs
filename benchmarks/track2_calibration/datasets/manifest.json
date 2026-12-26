@@ -1,0 +1,26 @@
+{
+  "schema_version": "craftbio-track2-dataset-manifest/1.0",
+  "generated_at": "2026-12-26T16:50:00Z",
+  "real_experimental_data": true,
+  "synthetic": false,
+  "datasets": [
+    {
+      "dataset_id": "iedb_human_hla_drb1_8allele_v1",
+      "file": "iedb_human_hla_drb1_8allele_v1.jsonl",
+      "sha256": "5e1f8b522ae5c7f0ad7062dbe89ac3ad6294661ebc768fe8a03b3a58e19c1485",
+      "n_records": 1200,
+      "license": "CC0-1.0 (NIH / NIAID Immune Epitope Database)",
+      "split_strategy": "union_find_parent_antigen_and_9mer_disjoint",
+      "zero_leakage_verified": true
+    },
+    {
+      "dataset_id": "clinical_human_pk_halflife_42drugs_v1",
+      "file": "clinical_human_pk_halflife_42drugs_v1.jsonl",
+      "sha256": "5d53a2ebe0d230238943c8667d1f155f1084c06e619c91ca5b19a05f62c84c81",
+      "n_records": 42,
+      "license": "Public FDA Prescribing Information / EMA EPAR / peer-reviewed clinical PK labels",
+      "split_strategy": "modality_stratified_drug_family_grouped_anti_leakage",
+      "zero_leakage_verified": true
+    }
+  ]
+}

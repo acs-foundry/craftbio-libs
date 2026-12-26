@@ -3,7 +3,7 @@
 import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent if '__file__' in globals() else Path.cwd()
 IS_COLAB = Path('/content/inputs/complex.fasta').is_file()
 MANIFEST = Path('/content/inputs/complex.fasta') if IS_COLAB else (HERE / 'inputs' / 'complex.fasta')
 OUT_DIR = Path('/content/outputs') if IS_COLAB else (HERE / 'outputs')
@@ -28,4 +28,5 @@ for p in sorted(OUT_DIR.rglob('*')):
 (OUT_DIR / 'cofold_run_summary.json').write_text(
     json.dumps({'backend': 'chai', 'rc': rc, 'cmd': cmd, 'artifacts': artifacts}, indent=2) + '\n', encoding='utf-8'
 )
-sys.exit(rc)
+if rc != 0:
+    raise SystemExit(rc)

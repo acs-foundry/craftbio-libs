@@ -1,7 +1,7 @@
 {
   "schema_version": "craftbio-contract/1.0",
   "kind": "handoff",
-  "envelope_id": "ENV-G5-COFOLD-STAGE-df684e890a3f",
+  "envelope_id": "ENV-G5-COFOLD-STAGE-2f8ebee89b2d",
   "created_at": "2026-12-26T16:30:00Z",
   "source": {
     "component": "craftbio_struct.cofold_bundles",
@@ -29,7 +29,7 @@
     "source": "Ensembl GRCh38 receptors (AGO2/GLP1R/VEGFA) + PNPLA3 I148M Pre-G7 leads + Clinical benchmarks -> craft-compute/1.0 Boltz-2/Chai-1 bundles",
     "url_or_path": "structure/cofold_g5/snapshots/ensembl_grch38_human_receptors.json",
     "version": "1.0.0",
-    "sha256": "df684e890a3f1e7eb2dfc6f799ab11b6032daa1347369e981a54d21d4dc38f41",
+    "sha256": "2f8ebee89b2d8a3c93edc6afd491ce07e71f6078361c0f09e0527dc0a409d1ff",
     "date": "2026-12-26T16:30:00Z"
   },
   "evidence_type": "predicted",
@@ -104,7 +104,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5aa6134081cc413b9e1e2b6c878043889a3484931a96da501205ea41be3eeb75",
-        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
         "job_spec_sha256": "bc43180840256f9281ac3686c6f5b19b094f8da8aba5eac47f34d84ad2a3d328",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
@@ -159,7 +159,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "ec8add3c3af5523bcc5229008fa4409ebd10f6ce464c312c4ed3d993b4a0f73e",
-        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
         "job_spec_sha256": "a514017d4db3228541ed362a8ae01c8ceac533f23bb44101605ca344c68ce289",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
@@ -214,7 +214,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5f4c3124fcc29f23af4bf5ac019518f6d9f1983be89f7ef5320c546d2408769a",
-        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
         "job_spec_sha256": "1174ca1afe66d80a08e6df867ef9d0d3082ad9460324251445ad03dcbaeb389a",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
@@ -269,7 +269,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1/inputs/complex.fasta",
         "manifest_sha256": "2c87a1a84aa3cfafd6797f79ddee5c1c494473f06322acf99674edfd370aef5d",
-        "runner_sha256": "c2da564d6830b347a2caf2c32888d85d41fa40d146d195111909234ef399a426",
+        "runner_sha256": "8b07fb78e57bf9427265c67b46904850f8ecda0121b671a0a11084c21f735862",
         "job_spec_sha256": "fc597543f88e3ca246360cc8d2398d43584a12a4490d91383e268760a25e01e5",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
@@ -306,7 +306,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "5972b4b485265e9a1fa75d78ef04f3c7758e69ba2f825543e7dde774dbaa735d",
-        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
         "job_spec_sha256": "a3942902040328f6193de343314b80a991242d0bc01be147ad45957923f975b0",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
@@ -349,7 +349,7 @@
         ],
         "manifest_rel_path": "structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/inputs/complex.yaml",
         "manifest_sha256": "36ceb0754c6216d31853f34d55d6ab912a5dcaaffc56aa21920a3f75c0302bca",
-        "runner_sha256": "ae5ea357dc223f8f9b63aefc6cdd85ded09f1f9b7934710616889e3171d25508",
+        "runner_sha256": "646afc39b7d2264bcda6c89c9cc6655e52380a9b4f4443e804daf0fc01133e97",
         "job_spec_sha256": "678b54174a7b5211e39bba0ecf478427a6798133985386d88ada7fe1a6616aa5",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
@@ -386,5 +386,5 @@
     "compliance_gate_verified": true
   },
   "synthetic_pilot": false,
-  "content_sha256": "80fdd64ae9e26f59348b4176ac0256642a3e381bff30ff82e11e8a8064b1c190"
+  "content_sha256": "862272694a742825d7c4321680fb24db0b4dd6de29ae9191a366c65583e87061"
 }

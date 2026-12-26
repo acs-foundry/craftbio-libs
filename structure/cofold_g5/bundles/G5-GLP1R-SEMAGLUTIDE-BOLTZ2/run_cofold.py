@@ -3,7 +3,7 @@
 import hashlib, importlib.util, json, shutil, subprocess, sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent if '__file__' in globals() else Path.cwd()
 IS_COLAB = Path('/content/inputs/complex.yaml').is_file()
 MANIFEST = Path('/content/inputs/complex.yaml') if IS_COLAB else (HERE / 'inputs' / 'complex.yaml')
 WORK_DIR = Path('/content/boltz_work') if IS_COLAB else (HERE / 'boltz_work')
@@ -61,4 +61,5 @@ for p in sorted(WORK_DIR.rglob('*')):
 (OUT_DIR / 'cofold_run_summary.json').write_text(
     json.dumps({'backend': 'boltz', 'rc': rc, 'cmd': cmd, 'artifacts': artifacts}, indent=2) + '\n', encoding='utf-8'
 )
-sys.exit(rc)
+if rc != 0:
+    raise SystemExit(rc)

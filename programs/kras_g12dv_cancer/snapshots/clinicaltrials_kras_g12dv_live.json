@@ -1,0 +1,1413 @@
+{
+  "source": "ClinicalTrials.gov API v2 (https://clinicaltrials.gov/api/v2/studies)",
+  "license": "Public domain (US Government / NLM ClinicalTrials.gov)",
+  "fetched_at_utc": "2026-12-26T15:30:00Z",
+  "queries": [
+    "KRAS G12D siRNA",
+    "KRAS G12D mRNA",
+    "KRAS G12D antisense OR ASO",
+    "KRAS G12D exosome OR LODER",
+    "KRAS G12V mRNA OR peptide"
+  ],
+  "n_unique_studies": 57,
+  "studies": [
+    {
+      "nct_id": "NCT00003552",
+      "brief_title": "Chemotherapy and Peripheral Stem Cell Transplantation in Treating Patients With Metastatic Melanoma",
+      "official_title": "Phase I/II Study of HLA-Matched Peripheral Blood Mobilized Hematopoietic Progenitor Cell Transplantation Followed by Allogeneic T-cell Infusion as Adoptive Immunotherapy in Patients With Metastatic Melanoma",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+      "conditions": [
+        "Stage IV Melanoma",
+        "Recurrent Melanoma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "allogeneic lymphocytes"
+        },
+        {
+          "type": "DRUG",
+          "name": "anti-thymocyte globulin"
+        },
+        {
+          "type": "DRUG",
+          "name": "cyclophosphamide"
+        },
+        {
+          "type": "DRUG",
+          "name": "fludarabine"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00004814",
+      "brief_title": "Phase III Randomized, Double-Blind, Placebo-Controlled Study of Copolymer 1 for Relapsing-Remitting Multiple Sclerosis",
+      "official_title": null,
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "National Center for Research Resources (NCRR)",
+      "conditions": [
+        "Multiple Sclerosis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "copolymer 1"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00016276",
+      "brief_title": "Combination Chemotherapy, Surgery, and Radiation Therapy With or Without Dexrazoxane and Trastuzumab in Treating Women With Stage III or Stage IV Breast Cancer",
+      "official_title": "A 2X2X2 Factorial Randomized Phase III Trial Of Multimodality Therapy Comparing 4 Cycles Of Doxorubicin And Cyclophosphamide With Or Without Dexrazoxane (AC+/-Z) Followed By 12 Weeks Of Weekly Paclitaxel With Or Without Trastuzumab (T+/-H) Followed By Local Therapy Followed By 40 Weeks Of Weekly Trastuzumab Or None In Women With HER-2+ STAGE IIIA, IIIB OR REGIONAL STAGE IV BREAST CANCER",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "National Cancer Institute (NCI)",
+      "conditions": [
+        "Cardiac Toxicity",
+        "Inflammatory Breast Cancer",
+        "Stage IIIA Breast Cancer",
+        "Stage IIIB Breast Cancer",
+        "Stage IV Breast Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "dexrazoxane hydrochloride"
+        },
+        {
+          "type": "DRUG",
+          "name": "doxorubicin hydrochloride"
+        },
+        {
+          "type": "DRUG",
+          "name": "cyclophosphamide"
+        },
+        {
+          "type": "DRUG",
+          "name": "paclitaxel"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "trastuzumab"
+        },
+        {
+          "type": "PROCEDURE",
+          "name": "therapeutic conventional surgery"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00016289",
+      "brief_title": "Interleukin-12 in Treating Patients With Ovarian Epithelial Cancer or Primary Peritoneal Cancer",
+      "official_title": "Phase II Study of Intraperitoneal Recombinant Human Interleukin-12 (rhIL-12) in Patients With Peritoneal Carcinomatosis (Residual Disease < 1cm) Associated With Ovarian Epithelial Cancer or Primary Peritoneal Carcinoma",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "National Cancer Institute (NCI)",
+      "conditions": [
+        "Primary Peritoneal Cavity Cancer",
+        "Recurrent Ovarian Epithelial Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "recombinant interleukin-12"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00145262",
+      "brief_title": "TACT-NAGOYA: Therapeutic Angiogenesis Using Cell Transplantation",
+      "official_title": "Therapeutic Angiogenesis Using Cell Transplantation (TACT) Study at Nagoya",
+      "overall_status": "UNKNOWN",
+      "phases": [],
+      "lead_sponsor": "Nagoya University",
+      "conditions": [
+        "Buerger Disease",
+        "Arteriosclerosis Obliterans"
+      ],
+      "interventions": [
+        {
+          "type": "PROCEDURE",
+          "name": "Autologous Bone Marrow Mononuclear Cell Implantation"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00149227",
+      "brief_title": "Add-on Effects of Valsartan on Morbi- Mortality (KYOTO HEART Study)",
+      "official_title": "Add-on Effects of Valsartan on Morbi- Mortality in High Risk Hypertension",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE4"
+      ],
+      "lead_sponsor": "Kyoto Prefectural University of Medicine",
+      "conditions": [
+        "Hypertension",
+        "Ischemic Heart Disease",
+        "Congestive Heart Failure",
+        "Stroke"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Valsartan"
+        },
+        {
+          "type": "DRUG",
+          "name": "Non-ARB"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00300833",
+      "brief_title": "Treating Acute MI Patients With Aggrastat on Their Way to Hospital",
+      "official_title": null,
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE4"
+      ],
+      "lead_sponsor": "The Baruch Padeh Medical Center, Poriya",
+      "conditions": [
+        "Acute Myocardial Infarction"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Tirofiban"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00413452",
+      "brief_title": "Etanercept SFP in RA Patients",
+      "official_title": "Open-Label Study to Assess the Safety and Immunogenicity of Etanercept SFP When Administered to Subjects Diagnosed With Rheumatoid Arthritis.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Amgen",
+      "conditions": [
+        "Rheumatoid Arthritis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Etanercept"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00469560",
+      "brief_title": "Safety, Tolerability, and Efficacy of Deferasirox in MDS",
+      "official_title": "Open Label, Multicenter Study to Evaluate Safety/Tolerability and Efficacy of Deferasirox (ICL670) in Myelodysplastic Syndrome Patients With Chronic Transfusional Hemosiderosis.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Gruppo Italiano Malattie EMatologiche dell'Adulto",
+      "conditions": [
+        "Myelodysplastic Syndromes",
+        "Hemosiderosis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Deferasirox"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00727038",
+      "brief_title": "Lucentis for New Onset Neovascular Glaucoma",
+      "official_title": "Randomized Controlled Trial of Lucentis in the Management of New Onset Neovascular Glaucoma",
+      "overall_status": "WITHDRAWN",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "University of Illinois Chicago",
+      "conditions": [
+        "Glaucoma",
+        "New Onset Glaucoma",
+        "Neovascular Glaucoma",
+        "New Onset Neovascular Glaucoma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Ranibizumab (Lucentis)"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT00879528",
+      "brief_title": "Consolidation PET-based and Donor-based After Salvage Therapy in Patients With HL in Relapse or Refractory",
+      "official_title": "Consolidation PET-based and Donor-based After Salvage Therapy in Patients With Hodgkin Lymphoma in Relapse or Refractory",
+      "overall_status": "TERMINATED",
+      "phases": [],
+      "lead_sponsor": "Fondazione Italiana Linfomi - ETS",
+      "conditions": [
+        "Hodgkin's Lymphoma"
+      ],
+      "interventions": [
+        {
+          "type": "OTHER",
+          "name": "Patients with negative PET after salvage therapy"
+        },
+        {
+          "type": "OTHER",
+          "name": "Patients with positive PET after salvage therapy"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00899704",
+      "brief_title": "Biomarkers in Tissue Samples From Patients Who Have Undergone Neck Dissection for Oral Cancer",
+      "official_title": "Molecular Mechanisms of OSCC Tumor Invasion",
+      "overall_status": "WITHDRAWN",
+      "phases": [],
+      "lead_sponsor": "Alliance for Clinical Trials in Oncology",
+      "conditions": [
+        "Head and Neck Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "GENETIC",
+          "name": "microarray analysis"
+        },
+        {
+          "type": "GENETIC",
+          "name": "allele-specific oligonucleotide real-time quantitative polymerase chain reaction"
+        },
+        {
+          "type": "OTHER",
+          "name": "diagnostic laboratory biomarker analysis"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00907348",
+      "brief_title": "Prospective Multicenter Dose Finding Phase II Pilot Trial to Evaluate Efficacy and Safety of LR-CHOP21 for Elderly Patients With Untreated Diffuse Large B Cell Lymphoma",
+      "official_title": "Prospective Multicenter Dose Finding Phase II Pilot Trial to Evaluate Efficacy and Safety of Treatment With Lenalidomide Plus R-CHOP21 (LR-CHOP21) for Elderly Patients With Untreated Diffuse Large B Cell Lymphoma (DLBCL)",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Fondazione Italiana Linfomi - ETS",
+      "conditions": [
+        "Non Hodgkin Lymphoma",
+        "Follicular Lymphoma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "LR-CHOP21"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT00969904",
+      "brief_title": "Pilot Study to Assess the Effect of High Dose N-acetylcysteine (NAC) in Chronic Obstructive Pulmonary Disease (COPD) Patients",
+      "official_title": "Double Blind, Randomized, Placebo-controlled, Two-way Crossover, Pilot Study to Assess the Effect of High Dose N-acetylcysteine on Small Airways and on Inflammation and Oxidative Stress in COPD Patients.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE4"
+      ],
+      "lead_sponsor": "University Hospital, Antwerp",
+      "conditions": [
+        "COPD"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "N-acetylcysteine"
+        },
+        {
+          "type": "DRUG",
+          "name": "placebo"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT01188785",
+      "brief_title": "Phase I - Escalating Dose Study of siG12D LODER (Local Drug EluteR) in Patients With Locally Advanced Adenocarcinoma of the Pancreas, and a Single Dose Study of siG12D LODER (Local Drug EluteR) in Patients With Non-operable Adenocarcinoma of the Pancreas",
+      "official_title": "Phase I - Escalating Dose Study of siG12D LODER (Local Drug EluteR) in Patients With Locally Advanced Adenocarcinoma of the Pancreas, and a Single Dose Study of siG12D LODER (Local Drug EluteR) in Patients With Non-operable Adenocarcinoma of the Pancreas",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "Silenseed Ltd",
+      "conditions": [
+        "Pancreatic Ductal Adenocarcinoma",
+        "Pancreatic Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "siG12D LODER"
+        }
+      ],
+      "matched_query": "KRAS G12D exosome OR LODER"
+    },
+    {
+      "nct_id": "NCT01219608",
+      "brief_title": "Iranian Intensive Care Unit (ICU) Glutamine Study",
+      "official_title": "Iranian Intensive Care Unit (ICU) Glutamine Study",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "Shahid Beheshti University of Medical Sciences",
+      "conditions": [
+        "Trauma Patients in ICU"
+      ],
+      "interventions": [
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "Glutamine 0.5 g/kg/day"
+        },
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "Glutamine 1 g/kg/day"
+        },
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "Enteral Nutrition"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT01676259",
+      "brief_title": "A Phase 2 Study of siG12D LODER in Combination With Chemotherapy in Patients With Locally Advanced Pancreatic Cancer",
+      "official_title": "A Prospective, Multinational, Multi-Center, Phase 2, Single-Arm, Open-Label Study Evaluating the Efficacy, Safety and Tolerability of siG12D-LODER in Combination With Standard of Care Chemotherapy in the Treatment of Patients With Locally Advanced Pancreatic Cancer",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Silenseed Ltd",
+      "conditions": [
+        "Pancreatic Ductal Adenocarcinoma",
+        "Pancreatic Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "siG12D-LODER"
+        },
+        {
+          "type": "DRUG",
+          "name": "Gemcitabine+nab-Paclitaxel"
+        },
+        {
+          "type": "DRUG",
+          "name": "Folfirinox"
+        }
+      ],
+      "matched_query": "KRAS G12D exosome OR LODER"
+    },
+    {
+      "nct_id": "NCT01764880",
+      "brief_title": "SST0001 (Roneparstat) in Advanced Multiple Myeloma",
+      "official_title": "Phase I Dose Finding Study Assessing Safety and Tolerability of SST0001 in Advanced Multiple Myeloma.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "Sigma Tau Research Switzerland SA",
+      "conditions": [
+        "Multiple Myeloma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "SST0001 (Roneparstat)"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT02063126",
+      "brief_title": "Clinical Trial to Measure the Maximun HR After ReConnect ® Supplementation vs. Placebo in CFS.",
+      "official_title": "A Randomized, Double-blind, Placebo-controlled, Comparative Clinical Trial to Measure the Maximun Heart Rate During a Cycle Ergometer Test After ReConnect® Supplementation in CFS.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "lead_sponsor": "Hospital Universitari Vall d'Hebron Research Institute",
+      "conditions": [
+        "Chronic Fatigue Syndrome"
+      ],
+      "interventions": [
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "ReConnect (NADH plus CoQ10)"
+        },
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "placebo"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT02130804",
+      "brief_title": "Using Salsalate to Target Adipocyte Macrophage Infiltration",
+      "official_title": "Using Salsalate to Target Adipocyte Macrophage Infiltration and Reverse Metabolic Disease Risk in Obese Hispanic Young Adults",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "University of Southern California",
+      "conditions": [
+        "Diabetes Risk"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Salsalate (4 g/day)"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo (4 g/day)"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT02222155",
+      "brief_title": "Clinical Trial to Evaluate Safety and Efficacy of CCX168 in ANCA-Associated Vasculitis",
+      "official_title": "A Randomized, Double-Blind, Placebo-Controlled, Dose Assessment Phase 2 Study to Evaluate the Safety and Efficacy of CCX168 in Subjects With Anti-Neutrophil Cytoplasmic Antibody (ANCA)-Associated Vasculitis",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Amgen",
+      "conditions": [
+        "ANCA-associated Vasculitis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "CCX168 10 mg, twice daily, plus cyclophosphamide/rituximab plus glucocorticoids"
+        },
+        {
+          "type": "DRUG",
+          "name": "CCX168 30 mg, twice daily, cyclophosphamide/rituximab plus glucocorticoids"
+        },
+        {
+          "type": "OTHER",
+          "name": "Placebo, twice daily, plus cyclophosphamide/rituximab plus glucocorticoids"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT02401243",
+      "brief_title": "Study of Two Titration Algorithms With Insulin Glargine 300 Units/mL in Type 2 Diabetes Mellitus Patients",
+      "official_title": "A Pilot Descriptive Canadian, Multicenter, Open-label, Randomized Study of Two Titration Algorithms With Insulin Glargine 300 Units/mL in Type 2 Diabetes Mellitus Patients",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Sanofi",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "INSULIN GLARGINE (U300)"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT02726269",
+      "brief_title": "Triple Therapy Versus Levofloxacin-based Therapy for Helicobacter Pylori Eradication in Mexico.",
+      "official_title": "Helicobacter Pylori Eradication in Mexico With a Levofloxacin-containing Scheme Versus Clarithromycin-based Triple Therapy: a Randomized, Open-label, Non-inferiority, Phase 3b Trial.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Asofarma de México S.A de C.V.",
+      "conditions": [
+        "Helicobacter Pylori Gastritis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "CLA (Clarithro+Lanso+Amoxi)"
+        },
+        {
+          "type": "DRUG",
+          "name": "PLA (Panto+Levoflox+Azithro)"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT02974556",
+      "brief_title": "Proactive Management of Endoperitoneal Spread in Colonic Cancer",
+      "official_title": "Proactive Management of Endoperitoneal Spread in Colonic Cancer",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "University of Roma La Sapienza",
+      "conditions": [
+        "Colon Cancer",
+        "Intraperitoneal Rectal Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "PROCEDURE",
+          "name": "Standard surgical treatment"
+        },
+        {
+          "type": "PROCEDURE",
+          "name": "Proactive management"
+        },
+        {
+          "type": "DRUG",
+          "name": "Standard adjuvant systemic chemotherapy"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT03037086",
+      "brief_title": "Asia PDL1 Study Among NSCLC Patients",
+      "official_title": "A Retrospective Non-Interventional Study of PD-L1 Prevalence and Clinical Outcomes for Non-Small Cell Lung Cancer in Asia-Pacific",
+      "overall_status": "COMPLETED",
+      "phases": [],
+      "lead_sponsor": "AstraZeneca",
+      "conditions": [
+        "Locally Advanced or Metastatic NSCLC"
+      ],
+      "interventions": [],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT03229590",
+      "brief_title": "Slipped Capital Femoral Epiphysis Treatment",
+      "official_title": "Safe Surgical Dislocation in Slipped Capital Femoral Epiphysis",
+      "overall_status": "UNKNOWN",
+      "phases": [],
+      "lead_sponsor": "Assiut University",
+      "conditions": [
+        "SCFE"
+      ],
+      "interventions": [
+        {
+          "type": "PROCEDURE",
+          "name": "Surgical dislocation"
+        }
+      ],
+      "matched_query": "KRAS G12D exosome OR LODER"
+    },
+    {
+      "nct_id": "NCT03608631",
+      "brief_title": "iExosomes in Treating Participants With Metastatic Pancreas Cancer With KrasG12D Mutation",
+      "official_title": "Phase I Study of Mesenchymal Stromal Cells-Derived Exosomes With KrasG12D siRNA for Metastatic Pancreas Cancer Patients Harboring KrasG12D Mutation",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "M.D. Anderson Cancer Center",
+      "conditions": [
+        "KRAS NP_004976.2:p.G12D",
+        "Metastatic Pancreatic Adenocarcinoma",
+        "Pancreatic Ductal Adenocarcinoma",
+        "Stage IV Pancreatic Cancer AJCC v8"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Mesenchymal Stromal Cells-derived Exosomes with KRAS G12D siRNA"
+        }
+      ],
+      "matched_query": "KRAS G12D siRNA"
+    },
+    {
+      "nct_id": "NCT03647852",
+      "brief_title": "Clinical Study on Strategy for Refractory Henoch-Schönlein Purpura",
+      "official_title": "Clinical Study on Strategy for Refractory Henoch-Schönlein Purpura",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "Children's Hospital of Fudan University",
+      "conditions": [
+        "Henoch-Schönlein Purpura"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Methylprednisolone"
+        },
+        {
+          "type": "DRUG",
+          "name": "IVIG"
+        },
+        {
+          "type": "DRUG",
+          "name": "other basic supportive treatment"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT03672318",
+      "brief_title": "Study of ATLCAR.CD138 Cells for Relapsed/Refractory Multiple Myeloma",
+      "official_title": "Phase I Study of Autologous CAR T-Cells Targeting the CD138 Antigen for Relapsed or Refractory Multiple Myeloma",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "UNC Lineberger Comprehensive Cancer Center",
+      "conditions": [
+        "Multiple Myeloma",
+        "Immune System Diseases"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "CAR138 T Cells"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT03948763",
+      "brief_title": "A Study of mRNA-5671/V941 as Monotherapy and in Combination With Pembrolizumab (V941-001)",
+      "official_title": "A Phase 1, Open-Label, Multicenter Study to Assess the Safety and Tolerability of mRNA-5671/V941 as a Monotherapy and in Combination With Pembrolizumab in Participants With KRAS Mutant Advanced or Metastatic Non-Small Cell Lung Cancer, Colorectal Cancer or Pancreatic Adenocarcinoma",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "Merck Sharp & Dohme LLC",
+      "conditions": [
+        "Neoplasms",
+        "Carcinoma, Non-Small-Cell Lung",
+        "Pancreatic Neoplasms",
+        "Colorectal Neoplasms"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "V941"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "Pembrolizumab"
+        }
+      ],
+      "matched_query": "KRAS G12D mRNA"
+    },
+    {
+      "nct_id": "NCT04157738",
+      "brief_title": "A Study of Rapid-Acting Mealtime Insulin in Children and Adolescents With Newly Diagnosed Type 1 Diabetes Mellitus",
+      "official_title": "Fixed Dose for Fixed Carbohydrates vs. Variable Dosing for Variable Carbohydrates: A Study of Rapid-Acting Mealtime Insulin in Children and Adolescents With Newly Diagnosed Type 1 Diabetes Mellitus.",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE4"
+      ],
+      "lead_sponsor": "Emory University",
+      "conditions": [
+        "Diabetes Mellitus",
+        "Type 1 Diabetes"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Rapid-Acting Insulin"
+        },
+        {
+          "type": "DRUG",
+          "name": "Long acting insulin"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT04466904",
+      "brief_title": "Multiple-dose Tolerability and Pharmacokinetic of IBI362 in Chinese Patients With T2DM",
+      "official_title": "A Multiple Dose Human Tolerability and Pharmacokinetic Study of IBI362 in Chinese Patients With Type 2 Diabetes Mellitus and Poor Glycemic Control",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "IBI362"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo"
+        },
+        {
+          "type": "DRUG",
+          "name": "Dulaglutide"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT04469855",
+      "brief_title": "Post-Marketing Surveillance (Special Use-results Surveillance) on Long-term Use With Ozempic®",
+      "official_title": "Post-Marketing Surveillance (Special Use-results Surveillance) on Long-term Use With Ozempic®. A Multi-centre, Open-label, Non-interventional Post-marketing Study to Investigate the Long-term Safety and Effectiveness of Ozempic® (Semaglutide) in Japanese Patients With Type 2 Diabetes Mellitus Under Normal Clinical Practice Condition",
+      "overall_status": "COMPLETED",
+      "phases": [],
+      "lead_sponsor": "Novo Nordisk A/S",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "semaglutide"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT04931862",
+      "brief_title": "Study of WVE-004 in Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
+      "official_title": "A Multicenter, Randomized, Double-blind, Placebo-controlled, Phase 1b/2a Study of WVE-004 Administered Intrathecally to Patients With C9orf72-associated Amyotrophic Lateral Sclerosis (ALS) or Frontotemporal Dementia (FTD)",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "Wave Life Sciences USA, Inc.",
+      "conditions": [
+        "ALS",
+        "FTD"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "WVE-004"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT05136976",
+      "brief_title": "Rituximab Therapy in Anti-Myelin Associated Glycoprotein Patients With Characteristics of Good Responders",
+      "official_title": "Rituximab Therapy in Anti-Myelin Associated Glycoprotein Patients With Characteristics of Good Responders:",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Centre Hospitalier Universitaire de Saint Etienne",
+      "conditions": [
+        "Anti-MAG Neuropathy"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Rituximab infusion"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo infusion"
+        },
+        {
+          "type": "DRUG",
+          "name": "Premedications"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT05169684",
+      "brief_title": "A Study of BMS-986218 or BMS-986218 Plus Nivolumab in Combination With Docetaxel in Participants With Metastatic Castration-resistant Prostate Cancer",
+      "official_title": "A Phase 2, Open-label, Randomized Controlled Trial of BMS-986218 or BMS-986218 Plus Nivolumab in Combination With Docetaxel in Participants With Metastatic Castration-resistant Prostate Cancer",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Bristol-Myers Squibb",
+      "conditions": [
+        "Prostatic Neoplasms, Castration-Resistant"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "BMS-986218"
+        },
+        {
+          "type": "DRUG",
+          "name": "Docetaxel"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "Nivolumab"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT05375604",
+      "brief_title": "A Study of exoASO-STAT6 (CDK-004) in Patients With Advanced Hepatocellular Carcinoma (HCC) and Patients With Liver Metastases From EIther Primary Gastric Cancer or Colorectal Cancer (CRC)",
+      "official_title": "Phase 1 Study of Macrophage Reprogramming Agent, exoASO-STAT6 (CDK-004), in Patients With Advanced Hepatocellular Carcinoma (HCC) and Patients With Liver Metastases From Either Primary Gastric Cancer or Colorectal Cancer (CRC)",
+      "overall_status": "TERMINATED",
+      "phases": [
+        "PHASE1"
+      ],
+      "lead_sponsor": "Codiak BioSciences",
+      "conditions": [
+        "Advanced Hepatocellular Carcinoma (HCC)",
+        "Gastric Cancer Metastatic to Liver",
+        "Colorectal Cancer Metastatic to Liver"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "CDK-004"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT05816785",
+      "brief_title": "Pilot Study of Imatinib Cetuximab Combo for H & N Cancer",
+      "official_title": "A Pilot Window of Opportunity Study of Imatinib in Combination With Cetuximab in Patients With Squamous Cell Carcinomas of the Head and Neck",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "lead_sponsor": "University of Wisconsin, Madison",
+      "conditions": [
+        "Head and Neck Cancer",
+        "Squamous Cell Carcinoma of Head and Neck"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Cetuximab"
+        },
+        {
+          "type": "DRUG",
+          "name": "Imatinib"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT06219616",
+      "brief_title": "Prediction of BK Virus Reactivation in Kidney Transplant Recipient",
+      "official_title": "Prediction of BK Virus Infection by Flow Cytometric Analysis of BK Virus-specific T Cell Responses in Kidney Transplant Recipients",
+      "overall_status": "COMPLETED",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "King Chulalongkorn Memorial Hospital",
+      "conditions": [
+        "Kidney Transplant Infection",
+        "BK Virus Infection",
+        "BK Virus Nephropathy"
+      ],
+      "interventions": [
+        {
+          "type": "DIAGNOSTIC_TEST",
+          "name": "BKV immune monitoring"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT06314490",
+      "brief_title": "Personalized Antisense Oligonucleotide Therapy for Rare Pediatric Genetic Disease: SCN2A",
+      "official_title": "Personalized Antisense Oligonucleotide Therapy for Rare Pediatric Genetic Disease: SCN2A",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "University of California, San Diego",
+      "conditions": [
+        "Genetic Disease"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "nL-SCN2A-002"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT06392126",
+      "brief_title": "Personalized Antisense Oligonucleotide Therapy for A Single Participant With CHCHD10 ALS",
+      "official_title": "An Open-label Study of an Experimental Antisense Oligonucleotide Treatment for a Single Participant With Amyotrophic Lateral Sclerosis (ALS) Due to a Pathogenic Variant in CHCHD10",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "n-Lorem Foundation",
+      "conditions": [
+        "Amyotrophic Lateral Sclerosis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "nL-CHCHD-001"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT06451172",
+      "brief_title": "Novel Antisense Oligonucleotide Eye Drops for Treating Antibiotic-Resistant Bacterial Keratitis",
+      "official_title": "Novel Antisense Oligonucleotide Eye Drops for Treating Antibiotic-Resistant Bacterial Keratitis",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "lead_sponsor": "Eye & ENT Hospital of Fudan University",
+      "conditions": [
+        "Bacterial Keratitis",
+        "Antibiotic-resistant Bacteria",
+        "Infections, Bacterial",
+        "Corneal Diseases",
+        "Eye Diseases"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "ASO"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT06475469",
+      "brief_title": "Description of the Immune Deficiency in Patients With Untreated Chronic Lymphocytic Leukemia and Search for Predictive Factors of Infectious Risk",
+      "official_title": "Description of the Immune Deficiency in Patients With Untreated Chronic Lymphocytic Leukemia and Search for Predictive Factors of Infectious Risk",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "CHU de Reims",
+      "conditions": [
+        "Chronic Lymphocytic Leukemia"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "Blood sampling & Chest CT without injection"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT06496373",
+      "brief_title": "Clinical Study of mRNA Vaccine Combined With PD-1 Inhibitor as Adjuvant Therapy for Postoperative Pancreatic Cancer",
+      "official_title": "Clinical Study of XP-004 Personlaized mRNA Vaccine Combined With PD-1 Inhibitor as Adjuvant Therapy for Postoperative Pancreatic Cancer",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "lead_sponsor": "Ruijin Hospital",
+      "conditions": [
+        "Pancreatic Cancer Resectable",
+        "Chemotherapy-intolerant"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "Fixed neoantigen tumor vaccine"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "personalized neoantigen tumor vaccine"
+        },
+        {
+          "type": "DRUG",
+          "name": "PD-1 inhibitor"
+        }
+      ],
+      "matched_query": "KRAS G12D mRNA"
+    },
+    {
+      "nct_id": "NCT06692452",
+      "brief_title": "Tazemetostat Plus CHOP in 1L T-cell Lymphoma",
+      "official_title": "A Phase II Study of Tazemetostat in Combination With CHOP for Previously Untreated T Cell Lymphoma",
+      "overall_status": "WITHDRAWN",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Eric Jacobsen, MD",
+      "conditions": [
+        "Lymphoma",
+        "Peripheral T Cell Lymphoma",
+        "Angioimmunoblastic T-cell Lymphoma",
+        "Enteropathy-Associated T-Cell Lymphoma",
+        "Monomorphic Epitheliotropic Intestinal T-Cell Lymphoma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Tazemetostat"
+        },
+        {
+          "type": "DRUG",
+          "name": "Doxorubicin"
+        },
+        {
+          "type": "DRUG",
+          "name": "Vincristine"
+        },
+        {
+          "type": "DRUG",
+          "name": "Prednisone"
+        },
+        {
+          "type": "DRUG",
+          "name": "Cytoxan"
+        },
+        {
+          "type": "DRUG",
+          "name": "Carmustine"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT06701604",
+      "brief_title": "Changes in Amino Acid Absorption After Adding a Probiotic to an Acute Protein Feeding",
+      "official_title": "Comparative Differences of Amino Acid Appearance with Milk Protein Ingestion with and Without Probiotic Supplementation",
+      "overall_status": "UNKNOWN",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "The Archer-Daniels-Midland Company",
+      "conditions": [
+        "Amino Acid Absorption",
+        "Probiotic"
+      ],
+      "interventions": [
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "Single Strain Probiotic + Milk Protein"
+        },
+        {
+          "type": "DIETARY_SUPPLEMENT",
+          "name": "Placebo + Milk Protein"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT06872892",
+      "brief_title": "The AIRTIVITY™ Study: A Study to Find Out Whether BI 1291583 Helps People With Bronchiectasis",
+      "official_title": "A Phase III, Randomised, Double-blind, Placebo-controlled Study to Assess the Efficacy, Safety, and Tolerability of BI 1291583 2.5 mg Administered Once Daily for up to 76 Weeks in Patients With Bronchiectasis (The AIRTIVITY™ Study)",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Bronchiectasis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "BI 1291583"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo matching BI 1291583"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07095686",
+      "brief_title": "Personalized Antisense Oligonucleotide for Participants With CHCHD10 ALS",
+      "official_title": "An Open-Label Study of an Experimental Antisense Oligonucleotide Treatment for Amyotrophic Lateral Sclerosis (ALS) Due to an Arg15Leu Pathogenic Variant in CHCHD10",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "n-Lorem Foundation",
+      "conditions": [
+        "Amyotrophic Lateral Sclerosis"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "nL-CHCHD-001"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07145450",
+      "brief_title": "Master Protocol of TCR-modified T Cell Therapy Targeting HLA-restricted KRAS Antigen Administered in Adult Patients With Metastatic or Locally Advanced PDAC",
+      "official_title": "Phase 1/2 Master Protocol for Open-Label, Multi-Centre, Single-Arm Sub-Studies, First in Human Clinical Studies of TCR-T Therapy (Autologous TCR- Modified T-Cell Therapy) Targeting Mutated Kirsten Rat Sarcoma (mutKRAS) Administered in Metastatic or Locally Advanced Pancreatic Ductal Adenocarcinoma (PDAC) Adult Patients With Specific mutKRAS and Human Leukocyte Antigen (HLA) Genotypes",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "Anocca AB",
+      "conditions": [
+        "PDAC"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "ANOC-001 (TCR-T cells targeting KRAS G12V mutation presented by specific HLA alleles)"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "ANOC-002 (TCR-T cells targeting KRAS G12V mutation presented by specific HLA alleles)"
+        },
+        {
+          "type": "BIOLOGICAL",
+          "name": "ANOC-003 (TCR-T cells targeting KRAS G12D mutation presented by specific HLA alleles)"
+        }
+      ],
+      "matched_query": "KRAS G12D exosome OR LODER"
+    },
+    {
+      "nct_id": "NCT07209332",
+      "brief_title": "Open-Label Extension Study of WVE-N531 in Patients With Duchenne Muscular Dystrophy",
+      "official_title": "An Open-Label Extension Study to Investigate the Long-term Safety, Tolerability, Pharmacokinetics, and Efficacy of WVE-N531 in Patients With Duchenne Muscular Dystrophy Who Participated in Another Study of WVE-N531",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Wave Life Sciences USA, Inc.",
+      "conditions": [
+        "Duchenne Muscular Dystrophy"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "WVE-N531"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07219173",
+      "brief_title": "A Study to Evaluate Brenipatide Compared With Placebo in Adult Participants With Uncontrolled Moderate to Severe Asthma",
+      "official_title": "A Phase 2, Multicenter, Randomized, Double-blind, 52-week Study, to Investigate the Efficacy and Safety of Brenipatide Compared With Placebo for the Treatment of Adult Participants With Uncontrolled Moderate to Severe Asthma",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "Eli Lilly and Company",
+      "conditions": [
+        "Asthma"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Brenipatide"
+        },
+        {
+          "type": "DRUG",
+          "name": "Brenipatide"
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07220135",
+      "brief_title": "Trial of Neoadjuvant THP vs TCHP for HER2-Amplified/Positive Breast Cancer",
+      "official_title": "A Randomized Trial of Neoadjuvant THP vs TCHP for HER2-amplified/Positive Breast Cancer (NeoTHERa)",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "lead_sponsor": "University of Kansas Medical Center",
+      "conditions": [
+        "Breast Cancer"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Carboplatin"
+        },
+        {
+          "type": "DRUG",
+          "name": "Docetaxel"
+        },
+        {
+          "type": "DRUG",
+          "name": "Trastuzumab (or biosimilar)"
+        },
+        {
+          "type": "DRUG",
+          "name": "Pertuzumab (or biosimilar)"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT07222852",
+      "brief_title": "Cardiovascular Protection After Preeclampsia With Enalapril",
+      "official_title": "Cardiovascular Protection After Preeclampsia With Enalapril",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "lead_sponsor": "Women and Infants Hospital of Rhode Island",
+      "conditions": [
+        "Preeclampsia",
+        "Hypertensive Disorder of Pregnancy",
+        "Hypertension",
+        "Gestational Hypertension",
+        "Gestational Hypertension After Childbirth"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Enalapril"
+        },
+        {
+          "type": "OTHER",
+          "name": "Standard treatment"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    },
+    {
+      "nct_id": "NCT07363603",
+      "brief_title": "Tianasen (ASO-GNAO1) for GNAO1-Encephalopathy With Epilepsy and Movement Disorders.",
+      "official_title": "An Open-Label, Non-Randomized Study to Evaluate the Efficacy and Safety of ASO-GNAO1 (Tianasen) in Patients With GNAO1-Encephalopathy With Epilepsy and Movement Disorders Following Repeated Intrathecal Dose Escalation.",
+      "overall_status": "RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "Pirogov Russian National Research Medical University",
+      "conditions": [
+        "GNAO1",
+        "Epilepsy",
+        "Hyperkinesis"
+      ],
+      "interventions": [
+        {
+          "type": "BIOLOGICAL",
+          "name": "Antisense oligonucleotide treatment (ASO)"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07588581",
+      "brief_title": "Personalized Antisense Oligonucleotide for A Single Participant With UBTF Gene Mutation",
+      "official_title": "An Open-label Single Center, Single Participant Study of an Experimental Antisense Oligonucleotide Treatment for Childhood-Onset Neurodegeneration With Brain Atrophy (CONDBA) Caused by UBTF Gene Mutation",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "lead_sponsor": "n-Lorem Foundation",
+      "conditions": [
+        "Childhood-Onset Neurodegeneration With Brain Atrophy (CONDBA)"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "nL-UBTF-001"
+        }
+      ],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07873697",
+      "brief_title": "Association Between Periodontitis and Dry Eye Disease: A Cross-Sectional Study",
+      "official_title": "Association Between Periodontitis and Dry Eye Disease: A Cross-Sectional Study",
+      "overall_status": "RECRUITING",
+      "phases": [],
+      "lead_sponsor": "University of Sulaimani",
+      "conditions": [
+        "Periodontitis",
+        "Dry Eye Disease (DED)"
+      ],
+      "interventions": [],
+      "matched_query": "KRAS G12D antisense OR ASO"
+    },
+    {
+      "nct_id": "NCT07892638",
+      "brief_title": "NON-SURGİCAL PERİODONTAL THERAPY WİTH L-ARGİNİNE",
+      "official_title": "Evaluation of the Clinical, Biochemical, and Radiographic Effects of Adjunctive Local Subgingival L-Arginine Solution Application to Non-Surgical Periodontal Therapy: A Randomized Controlled Clinical Trial",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "lead_sponsor": "Alanya Alaaddin Keykubat University",
+      "conditions": [
+        "Periodontal Disease",
+        "Periodontal Diseases"
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "L-arginine 0.8% subgingival irrigation"
+        },
+        {
+          "type": "OTHER",
+          "name": "Saline 0.9% subgingival irrigation (placebo)"
+        },
+        {
+          "type": "PROCEDURE",
+          "name": "Scaling and root planing"
+        }
+      ],
+      "matched_query": "KRAS G12V mRNA OR peptide"
+    }
+  ]
+}

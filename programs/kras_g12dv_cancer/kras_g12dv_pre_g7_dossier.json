@@ -1,0 +1,803 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-KRAS-G12DV-PREG7-205735a7c5e7",
+  "created_at": "2026-12-26T16:40:00Z",
+  "source": {
+    "component": "craftbio_rna.kras_g12dv_program",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "cancer"
+    ],
+    "human_targets": [
+      "KRAS"
+    ],
+    "modalities": [
+      "sirna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Ensembl GRCh38 (465,769 transcripts) KRAS4B/KRAS4A + Option B B3/B4 + ClinicalTrials.gov v2 + EuropePMC",
+    "url_or_path": "programs/kras_g12dv_cancer/snapshots/grch38_465k_kras_offtarget_screen.json",
+    "version": "1.0.0",
+    "sha256": "205735a7c5e71902fe297365b192cb462f18c8da6ebd9b6f6b1fe862f5fc89c3",
+    "date": "2026-12-26T16:40:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-kras-g12dv-pre-g7/1.0",
+    "generated_at": "2026-12-26T16:40:00Z",
+    "synthetic_pilot": false,
+    "indication": "cancer",
+    "human_target": "KRAS",
+    "isoform_summary": {
+      "ensembl_gene_id": "ENSG00000133703.16",
+      "mane_select_kras4b_transcript": "ENST00000311936.8",
+      "kras4a_transcript": "ENST00000256078.10",
+      "n_total_kras_transcripts": 30,
+      "n_protein_coding_with_exon2_codon12": 19,
+      "codon12_wt": "GGT (Gly12)",
+      "codon12_g12d": "GAT (Asp12, c.35G>A)",
+      "codon12_g12v": "GTT (Val12, c.35G>T)"
+    },
+    "summary": {
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "full_grch38_verified": true,
+      "n_proposals_screened": 58,
+      "n_g12d_screened": 29,
+      "n_g12v_screened": 29,
+      "n_zero_offtarget_cleared": 11,
+      "n_paralog_or_pseudogene_collisions_detected": 40,
+      "n_leads_selected": 4,
+      "n_g12d_leads": 2,
+      "n_g12v_leads": 2,
+      "n_unconditional_pass": 0,
+      "all_compliance_gates_passed": true,
+      "all_pbpk_mass_balance_verified": true
+    },
+    "selected_leads": [
+      {
+        "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+        "allele": "G12D",
+        "mutation_hgvs": "c.35G>A",
+        "modality": "sirna",
+        "sequence_5to3": "UCUUGCCUACGCCAUCAGCUC",
+        "snp_guide_pos_1based": 15,
+        "five_prime_u_engineered": false,
+        "grch38_full_465k_offtargets_le2mm": 0,
+        "grch38_paralog_or_pseudogene_hits": [],
+        "empirical_model_id": "MC-OPTB-B3-HUESKEN-SIRNA",
+        "empirical_high_efficacy_prob": 0.8584,
+        "empirical_activity_score": 0.6599,
+        "empirical_ci90": [
+          0.457,
+          0.8628
+        ],
+        "turner_ext_mut_dg_kcal": -41.21,
+        "turner_ext_wt_dg_kcal": -40.65,
+        "allele_discrimination_ddg_wt_minus_mut_kcal": 0.56,
+        "risc_asymmetry_ddg_5_minus_3_kcal": 2.75,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "nuc_innate_immunogenicity": "pass",
+          "nuc_serum_stability_chemistry": "pass",
+          "nuc_grch38_offtarget_specificity": "flag",
+          "nuc_somatic_editing_safety": "not_applicable",
+          "nuc_genotoxicity_reactogenicity": "pass",
+          "nuc_sirna_efficacy_huesken_empirical": "pass",
+          "deliv_lnp_stoichiometry_encapsulation": "pass",
+          "deliv_lnp_endosomal_tropism_safety": "flag"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_t_half_systemic_h": 8.332,
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "n_applicable_guidances": 2,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "KRAS-G12D-SIRNA-P14-5U",
+        "allele": "G12D",
+        "mutation_hgvs": "c.35G>A",
+        "modality": "sirna",
+        "sequence_5to3": "UUUGCCUACGCCAUCAGCUCC",
+        "snp_guide_pos_1based": 14,
+        "five_prime_u_engineered": true,
+        "grch38_full_465k_offtargets_le2mm": 0,
+        "grch38_paralog_or_pseudogene_hits": [],
+        "empirical_model_id": "MC-OPTB-B3-HUESKEN-SIRNA",
+        "empirical_high_efficacy_prob": 0.8528,
+        "empirical_activity_score": 0.6561,
+        "empirical_ci90": [
+          0.4532,
+          0.859
+        ],
+        "turner_ext_mut_dg_kcal": -38.91,
+        "turner_ext_wt_dg_kcal": -38.35,
+        "allele_discrimination_ddg_wt_minus_mut_kcal": 0.56,
+        "risc_asymmetry_ddg_5_minus_3_kcal": 3.99,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "nuc_innate_immunogenicity": "pass",
+          "nuc_serum_stability_chemistry": "pass",
+          "nuc_grch38_offtarget_specificity": "flag",
+          "nuc_somatic_editing_safety": "not_applicable",
+          "nuc_genotoxicity_reactogenicity": "pass",
+          "nuc_sirna_efficacy_huesken_empirical": "pass",
+          "deliv_lnp_stoichiometry_encapsulation": "pass",
+          "deliv_lnp_endosomal_tropism_safety": "flag"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_t_half_systemic_h": 8.332,
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "n_applicable_guidances": 2,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "allele": "G12V",
+        "mutation_hgvs": "c.35G>T",
+        "modality": "sirna",
+        "sequence_5to3": "UUCUUGCCUACGCCAACAGCU",
+        "snp_guide_pos_1based": 16,
+        "five_prime_u_engineered": true,
+        "grch38_full_465k_offtargets_le2mm": 0,
+        "grch38_paralog_or_pseudogene_hits": [],
+        "empirical_model_id": "MC-OPTB-B3-HUESKEN-SIRNA",
+        "empirical_high_efficacy_prob": 0.8726,
+        "empirical_activity_score": 0.6492,
+        "empirical_ci90": [
+          0.4463,
+          0.8521
+        ],
+        "turner_ext_mut_dg_kcal": -38.06,
+        "turner_ext_wt_dg_kcal": -33.13,
+        "allele_discrimination_ddg_wt_minus_mut_kcal": 4.93,
+        "risc_asymmetry_ddg_5_minus_3_kcal": 1.95,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "nuc_innate_immunogenicity": "pass",
+          "nuc_serum_stability_chemistry": "pass",
+          "nuc_grch38_offtarget_specificity": "flag",
+          "nuc_somatic_editing_safety": "not_applicable",
+          "nuc_genotoxicity_reactogenicity": "pass",
+          "nuc_sirna_efficacy_huesken_empirical": "pass",
+          "deliv_lnp_stoichiometry_encapsulation": "pass",
+          "deliv_lnp_endosomal_tropism_safety": "flag"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_t_half_systemic_h": 8.332,
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "n_applicable_guidances": 2,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "KRAS-G12V-SIRNA-P15-NAT",
+        "allele": "G12V",
+        "mutation_hgvs": "c.35G>T",
+        "modality": "sirna",
+        "sequence_5to3": "UCUUGCCUACGCCAACAGCUC",
+        "snp_guide_pos_1based": 15,
+        "five_prime_u_engineered": false,
+        "grch38_full_465k_offtargets_le2mm": 0,
+        "grch38_paralog_or_pseudogene_hits": [],
+        "empirical_model_id": "MC-OPTB-B3-HUESKEN-SIRNA",
+        "empirical_high_efficacy_prob": 0.8584,
+        "empirical_activity_score": 0.6599,
+        "empirical_ci90": [
+          0.457,
+          0.8628
+        ],
+        "turner_ext_mut_dg_kcal": -40.93,
+        "turner_ext_wt_dg_kcal": -36.0,
+        "allele_discrimination_ddg_wt_minus_mut_kcal": 4.93,
+        "risc_asymmetry_ddg_5_minus_3_kcal": 2.75,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "nuc_innate_immunogenicity": "pass",
+          "nuc_serum_stability_chemistry": "pass",
+          "nuc_grch38_offtarget_specificity": "flag",
+          "nuc_somatic_editing_safety": "not_applicable",
+          "nuc_genotoxicity_reactogenicity": "pass",
+          "nuc_sirna_efficacy_huesken_empirical": "pass",
+          "deliv_lnp_stoichiometry_encapsulation": "pass",
+          "deliv_lnp_endosomal_tropism_safety": "flag"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_t_half_systemic_h": 8.332,
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "n_applicable_guidances": 2,
+        "unconditional_pass_issued": false
+      }
+    ],
+    "notable_rejected_offtargets_and_paralogs": [
+      {
+        "proposal_id": "KRAS-G12D-ASO-P09",
+        "allele": "G12D",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 54,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "CELA1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 54 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-SIRNA-P09-NAT",
+        "allele": "G12D",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 54,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "CELA1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 54 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-ASO-P11",
+        "allele": "G12V",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 42,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 42 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-ASO-P12",
+        "allele": "G12V",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 42,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 42 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-SIRNA-P11-NAT",
+        "allele": "G12V",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 42,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 42 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-SIRNA-P12-NAT",
+        "allele": "G12V",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 42,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 42 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-ASO-P10",
+        "allele": "G12V",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 26,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12",
+          "ZNF384"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 26 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-SIRNA-P10-NAT",
+        "allele": "G12V",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 26,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "MED12",
+          "ZNF384"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 26 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-ASO-P12",
+        "allele": "G12D",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 19,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 19 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-SIRNA-P12-NAT",
+        "allele": "G12D",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 19,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 19 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12V-SIRNA-P06-5U",
+        "allele": "G12V",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 18,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "ATF7IP",
+          "KRASP1"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 18 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-ASO-P10",
+        "allele": "G12D",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 12,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 12 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-ASO-P11",
+        "allele": "G12D",
+        "modality": "aso_gapmer",
+        "grch38_non_target_hits_le2mm": 12,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 12 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-SIRNA-P06-5U",
+        "allele": "G12D",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 12,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "KRASP1",
+          "NRDC"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 12 GRCh38 off-target hits <=2mm"
+      },
+      {
+        "proposal_id": "KRAS-G12D-SIRNA-P10-NAT",
+        "allele": "G12D",
+        "modality": "sirna",
+        "grch38_non_target_hits_le2mm": 12,
+        "grch38_paralog_or_pseudogene_hits": [
+          "KRASP1"
+        ],
+        "sample_offtarget_genes": [
+          "BARHL1",
+          "KRASP1",
+          "PHF21B"
+        ],
+        "rejection_reason": "Paralog/pseudogene collision (KRASP1) and/or 12 GRCh38 off-target hits <=2mm"
+      }
+    ],
+    "competitive_and_fto_landscape": {
+      "clinicaltrials_v2_snapshot": "clinicaltrials_kras_g12dv_live.json",
+      "clinicaltrials_v2_sha256": "7032d4b5de1a6f8232325ed726061539a40f679117ebef3df8fc64e1003471f6",
+      "n_clinical_trials_captured": 57,
+      "key_trials_sample": [
+        {
+          "nct_id": "NCT00003552",
+          "brief_title": "Chemotherapy and Peripheral Stem Cell Transplantation in Treating Patients With Metastatic Melanoma",
+          "official_title": "Phase I/II Study of HLA-Matched Peripheral Blood Mobilized Hematopoietic Progenitor Cell Transplantation Followed by Allogeneic T-cell Infusion as Adoptive Immunotherapy in Patients With Metastatic Melanoma",
+          "overall_status": "TERMINATED",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "lead_sponsor": "National Heart, Lung, and Blood Institute (NHLBI)",
+          "conditions": [
+            "Stage IV Melanoma",
+            "Recurrent Melanoma"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "allogeneic lymphocytes"
+            },
+            {
+              "type": "DRUG",
+              "name": "anti-thymocyte globulin"
+            },
+            {
+              "type": "DRUG",
+              "name": "cyclophosphamide"
+            },
+            {
+              "type": "DRUG",
+              "name": "fludarabine"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00004814",
+          "brief_title": "Phase III Randomized, Double-Blind, Placebo-Controlled Study of Copolymer 1 for Relapsing-Remitting Multiple Sclerosis",
+          "official_title": null,
+          "overall_status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "lead_sponsor": "National Center for Research Resources (NCRR)",
+          "conditions": [
+            "Multiple Sclerosis"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "copolymer 1"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00016276",
+          "brief_title": "Combination Chemotherapy, Surgery, and Radiation Therapy With or Without Dexrazoxane and Trastuzumab in Treating Women With Stage III or Stage IV Breast Cancer",
+          "official_title": "A 2X2X2 Factorial Randomized Phase III Trial Of Multimodality Therapy Comparing 4 Cycles Of Doxorubicin And Cyclophosphamide With Or Without Dexrazoxane (AC+/-Z) Followed By 12 Weeks Of Weekly Paclitaxel With Or Without Trastuzumab (T+/-H) Followed By Local Therapy Followed By 40 Weeks Of Weekly Trastuzumab Or None In Women With HER-2+ STAGE IIIA, IIIB OR REGIONAL STAGE IV BREAST CANCER",
+          "overall_status": "TERMINATED",
+          "phases": [
+            "PHASE3"
+          ],
+          "lead_sponsor": "National Cancer Institute (NCI)",
+          "conditions": [
+            "Cardiac Toxicity",
+            "Inflammatory Breast Cancer",
+            "Stage IIIA Breast Cancer",
+            "Stage IIIB Breast Cancer",
+            "Stage IV Breast Cancer"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "dexrazoxane hydrochloride"
+            },
+            {
+              "type": "DRUG",
+              "name": "doxorubicin hydrochloride"
+            },
+            {
+              "type": "DRUG",
+              "name": "cyclophosphamide"
+            },
+            {
+              "type": "DRUG",
+              "name": "paclitaxel"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "trastuzumab"
+            },
+            {
+              "type": "PROCEDURE",
+              "name": "therapeutic conventional surgery"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00016289",
+          "brief_title": "Interleukin-12 in Treating Patients With Ovarian Epithelial Cancer or Primary Peritoneal Cancer",
+          "official_title": "Phase II Study of Intraperitoneal Recombinant Human Interleukin-12 (rhIL-12) in Patients With Peritoneal Carcinomatosis (Residual Disease < 1cm) Associated With Ovarian Epithelial Cancer or Primary Peritoneal Carcinoma",
+          "overall_status": "COMPLETED",
+          "phases": [
+            "PHASE2"
+          ],
+          "lead_sponsor": "National Cancer Institute (NCI)",
+          "conditions": [
+            "Primary Peritoneal Cavity Cancer",
+            "Recurrent Ovarian Epithelial Cancer"
+          ],
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "recombinant interleukin-12"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00145262",
+          "brief_title": "TACT-NAGOYA: Therapeutic Angiogenesis Using Cell Transplantation",
+          "official_title": "Therapeutic Angiogenesis Using Cell Transplantation (TACT) Study at Nagoya",
+          "overall_status": "UNKNOWN",
+          "phases": [],
+          "lead_sponsor": "Nagoya University",
+          "conditions": [
+            "Buerger Disease",
+            "Arteriosclerosis Obliterans"
+          ],
+          "interventions": [
+            {
+              "type": "PROCEDURE",
+              "name": "Autologous Bone Marrow Mononuclear Cell Implantation"
+            }
+          ],
+          "matched_query": "KRAS G12D antisense OR ASO"
+        },
+        {
+          "nct_id": "NCT00149227",
+          "brief_title": "Add-on Effects of Valsartan on Morbi- Mortality (KYOTO HEART Study)",
+          "official_title": "Add-on Effects of Valsartan on Morbi- Mortality in High Risk Hypertension",
+          "overall_status": "COMPLETED",
+          "phases": [
+            "PHASE4"
+          ],
+          "lead_sponsor": "Kyoto Prefectural University of Medicine",
+          "conditions": [
+            "Hypertension",
+            "Ischemic Heart Disease",
+            "Congestive Heart Failure",
+            "Stroke"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Valsartan"
+            },
+            {
+              "type": "DRUG",
+              "name": "Non-ARB"
+            }
+          ],
+          "matched_query": "KRAS G12D antisense OR ASO"
+        },
+        {
+          "nct_id": "NCT00300833",
+          "brief_title": "Treating Acute MI Patients With Aggrastat on Their Way to Hospital",
+          "official_title": null,
+          "overall_status": "UNKNOWN",
+          "phases": [
+            "PHASE4"
+          ],
+          "lead_sponsor": "The Baruch Padeh Medical Center, Poriya",
+          "conditions": [
+            "Acute Myocardial Infarction"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Tirofiban"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00413452",
+          "brief_title": "Etanercept SFP in RA Patients",
+          "official_title": "Open-Label Study to Assess the Safety and Immunogenicity of Etanercept SFP When Administered to Subjects Diagnosed With Rheumatoid Arthritis.",
+          "overall_status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "lead_sponsor": "Amgen",
+          "conditions": [
+            "Rheumatoid Arthritis"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Etanercept"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        },
+        {
+          "nct_id": "NCT00469560",
+          "brief_title": "Safety, Tolerability, and Efficacy of Deferasirox in MDS",
+          "official_title": "Open Label, Multicenter Study to Evaluate Safety/Tolerability and Efficacy of Deferasirox (ICL670) in Myelodysplastic Syndrome Patients With Chronic Transfusional Hemosiderosis.",
+          "overall_status": "COMPLETED",
+          "phases": [
+            "PHASE3"
+          ],
+          "lead_sponsor": "Gruppo Italiano Malattie EMatologiche dell'Adulto",
+          "conditions": [
+            "Myelodysplastic Syndromes",
+            "Hemosiderosis"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Deferasirox"
+            }
+          ],
+          "matched_query": "KRAS G12D antisense OR ASO"
+        },
+        {
+          "nct_id": "NCT00727038",
+          "brief_title": "Lucentis for New Onset Neovascular Glaucoma",
+          "official_title": "Randomized Controlled Trial of Lucentis in the Management of New Onset Neovascular Glaucoma",
+          "overall_status": "WITHDRAWN",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "lead_sponsor": "University of Illinois Chicago",
+          "conditions": [
+            "Glaucoma",
+            "New Onset Glaucoma",
+            "Neovascular Glaucoma",
+            "New Onset Neovascular Glaucoma"
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Ranibizumab (Lucentis)"
+            }
+          ],
+          "matched_query": "KRAS G12V mRNA OR peptide"
+        }
+      ],
+      "europepmc_snapshot": "europepmc_kras_g12dv_live.json",
+      "europepmc_sha256": "1702362b73a0f73ce33e65a82a180cde1b994a93697f4f7efdedf9f8417d0ba7",
+      "europepmc_query_hit_counts": {
+        "(\"KRAS G12D\" OR \"KRAS G12V\") AND (siRNA OR \"small interfering RNA\")": 1601,
+        "(\"KRAS G12D\" OR \"KRAS G12V\") AND (\"antisense oligonucleotide\" OR ASO OR \"allele-specific\")": 874,
+        "(\"KRAS G12D\" OR \"KRAS G12V\") AND (CRISPR OR \"base editing\" OR \"prime editing\")": 1831
+      },
+      "preliminary_fto_status": "unclear_requires_patent_counsel_sequence_search",
+      "preliminary_fto_risk": "HIGH",
+      "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+      "key_ip_and_competitive_zones": [
+        "Allele-specific KRAS G12D siRNA / exosome & polymer-depot estates (MD Anderson / Codiak iExosomes NCT03608631, Silenseed siG12D-LODER NCT01676259).",
+        "KRAS pan/mutant ASO & mRNA vaccine estates (Ionis/AstraZeneca AZD4785, Moderna/Merck mRNA-5671/V941, Elicio ELI-002).",
+        "Competitive clinical landscape includes small-molecule non-covalent G12D / pan-RAS(ON) inhibitors (MRTX1133, RMC-6236/daraxonrasib, RMC-9805) — nucleic leads must justify differentiation via durable degradation/resistance-mutation coverage.",
+        "Extrahepatic ionizable LNP / lipophilic tumor-delivery composition-of-matter patents require independent FTO clearance."
+      ]
+    },
+    "gate_g7_oncology_blueprint": {
+      "purpose": "Decision-grade minimal-cost oncology wet-lab Gate G7 assay ladder (descriptor-only, zero wet execution)",
+      "cell_line_panel": {
+        "G12D_mutant_lines": [
+          "AsPC-1 (homozygous KRAS G12D PDAC)",
+          "PANC-1 (heterozygous KRAS G12D/WT PDAC)"
+        ],
+        "G12V_mutant_lines": [
+          "Capan-2 (KRAS G12V PDAC)",
+          "SW480 (homozygous KRAS G12V CRC)"
+        ],
+        "WT_selectivity_control": [
+          "BxPC-3 (KRAS WT PDAC — mandatory off-allele toxicity & WT sparing benchmark)"
+        ]
+      },
+      "tiers": [
+        {
+          "tier": "Tier-1_Allele_Selective_mRNA_KD",
+          "assay": "Allele-specific ddPCR / RT-qPCR (KRAS G12D/G12V vs WT KRAS + HRAS/NRAS paralog mRNA) at 0.1–100 nM",
+          "go_criterion": "Mutant KRAS KD >=70% at <=10 nM AND WT/mutant IC50 selectivity >=10x AND <15% HRAS/NRAS perturbation",
+          "kill_criterion": "Mutant KD <50% or WT/mutant selectivity <3x or HRAS/NRAS cross-silencing >=30%"
+        },
+        {
+          "tier": "Tier-2_Pathway_Suppression_and_Viability",
+          "assay": "pERK1/2 (Thr202/Tyr204), pAKT Western/AlphaLISA + 3D spheroid CellTiter-Glo viability in mutant vs BxPC-3 WT",
+          "go_criterion": "pERK suppression >=65% + selective growth inhibition in G12D/G12V spheroids vs BxPC-3 WT",
+          "kill_criterion": "Non-selective cytotoxicity in BxPC-3 WT at active concentrations"
+        },
+        {
+          "tier": "Tier-3_Innate_Immune_and_Tumor_LNP_Transfection",
+          "assay": "Human PBMC IFN-alpha/IL-6/TNF-alpha cytokine panel + extrahepatic LNP/lipophilic uptake & serum stability (50% human serum 48h)",
+          "go_criterion": "<2x baseline PBMC cytokines + >=80% intact oligo at 48h + verifiable intracellular tumor-cell uptake",
+          "kill_criterion": "TLR7/8/9 cytokine storm (>5x control) or rapid degradation (<50% at 24h)"
+        },
+        {
+          "tier": "Tier-4_In_Vivo_Tumor_Biodistribution_and_PD",
+          "assay": "Orthotopic/xenograft PDAC (AsPC-1/Capan-2) tumor-vs-liver biodistribution + intratumoral KRAS/pERK PD (3Rs compliant)",
+          "go_criterion": "Intratumoral mutant KRAS KD >=50% with tolerable hepatic/hematologic safety margin",
+          "kill_criterion": "Predominant (>95%) liver sequestration with <20% intratumoral target engagement (extrahepatic LNP bottleneck)"
+        }
+      ]
+    },
+    "explicit_limitations": [
+      "Extrahepatic solid-tumor LNP/ASO penetration (overcoming >90% hepatic sequestration in desmoplastic PDAC stroma) is the dominant translational risk and is NOT solved in silico.",
+      "Allele-specific discrimination margin (ddG_WT - ddG_mut) is a modified nearest-neighbor thermodynamic proxy (`uncalibrated_pending_wp02`); true cellular G12D/G12V vs WT IC50 ratio must be measured in Gate G7.",
+      "All Gate G4 and G6 verdicts are strictly capped at `conditional_pass` or `fail` (0 unconditional `pass`); FTO status is `HIGH` / `unclear_requires_patent_counsel_sequence_search`."
+    ]
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Screened 58 real Ensembl GRCh38 KRAS G12D/G12V proposals across 465769 human transcripts; selected 4 zero-off-target leads (0 HRAS/NRAS/KRASP1 hits). Solid-tumor extrahepatic delivery and G7 WT-sparing IC50 remain mandatory.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Pre-G7 oncology descriptor dossier (`synthetic_pilot=False`): strictly in silico; zero synthesis, purchasing, wet execution, or legal/FTO advice."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "cdcbab9fb60d96fe4060e5db302ba9db70c0dfba6f11fad0a3d8c52cedaf9328"
+}
