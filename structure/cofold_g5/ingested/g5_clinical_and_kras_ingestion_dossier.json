@@ -1,0 +1,527 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-G5-REAL-CLINKRAS-3027e8f3727b",
+  "created_at": "2026-12-26T17:45:00Z",
+  "source": {
+    "component": "craftbio_struct.cofold_bundles.real_g5_clinical_kras_ingestion",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R",
+      "KRAS",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "peptide_lipopeptide",
+      "sirna"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Real Boltz-2 v2.2.1 3D co-folding runs on local RTX 4080 (GLP1R, VEGFA, KRAS G12D/G12V vs WT)",
+    "url_or_path": "structure/cofold_g5/ingested/g5_clinical_and_kras_ingestion_dossier.json",
+    "version": "1.0.0",
+    "sha256": "3027e8f3727bd5e481bb3a78be19d4f2fd121ff1f5c67ab31a00f0a41c7dfced",
+    "date": "2026-12-26T17:45:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-g5-clinical-and-kras-real-cofold/1.0",
+    "generated_at": "2026-12-26T17:45:00Z",
+    "synthetic_pilot": false,
+    "clinical_positive_benchmarks": {
+      "glp1r_semaglutide": {
+        "bundle_id": "G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "candidate_id": "CLIN-PEP-SEMAGLUTIDE",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_lipopeptide",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "conditional_pass",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.9557,
+          "ptm": 0.9168,
+          "complex_plddt_0_100": 90.58,
+          "delta_iptm_vs_wt_control": null
+        },
+        "complex_ipde_a": 0.7399,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 3595,
+          "chains_found": [
+            "A",
+            "B"
+          ],
+          "inter_chain_clashes_lt_2a": 1
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "182a39f4df313ef1602773e68df06e69b7a9ccff8ffe0e4d85da729814cb0288",
+            "size_bytes": 317457
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "ced15ae7fcc2e432a9a3213854db543f3191654a697f122832f3fb430d91f036",
+            "size_bytes": 316695
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "9c970c11d70eaa776420e4fd0dda200c31c44c0897eb6293d8c96bd964fb27bd",
+            "size_bytes": 316202
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "ad9671b1ca6757d6af85a7645598df7dc70dc06e853731bdc125c19277d9c60a",
+            "size_bytes": 655
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "81abd41511c50bfc263801e988d4ed69adf7c21ada2120b94b3e8a0cf1a3df67",
+            "size_bytes": 658
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "20a348e7396231824eee17358175e71dbf41b116b7097d278a41a157d2116668",
+            "size_bytes": 656
+          }
+        ],
+        "envelope_sha256": "6742ed36731ee8502185e9d1fe45d2eaf02ff4a7d7e65a62cf2313f9a684365f",
+        "protein_iptm": 0.9557,
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.9151,
+            "1": 0.9018
+          },
+          "1": {
+            "0": 0.9557,
+            "1": 0.9788
+          }
+        }
+      },
+      "vegfa_pegaptanib": {
+        "bundle_id": "G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "candidate_id": "CLIN-NUC-PEGAPTANIB",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "fail",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.5429,
+          "ptm": 0.5867,
+          "complex_plddt_0_100": 78.41,
+          "delta_iptm_vs_wt_control": null
+        },
+        "complex_ipde_a": 2.8835,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 3226,
+          "chains_found": [
+            "A",
+            "B",
+            "R"
+          ],
+          "inter_chain_clashes_lt_2a": 12
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "831782b72497ef34ca0f09dd0b307bd6de872776265981d677cf2459e08fbd90",
+            "size_bytes": 274544
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "f4e5109e6908a8322c0359dc21ecda4006533263f8a8d715f547039786e19fb6",
+            "size_bytes": 273686
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "f81d4f31df711b0dc19fcaae50b9db3b5e11c841a1b6e10030b73cda8781f61f",
+            "size_bytes": 273521
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "f488921fd78d9b9959309d5d80baa72038853e787d0ed2898320bf6a20f4cdb5",
+            "size_bytes": 896
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "e1cfcc774ba12d5ce6be9af2fb25e959f267b175ba76640d2090280cf86a719c",
+            "size_bytes": 901
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "09c7122246a9a7029fc3676d132e466fc3c6948f891d378353e3940895199ee2",
+            "size_bytes": 895
+          }
+        ],
+        "envelope_sha256": "38d8cb629bdcc08bccf8944e7910ed26eba63daa7ef25adf3fcd90d05fa419f2",
+        "protein_iptm": 0.6097,
+        "pair_chains_iptm": {
+          "0": {
+            "0": 0.6379,
+            "1": 0.6057,
+            "2": 0.2762
+          },
+          "1": {
+            "0": 0.6097,
+            "1": 0.6413,
+            "2": 0.3405
+          },
+          "2": {
+            "0": 0.6081,
+            "1": 0.7722,
+            "2": 0.855
+          }
+        }
+      }
+    },
+    "kras_oncology_paired_cofolds": {
+      "g12d_p15_mut": {
+        "bundle_id": "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "modality": "sirna",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "conditional_pass",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.9458,
+          "ptm": 0.9559,
+          "complex_plddt_0_100": 90.71,
+          "delta_iptm_vs_wt_control": -0.0043
+        },
+        "complex_ipde_a": 0.6844,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 4226,
+          "chains_found": [
+            "A",
+            "M",
+            "N",
+            "R",
+            "T"
+          ],
+          "inter_chain_clashes_lt_2a": 5
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "2d32627aacd6383a3f10b4af2c090037d2b472c3f44979d0e48ee3501955f052",
+            "size_bytes": 363807
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "296cacfc0c5b06b29849316072ef91db091ab816bc5cc77e503370f1f9d77741",
+            "size_bytes": 363832
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "b95403c156314b28e5fa74f3bdf24383d43ace92fb2baef75fefab36927b1f87",
+            "size_bytes": 363852
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "4052e2176ca9b12857921c155a411cd0218998453129f2ef7f01299a261de46c",
+            "size_bytes": 1424
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "8677bf544087e45c3ccee31bb39f32f9ee45648c48d36a4ba8a94b3ddc5a1507",
+            "size_bytes": 1424
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "4ba922b7a7f990ac3fbe4015ea31054d43a95b69b12c817cf6bed95811d1e8ec",
+            "size_bytes": 1423
+          }
+        ],
+        "envelope_sha256": "952068c0db114b7ee19a5f3f22d1991e7874ab119c93e799ce251e05c4d1ea4f",
+        "ligand_iptm": 0.8712,
+        "guide_target_iptm": 0.9686,
+        "catalytic_mg_geometry": {
+          "mg_M_closest_target_P_pos": 9,
+          "mg_M_closest_target_P_dist_a": 3.43,
+          "mg_N_closest_target_P_pos": 15,
+          "mg_N_closest_target_P_dist_a": 6.34,
+          "min_mg_to_target_backbone_a": 3.43
+        }
+      },
+      "g12d_p15_wt_control": {
+        "bundle_id": "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "modality": "sirna",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "fail",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.9501,
+          "ptm": 0.9622,
+          "complex_plddt_0_100": 88.21,
+          "delta_iptm_vs_wt_control": null
+        },
+        "complex_ipde_a": 0.5842,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 4227,
+          "chains_found": [
+            "A",
+            "M",
+            "N",
+            "R",
+            "T"
+          ],
+          "inter_chain_clashes_lt_2a": 7
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "b4eab83bec7222cf73627b17303a4469a8384b47e1424f7bec7acb480c7b3a98",
+            "size_bytes": 363750
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "fff0e80c97cf7b86ef10d3be934c2412d165b7c2342d6bdaa71a34e3368a2bfe",
+            "size_bytes": 363809
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "a4cadf34032ace31be3bfba4de9ec856f267b8cf7e829b2821dcded02cd04cbf",
+            "size_bytes": 364097
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "62bb721eb55e7bd282ad3ce23b51b912ce7fa46db23c7202b131d13f010146dd",
+            "size_bytes": 1424
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "9e9641b2dc72f77d2e3def3943f02bb3bc46cc58080b8b99ac32d7e86d38c1d7",
+            "size_bytes": 1427
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "bb5fd6e26bcecab865a6465399b9fec0d513f4557f254710f9f246a45fd6257c",
+            "size_bytes": 1425
+          }
+        ],
+        "envelope_sha256": "80780d9c0d76a40c0f9c679a3f5087d9fce5ac9dcb38abab64cc3a326ca0f0aa",
+        "ligand_iptm": 0.8945,
+        "guide_target_iptm": 0.9724,
+        "catalytic_mg_geometry": {
+          "mg_M_closest_target_P_pos": 10,
+          "mg_M_closest_target_P_dist_a": 3.58,
+          "mg_N_closest_target_P_pos": 15,
+          "mg_N_closest_target_P_dist_a": 6.81,
+          "min_mg_to_target_backbone_a": 3.58
+        }
+      },
+      "g12d_paired_deltas": {
+        "wt_mismatch_type": "G:U wobble at guide pos 15 (weak ddG=+0.56 kcal/mol)",
+        "delta_iptm_mut_minus_wt": -0.0043,
+        "delta_ligand_iptm_mut_minus_wt": -0.0233,
+        "delta_guide_target_iptm_mut_minus_wt": -0.0038,
+        "delta_complex_ipde_a_mut_minus_wt": 0.1002,
+        "catalytic_mg_displacement_wt_minus_mut_a": 0.15,
+        "inter_chain_clashes_mut_vs_wt": [
+          5,
+          7
+        ]
+      },
+      "g12v_p16_mut": {
+        "bundle_id": "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "modality": "sirna",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "fail",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.9654,
+          "ptm": 0.9737,
+          "complex_plddt_0_100": 90.87,
+          "delta_iptm_vs_wt_control": 0.0032
+        },
+        "complex_ipde_a": 0.4967,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 4226,
+          "chains_found": [
+            "A",
+            "M",
+            "N",
+            "R",
+            "T"
+          ],
+          "inter_chain_clashes_lt_2a": 8
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "b9909f7554fdbad2127c2a591cf917992dde3db5109f6227e5c554be7046291f",
+            "size_bytes": 363979
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "cdcf56fe0f60ff05544412c79ca5e4799fc46cbfd06e4acfe071c4d227899ba4",
+            "size_bytes": 363852
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "660cba75eb533623491f34cc52f18def26060b505e9e7308fab6ed57572db746",
+            "size_bytes": 363679
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "ce79d27a9be0dfc35fd1d200acad8c2cf43b5d1067c20355fc0d6d9731de96fc",
+            "size_bytes": 1426
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "68f5e264e6869bd77c9869a5c3d19b2916f466c3ae7c033d022c2aa695212098",
+            "size_bytes": 1425
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "2f1e58d72847afb3d5a0c826512e4cc6b3beeb26ebe22bbd350a7bc476fef4bd",
+            "size_bytes": 1423
+          }
+        ],
+        "envelope_sha256": "10d94c03d022f0110bcc7a31c33c8265142cd18d7c74b65f84e3a7adf135b64d",
+        "ligand_iptm": 0.881,
+        "guide_target_iptm": 0.9791,
+        "catalytic_mg_geometry": {
+          "mg_M_closest_target_P_pos": 14,
+          "mg_M_closest_target_P_dist_a": 5.96,
+          "mg_N_closest_target_P_pos": 8,
+          "mg_N_closest_target_P_dist_a": 6.1,
+          "min_mg_to_target_backbone_a": 5.96
+        }
+      },
+      "g12v_p16_wt_control": {
+        "bundle_id": "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "modality": "sirna",
+        "hardware": "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)",
+        "g5_decision": "conditional_pass",
+        "unconditional_pass_issued": false,
+        "confidence_metrics": {
+          "iptm": 0.9622,
+          "ptm": 0.9709,
+          "complex_plddt_0_100": 89.29,
+          "delta_iptm_vs_wt_control": null
+        },
+        "complex_ipde_a": 0.5137,
+        "geometry_clash_audit": {
+          "n_atoms_parsed": 4229,
+          "chains_found": [
+            "A",
+            "M",
+            "N",
+            "R",
+            "T"
+          ],
+          "inter_chain_clashes_lt_2a": 4
+        },
+        "verified_artifacts": [
+          {
+            "path": "complex_model_0.cif",
+            "sha256": "42493ca1dbc6033b18a42eb0de167741f9b46ecd276d802ce41a91175a19b495",
+            "size_bytes": 364481
+          },
+          {
+            "path": "complex_model_1.cif",
+            "sha256": "b25d249b4a10f84c9833fec6465c911b6b967b7b2e829895b71ec4a4c5a3fed9",
+            "size_bytes": 364049
+          },
+          {
+            "path": "complex_model_2.cif",
+            "sha256": "baed4ad18258a7464e5c0a4753d86aead02ee7778a7846039e34d1718712446a",
+            "size_bytes": 364026
+          },
+          {
+            "path": "confidence_complex_model_0.json",
+            "sha256": "96a69307b2183ce62448c751a6255a10db46dc85b1c12022b58d37a09b13d7a1",
+            "size_bytes": 1427
+          },
+          {
+            "path": "confidence_complex_model_1.json",
+            "sha256": "a05693806ad707db732456dcb56f6024eda32ccb2b92d5ee1da2638d50b1b93b",
+            "size_bytes": 1428
+          },
+          {
+            "path": "confidence_complex_model_2.json",
+            "sha256": "0c822620a24d42ca63b13929b1b52b30b9e805cfa4ccb936a70383eb5a916704",
+            "size_bytes": 1425
+          }
+        ],
+        "envelope_sha256": "8eb58856c9b525b89283ba460152bff0d09507e9088c206c9bb7471533389130",
+        "ligand_iptm": 0.8865,
+        "guide_target_iptm": 0.9759,
+        "catalytic_mg_geometry": {
+          "mg_M_closest_target_P_pos": 14,
+          "mg_M_closest_target_P_dist_a": 7.41,
+          "mg_N_closest_target_P_pos": 14,
+          "mg_N_closest_target_P_dist_a": 4.23,
+          "min_mg_to_target_backbone_a": 4.23
+        }
+      },
+      "g12v_paired_deltas": {
+        "wt_mismatch_type": "A:G purine-purine clash at guide pos 16 (strong ddG=+4.93 kcal/mol)",
+        "delta_iptm_mut_minus_wt": 0.0032,
+        "delta_ligand_iptm_mut_minus_wt": -0.0055,
+        "delta_guide_target_iptm_mut_minus_wt": 0.0032,
+        "delta_complex_ipde_a_mut_minus_wt": -0.017,
+        "catalytic_mg_displacement_wt_minus_mut_a": -1.73,
+        "inter_chain_clashes_mut_vs_wt": [
+          8,
+          4
+        ]
+      }
+    },
+    "summary": {
+      "n_real_gpu_runs_ingested": 6,
+      "n_clinical_benchmarks_ingested": 2,
+      "n_kras_runs_ingested": 4,
+      "glp1r_g5_decision": "conditional_pass",
+      "vegfa_g5_decision": "fail",
+      "kras_g12d_g5_decision": "conditional_pass",
+      "kras_g12v_g5_decision": "fail",
+      "unconditional_pass_issued": false
+    }
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Ingested 6 real RTX 4080 Boltz-2 runs: GLP1R+Semaglutide (ipTM=0.9557, conditional_pass), VEGF165+Pegaptanib (ipTM=0.5429, fail), KRAS G12D (mut ipTM=0.9458 vs WT 0.9501, delta=-0.0043), KRAS G12V (mut ipTM=0.9654 vs WT 0.9622, delta=+0.0032). Strictly predicted (`uncalibrated_pending_wp02`); Gate G5 capped at conditional_pass/fail.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Real GPU Boltz-2 3D co-folding ingestion (`synthetic_pilot=False`): strictly `evidence_type='predicted'` and `uncalibrated_pending_wp02`. Gate G7 experimental validation remains mandatory."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "f9b696625b0755ef25b2f9cfa5911a7da2b93103812ef0d52e789286acf7cef1"
+}

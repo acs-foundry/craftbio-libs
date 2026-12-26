@@ -330,3 +330,20 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
     3. **Google Colab Tesla T4 (réplica remota WT `Ile148` vía `fw compute submit --target colab-t4 --gpu T4 --approve`, `8m 22s`, `--no_kernels`):** `ipTM=0.9575`, **`ligand_ipTM=0.8849`**, `pTM=0.9721`, `pLDDT=93.15`, `iPDE=0.552 Å`, **`3` choques `< 2.0 Å`**, Mg²⁺ catalítico a **`9.95–11.08 Å`** (reproducibilidad entre arquitecturas GPU dentro de `0.02 Å`).
   - **Honestidad científica preservada:** las 3 corridas GPU se registran estrictamente como `evidence_type="predicted"` y `calibration_status="uncalibrated_pending_wp02"`; Gate G5 queda acotado a **`conditional_pass`** (`unconditional_pass_issued=False`, Gate G7 en hepatocitos sigue siendo obligatorio).
 
+---
+
+## 2026-12-26 · Autorización expresa de SM · Fusión/push `v1.6.0` + 6 corridas reales `Boltz-2` (`GLP1R`, `VEGFA`, `KRAS` G12D/G12V vs WT) + Wrapper gobernado Colab (`feat/g5-clinical-kras-real-runs-and-colab-wrapper`)
+
+- **Autorización de SM (2026-12-26):** fusión fast-forward de `feat/track2-promoted-calibrators-and-g5-real-runs` (`feeec1d`) en `main`, `git push origin main --follow-tags` con etiqueta **`wp01-wp13-in-silico-v1.6.0`**, ejecución real en RTX 4080 de controles clínicos + `KRAS` G12D/G12V vs WT e integración del wrapper Colab con `REQUEST_TIMEOUT=60` + IPv4.
+- **Rama lista para revisión / fusión:** `feat/g5-clinical-kras-real-runs-and-colab-wrapper` (desde `main` `feeec1d` / `v1.6.0`; sin commit directo en `main` ni `git push`; sin modificar repos externos como `fw-repo`).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` `6/6` SHA-256 intactos; `48` `ModelCard` congelados de WP-10 intactos).
+- **Entregables verificados:**
+  1. **Wrapper gobernado de envío a Google Colab (`python/craftbio_struct/colab_submit.py`, `python/craftbio_struct/_ipv4_bootstrap/sitecustomize.py`, `scripts/craftbio_colab_submit.py` y subcomando `craftbio_struct.cofold_bundles submit-colab`):** aplica automáticamente `REQUEST_TIMEOUT=60`, preferencia IPv4 `AF_INET` en proceso hijo, `--target colab-t4 --gpu T4` y `--dry-run` por defecto (rechaza bundles no `public_only`); validado en vivo con `fw` (`python/tests/test_colab_submit_wrapper.py`).
+  2. **Ampliación a `12` paquetes `craft-compute/1.0` verificados en Rust (`structure/cofold_g5/bundles/*`):** añadidos 4 paquetes `AGO2` MID–PIWI (`464` tokens, aptos para 12–16 GB VRAM) para los leads oncológicos `KRAS` sin colisión de parálogos (`G5-KRAS-G12D-P15-MUT/WTCTRL-MIDPIWI-BOLTZ2` y `G5-KRAS-G12V-P16-MUT/WTCTRL-MIDPIWI-BOLTZ2`).
+  3. **6 nuevas ejecuciones reales `Boltz-2 v2.2.1` en RTX 4080 ingeridas con paridad SHA-256 (`structure/cofold_g5/ingested/g5_clinical_and_kras_ingestion_dossier.json` + `g5_clinical_and_kras_ledger.jsonl`, acumulando `9` corridas GPU reales en Gate G5 entre `MASLD`, `diabetes` y `cancer`):**
+     - **Control clínico `GLP1R + Semaglutide` (diabetes):** `ipTM=0.9557`, `pTM=0.9168`, `pLDDT=90.58`, `1` choque → **`conditional_pass`**.
+     - **Control clínico `VEGF165 homodímero + Pegaptanib` (diabetes):** `ipTM=0.5429`, `pTM=0.5867`, `12` choques (`RNA→VEGF_B=0.7722`) → **`fail` honesto** (documenta el límite real del `ipTM`/`pTM` global en proteínas multidominio flexibles + aptámeros 2'-F/2'-OMe sin tocar umbrales).
+     - **`KRAS` G12D (`P15-NAT`, pos. 15) vs WT (wobble `G:U`):** mut `ipTM=0.9458`, `5` choques (`conditional_pass`) vs WT `ipTM=0.9501`, `7` choques (`fail`), Mg²⁺ estable (`3.43 Å` vs `3.58 Å`), confirmando baja discriminación estructural en pos. 15 frente a wobble `G:U` (coherente con $\Delta\Delta G=+0.56\text{ kcal/mol}$).
+     - **`KRAS` G12V (`P16-5U`, pos. 16) vs WT (choque `A:G`):** mut `ipTM=0.9654`, `pLDDT=90.87`, `8` choques `<2 Å` sin minimización → **`fail` honesto** por choques (`>5`) vs WT `ipTM=0.9622`, `4` choques (`conditional_pass`), demostrando que la salida cruda de difusión requiere relajación/minimización local (OpenMM/Amber) y que pos. 16 no desplaza el Mg²⁺ catalítico como pos. 12 en `PNPLA3`.
+
+

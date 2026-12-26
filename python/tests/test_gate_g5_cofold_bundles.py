@@ -40,10 +40,11 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
 
     payload = committed_env["payload"]
     sm = payload["summary"]
-    assert sm["n_bundles_staged"] == 8
-    assert sm["n_boltz2_bundles"] == 7
+    assert sm["n_bundles_staged"] == 12
+    assert sm["n_boltz2_bundles"] == 11
     assert sm["n_chai1_bundles"] == 1
     assert sm["n_pnpla3_i148m_bundles"] == 6
+    assert sm["n_kras_g12dv_bundles"] == 4
     assert sm["n_clinical_positive_benchmarks"] == 2
     assert sm["n_unconditional_pass"] == 0
     assert sm["craft_compute_schema_version"] == CRAFT_COMPUTE_SCHEMA_VERSION
@@ -98,12 +99,12 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
     for rec in payload["staged_bundles"]:
         assert rec["bundle_id"] in nb_txt
 
-    # Verify SHA-256 ledger integrity (6 EvidenceItems, 1 WT negative control, 0 ModelCard)
+    # Verify SHA-256 ledger integrity (12 EvidenceItems, 4 WT negative controls, 0 ModelCard)
     ledger_p = committed_dir / "cofold_g5_staging_ledger.jsonl"
     lrep = verify_ledger_file(ledger_p)
     assert lrep.valid, f"Staging ledger invalid: {lrep}"
-    assert lrep.entries_checked == 8
-    assert lrep.negative_results_preserved == 2
+    assert lrep.entries_checked == 12
+    assert lrep.negative_results_preserved == 4
     assert lrep.gate_decisions_preserved == 0
     for line in ledger_p.read_text(encoding="utf-8").splitlines():
         assert json.loads(line)["entity_type"] == "EvidenceItem"
@@ -350,4 +351,46 @@ def test_committed_real_gpu_pnpla3_g5_ingestion_dossier_and_ledger() -> None:
     assert lrep.gate_decisions_preserved == 1
     for line in ledger_p.read_text(encoding="utf-8").splitlines():
         assert json.loads(line)["entity_type"] in ("EvidenceItem", "GateDecision")
+
+
+def test_committed_real_gpu_clinical_and_kras_g5_dossier_and_ledger() -> None:
+    """Validate committed SHA-256-ingested real RTX 4080 Gate G5 dossier for GLP1R, VEGFA, and KRAS G12D/G12V."""
+    ing_dir = default_cofold_g5_dir() / "ingested"
+    dossier_p = ing_dir / "g5_clinical_and_kras_ingestion_dossier.json"
+    ledger_p = ing_dir / "g5_clinical_and_kras_ledger.jsonl"
+    report_p = ing_dir / "g5_clinical_and_kras_report.md"
+
+    assert dossier_p.is_file()
+    assert ledger_p.is_file()
+    assert report_p.is_file()
+
+    env = json.loads(dossier_p.read_text(encoding="utf-8"))
+    vrep = validate_contract_envelope(env)
+    assert vrep["valid"], f"Real-GPU clinical+KRAS G5 envelope invalid: {vrep['errors']}"
+    assert env["synthetic_pilot"] is False
+    assert env["evidence_type"] == "predicted"
+    assert env["calibration_status"] == "uncalibrated_pending_wp02"
+
+    p = env["payload"]
+    sm = p["summary"]
+    assert sm["n_real_gpu_runs_ingested"] == 6
+    assert sm["n_clinical_benchmarks_ingested"] == 2
+    assert sm["n_kras_runs_ingested"] == 4
+    assert sm["unconditional_pass_issued"] is False
+    assert sm["glp1r_g5_decision"] == "conditional_pass"
+    assert sm["vegfa_g5_decision"] == "fail"
+    assert sm["kras_g12d_g5_decision"] == "conditional_pass"
+    assert sm["kras_g12v_g5_decision"] == "fail"
+
+    assert p["clinical_positive_benchmarks"]["glp1r_semaglutide"]["confidence_metrics"]["iptm"] > 0.90
+    assert p["clinical_positive_benchmarks"]["vegfa_pegaptanib"]["confidence_metrics"]["iptm"] < 0.65
+
+    lrep = verify_ledger_file(ledger_p)
+    assert lrep.valid, f"Real-GPU clinical+KRAS G5 ledger invalid: {lrep}"
+    assert lrep.entries_checked == 10
+    assert lrep.negative_results_preserved == 4
+    assert lrep.gate_decisions_preserved == 4
+    for line in ledger_p.read_text(encoding="utf-8").splitlines():
+        assert json.loads(line)["entity_type"] in ("EvidenceItem", "GateDecision")
+
 

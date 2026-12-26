@@ -1,7 +1,7 @@
 {
   "schema_version": "craftbio-contract/1.0",
   "kind": "handoff",
-  "envelope_id": "ENV-G5-COFOLD-STAGE-21a850514abd",
+  "envelope_id": "ENV-G5-COFOLD-STAGE-45113f904f98",
   "created_at": "2026-12-26T16:30:00Z",
   "source": {
     "component": "craftbio_struct.cofold_bundles",
@@ -11,16 +11,19 @@
   "scope": {
     "indications": [
       "MASLD",
+      "cancer",
       "diabetes"
     ],
     "human_targets": [
       "GLP1R",
+      "KRAS",
       "PNPLA3",
       "VEGFA"
     ],
     "modalities": [
       "aptamer",
       "peptide_lipopeptide",
+      "sirna",
       "sirna_galnac"
     ],
     "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
@@ -29,7 +32,7 @@
     "source": "Ensembl GRCh38 receptors (AGO2/GLP1R/VEGFA) + PNPLA3 I148M Pre-G7 leads + Clinical benchmarks -> craft-compute/1.0 Boltz-2/Chai-1 bundles",
     "url_or_path": "structure/cofold_g5/snapshots/ensembl_grch38_human_receptors.json",
     "version": "1.0.0",
-    "sha256": "21a850514abd0c666902a9a030b4343c183ba82dba41637d83717b8769243f62",
+    "sha256": "45113f904f98a84a41cd3b06ee0e6e37592e97e4573a6a55d8171353d3679857",
     "date": "2026-12-26T16:30:00Z"
   },
   "evidence_type": "predicted",
@@ -38,14 +41,15 @@
     "generated_at": "2026-12-26T16:30:00Z",
     "synthetic_pilot": false,
     "summary": {
-      "n_bundles_staged": 8,
-      "n_boltz2_bundles": 7,
+      "n_bundles_staged": 12,
+      "n_boltz2_bundles": 11,
       "n_chai1_bundles": 1,
       "n_pnpla3_i148m_bundles": 6,
+      "n_kras_g12dv_bundles": 4,
       "n_clinical_positive_benchmarks": 2,
       "craft_compute_schema_version": "craft-compute/1.0",
       "colab_notebook_rel_path": "structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb",
-      "colab_notebook_sha256": "4dca3cfdadf377499dd98a252d22e133cba9fd58fea8c14b319724adbaf8311e",
+      "colab_notebook_sha256": "7048f03eda00a7b33ede8dd25a9de04d41066151210b7a74a4f98a2e7e0102f9",
       "n_unconditional_pass": 0
     },
     "g5_ingestion_thresholds": {
@@ -108,6 +112,7 @@
         "job_spec_sha256": "bc43180840256f9281ac3686c6f5b19b094f8da8aba5eac47f34d84ad2a3d328",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Pathogenic c.444G forms a Watson-Crick G:C pair with guide pos 12 adjacent to the Ago2 PIWI DEDH catalytic slicer site (Mg2+ A/B), yielding high AGO2-guide-target ipTM and intact cleavage geometry.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -163,6 +168,7 @@
         "job_spec_sha256": "a514017d4db3228541ed362a8ae01c8ceac533f23bb44101605ca344c68ce289",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "C:C mismatch at guide pos 12 against healthy WT Ile148 mRNA distorts the central duplex geometry near Ago2 DEDH Mg2+ catalytic core -> lower target-guide ipTM / increased PAE relative to I148M.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -218,6 +224,7 @@
         "job_spec_sha256": "1174ca1afe66d80a08e6df867ef9d0d3082ad9460324251445ad03dcbaeb389a",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS06-I148M-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Seed-region pos-6 G:C complementarity anchors pre-organized A-form seed helix in the AGO2 MID/PIWI groove.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -273,6 +280,7 @@
         "job_spec_sha256": "fc597543f88e3ca246360cc8d2398d43584a12a4490d91383e268760a25e01e5",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-CHAI1/run_cofold.py",
         "g5_hypothesis": "Independent Apache-2.0 Chai-1 structural consensus check against Boltz-2 on lead #1 to detect single-model hallucinations.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -310,6 +318,7 @@
         "job_spec_sha256": "a3942902040328f6193de343314b80a991242d0bc01be147ad45957923f975b0",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-GLP1R-SEMAGLUTIDE-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Clinical positive control (compare predicted complex against experimental cryo-EM PDB 7KI0 / 6X18): N-terminal His7 inserts into TMD orthosteric bundle while C-terminal helix engages ECD.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -353,6 +362,7 @@
         "job_spec_sha256": "678b54174a7b5211e39bba0ecf478427a6798133985386d88ada7fe1a6616aa5",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Clinical RNA aptamer positive control: 27-nt stem-loop aptamer docks against the positively charged heparin-binding domain (HBD, exons 7-8) of mature human VEGF165 homodimer.",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -408,6 +418,7 @@
         "job_spec_sha256": "4fbdb3e45a29849933c5e8b69aed4e16228289e92c710277044305f4b6318da0",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Self-contained human AGO2 MID-PIWI lobe (aa 440-859: 5'-P MID anchor + PIWI DEDH catalytic slicer core) engages the perfectly matched c.444G:C pos-12 I148M duplex over the Mg2+ A/B active site (N-PAZ 3'-overhang lobe omitted for 12-16 GB VRAM tractability).",
         "execution_status": "staged_ready_for_gpu_submission"
@@ -463,8 +474,233 @@
         "job_spec_sha256": "18ee25987021e1f30c55fc62454a37010adc95fe4e8a5ea3085edce355ef9406",
         "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
         "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2",
         "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2/run_cofold.py",
         "g5_hypothesis": "Paired WT Ile148 (c.444C) negative control on the exact same AGO2 MID-PIWI catalytic lobe (aa 440-859) introduces a C:C mismatch at guide pos 12 adjacent to the PIWI DEDH Mg2+ site to quantify delta_ipTM.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+        "title": "12-16 GB Oncology Lead: Human AGO2 MID-PIWI (aa 440-859) + KRAS-G12D-SIRNA-P15-NAT + Pathogenic G12D mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "allele_role": "pathogenic_kras_g12d_matched_midpiwi_12gb",
+        "paired_control_bundle_id": "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "KRAS-G12D-SIRNA-P15-NAT_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "KRAS_G12D_c35A_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "0465cf0f8347d283d0bc5679cd09c74b4224095fec59f312ec1b3eabcf714146",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "11e81e2ff11f912c04999e41d55146820cf9c2ccab55d2b02224cc9fd39eb672",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Zero-paralog KRAS G12D lead (`KRAS-G12D-SIRNA-P15-NAT`, B3=0.858) forms a canonical A:U pair at guide pos 15 against oncogenic c.35G>A mRNA inside human AGO2 MID-PIWI.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+        "title": "12-16 GB Paired WT Control: Human AGO2 MID-PIWI + KRAS-G12D-SIRNA-P15-NAT + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "allele_role": "wt_kras_gly12_mismatch_negative_control",
+        "paired_control_bundle_id": "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "KRAS-G12D-SIRNA-P15-NAT_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "KRAS_WT_c35G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "cb67828c1c2181a463288466f3d1048361ca921ba046b7c39d62dae7a93ab1be",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "61295b20e18fa6ac415dd2bfe5204cc44db4bc16b32959fdfa8c5357ec34f042",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Paired WT KRAS Gly12 negative control introduces a G:U wobble at guide pos 15 (weak thermodynamic ddG=+0.56 kcal/mol); honest 3D stress test of whether G12D pos-15 wobble shows structural discrimination or requires 2'-O-Me/LNA chemical tuning.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "title": "12-16 GB Oncology Lead: Human AGO2 MID-PIWI (aa 440-859) + KRAS-G12V-SIRNA-P16-5U + Pathogenic G12V mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "allele_role": "pathogenic_kras_g12v_matched_midpiwi_12gb",
+        "paired_control_bundle_id": "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "KRAS-G12V-SIRNA-P16-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "KRAS_G12V_c35U_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "becd5964ce3a511afaa569545ba51e23e11e8154148cf7b7c1777011c747dd04",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "261f06b8e69bb93e1594095cadec0dac25b1107b82f505dd2b24eecd848df0d2",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Top zero-paralog KRAS G12V lead (`KRAS-G12V-SIRNA-P16-5U`, B3=0.873, ddG=+4.93 kcal/mol) forms a canonical A:U pair at guide pos 16 against oncogenic c.35G>T mRNA inside human AGO2 MID-PIWI.",
+        "execution_status": "staged_ready_for_gpu_submission"
+      },
+      {
+        "bundle_id": "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "job_id": "J-G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "title": "12-16 GB Paired WT Control: Human AGO2 MID-PIWI + KRAS-G12V-SIRNA-P16-5U + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+        "backend": "boltz",
+        "runbook": "boltz2",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "allele_role": "wt_kras_gly12_mismatch_negative_control",
+        "paired_control_bundle_id": "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+        "entity_summary": [
+          {
+            "kind": "protein",
+            "chain_id": "A",
+            "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592",
+            "length": 420
+          },
+          {
+            "kind": "rna",
+            "chain_id": "R",
+            "label": "KRAS-G12V-SIRNA-P16-5U_guide",
+            "length": 21
+          },
+          {
+            "kind": "rna",
+            "chain_id": "T",
+            "label": "KRAS_WT_c35G_target_mRNA",
+            "length": 21
+          },
+          {
+            "kind": "ion",
+            "chain_id": "M",
+            "label": "Catalytic_Mg2_siteA",
+            "length": 1
+          },
+          {
+            "kind": "ion",
+            "chain_id": "N",
+            "label": "Catalytic_Mg2_siteB",
+            "length": 1
+          }
+        ],
+        "manifest_rel_path": "structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2/inputs/complex.yaml",
+        "manifest_sha256": "b41e831a1525a98253a7406059f202dfe1e0cb54a9d61439ec1cb0c4cfda9503",
+        "runner_sha256": "a9bb500d718fcac66bc2db3d660b71d79d0397c7e3ab424369f5d606fdf35c95",
+        "job_spec_sha256": "958946835354ccad97e3af00a0505871579cf05011827bea3ca843411f1d6294",
+        "fw_compute_dry_run_cmd": "fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "fw_compute_submit_cmd": "fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "colab_wrapper_submit_cmd": "python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        "local_rtx_cmd": "python3 structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2/run_cofold.py",
+        "g5_hypothesis": "Paired WT KRAS Gly12 negative control introduces a bulky purine-purine A:G mismatch at guide pos 16 (strong thermodynamic ddG=+4.93 kcal/mol) to test allele-selective 3D distortion relative to G12V.",
         "execution_status": "staged_ready_for_gpu_submission"
       }
     ],
@@ -477,7 +713,7 @@
   },
   "uncertainty": {
     "level": "high",
-    "summary": "Staged 8 real `craft-compute/1.0` Boltz-2/Chai-1 co-folding job bundles (4 PNPLA3 I148M AGO2+RNA+Mg2+ complexes including paired WT control and Chai-1 consensus, plus GLP1R+Semaglutide and VEGF165+Pegaptanib benchmarks) ready for Colab L4 or local RTX 4080 execution and SHA-256 verified Gate G5 ingestion. Zero fabricated 3D coordinates; Gate G7 remains mandatory.",
+    "summary": "Staged 12 real `craft-compute/1.0` Boltz-2/Chai-1 co-folding job bundles (4 PNPLA3 I148M AGO2+RNA+Mg2+ complexes including paired WT control and Chai-1 consensus, plus GLP1R+Semaglutide and VEGF165+Pegaptanib benchmarks) ready for Colab L4 or local RTX 4080 execution and SHA-256 verified Gate G5 ingestion. Zero fabricated 3D coordinates; Gate G7 remains mandatory.",
     "applicability_domain_status": "borderline"
   },
   "calibration_status": "uncalibrated_pending_wp02",
@@ -496,5 +732,5 @@
     "compliance_gate_verified": true
   },
   "synthetic_pilot": false,
-  "content_sha256": "7dd8556c31c03fa7d930108477f69e1953886227fdc2b777008d33f5252d95ba"
+  "content_sha256": "04638bdc9fa272b31ccfe8fc40ed86aa0ef0658d2daa51ce76d5f6c1cbd4a017"
 }

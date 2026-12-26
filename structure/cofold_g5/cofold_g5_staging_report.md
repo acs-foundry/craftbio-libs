@@ -1,6 +1,6 @@
 # Gate G5 — Paquetes de Co-Folding 3D (`Boltz-2` / `Chai-1`) para `fw compute` / Colab L4 y GPU RTX Local
 
-> **Estado auditable (`synthetic_pilot=False`):** Empaquetados **`8` complejos biológicos reales** (`7` `Boltz-2` MIT + `1` consenso independiente `Chai-1` Apache-2.0) en formato **`craft-compute/1.0`** listos para `fw compute submit --target colab-l4`, cuaderno Colab (`structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb`) o ejecución local en tu **NVIDIA RTX 4080 (12 GB)**. **0 coordenadas 3D simuladas; 0 `pass` incondicionales.**
+> **Estado auditable (`synthetic_pilot=False`):** Empaquetados **`12` complejos biológicos reales** (`11` `Boltz-2` MIT + `1` consenso independiente `Chai-1` Apache-2.0) en formato **`craft-compute/1.0`** listos para `fw compute submit --target colab-l4`, cuaderno Colab (`structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb`) o ejecución local en tu **NVIDIA RTX 4080 (12 GB)**. **0 coordenadas 3D simuladas; 0 `pass` incondicionales.**
 
 ## 1. Complejos Biológicos Reales Empaquetados (Receptores Extraídos de Ensembl GRCh38)
 
@@ -14,6 +14,10 @@
 | `G5-VEGFA-PEGAPTANIB-BOLTZ2` | `boltz` | `VEGFA` / `diabetes` | `clinical_aptamer_positive_benchmark` | `A:protein(165), B:protein(165), R:rna(27)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-VEGFA-PEGAPTANIB-BOLTZ2` |
 | `G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2` | `boltz` | `PNPLA3` / `MASLD` | `pathogenic_i148m_matched_midpiwi_12gb` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-I148M-MIDPIWI-BOLTZ2` |
 | `G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2` | `boltz` | `PNPLA3` / `MASLD` | `wt_ile148_mismatch_negative_control` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-PNPLA3-POS12-WTCTRL-MIDPIWI-BOLTZ2` |
+| `G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2` | `boltz` | `KRAS` / `cancer` | `pathogenic_kras_g12d_matched_midpiwi_12gb` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2` |
+| `G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2` | `boltz` | `KRAS` / `cancer` | `wt_kras_gly12_mismatch_negative_control` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2` |
+| `G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2` | `boltz` | `KRAS` / `cancer` | `pathogenic_kras_g12v_matched_midpiwi_12gb` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2` |
+| `G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2` | `boltz` | `KRAS` / `cancer` | `wt_kras_gly12_mismatch_negative_control` | `A:protein(420), R:rna(21), T:rna(21), M:ion(1), N:ion(1)` | `fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2` |
 
 ## 2. Cómo Ejecutar e Ingerir Resultados en Gate G5 (Colab L4 o Local RTX 4080)
 

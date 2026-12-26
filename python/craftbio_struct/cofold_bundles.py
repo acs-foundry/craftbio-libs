@@ -334,6 +334,16 @@ def _build_real_complex_specs() -> list[dict[str, Any]]:
     pos12 = by_id["PNPLA3-I148M-POS12-5U"]
     pos06 = by_id["PNPLA3-I148M-POS06-5U"]
 
+    # Load verified Track 1 KRAS G12D & G12V zero-off-target oncology leads
+    kras_screen = json.loads(
+        (_repo_root() / "programs" / "kras_g12dv_cancer" / "snapshots" / "grch38_465k_kras_offtarget_screen.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    kras_by_id = {r["proposal_id"]: r for r in kras_screen["results"]}
+    kras_g12d = kras_by_id["KRAS-G12D-SIRNA-P15-NAT"]
+    kras_g12v = kras_by_id["KRAS-G12V-SIRNA-P16-5U"]
+
     return [
         {
             "bundle_id": "G5-PNPLA3-POS12-I148M-BOLTZ2",
@@ -512,6 +522,98 @@ def _build_real_complex_specs() -> list[dict[str, Any]]:
                 "introduces a C:C mismatch at guide pos 12 adjacent to the PIWI DEDH Mg2+ site to quantify delta_ipTM."
             ),
         },
+        {
+            "bundle_id": "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+            "title": "12-16 GB Oncology Lead: Human AGO2 MID-PIWI (aa 440-859) + KRAS-G12D-SIRNA-P15-NAT + Pathogenic G12D mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "pathogenic_kras_g12d_matched_midpiwi_12gb",
+            "paired_control_bundle_id": "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12D-SIRNA-P15-NAT_guide", "sequence": kras_g12d["sequence_5to3"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_G12D_c35A_target_mRNA", "sequence": kras_g12d["sense_target_mut_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Zero-paralog KRAS G12D lead (`KRAS-G12D-SIRNA-P15-NAT`, B3=0.858) forms a canonical A:U pair at guide pos 15 "
+                "against oncogenic c.35G>A mRNA inside human AGO2 MID-PIWI."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12D-SIRNA-P15-NAT",
+            "title": "12-16 GB Paired WT Control: Human AGO2 MID-PIWI + KRAS-G12D-SIRNA-P15-NAT + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "wt_kras_gly12_mismatch_negative_control",
+            "paired_control_bundle_id": "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12D-SIRNA-P15-NAT_guide", "sequence": kras_g12d["sequence_5to3"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_WT_c35G_target_mRNA", "sequence": kras_g12d["sense_target_wt_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Paired WT KRAS Gly12 negative control introduces a G:U wobble at guide pos 15 (weak thermodynamic ddG=+0.56 kcal/mol); "
+                "honest 3D stress test of whether G12D pos-15 wobble shows structural discrimination or requires 2'-O-Me/LNA chemical tuning."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+            "title": "12-16 GB Oncology Lead: Human AGO2 MID-PIWI (aa 440-859) + KRAS-G12V-SIRNA-P16-5U + Pathogenic G12V mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "pathogenic_kras_g12v_matched_midpiwi_12gb",
+            "paired_control_bundle_id": "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12V-SIRNA-P16-5U_guide", "sequence": kras_g12v["sequence_5to3"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_G12V_c35U_target_mRNA", "sequence": kras_g12v["sense_target_mut_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Top zero-paralog KRAS G12V lead (`KRAS-G12V-SIRNA-P16-5U`, B3=0.873, ddG=+4.93 kcal/mol) forms a canonical A:U pair "
+                "at guide pos 16 against oncogenic c.35G>T mRNA inside human AGO2 MID-PIWI."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+            "title": "12-16 GB Paired WT Control: Human AGO2 MID-PIWI + KRAS-G12V-SIRNA-P16-5U + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "wt_kras_gly12_mismatch_negative_control",
+            "paired_control_bundle_id": "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12V-SIRNA-P16-5U_guide", "sequence": kras_g12v["sequence_5to3"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_WT_c35G_target_mRNA", "sequence": kras_g12v["sense_target_wt_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Paired WT KRAS Gly12 negative control introduces a bulky purine-purine A:G mismatch at guide pos 16 "
+                "(strong thermodynamic ddG=+4.93 kcal/mol) to test allele-selective 3D distortion relative to G12V."
+            ),
+        },
     ]
 
 
@@ -638,6 +740,7 @@ def stage_gate_g5_cofold_bundles(
                 "job_spec_sha256": spec_sha,
                 "fw_compute_dry_run_cmd": f"fw compute submit --target colab-l4 --dry-run craftbio/gate-g5-cofold structure/cofold_g5/bundles/{bid}",
                 "fw_compute_submit_cmd": f"fw compute submit --target colab-l4 --approve craftbio/gate-g5-cofold structure/cofold_g5/bundles/{bid}",
+                "colab_wrapper_submit_cmd": f"python3 scripts/craftbio_colab_submit.py --approve structure/cofold_g5/bundles/{bid}",
                 "local_rtx_cmd": f"python3 structure/cofold_g5/bundles/{bid}/run_cofold.py",
                 "g5_hypothesis": sp["g5_hypothesis"],
                 "execution_status": "staged_ready_for_gpu_submission",
@@ -660,6 +763,7 @@ def stage_gate_g5_cofold_bundles(
             "n_boltz2_bundles": sum(1 for r in staged_records if r["backend"] == "boltz"),
             "n_chai1_bundles": sum(1 for r in staged_records if r["backend"] == "chai"),
             "n_pnpla3_i148m_bundles": sum(1 for r in staged_records if r["human_target"] == "PNPLA3"),
+            "n_kras_g12dv_bundles": sum(1 for r in staged_records if r["human_target"] == "KRAS"),
             "n_clinical_positive_benchmarks": sum(1 for r in staged_records if r["human_target"] in ("GLP1R", "VEGFA")),
             "craft_compute_schema_version": CRAFT_COMPUTE_SCHEMA_VERSION,
             "colab_notebook_rel_path": "structure/cofold_g5/CraftBio_GateG5_Boltz2_Chai1_Colab.ipynb",
@@ -695,9 +799,9 @@ def stage_gate_g5_cofold_bundles(
             "layer": "package",
         },
         "scope": {
-            "indications": ["MASLD", "diabetes"],
-            "human_targets": ["GLP1R", "PNPLA3", "VEGFA"],
-            "modalities": ["aptamer", "peptide_lipopeptide", "sirna_galnac"],
+            "indications": ["MASLD", "cancer", "diabetes"],
+            "human_targets": ["GLP1R", "KRAS", "PNPLA3", "VEGFA"],
+            "modalities": ["aptamer", "peptide_lipopeptide", "sirna", "sirna_galnac"],
             "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0",
         },
         "provenance": {
@@ -772,7 +876,7 @@ def stage_gate_g5_cofold_bundles(
             ),
             "model_card_ref": "MC-WP12-STRUCT-G5",
             "gate_ref": "G5",
-            "is_negative_result": rec["allele_role"] == "wt_ile148_mismatch_negative_control",
+            "is_negative_result": "mismatch_negative_control" in rec["allele_role"],
             "provenance_author": "CraftBio Gate G5 Co-Folding Staging",
             "synthetic_pilot": False,
         }
@@ -1311,6 +1415,388 @@ def build_ingested_pnpla3_g5_dossier(
     return envelope
 
 
+def build_ingested_clinical_and_kras_g5_dossier(
+    *,
+    glp1r_outputs_dir: Path,
+    vegfa_outputs_dir: Path,
+    kras_g12d_mut_outputs_dir: Path,
+    kras_g12d_wt_outputs_dir: Path,
+    kras_g12v_mut_outputs_dir: Path,
+    kras_g12v_wt_outputs_dir: Path,
+    ingested_dir: Path | None = None,
+    date: str = "2026-12-26T17:45:00Z",
+) -> dict[str, Any]:
+    """Ingest 6 real RTX 4080 Boltz-2 runs: 2 clinical controls (GLP1R, VEGFA) + 4 paired KRAS G12D/G12V vs WT."""
+    out_dir = ingested_dir or (default_cofold_g5_dir() / "ingested")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    hw = "Local NVIDIA GeForce RTX 4080 Laptop GPU (12 GB VRAM, CUDA 13.5, cuEquivariance 0.14.1, boltz==2.2.1, seed=42)"
+
+    def _pack_run(
+        bid: str,
+        odir: Path,
+        target: str,
+        indication: str,
+        modality: str,
+        cid: str,
+        *,
+        is_ago2: bool = False,
+        paired_wt_iptm: float | None = None,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        env = ingest_cofold_g5_result(
+            bundle_id=bid,
+            outputs_dir=odir,
+            human_target=target,
+            indication=indication,
+            modality=modality,
+            candidate_id=cid,
+            paired_wt_iptm=paired_wt_iptm,
+            date=date,
+        )
+        conf = json.loads((odir / "confidence_complex_model_0.json").read_text(encoding="utf-8"))
+        rec: dict[str, Any] = {
+            "bundle_id": bid,
+            "candidate_id": cid,
+            "human_target": target,
+            "indication": indication,
+            "modality": modality,
+            "hardware": hw,
+            "g5_decision": env["payload"]["g5_decision"],
+            "unconditional_pass_issued": False,
+            "confidence_metrics": env["payload"]["confidence_metrics"],
+            "complex_ipde_a": round(float(conf.get("complex_ipde", 0.0)), 4),
+            "geometry_clash_audit": env["payload"]["geometry_clash_audit"],
+            "verified_artifacts": env["payload"]["verified_artifacts"],
+            "envelope_sha256": env["content_sha256"],
+        }
+        if is_ago2:
+            rec["ligand_iptm"] = round(float(conf.get("ligand_iptm", 0.0)), 4)
+            rec["guide_target_iptm"] = round(float(conf.get("pair_chains_iptm", {}).get("1", {}).get("2", 0.0)), 4)
+            rec["catalytic_mg_geometry"] = audit_ago2_catalytic_mg_geometry(odir / "complex_model_0.cif")
+        else:
+            rec["protein_iptm"] = round(float(conf.get("protein_iptm", 0.0)), 4)
+            rec["pair_chains_iptm"] = {
+                k: {k2: round(float(v2), 4) for k2, v2 in v.items()}
+                for k, v in conf.get("pair_chains_iptm", {}).items()
+            }
+        return env, rec
+
+    _, glp1r_rec = _pack_run(
+        "G5-GLP1R-SEMAGLUTIDE-BOLTZ2",
+        glp1r_outputs_dir,
+        "GLP1R",
+        "diabetes",
+        "peptide_lipopeptide",
+        "CLIN-PEP-SEMAGLUTIDE",
+    )
+    _, vegfa_rec = _pack_run(
+        "G5-VEGFA-PEGAPTANIB-BOLTZ2",
+        vegfa_outputs_dir,
+        "VEGFA",
+        "diabetes",
+        "aptamer",
+        "CLIN-NUC-PEGAPTANIB",
+    )
+    _, g12d_wt_rec = _pack_run(
+        "G5-KRAS-G12D-P15-WTCTRL-MIDPIWI-BOLTZ2",
+        kras_g12d_wt_outputs_dir,
+        "KRAS",
+        "cancer",
+        "sirna",
+        "KRAS-G12D-SIRNA-P15-NAT",
+        is_ago2=True,
+    )
+    _, g12d_mut_rec = _pack_run(
+        "G5-KRAS-G12D-P15-MUT-MIDPIWI-BOLTZ2",
+        kras_g12d_mut_outputs_dir,
+        "KRAS",
+        "cancer",
+        "sirna",
+        "KRAS-G12D-SIRNA-P15-NAT",
+        is_ago2=True,
+        paired_wt_iptm=float(g12d_wt_rec["confidence_metrics"]["iptm"]),
+    )
+    _, g12v_wt_rec = _pack_run(
+        "G5-KRAS-G12V-P16-WTCTRL-MIDPIWI-BOLTZ2",
+        kras_g12v_wt_outputs_dir,
+        "KRAS",
+        "cancer",
+        "sirna",
+        "KRAS-G12V-SIRNA-P16-5U",
+        is_ago2=True,
+    )
+    _, g12v_mut_rec = _pack_run(
+        "G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2",
+        kras_g12v_mut_outputs_dir,
+        "KRAS",
+        "cancer",
+        "sirna",
+        "KRAS-G12V-SIRNA-P16-5U",
+        is_ago2=True,
+        paired_wt_iptm=float(g12v_wt_rec["confidence_metrics"]["iptm"]),
+    )
+
+    def _pair_deltas(mut: dict[str, Any], wt: dict[str, Any], mismatch_desc: str) -> dict[str, Any]:
+        d_iptm = round(mut["confidence_metrics"]["iptm"] - wt["confidence_metrics"]["iptm"], 4)
+        d_lig = round(mut["ligand_iptm"] - wt["ligand_iptm"], 4)
+        d_rt = round(mut["guide_target_iptm"] - wt["guide_target_iptm"], 4)
+        d_ipde = round(mut["complex_ipde_a"] - wt["complex_ipde_a"], 4)
+        m_mg = mut["catalytic_mg_geometry"].get("min_mg_to_target_backbone_a")
+        w_mg = wt["catalytic_mg_geometry"].get("min_mg_to_target_backbone_a")
+        d_mg = round(float(w_mg) - float(m_mg), 2) if (m_mg is not None and w_mg is not None) else None
+        return {
+            "wt_mismatch_type": mismatch_desc,
+            "delta_iptm_mut_minus_wt": d_iptm,
+            "delta_ligand_iptm_mut_minus_wt": d_lig,
+            "delta_guide_target_iptm_mut_minus_wt": d_rt,
+            "delta_complex_ipde_a_mut_minus_wt": d_ipde,
+            "catalytic_mg_displacement_wt_minus_mut_a": d_mg,
+            "inter_chain_clashes_mut_vs_wt": [
+                mut["geometry_clash_audit"]["inter_chain_clashes_lt_2a"],
+                wt["geometry_clash_audit"]["inter_chain_clashes_lt_2a"],
+            ],
+        }
+
+    g12d_deltas = _pair_deltas(g12d_mut_rec, g12d_wt_rec, "G:U wobble at guide pos 15 (weak ddG=+0.56 kcal/mol)")
+    g12v_deltas = _pair_deltas(g12v_mut_rec, g12v_wt_rec, "A:G purine-purine clash at guide pos 16 (strong ddG=+4.93 kcal/mol)")
+
+    payload: dict[str, Any] = {
+        "schema_version": "craftbio-g5-clinical-and-kras-real-cofold/1.0",
+        "generated_at": date,
+        "synthetic_pilot": False,
+        "clinical_positive_benchmarks": {
+            "glp1r_semaglutide": glp1r_rec,
+            "vegfa_pegaptanib": vegfa_rec,
+        },
+        "kras_oncology_paired_cofolds": {
+            "g12d_p15_mut": g12d_mut_rec,
+            "g12d_p15_wt_control": g12d_wt_rec,
+            "g12d_paired_deltas": g12d_deltas,
+            "g12v_p16_mut": g12v_mut_rec,
+            "g12v_p16_wt_control": g12v_wt_rec,
+            "g12v_paired_deltas": g12v_deltas,
+        },
+        "summary": {
+            "n_real_gpu_runs_ingested": 6,
+            "n_clinical_benchmarks_ingested": 2,
+            "n_kras_runs_ingested": 4,
+            "glp1r_g5_decision": glp1r_rec["g5_decision"],
+            "vegfa_g5_decision": vegfa_rec["g5_decision"],
+            "kras_g12d_g5_decision": g12d_mut_rec["g5_decision"],
+            "kras_g12v_g5_decision": g12v_mut_rec["g5_decision"],
+            "unconditional_pass_issued": False,
+        },
+    }
+    payload_sha = canonical_sha256_hex(payload)
+
+    envelope: dict[str, Any] = {
+        "schema_version": CONTRACT_SCHEMA_VERSION,
+        "kind": "gate_decision",
+        "envelope_id": f"ENV-G5-REAL-CLINKRAS-{payload_sha[:12]}",
+        "created_at": date,
+        "source": {
+            "component": "craftbio_struct.cofold_bundles.real_g5_clinical_kras_ingestion",
+            "version": "1.0.0",
+            "layer": "package",
+        },
+        "scope": {
+            "indications": ["cancer", "diabetes"],
+            "human_targets": ["GLP1R", "KRAS", "VEGFA"],
+            "modalities": ["aptamer", "peptide_lipopeptide", "sirna"],
+            "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0",
+        },
+        "provenance": {
+            "source": "Real Boltz-2 v2.2.1 3D co-folding runs on local RTX 4080 (GLP1R, VEGFA, KRAS G12D/G12V vs WT)",
+            "url_or_path": "structure/cofold_g5/ingested/g5_clinical_and_kras_ingestion_dossier.json",
+            "version": "1.0.0",
+            "sha256": payload_sha,
+            "date": date,
+        },
+        "evidence_type": "predicted",
+        "payload": payload,
+        "uncertainty": {
+            "level": "moderate",
+            "summary": (
+                f"Ingested 6 real RTX 4080 Boltz-2 runs: GLP1R+Semaglutide (ipTM={glp1r_rec['confidence_metrics']['iptm']}, {glp1r_rec['g5_decision']}), "
+                f"VEGF165+Pegaptanib (ipTM={vegfa_rec['confidence_metrics']['iptm']}, {vegfa_rec['g5_decision']}), "
+                f"KRAS G12D (mut ipTM={g12d_mut_rec['confidence_metrics']['iptm']} vs WT {g12d_wt_rec['confidence_metrics']['iptm']}, delta={g12d_deltas['delta_iptm_mut_minus_wt']:+.4f}), "
+                f"KRAS G12V (mut ipTM={g12v_mut_rec['confidence_metrics']['iptm']} vs WT {g12v_wt_rec['confidence_metrics']['iptm']}, delta={g12v_deltas['delta_iptm_mut_minus_wt']:+.4f}). "
+                "Strictly predicted (`uncalibrated_pending_wp02`); Gate G5 capped at conditional_pass/fail."
+            ),
+            "applicability_domain_status": "borderline",
+        },
+        "calibration_status": "uncalibrated_pending_wp02",
+        "disclaimers": [
+            MANDATORY_NON_ADVICE_DISCLAIMER,
+            "Real GPU Boltz-2 3D co-folding ingestion (`synthetic_pilot=False`): strictly `evidence_type='predicted'` and `uncalibrated_pending_wp02`. Gate G7 experimental validation remains mandatory.",
+        ],
+        "guardrails": {
+            "in_silico_only": True,
+            "descriptor_only": True,
+            "purchasing_enabled": False,
+            "shipping_enabled": False,
+            "wet_execution_enabled": False,
+            "regulatory_submission_enabled": False,
+            "somatic_only": True,
+            "compliance_gate_verified": True,
+        },
+        "synthetic_pilot": False,
+    }
+    envelope["content_sha256"] = compute_envelope_content_sha256(envelope)
+    vrep = validate_contract_envelope(envelope)
+    if not vrep["valid"]:
+        raise ValueError(f"Ingested clinical+KRAS G5 ContractEnvelope invalid: {vrep['errors']}")
+
+    (out_dir / "g5_clinical_and_kras_ingestion_dossier.json").write_text(
+        json.dumps(envelope, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    # Render concise Spanish report
+    def _row(label: str, r: dict[str, Any]) -> str:
+        lig = f"`{r['ligand_iptm']}`" if "ligand_iptm" in r else "—"
+        mg = (
+            f"`{r['catalytic_mg_geometry'].get('min_mg_to_target_backbone_a')} Å`"
+            if "catalytic_mg_geometry" in r
+            else "—"
+        )
+        return (
+            f"| {label} | `{r['human_target']}` / `{r['indication']}` | `{r['confidence_metrics']['iptm']}` | "
+            f"{lig} | `{r['confidence_metrics']['ptm']}` | `{r['confidence_metrics']['complex_plddt_0_100']}` | "
+            f"`{r['complex_ipde_a']}` | `{r['geometry_clash_audit']['inter_chain_clashes_lt_2a']}` | {mg} | **`{r['g5_decision']}`** |"
+        )
+
+    rlines = [
+        "# Gate G5 — Co-Folding 3D Real (`Boltz-2 v2.2.1` en RTX 4080): Controles Clínicos (`GLP1R`, `VEGFA`) + Leads Oncológicos `KRAS` G12D / G12V vs WT",
+        "",
+        (
+            "> **6 ejecuciones reales verificadas por SHA-256 (`synthetic_pilot=False`, `evidence_type=predicted`, `uncalibrated_pending_wp02`):** "
+            "2 controles clínicos positivos (péptido GPCR `GLP1R+Semaglutide` + aptámero ARN `VEGF165+Pegaptanib`) y "
+            "4 corridas apareadas de oncología `KRAS` (`G12D` y `G12V` frente a sus controles WT `Gly12` en el lóbulo catalítico `AGO2` MID–PIWI). "
+            "**0 `pass` incondicionales.**"
+        ),
+        "",
+        "| Complejo (RTX 4080, `seed=42`, 3 muestras) | Diana / Ind. | `ipTM` | `ligand_ipTM` | `pTM` | `pLDDT` | `iPDE` (Å) | Choques `<2 Å` | Dist. mín Mg²⁺–P | Gate G5 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        _row("**Control Clínico: `GLP1R` + Semaglutide** (backbone 31 aa)", glp1r_rec),
+        _row("**Control Clínico: `VEGF165` homodímero + Pegaptanib** (aptámero 27 nt)", vegfa_rec),
+        _row("**`KRAS` G12D lead (`P15-NAT`) + ARNm `c.35G>A`**", g12d_mut_rec),
+        _row("Control WT `KRAS` `Gly12` (`P15-NAT`, wobble `G:U` pos. 15)", g12d_wt_rec),
+        _row("**`KRAS` G12V lead (`P16-5U`) + ARNm `c.35G>T`**", g12v_mut_rec),
+        _row("Control WT `KRAS` `Gly12` (`P16-5U`, choque `A:G` pos. 16)", g12v_wt_rec),
+        "",
+        "## Deltas Apareados `KRAS` Mutante vs WT (`AGO2` MID–PIWI)",
+        f"- **G12D (`P15-NAT`, mismatch WT = wobble `G:U` pos. 15):** $\\Delta\\text{{ipTM}}={g12d_deltas['delta_iptm_mut_minus_wt']:+.4f}$, $\\Delta\\text{{ligand\\_ipTM}}={g12d_deltas['delta_ligand_iptm_mut_minus_wt']:+.4f}$, $\\Delta\\text{{R-T ipTM}}={g12d_deltas['delta_guide_target_iptm_mut_minus_wt']:+.4f}$, choques mut vs WT = `{g12d_deltas['inter_chain_clashes_mut_vs_wt']}`, desplazamiento Mg²⁺ = `{g12d_deltas['catalytic_mg_displacement_wt_minus_mut_a']} Å`.",
+        f"- **G12V (`P16-5U`, mismatch WT = choque `A:G` pos. 16):** $\\Delta\\text{{ipTM}}={g12v_deltas['delta_iptm_mut_minus_wt']:+.4f}$, $\\Delta\\text{{ligand\\_ipTM}}={g12v_deltas['delta_ligand_iptm_mut_minus_wt']:+.4f}$, $\\Delta\\text{{R-T ipTM}}={g12v_deltas['delta_guide_target_iptm_mut_minus_wt']:+.4f}$, choques mut vs WT = `{g12v_deltas['inter_chain_clashes_mut_vs_wt']}`, desplazamiento Mg²⁺ = `{g12v_deltas['catalytic_mg_displacement_wt_minus_mut_a']} Å`.",
+    ]
+    (out_dir / "g5_clinical_and_kras_report.md").write_text("\n".join(rlines) + "\n", encoding="utf-8")
+
+    # Append-only WP-01 SHA-256 ledger (`EvidenceItem` + `GateDecision` ONLY -> 48 WP-10 ModelCards untouched!)
+    ledger_p = out_dir / "g5_clinical_and_kras_ledger.jsonl"
+    if ledger_p.exists():
+        ledger_p.unlink()
+    al = load_allowlist()
+
+    ev_specs = [
+        ("G5-REAL-GLP1R-SEMA", "EV-G5-REAL-GLP1R-SEMA", glp1r_rec, False),
+        ("G5-REAL-VEGFA-PEGA", "EV-G5-REAL-VEGFA-PEGA", vegfa_rec, False),
+        ("G5-REAL-KRAS-G12D-MUT", "EV-G5-REAL-KRAS-G12D-MUT", g12d_mut_rec, False),
+        ("G5-REAL-KRAS-G12D-WT", "EV-G5-REAL-KRAS-G12D-WT", g12d_wt_rec, True),
+        ("G5-REAL-KRAS-G12V-MUT", "EV-G5-REAL-KRAS-G12V-MUT", g12v_mut_rec, False),
+        ("G5-REAL-KRAS-G12V-WT", "EV-G5-REAL-KRAS-G12V-WT", g12v_wt_rec, True),
+    ]
+    for eid, item_id, rec, is_neg in ev_specs:
+        ev = {
+            "schema_version": PNT_SCHEMA_VERSION,
+            "id": item_id,
+            "indication": rec["indication"],
+            "human_target": rec["human_target"],
+            "type": "predicted",
+            "value": round(float(rec["confidence_metrics"]["iptm"]), 4),
+            "unit": "boltz2_iptm_0_1",
+            "source": f"Real Boltz-2 v2.2.1 on local RTX 4080 ({rec['bundle_id']})",
+            "tool": "boltz==2.2.1",
+            "tool_version": "2.2.1",
+            "sha256": rec["envelope_sha256"],
+            "date": date,
+            "interpretation": (
+                f"ipTM={rec['confidence_metrics']['iptm']}, pTM={rec['confidence_metrics']['ptm']}, "
+                f"pLDDT={rec['confidence_metrics']['complex_plddt_0_100']}, clashes={rec['geometry_clash_audit']['inter_chain_clashes_lt_2a']}, "
+                f"g5_decision={rec['g5_decision']}."
+            ),
+            "model_card_ref": "MC-WP12-STRUCT-G5",
+            "gate_ref": "G5",
+            "is_negative_result": is_neg,
+            "provenance_author": "CraftBio Gate G5 Real GPU Ingestion",
+            "synthetic_pilot": False,
+        }
+        append_ledger_entry(
+            ledger_p,
+            entry_id=eid,
+            entity_type="EvidenceItem",
+            payload=ev,
+            author="CraftBio Gate G5 Real GPU Ingestion",
+            date=date,
+            source=f"g5_real_boltz2:{eid}",
+            allowlist=al,
+        )
+
+    gd_specs = [
+        ("G5-REAL-GD-GLP1R-SEMA", "GD-G5-REAL-GLP1R-SEMA", glp1r_rec, ["EV-G5-REAL-GLP1R-SEMA"]),
+        ("G5-REAL-GD-VEGFA-PEGA", "GD-G5-REAL-VEGFA-PEGA", vegfa_rec, ["EV-G5-REAL-VEGFA-PEGA"]),
+        (
+            "G5-REAL-GD-KRAS-G12D",
+            "GD-G5-REAL-KRAS-G12D-P15",
+            g12d_mut_rec,
+            ["EV-G5-REAL-KRAS-G12D-MUT", "EV-G5-REAL-KRAS-G12D-WT"],
+        ),
+        (
+            "G5-REAL-GD-KRAS-G12V",
+            "GD-G5-REAL-KRAS-G12V-P16",
+            g12v_mut_rec,
+            ["EV-G5-REAL-KRAS-G12V-MUT", "EV-G5-REAL-KRAS-G12V-WT"],
+        ),
+    ]
+    for eid, gdid, rec, erefs in gd_specs:
+        gd = {
+            "schema_version": PNT_SCHEMA_VERSION,
+            "id": gdid,
+            "gate": "G5",
+            "indication": rec["indication"],
+            "human_target": rec["human_target"],
+            "decision": rec["g5_decision"],
+            "criterion": (
+                f"Real Boltz-2 v2.2.1 3D co-folding ({rec['bundle_id']}): ipTM={rec['confidence_metrics']['iptm']}, "
+                f"pTM={rec['confidence_metrics']['ptm']}, pLDDT={rec['confidence_metrics']['complex_plddt_0_100']}, "
+                f"clashes={rec['geometry_clash_audit']['inter_chain_clashes_lt_2a']} (strictly predicted, uncalibrated_pending_wp02)."
+            ),
+            "evidence_refs": erefs,
+            "responsible": "CraftBio Gate G5 Real GPU Ingestion",
+            "date": date,
+            "sha256": payload_sha,
+            "provenance": {
+                "author": "CraftBio Gate G5 Real GPU Ingestion",
+                "date": date,
+                "source": "structure/cofold_g5/ingested/g5_clinical_and_kras_ingestion_dossier.json",
+                "tool": "craftbio_struct.cofold_bundles",
+                "tool_version": "1.0.0",
+            },
+            "candidate_id": rec["candidate_id"],
+            "compliance_gate_verified": True,
+            "synthetic_pilot": False,
+        }
+        append_ledger_entry(
+            ledger_p,
+            entry_id=eid,
+            entity_type="GateDecision",
+            payload=gd,
+            author="CraftBio Gate G5 Real GPU Ingestion",
+            date=date,
+            source=f"g5_real_boltz2:{gdid}",
+            allowlist=al,
+        )
+
+    return envelope
+
+
 def ingest_cofold_g5_result(
     *,
     bundle_id: str,
@@ -1546,7 +2032,21 @@ def main(argv: list[str] | None = None) -> int:
     p_ing.add_argument("--paired-wt-iptm", type=float, default=None)
     p_ing.add_argument("--out-json", default=None)
 
+    p_col = sub.add_parser("submit-colab", help="Submit a staged bundle to Google Colab via fw compute (IPv4 + timeout=60)")
+    p_col.add_argument("bundle_dir", type=Path)
+    p_col.add_argument("--target", default="colab-t4")
+    p_col.add_argument("--gpu", default="T4")
+    p_col.add_argument("--timeout", type=int, default=60)
+    p_col.add_argument("--approve", action="store_true")
+
     args = parser.parse_args(argv)
+    if args.cmd == "submit-colab":
+        from craftbio_struct.colab_submit import main as colab_main
+
+        sub_argv = [str(args.bundle_dir), "--target", args.target, "--gpu", args.gpu, "--timeout", str(args.timeout)]
+        if args.approve:
+            sub_argv.append("--approve")
+        return colab_main(sub_argv)
     if args.cmd == "ingest":
         env = ingest_cofold_g5_result(
             bundle_id=args.bundle_id,
