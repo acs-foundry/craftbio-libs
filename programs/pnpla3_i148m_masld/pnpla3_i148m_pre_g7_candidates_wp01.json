@@ -1,0 +1,697 @@
+{
+  "schema_version": "craftbio-pnpla3-i148m-pre-g7-candidates/1.0",
+  "generated_at": "2026-12-26T16:15:00Z",
+  "synthetic_pilot": false,
+  "n_shortlisted_leads": 5,
+  "n_promoted_empirical_model_cards": 4,
+  "candidates": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "PNPLA3-I148M-POS06-5U",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UAGGGCAUGAAGCAGGAACAU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ GalNAc-siRNA antisense guide (5VP-mU*-fA*-mG-mG-mG-fC-mA-mU-mG-mA-mA-mG-mC-fA-mG-fG-mA-mA-mC*-mA*-mU); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS + 3'-sense L96 triantennary GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "L96_triantennary_GalNAc_3prime_sense",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of pathogenic human PNPLA3 I148M (rs738409 c.444C>G, SNP at guide pos 6) sparing WT Ile148 mRNA in hepatocytes",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Isotonic aqueous SC GalNAc-siRNA solution targeting hepatocyte ASGPR"
+      },
+      "TPP": {
+        "id": "TPP-PNPLA3-I148M-POS06-5U",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "Primary human I148M hepatocyte IC50 <= 1 nM (>=75% I148M mRNA knockdown)",
+        "selectivity_target": "I148M/WT allele selectivity >= 10x AND 0 human GRCh38 off-targets <=2mm",
+        "safety_margin_target": "Zero TLR7/8 PBMC cytokine induction & >=10x hepatotoxicity safety margin"
+      },
+      "stage": "stage_6",
+      "gate_ref": "G6",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-PNPLA3-B3-PNPLA3-I148M-POS06-5U",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0.7853,
+          "unit": "huesken_b3_calibrated_high_efficacy_prob",
+          "source": "Option B B3 Huesken-2005 empirical model + Ensembl GRCh38 465,769-transcript screen",
+          "tool": "craftbio_develop.empirical_scorers.huesken_b3",
+          "tool_version": "option-b-b3-1.0.0",
+          "sha256": "38d43215aef79edceb26bc08795569fbf11c558ede2b3e95c6d45ed8927cca6b",
+          "date": "2026-12-26T16:15:00Z",
+          "interpretation": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 transcripts; Huesken B3 prob=0.7853, pred_kd=0.6273 (CI90 [0.4244, 0.8302]); modified ESC+ dG_I148M=-37.99 kcal/mol, WT-vs-I148M ddG=+7.13 kcal/mol.",
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Real human Ensembl GRCh38 465k off-target clearance + Huesken B3 empirical siRNA calibration (AUC=0.8074); ESC+ modified cellular potency, I148M/WT allele selectivity, and human serum stability require Gate G7 wet-lab confirmation.",
+        "missing_data": [
+          "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 & allele selectivity ratio (G7)",
+          "Human serum 24h/72h LC-MS stability & UV melting curve (G7)",
+          "Human PBMC TLR7/8 cytokine panel & unbiased hepatocyte RNA-seq off-target audit (G7)",
+          "Independent patent-counsel full-sequence FTO clearance against active GalNAc-siRNA estates"
+        ]
+      },
+      "next_action": {
+        "action": "Execute Gate G7 Tier-1 human I148M vs WT hepatocyte RT-qPCR & allele-selectivity dose-response assay",
+        "falsification_criterion": "Discard if I148M IC50 > 5 nM OR allele selectivity < 5x (for allele-specific leads) OR PBMC IFN-alpha > 2x vehicle",
+        "target_gate": "G7",
+        "owner": "Human Wet-Lab / Translational Lead"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "Ensembl GRCh38 ENST00000216180.8 + Option B B3 Huesken + Option D Turner-2004 Extended",
+        "sha256": "38d43215aef79edceb26bc08795569fbf11c558ede2b3e95c6d45ed8927cca6b",
+        "tool": "craftbio_rna.pnpla3_i148m_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "ESC+ guide: 5VP-mU*-fA*-mG-mG-mG-fC-mA-mU-mG-mA-mA-mG-mC-fA-mG-fG-mA-mA-mC*-mA*-mU | Sense 19-nt: GUUCCUGCUUCAUGCCCUA"
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "PNPLA3-I148M-POS12-5U",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UUGUAGAAGGGCAUGAAGCAG",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ GalNAc-siRNA antisense guide (5VP-mU*-fU*-mG-mU-mA-fG-mA-mA-mG-mG-mG-mC-mA-fU-mG-fA-mA-mG-mC*-mA*-mG); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS + 3'-sense L96 triantennary GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "L96_triantennary_GalNAc_3prime_sense",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of pathogenic human PNPLA3 I148M (rs738409 c.444C>G, SNP at guide pos 12) sparing WT Ile148 mRNA in hepatocytes",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Isotonic aqueous SC GalNAc-siRNA solution targeting hepatocyte ASGPR"
+      },
+      "TPP": {
+        "id": "TPP-PNPLA3-I148M-POS12-5U",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "Primary human I148M hepatocyte IC50 <= 1 nM (>=75% I148M mRNA knockdown)",
+        "selectivity_target": "I148M/WT allele selectivity >= 10x AND 0 human GRCh38 off-targets <=2mm",
+        "safety_margin_target": "Zero TLR7/8 PBMC cytokine induction & >=10x hepatotoxicity safety margin"
+      },
+      "stage": "stage_6",
+      "gate_ref": "G6",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-PNPLA3-B3-PNPLA3-I148M-POS12-5U",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0.8781,
+          "unit": "huesken_b3_calibrated_high_efficacy_prob",
+          "source": "Option B B3 Huesken-2005 empirical model + Ensembl GRCh38 465,769-transcript screen",
+          "tool": "craftbio_develop.empirical_scorers.huesken_b3",
+          "tool_version": "option-b-b3-1.0.0",
+          "sha256": "b41d2b560a44521d36e7c1c689b2e2d17cd7a4449e5b00f54f03ef0634ee6b20",
+          "date": "2026-12-26T16:15:00Z",
+          "interpretation": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 transcripts; Huesken B3 prob=0.8781, pred_kd=0.6733 (CI90 [0.4704, 0.8762]); modified ESC+ dG_I148M=-36.91 kcal/mol, WT-vs-I148M ddG=+7.13 kcal/mol.",
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Real human Ensembl GRCh38 465k off-target clearance + Huesken B3 empirical siRNA calibration (AUC=0.8074); ESC+ modified cellular potency, I148M/WT allele selectivity, and human serum stability require Gate G7 wet-lab confirmation.",
+        "missing_data": [
+          "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 & allele selectivity ratio (G7)",
+          "Human serum 24h/72h LC-MS stability & UV melting curve (G7)",
+          "Human PBMC TLR7/8 cytokine panel & unbiased hepatocyte RNA-seq off-target audit (G7)",
+          "Independent patent-counsel full-sequence FTO clearance against active GalNAc-siRNA estates"
+        ]
+      },
+      "next_action": {
+        "action": "Execute Gate G7 Tier-1 human I148M vs WT hepatocyte RT-qPCR & allele-selectivity dose-response assay",
+        "falsification_criterion": "Discard if I148M IC50 > 5 nM OR allele selectivity < 5x (for allele-specific leads) OR PBMC IFN-alpha > 2x vehicle",
+        "target_gate": "G7",
+        "owner": "Human Wet-Lab / Translational Lead"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "Ensembl GRCh38 ENST00000216180.8 + Option B B3 Huesken + Option D Turner-2004 Extended",
+        "sha256": "b41d2b560a44521d36e7c1c689b2e2d17cd7a4449e5b00f54f03ef0634ee6b20",
+        "tool": "craftbio_rna.pnpla3_i148m_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "ESC+ guide: 5VP-mU*-fU*-mG-mU-mA-fG-mA-mA-mG-mG-mG-mC-mA-fU-mG-fA-mA-mG-mC*-mA*-mG | Sense 19-nt: GCUUCAUGCCCUUCUACAA"
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "PNPLA3-I148M-POS07-5U",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UAAGGGCAUGAAGCAGGAACA",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ GalNAc-siRNA antisense guide (5VP-mU*-fA*-mA-mG-mG-fG-mC-mA-mU-mG-mA-mA-mG-fC-mA-fG-mG-mA-mA*-mC*-mA); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS + 3'-sense L96 triantennary GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "L96_triantennary_GalNAc_3prime_sense",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Allele-specific Ago2-RISC cleavage of pathogenic human PNPLA3 I148M (rs738409 c.444C>G, SNP at guide pos 7) sparing WT Ile148 mRNA in hepatocytes",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Isotonic aqueous SC GalNAc-siRNA solution targeting hepatocyte ASGPR"
+      },
+      "TPP": {
+        "id": "TPP-PNPLA3-I148M-POS07-5U",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "Primary human I148M hepatocyte IC50 <= 1 nM (>=75% I148M mRNA knockdown)",
+        "selectivity_target": "I148M/WT allele selectivity >= 10x AND 0 human GRCh38 off-targets <=2mm",
+        "safety_margin_target": "Zero TLR7/8 PBMC cytokine induction & >=10x hepatotoxicity safety margin"
+      },
+      "stage": "stage_6",
+      "gate_ref": "G6",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-PNPLA3-B3-PNPLA3-I148M-POS07-5U",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0.7029,
+          "unit": "huesken_b3_calibrated_high_efficacy_prob",
+          "source": "Option B B3 Huesken-2005 empirical model + Ensembl GRCh38 465,769-transcript screen",
+          "tool": "craftbio_develop.empirical_scorers.huesken_b3",
+          "tool_version": "option-b-b3-1.0.0",
+          "sha256": "fcc999b28b51ea7f51955457eab37bbc616dd8d2549dd596747b5b18fdb919d0",
+          "date": "2026-12-26T16:15:00Z",
+          "interpretation": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 transcripts; Huesken B3 prob=0.7029, pred_kd=0.5902 (CI90 [0.3873, 0.7931]); modified ESC+ dG_I148M=-36.18 kcal/mol, WT-vs-I148M ddG=+7.13 kcal/mol.",
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Real human Ensembl GRCh38 465k off-target clearance + Huesken B3 empirical siRNA calibration (AUC=0.8074); ESC+ modified cellular potency, I148M/WT allele selectivity, and human serum stability require Gate G7 wet-lab confirmation.",
+        "missing_data": [
+          "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 & allele selectivity ratio (G7)",
+          "Human serum 24h/72h LC-MS stability & UV melting curve (G7)",
+          "Human PBMC TLR7/8 cytokine panel & unbiased hepatocyte RNA-seq off-target audit (G7)",
+          "Independent patent-counsel full-sequence FTO clearance against active GalNAc-siRNA estates"
+        ]
+      },
+      "next_action": {
+        "action": "Execute Gate G7 Tier-1 human I148M vs WT hepatocyte RT-qPCR & allele-selectivity dose-response assay",
+        "falsification_criterion": "Discard if I148M IC50 > 5 nM OR allele selectivity < 5x (for allele-specific leads) OR PBMC IFN-alpha > 2x vehicle",
+        "target_gate": "G7",
+        "owner": "Human Wet-Lab / Translational Lead"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "Ensembl GRCh38 ENST00000216180.8 + Option B B3 Huesken + Option D Turner-2004 Extended",
+        "sha256": "fcc999b28b51ea7f51955457eab37bbc616dd8d2549dd596747b5b18fdb919d0",
+        "tool": "craftbio_rna.pnpla3_i148m_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "ESC+ guide: 5VP-mU*-fA*-mA-mG-mG-fG-mC-mA-mU-mG-mA-mA-mG-fC-mA-fG-mG-mA-mA*-mC*-mA | Sense 19-nt: UUCCUGCUUCAUGCCCUUA"
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "PAN-GRCH38-PNPLA3-SIRNA-02",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UGAAGCAGGAACAUACCAAGU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ GalNAc-siRNA antisense guide (5VP-mU*-fG*-mA-mA-mG-fC-mA-mG-mG-mA-mA-mC-mA-fU-mA-fC-mC-mA-mA*-mG*-mU); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS + 3'-sense L96 triantennary GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "L96_triantennary_GalNAc_3prime_sense",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Pan-isoform hepatocyte Ago2-RISC silencing of human PNPLA3 mRNA (GRCh38 comparator lead)",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Isotonic aqueous SC GalNAc-siRNA solution targeting hepatocyte ASGPR"
+      },
+      "TPP": {
+        "id": "TPP-PAN-GRCH38-PNPLA3-SIRNA-02",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "Primary human I148M hepatocyte IC50 <= 1 nM (>=75% I148M mRNA knockdown)",
+        "selectivity_target": "0 human GRCh38 off-targets <=2mm across 465,769 Ensembl transcripts",
+        "safety_margin_target": "Zero TLR7/8 PBMC cytokine induction & >=10x hepatotoxicity safety margin"
+      },
+      "stage": "stage_6",
+      "gate_ref": "G6",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-PNPLA3-B3-PAN-GRCH38-PNPLA3-SIRNA-02",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0.7218,
+          "unit": "huesken_b3_calibrated_high_efficacy_prob",
+          "source": "Option B B3 Huesken-2005 empirical model + Ensembl GRCh38 465,769-transcript screen",
+          "tool": "craftbio_develop.empirical_scorers.huesken_b3",
+          "tool_version": "option-b-b3-1.0.0",
+          "sha256": "22ec73813758cdaf70e218412cd7431c1bbcba4f3e985ec19a7dc4d7834a5aca",
+          "date": "2026-12-26T16:15:00Z",
+          "interpretation": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 transcripts; Huesken B3 prob=0.7218, pred_kd=0.5881 (CI90 [0.3852, 0.791]); modified ESC+ dG_I148M=-35.64 kcal/mol, WT-vs-I148M ddG=+0.00 kcal/mol.",
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Real human Ensembl GRCh38 465k off-target clearance + Huesken B3 empirical siRNA calibration (AUC=0.8074); ESC+ modified cellular potency, I148M/WT allele selectivity, and human serum stability require Gate G7 wet-lab confirmation.",
+        "missing_data": [
+          "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 & allele selectivity ratio (G7)",
+          "Human serum 24h/72h LC-MS stability & UV melting curve (G7)",
+          "Human PBMC TLR7/8 cytokine panel & unbiased hepatocyte RNA-seq off-target audit (G7)",
+          "Independent patent-counsel full-sequence FTO clearance against active GalNAc-siRNA estates"
+        ]
+      },
+      "next_action": {
+        "action": "Execute Gate G7 Tier-1 human I148M vs WT hepatocyte RT-qPCR & allele-selectivity dose-response assay",
+        "falsification_criterion": "Discard if I148M IC50 > 5 nM OR allele selectivity < 5x (for allele-specific leads) OR PBMC IFN-alpha > 2x vehicle",
+        "target_gate": "G7",
+        "owner": "Human Wet-Lab / Translational Lead"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "Ensembl GRCh38 ENST00000216180.8 + Option B B3 Huesken + Option D Turner-2004 Extended",
+        "sha256": "22ec73813758cdaf70e218412cd7431c1bbcba4f3e985ec19a7dc4d7834a5aca",
+        "tool": "craftbio_rna.pnpla3_i148m_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "ESC+ guide: 5VP-mU*-fG*-mA-mA-mG-fC-mA-mG-mG-mA-mA-mC-mA-fU-mA-fC-mC-mA-mA*-mG*-mU | Sense 19-nt: UUGGUAUGUUCCUGCUUCA"
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "PAN-GRCH38-PNPLA3-SIRNA-01",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "UCUGAAGGAAGGAGGGAUAAU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "21-nt ESC+ GalNAc-siRNA antisense guide (5VP-mU*-fC*-mU-mG-mA-fA-mG-mG-mA-mA-mG-mG-mA-fG-mG-fG-mA-mU-mA*-mA*-mU); 2'-OMe + 2'-F (pos 2,6,14,16) + 5'-VP + terminal_PS + 3'-sense L96 triantennary GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (terminal_PS) caps",
+        "conjugate": "L96_triantennary_GalNAc_3prime_sense",
+        "termini_or_cap": "5'-vinylphosphonate (5'-VP) + terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "5'-VP",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Pan-isoform hepatocyte Ago2-RISC silencing of human PNPLA3 mRNA (GRCh38 comparator lead)",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Isotonic aqueous SC GalNAc-siRNA solution targeting hepatocyte ASGPR"
+      },
+      "TPP": {
+        "id": "TPP-PAN-GRCH38-PNPLA3-SIRNA-01",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "Primary human I148M hepatocyte IC50 <= 1 nM (>=75% I148M mRNA knockdown)",
+        "selectivity_target": "0 human GRCh38 off-targets <=2mm across 465,769 Ensembl transcripts",
+        "safety_margin_target": "Zero TLR7/8 PBMC cytokine induction & >=10x hepatotoxicity safety margin"
+      },
+      "stage": "stage_6",
+      "gate_ref": "G6",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-PNPLA3-B3-PAN-GRCH38-PNPLA3-SIRNA-01",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "predicted",
+          "value": 0.5649,
+          "unit": "huesken_b3_calibrated_high_efficacy_prob",
+          "source": "Option B B3 Huesken-2005 empirical model + Ensembl GRCh38 465,769-transcript screen",
+          "tool": "craftbio_develop.empirical_scorers.huesken_b3",
+          "tool_version": "option-b-b3-1.0.0",
+          "sha256": "c5862da3d81949e7ee676beab6abc4fc6bc99df041033f64c03f6a7e55f7300a",
+          "date": "2026-12-26T16:15:00Z",
+          "interpretation": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 transcripts; Huesken B3 prob=0.5649, pred_kd=0.538 (CI90 [0.3351, 0.7409]); modified ESC+ dG_I148M=-38.21 kcal/mol, WT-vs-I148M ddG=+0.00 kcal/mol.",
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Real human Ensembl GRCh38 465k off-target clearance + Huesken B3 empirical siRNA calibration (AUC=0.8074); ESC+ modified cellular potency, I148M/WT allele selectivity, and human serum stability require Gate G7 wet-lab confirmation.",
+        "missing_data": [
+          "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 & allele selectivity ratio (G7)",
+          "Human serum 24h/72h LC-MS stability & UV melting curve (G7)",
+          "Human PBMC TLR7/8 cytokine panel & unbiased hepatocyte RNA-seq off-target audit (G7)",
+          "Independent patent-counsel full-sequence FTO clearance against active GalNAc-siRNA estates"
+        ]
+      },
+      "next_action": {
+        "action": "Execute Gate G7 Tier-1 human I148M vs WT hepatocyte RT-qPCR & allele-selectivity dose-response assay",
+        "falsification_criterion": "Discard if I148M IC50 > 5 nM OR allele selectivity < 5x (for allele-specific leads) OR PBMC IFN-alpha > 2x vehicle",
+        "target_gate": "G7",
+        "owner": "Human Wet-Lab / Translational Lead"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio PNPLA3 I148M Pre-G7 Program",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "Ensembl GRCh38 ENST00000216180.8 + Option B B3 Huesken + Option D Turner-2004 Extended",
+        "sha256": "c5862da3d81949e7ee676beab6abc4fc6bc99df041033f64c03f6a7e55f7300a",
+        "tool": "craftbio_rna.pnpla3_i148m_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "ESC+ guide: 5VP-mU*-fC*-mU-mG-mA-fA-mG-mG-mA-mA-mG-mG-mA-fG-mG-fG-mA-mU-mA*-mA*-mU | Sense 19-nt: UAUCCCUCCUUCCUUCAGA"
+    }
+  ],
+  "promoted_option_b_model_cards": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "MC-OPTB-B0-IEDB-MHCI",
+      "engine": "craftbio_develop.mhci_iedb (Rammensee-1999 + Platt + Split-Conformal)",
+      "version": "1.0.0",
+      "dataset": {
+        "name": "iedb_human_mhci_9mer_v1.jsonl",
+        "version": "1.0.0",
+        "source": "NIH/NIAID Immune Epitope Database (CC0-1.0, NCBITaxon:9606 Homo sapiens)",
+        "data_tier": "public_only",
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster (UniProt + 3-mer Jaccard >= 0.35)",
+        "sha256": "51e3b0ff689d73199b9ba90faaba43b162facfd482d60399891071abee2bb32b"
+      },
+      "applicability_domain": {
+        "modalities": [
+          "peptide_linear",
+          "peptide_cyclic",
+          "peptide_lipopeptide",
+          "peptide_conjugate"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "description": "Canonical 9-mer windows across HLA-A*02:01, HLA-A*24:02, HLA-B*07:02; modified peptides marked borderline; length < 9 aa abstains.",
+        "out_of_domain_policy": "abstain"
+      },
+      "calibration_coverage": {
+        "calibrated": true,
+        "method": "Zero-leakage L2/Platt calibration + split-conformal (alpha=0.10) on Option B calibration split",
+        "coverage_pct": 93.8,
+        "ece": 0.114481,
+        "abstention_rate": 0.403101,
+        "benchmark_ref": "benchmarks/option_b/option_b_calibration_results.json#B0_iedb_human_mhci_9mer"
+      },
+      "limits": [
+        "Covers 3 canonical HLA Class I supertypes only (not pan-HLA ~10,000 alleles or 8-14 aa lengths).",
+        "Conditional calibration (ROC AUC=0.8865, ECE=0.1145, cov=93.8%); Gate G7 PBMC/MAPPs assays remain mandatory."
+      ],
+      "gate_ref": "G4",
+      "provenance": {
+        "author": "CraftBio Empirical Model Promotion (Option B -> WP-04)",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "benchmarks/option_b/option_b_calibration_results.json",
+        "sha256": "ee3c03f6abda0d71fe22f218ee20c69dd4115d31ed0e816541b7e49a40c3cdd1"
+      },
+      "synthetic_pilot": false
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "MC-OPTB-B2-HAPPENN-HEMOLYSIS",
+      "engine": "craftbio_develop.empirical_scorers.happenn_b2 (L2 Logistic + Split-Conformal)",
+      "version": "1.0.0",
+      "dataset": {
+        "name": "happenn_rr90_hemolysis_v1.jsonl",
+        "version": "1.0.0",
+        "source": "Timmons & Hewage HAPPENN-RR90 experimental peptide hemolysis dataset (PMID:32620776)",
+        "data_tier": "public_only",
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster (3-mer Jaccard >= 0.35)",
+        "sha256": "a42dcc77faecf4b6030784765f777baed081a36d90ecc888a5e6d1e1e3ca2797"
+      },
+      "applicability_domain": {
+        "modalities": [
+          "peptide_linear",
+          "peptide_cyclic",
+          "peptide_lipopeptide",
+          "peptide_conjugate"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "description": "Canonical & amidated peptides 5-60 aa (modified/lipidated/length>40 marked borderline; <5 or >60 abstains).",
+        "out_of_domain_policy": "abstain"
+      },
+      "calibration_coverage": {
+        "calibrated": true,
+        "method": "Zero-leakage L2/Platt calibration + split-conformal (alpha=0.10) on Option B calibration split",
+        "coverage_pct": 86.24,
+        "ece": 0.082496,
+        "abstention_rate": 0.432171,
+        "benchmark_ref": "benchmarks/option_b/option_b_calibration_results.json#B2_happenn_peptide_hemolysis"
+      },
+      "limits": [
+        "Held-out ROC AUC=0.7204 (up from 0.5274 raw WP-04 rule), ECE=0.0825, cov=86.2%.",
+        "Trained on canonical/amidated peptides; lipidation/cyclization effects require Gate G7 human RBC assay."
+      ],
+      "gate_ref": "G4",
+      "provenance": {
+        "author": "CraftBio Empirical Model Promotion (Option B -> WP-04)",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "benchmarks/option_b/option_b_calibration_results.json",
+        "sha256": "ee3c03f6abda0d71fe22f218ee20c69dd4115d31ed0e816541b7e49a40c3cdd1"
+      },
+      "synthetic_pilot": false
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "MC-OPTB-B3-HUESKEN-SIRNA",
+      "engine": "craftbio_develop.empirical_scorers.huesken_b3 (L2 Logistic + Ridge + Split-Conformal)",
+      "version": "1.0.0",
+      "dataset": {
+        "name": "huesken_2005_sirna_v1.jsonl",
+        "version": "1.0.0",
+        "source": "Huesken et al. Nat Biotechnol 2005 experimental human cellular siRNA knockdown (PMID:16025102)",
+        "data_tier": "public_only",
+        "split_strategy": "gene_and_seed_cluster (disjoint target mRNA + 7-mer seed cluster)",
+        "sha256": "8f26dddf621481e146aa2b5599a0aa97c5095a084ca0470aa1f0fc94dd1d5972"
+      },
+      "applicability_domain": {
+        "modalities": [
+          "sirna",
+          "sirna_galnac"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "description": "Canonical 19-25 nt antisense siRNA guide strands (scored on 5' 19-nt duplex core).",
+        "out_of_domain_policy": "abstain"
+      },
+      "calibration_coverage": {
+        "calibrated": true,
+        "method": "Zero-leakage L2/Platt calibration + split-conformal (alpha=0.10) on Option B calibration split",
+        "coverage_pct": 89.91,
+        "ece": 0.068916,
+        "abstention_rate": 0.444444,
+        "benchmark_ref": "benchmarks/option_b/option_b_calibration_results.json#B3_huesken_human_sirna_efficacy"
+      },
+      "limits": [
+        "Held-out ROC AUC=0.8074, PR AUC=0.7890, ECE=0.0689, cov=89.9%, Spearman rho=0.5851.",
+        "Original Huesken assays used unmodified RNA duplexes; ESC+ 2'-OMe/2'-F potency & allele-specific I148M cleavage still require Gate G7 hepatocyte RT-qPCR."
+      ],
+      "gate_ref": "G4",
+      "provenance": {
+        "author": "CraftBio Empirical Model Promotion (Option B -> WP-04)",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "benchmarks/option_b/option_b_calibration_results.json",
+        "sha256": "ee3c03f6abda0d71fe22f218ee20c69dd4115d31ed0e816541b7e49a40c3cdd1"
+      },
+      "synthetic_pilot": false
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "MC-OPTB-B4-DOENCH-SPCAS9",
+      "engine": "craftbio_develop.empirical_scorers.doench_b4 (L2 Logistic + Ridge + Split-Conformal)",
+      "version": "1.0.0",
+      "dataset": {
+        "name": "doench_2016_human_spcas9_v1.jsonl",
+        "version": "1.0.0",
+        "source": "Doench et al. Nat Biotechnol 2016 16 human genes (mouse H2-K excluded; PMID:26780180)",
+        "data_tier": "public_only",
+        "split_strategy": "scaffold_and_kmer_jaccard_cluster (gene group + 7-mer Jaccard >= 0.35)",
+        "sha256": "9ffba0a5da3d449d1593b6e916c7fe5992d7e9850384a8480ff69d6fffd51915"
+      },
+      "applicability_domain": {
+        "modalities": [
+          "somatic_crispr_cas9"
+        ],
+        "indications": [
+          "diabetes",
+          "MASLD",
+          "cancer"
+        ],
+        "description": "30-mer human genomic SpCas9 NGG context (20-nt spacer without genomic flank marked borderline).",
+        "out_of_domain_policy": "abstain"
+      },
+      "calibration_coverage": {
+        "calibrated": true,
+        "method": "Zero-leakage L2/Platt calibration + split-conformal (alpha=0.10) on Option B calibration split",
+        "coverage_pct": 86.5,
+        "ece": 0.061888,
+        "abstention_rate": 0.213333,
+        "benchmark_ref": "benchmarks/option_b/option_b_calibration_results.json#B4_doench_human_spcas9_activity"
+      },
+      "limits": [
+        "Moderate held-out signal (ROC AUC=0.6433, ECE=0.0619, cov=86.5%, EF@top-k=2.46x, rho=0.3988).",
+        "Somatic-only; chromatin accessibility & cell-type repair outcomes require Gate G7 amplicon NGS."
+      ],
+      "gate_ref": "G4",
+      "provenance": {
+        "author": "CraftBio Empirical Model Promotion (Option B -> WP-04)",
+        "date": "2026-12-26T16:15:00Z",
+        "source": "benchmarks/option_b/option_b_calibration_results.json",
+        "sha256": "ee3c03f6abda0d71fe22f218ee20c69dd4115d31ed0e816541b7e49a40c3cdd1"
+      },
+      "synthetic_pilot": false
+    }
+  ]
+}

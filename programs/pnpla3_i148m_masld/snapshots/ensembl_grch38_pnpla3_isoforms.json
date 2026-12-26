@@ -1,0 +1,195 @@
+{
+  "source_fasta_name": "Homo_sapiens.GRCh38.cdna.all.fa.gz",
+  "source_fasta_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+  "gene_symbol": "PNPLA3",
+  "ensembl_gene_id": "ENSG00000100344.13",
+  "hgnc_id": "HGNC:18590",
+  "mane_select_transcript": "ENST00000216180.8",
+  "mane_header": ">ENST00000216180.8 cdna chromosome:GRCh38:22:43923805:43947582:1 gene:ENSG00000100344.13 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:PNPLA3 description:patatin like domain 3, 1-acylglycerol-3-phosphate O-acyltransferase  [Source:HGNC Symbol;Acc:HGNC:18590]",
+  "mane_length_bp": 2753,
+  "orf_start_0based": 107,
+  "protein_length_aa": 481,
+  "rs738409_cdna_pos_0based": 550,
+  "rs738409_codon148_wt": "ATC (Ile148)",
+  "rs738409_codon148_i148m": "ATG (Met148)",
+  "exon3_flank_63nt_wt": "GTCGTGGATGCCTTGGTATGTTCCTGCTTCATCCCCTTCTACAGTGGCCTTATCCCTCCTTCC",
+  "exon3_flank_63nt_i148m": "GTCGTGGATGCCTTGGTATGTTCCTGCTTCATGCCCTTCTACAGTGGCCTTATCCCTCCTTCC",
+  "n_total_ensembl_pnpla3_transcripts": 29,
+  "n_protein_coding_with_rs738409_flank": 10,
+  "isoforms": [
+    {
+      "transcript_id": "ENST00000216180.8",
+      "length_bp": 2753,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000406117.6",
+      "length_bp": 1480,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000423180.3",
+      "length_bp": 2224,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000478713.1",
+      "length_bp": 730,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000497129.1",
+      "length_bp": 422,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": false
+    },
+    {
+      "transcript_id": "ENST00000862819.2",
+      "length_bp": 2598,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000862820.1",
+      "length_bp": 2546,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000862821.2",
+      "length_bp": 2064,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000862822.1",
+      "length_bp": 2262,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000862823.2",
+      "length_bp": 1772,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": false
+    },
+    {
+      "transcript_id": "ENST00000981256.1",
+      "length_bp": 2569,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981257.1",
+      "length_bp": 2443,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981258.1",
+      "length_bp": 2482,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981259.1",
+      "length_bp": 2328,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981260.1",
+      "length_bp": 2391,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981261.1",
+      "length_bp": 2075,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981263.1",
+      "length_bp": 2364,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00000981264.1",
+      "length_bp": 2164,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001074036.1",
+      "length_bp": 2654,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001074037.1",
+      "length_bp": 3611,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001074038.1",
+      "length_bp": 2017,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": false
+    },
+    {
+      "transcript_id": "ENST00001074039.1",
+      "length_bp": 1501,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001111033.1",
+      "length_bp": 2076,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001111034.1",
+      "length_bp": 1947,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001111035.1",
+      "length_bp": 1958,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001111036.1",
+      "length_bp": 2051,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001120008.1",
+      "length_bp": 2280,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001120009.1",
+      "length_bp": 2134,
+      "biotype": "non_coding_or_nmd",
+      "contains_exact_exon3_rs738409_flank": true
+    },
+    {
+      "transcript_id": "ENST00001134241.1",
+      "length_bp": 2797,
+      "biotype": "protein_coding",
+      "contains_exact_exon3_rs738409_flank": true
+    }
+  ]
+}

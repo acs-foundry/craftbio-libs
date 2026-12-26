@@ -1,0 +1,1656 @@
+{
+  "source_fasta_name": "Homo_sapiens.GRCh38.cdna.all.fa.gz",
+  "source_fasta_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+  "grch38_records_scanned": 465769,
+  "grch38_bases_indexed": 1276790359,
+  "n_proposals_screened": 30,
+  "n_zero_offtarget_cleared": 14,
+  "results": [
+    {
+      "proposal_id": "PNPLA3-I148M-POS03-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 3,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "GGTATGTTCCTGCTTCATGCC",
+      "sense_target_wt_dna": "GGTATGTTCCTGCTTCATCCC",
+      "guide_5to3_rna": "GGCAUGAAGCAGGAACAUACC",
+      "query_20nt_dna": "GGCATGAAGCAGGAACATAC",
+      "cdna_start_0based": 532,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 1,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000471351.2",
+          "gene_symbol": "GLRA1",
+          "position_1based": 1406,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.1082,
+      "huesken_b3_knockdown_activity": 0.3507,
+      "huesken_b3_ci90": [
+        0.1478,
+        0.5536
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.49,
+      "turner_ext_wt_dg_kcal": -30.36,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -4.75,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS03-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 3,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "GGTATGTTCCTGCTTCATGCC",
+      "sense_target_wt_dna": "GGTATGTTCCTGCTTCATCCC",
+      "guide_5to3_rna": "UGCAUGAAGCAGGAACAUACC",
+      "query_20nt_dna": "TGCATGAAGCAGGAACATAC",
+      "cdna_start_0based": 532,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 2,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000649167.1",
+          "gene_symbol": "SEMA5B",
+          "position_1based": 1487,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000703758.1",
+          "gene_symbol": "GRIA2",
+          "position_1based": 4382,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.3791,
+      "huesken_b3_knockdown_activity": 0.4912,
+      "huesken_b3_ci90": [
+        0.2883,
+        0.6941
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -33.43,
+      "turner_ext_wt_dg_kcal": -26.3,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.69,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS04-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 4,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "GTATGTTCCTGCTTCATGCCC",
+      "sense_target_wt_dna": "GTATGTTCCTGCTTCATCCCC",
+      "guide_5to3_rna": "GGGCAUGAAGCAGGAACAUAC",
+      "query_20nt_dna": "GGGCATGAAGCAGGAACATA",
+      "cdna_start_0based": 533,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.1157,
+      "huesken_b3_knockdown_activity": 0.3616,
+      "huesken_b3_ci90": [
+        0.1587,
+        0.5645
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.42,
+      "turner_ext_wt_dg_kcal": -32.29,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -4.99,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS04-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 4,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "GTATGTTCCTGCTTCATGCCC",
+      "sense_target_wt_dna": "GTATGTTCCTGCTTCATCCCC",
+      "guide_5to3_rna": "UGGCAUGAAGCAGGAACAUAC",
+      "query_20nt_dna": "TGGCATGAAGCAGGAACATA",
+      "cdna_start_0based": 533,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 7,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000685429.1",
+          "gene_symbol": "BCAS1",
+          "position_1based": 4368,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000324731.7",
+          "gene_symbol": "GLULP4",
+          "position_1based": 395,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000471351.2",
+          "gene_symbol": "GLRA1",
+          "position_1based": 1407,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000526353.2",
+          "gene_symbol": "SBF2",
+          "position_1based": 4549,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000533128.1",
+          "gene_symbol": "ENST00000533128.1",
+          "position_1based": 373,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.409,
+      "huesken_b3_knockdown_activity": 0.5061,
+      "huesken_b3_ci90": [
+        0.3032,
+        0.709
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -35.36,
+      "turner_ext_wt_dg_kcal": -28.23,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.93,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS05-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 5,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TATGTTCCTGCTTCATGCCCT",
+      "sense_target_wt_dna": "TATGTTCCTGCTTCATCCCCT",
+      "guide_5to3_rna": "AGGGCAUGAAGCAGGAACAUA",
+      "query_20nt_dna": "AGGGCATGAAGCAGGAACAT",
+      "cdna_start_0based": 534,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.2318,
+      "huesken_b3_knockdown_activity": 0.4488,
+      "huesken_b3_ci90": [
+        0.2459,
+        0.6517
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.9,
+      "turner_ext_wt_dg_kcal": -32.77,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -3.32,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS05-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 5,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TATGTTCCTGCTTCATGCCCT",
+      "sense_target_wt_dna": "TATGTTCCTGCTTCATCCCCT",
+      "guide_5to3_rna": "UGGGCAUGAAGCAGGAACAUA",
+      "query_20nt_dna": "TGGGCATGAAGCAGGAACAT",
+      "cdna_start_0based": 534,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.3937,
+      "huesken_b3_knockdown_activity": 0.5049,
+      "huesken_b3_ci90": [
+        0.302,
+        0.7078
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.52,
+      "turner_ext_wt_dg_kcal": -30.39,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.94,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS06-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 6,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "ATGTTCCTGCTTCATGCCCTT",
+      "sense_target_wt_dna": "ATGTTCCTGCTTCATCCCCTT",
+      "guide_5to3_rna": "AAGGGCAUGAAGCAGGAACAU",
+      "query_20nt_dna": "AAGGGCATGAAGCAGGAACA",
+      "cdna_start_0based": 535,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 3,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000867189.2",
+          "gene_symbol": "SV2B",
+          "position_1based": 452,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000957283.2",
+          "gene_symbol": "SV2B",
+          "position_1based": 101,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000957284.2",
+          "gene_symbol": "SV2B",
+          "position_1based": 101,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.6518,
+      "huesken_b3_knockdown_activity": 0.5767,
+      "huesken_b3_ci90": [
+        0.3738,
+        0.7796
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.22,
+      "turner_ext_wt_dg_kcal": -32.09,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.25,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS06-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 6,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "ATGTTCCTGCTTCATGCCCTT",
+      "sense_target_wt_dna": "ATGTTCCTGCTTCATCCCCTT",
+      "guide_5to3_rna": "UAGGGCAUGAAGCAGGAACAU",
+      "query_20nt_dna": "TAGGGCATGAAGCAGGAACA",
+      "cdna_start_0based": 535,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.7853,
+      "huesken_b3_knockdown_activity": 0.6273,
+      "huesken_b3_ci90": [
+        0.4244,
+        0.8302
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -37.99,
+      "turner_ext_wt_dg_kcal": -30.86,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.98,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS07-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 7,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TGTTCCTGCTTCATGCCCTTC",
+      "sense_target_wt_dna": "TGTTCCTGCTTCATCCCCTTC",
+      "guide_5to3_rna": "GAAGGGCAUGAAGCAGGAACA",
+      "query_20nt_dna": "GAAGGGCATGAAGCAGGAAC",
+      "cdna_start_0based": 536,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 6,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000380055.6",
+          "gene_symbol": "LRRC19",
+          "position_1based": 1015,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000482770.1",
+          "gene_symbol": "LRRC19",
+          "position_1based": 238,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000903358.2",
+          "gene_symbol": "LRRC19",
+          "position_1based": 1170,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000903359.2",
+          "gene_symbol": "LRRC19",
+          "position_1based": 1122,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000951626.2",
+          "gene_symbol": "LRRC19",
+          "position_1based": 404,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.3163,
+      "huesken_b3_knockdown_activity": 0.4477,
+      "huesken_b3_ci90": [
+        0.2448,
+        0.6506
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.33,
+      "turner_ext_wt_dg_kcal": -32.2,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.68,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS07-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 7,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TGTTCCTGCTTCATGCCCTTC",
+      "sense_target_wt_dna": "TGTTCCTGCTTCATCCCCTTC",
+      "guide_5to3_rna": "UAAGGGCAUGAAGCAGGAACA",
+      "query_20nt_dna": "TAAGGGCATGAAGCAGGAAC",
+      "cdna_start_0based": 536,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.7029,
+      "huesken_b3_knockdown_activity": 0.5902,
+      "huesken_b3_ci90": [
+        0.3873,
+        0.7931
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -36.18,
+      "turner_ext_wt_dg_kcal": -29.05,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 3.83,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS08-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 8,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "GTTCCTGCTTCATGCCCTTCT",
+      "sense_target_wt_dna": "GTTCCTGCTTCATCCCCTTCT",
+      "guide_5to3_rna": "AGAAGGGCAUGAAGCAGGAAC",
+      "query_20nt_dna": "AGAAGGGCATGAAGCAGGAA",
+      "cdna_start_0based": 537,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.5862,
+      "huesken_b3_knockdown_activity": 0.5519,
+      "huesken_b3_ci90": [
+        0.349,
+        0.7548
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.98,
+      "turner_ext_wt_dg_kcal": -32.85,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 2.33,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS08-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 8,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "GTTCCTGCTTCATGCCCTTCT",
+      "sense_target_wt_dna": "GTTCCTGCTTCATCCCCTTCT",
+      "guide_5to3_rna": "UGAAGGGCAUGAAGCAGGAAC",
+      "query_20nt_dna": "TGAAGGGCATGAAGCAGGAA",
+      "cdna_start_0based": 537,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 9,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000308497.9",
+          "gene_symbol": "STOX2",
+          "position_1based": 469,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000883698.2",
+          "gene_symbol": "STOX2",
+          "position_1based": 469,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001076373.1",
+          "gene_symbol": "STOX2",
+          "position_1based": 469,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001108485.1",
+          "gene_symbol": "STOX2",
+          "position_1based": 469,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001120683.1",
+          "gene_symbol": "LRRC28",
+          "position_1based": 1862,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.753,
+      "huesken_b3_knockdown_activity": 0.6079,
+      "huesken_b3_ci90": [
+        0.405,
+        0.8108
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -37.6,
+      "turner_ext_wt_dg_kcal": -30.47,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 4.71,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS09-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 9,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TTCCTGCTTCATGCCCTTCTA",
+      "sense_target_wt_dna": "TTCCTGCTTCATCCCCTTCTA",
+      "guide_5to3_rna": "UAGAAGGGCAUGAAGCAGGAA",
+      "query_20nt_dna": "TAGAAGGGCATGAAGCAGGA",
+      "cdna_start_0based": 538,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 4,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000308497.9",
+          "gene_symbol": "STOX2",
+          "position_1based": 470,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000883698.2",
+          "gene_symbol": "STOX2",
+          "position_1based": 470,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001076373.1",
+          "gene_symbol": "STOX2",
+          "position_1based": 470,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001108485.1",
+          "gene_symbol": "STOX2",
+          "position_1based": 470,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.8935,
+      "huesken_b3_knockdown_activity": 0.6882,
+      "huesken_b3_ci90": [
+        0.4853,
+        0.8911
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -39.46,
+      "turner_ext_wt_dg_kcal": -32.33,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 2.19,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS10-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 10,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TCCTGCTTCATGCCCTTCTAC",
+      "sense_target_wt_dna": "TCCTGCTTCATCCCCTTCTAC",
+      "guide_5to3_rna": "GUAGAAGGGCAUGAAGCAGGA",
+      "query_20nt_dna": "GTAGAAGGGCATGAAGCAGG",
+      "cdna_start_0based": 539,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 1,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000423391.3",
+          "gene_symbol": "ACTBL2",
+          "position_1based": 617,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.5887,
+      "huesken_b3_knockdown_activity": 0.5313,
+      "huesken_b3_ci90": [
+        0.3284,
+        0.7342
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -38.94,
+      "turner_ext_wt_dg_kcal": -31.81,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 1.96,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS10-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 10,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TCCTGCTTCATGCCCTTCTAC",
+      "sense_target_wt_dna": "TCCTGCTTCATCCCCTTCTAC",
+      "guide_5to3_rna": "UUAGAAGGGCAUGAAGCAGGA",
+      "query_20nt_dna": "TTAGAAGGGCATGAAGCAGG",
+      "cdna_start_0based": 539,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 29,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000393125.7",
+          "gene_symbol": "GRIA4",
+          "position_1based": 168,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000525187.6",
+          "gene_symbol": "GRIA4",
+          "position_1based": 168,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000527669.2",
+          "gene_symbol": "GRIA4",
+          "position_1based": 168,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000706777.1",
+          "gene_symbol": "GRIA4",
+          "position_1based": 168,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001144190.1",
+          "gene_symbol": "GRIA4",
+          "position_1based": 168,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.8876,
+      "huesken_b3_knockdown_activity": 0.678,
+      "huesken_b3_ci90": [
+        0.4751,
+        0.8809
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -35.9,
+      "turner_ext_wt_dg_kcal": -28.77,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 5.0,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS11-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 11,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "CCTGCTTCATGCCCTTCTACA",
+      "sense_target_wt_dna": "CCTGCTTCATCCCCTTCTACA",
+      "guide_5to3_rna": "UGUAGAAGGGCAUGAAGCAGG",
+      "query_20nt_dna": "TGTAGAAGGGCATGAAGCAG",
+      "cdna_start_0based": 540,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 80,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000892834.2",
+          "gene_symbol": "SYNDIG1",
+          "position_1based": 1325,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000959354.2",
+          "gene_symbol": "SYNDIG1",
+          "position_1based": 1325,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000959356.2",
+          "gene_symbol": "SYNDIG1",
+          "position_1based": 1672,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000959359.2",
+          "gene_symbol": "SYNDIG1",
+          "position_1based": 757,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000959360.2",
+          "gene_symbol": "SYNDIG1",
+          "position_1based": 757,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.6939,
+      "huesken_b3_knockdown_activity": 0.5819,
+      "huesken_b3_ci90": [
+        0.379,
+        0.7848
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -37.97,
+      "turner_ext_wt_dg_kcal": -30.84,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 1.93,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS12-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 12,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "CTGCTTCATGCCCTTCTACAG",
+      "sense_target_wt_dna": "CTGCTTCATCCCCTTCTACAG",
+      "guide_5to3_rna": "CUGUAGAAGGGCAUGAAGCAG",
+      "query_20nt_dna": "CTGTAGAAGGGCATGAAGCA",
+      "cdna_start_0based": 541,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 94,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000243167.9",
+          "gene_symbol": "FAAH",
+          "position_1based": 1635,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000265140.10",
+          "gene_symbol": "SLF1",
+          "position_1based": 1434,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000466957.1",
+          "gene_symbol": "SLF1",
+          "position_1based": 542,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000484697.5",
+          "gene_symbol": "FAAH",
+          "position_1based": 636,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000877141.2",
+          "gene_symbol": "FAAH",
+          "position_1based": 1639,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 1,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.5765,
+      "huesken_b3_knockdown_activity": 0.5289,
+      "huesken_b3_ci90": [
+        0.326,
+        0.7318
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -38.94,
+      "turner_ext_wt_dg_kcal": -31.81,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.0,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS12-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 12,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "CTGCTTCATGCCCTTCTACAG",
+      "sense_target_wt_dna": "CTGCTTCATCCCCTTCTACAG",
+      "guide_5to3_rna": "UUGUAGAAGGGCAUGAAGCAG",
+      "query_20nt_dna": "TTGTAGAAGGGCATGAAGCA",
+      "cdna_start_0based": 541,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.8781,
+      "huesken_b3_knockdown_activity": 0.6733,
+      "huesken_b3_ci90": [
+        0.4704,
+        0.8762
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -36.91,
+      "turner_ext_wt_dg_kcal": -29.78,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 2.03,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS13-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 13,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TGCTTCATGCCCTTCTACAGT",
+      "sense_target_wt_dna": "TGCTTCATCCCCTTCTACAGT",
+      "guide_5to3_rna": "ACUGUAGAAGGGCAUGAAGCA",
+      "query_20nt_dna": "ACTGTAGAAGGGCATGAAGC",
+      "cdna_start_0based": 542,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.642,
+      "huesken_b3_knockdown_activity": 0.5704,
+      "huesken_b3_ci90": [
+        0.3675,
+        0.7733
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.26,
+      "turner_ext_wt_dg_kcal": -30.13,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.57,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS13-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 13,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TGCTTCATGCCCTTCTACAGT",
+      "sense_target_wt_dna": "TGCTTCATCCCCTTCTACAGT",
+      "guide_5to3_rna": "UCUGUAGAAGGGCAUGAAGCA",
+      "query_20nt_dna": "TCTGTAGAAGGGCATGAAGC",
+      "cdna_start_0based": 542,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 15,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000265140.10",
+          "gene_symbol": "SLF1",
+          "position_1based": 1435,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000466957.1",
+          "gene_symbol": "SLF1",
+          "position_1based": 543,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000908676.2",
+          "gene_symbol": "SLF1",
+          "position_1based": 1603,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000939302.1",
+          "gene_symbol": "SLF1",
+          "position_1based": 1455,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000939303.2",
+          "gene_symbol": "SLF1",
+          "position_1based": 1305,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.7832,
+      "huesken_b3_knockdown_activity": 0.6218,
+      "huesken_b3_ci90": [
+        0.4189,
+        0.8247
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -34.72,
+      "turner_ext_wt_dg_kcal": -27.59,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 1.97,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS14-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 14,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "GCTTCATGCCCTTCTACAGTG",
+      "sense_target_wt_dna": "GCTTCATCCCCTTCTACAGTG",
+      "guide_5to3_rna": "CACUGUAGAAGGGCAUGAAGC",
+      "query_20nt_dna": "CACTGTAGAAGGGCATGAAG",
+      "cdna_start_0based": 543,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 21,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000238667.9",
+          "gene_symbol": "FLVCR2",
+          "position_1based": 686,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000852182.1",
+          "gene_symbol": "FLVCR2",
+          "position_1based": 712,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000852184.1",
+          "gene_symbol": "FLVCR2",
+          "position_1based": 712,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000852188.2",
+          "gene_symbol": "FLVCR2",
+          "position_1based": 712,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000852190.2",
+          "gene_symbol": "FLVCR2",
+          "position_1based": 712,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.2069,
+      "huesken_b3_knockdown_activity": 0.3835,
+      "huesken_b3_ci90": [
+        0.1806,
+        0.5864
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.29,
+      "turner_ext_wt_dg_kcal": -30.16,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -1.54,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS14-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 14,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "GCTTCATGCCCTTCTACAGTG",
+      "sense_target_wt_dna": "GCTTCATCCCCTTCTACAGTG",
+      "guide_5to3_rna": "UACUGUAGAAGGGCAUGAAGC",
+      "query_20nt_dna": "TACTGTAGAAGGGCATGAAG",
+      "cdna_start_0based": 543,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 87,
+      "grch38_on_target_pnpla3_hits": 0,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000265140.10",
+          "gene_symbol": "SLF1",
+          "position_1based": 1436,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000466957.1",
+          "gene_symbol": "SLF1",
+          "position_1based": 544,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000908676.2",
+          "gene_symbol": "SLF1",
+          "position_1based": 1604,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000939302.1",
+          "gene_symbol": "SLF1",
+          "position_1based": 1456,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000939303.2",
+          "gene_symbol": "SLF1",
+          "position_1based": 1306,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.5446,
+      "huesken_b3_knockdown_activity": 0.5187,
+      "huesken_b3_ci90": [
+        0.3158,
+        0.7216
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -35.68,
+      "turner_ext_wt_dg_kcal": -28.55,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.07,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS15-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 15,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "CTTCATGCCCTTCTACAGTGG",
+      "sense_target_wt_dna": "CTTCATCCCCTTCTACAGTGG",
+      "guide_5to3_rna": "CCACUGUAGAAGGGCAUGAAG",
+      "query_20nt_dna": "CCACTGTAGAAGGGCATGAA",
+      "cdna_start_0based": 544,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.1572,
+      "huesken_b3_knockdown_activity": 0.3742,
+      "huesken_b3_ci90": [
+        0.1713,
+        0.5771
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -39.62,
+      "turner_ext_wt_dg_kcal": -32.49,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -2.55,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS15-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 15,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "CTTCATGCCCTTCTACAGTGG",
+      "sense_target_wt_dna": "CTTCATCCCCTTCTACAGTGG",
+      "guide_5to3_rna": "UCACUGUAGAAGGGCAUGAAG",
+      "query_20nt_dna": "TCACTGTAGAAGGGCATGAA",
+      "cdna_start_0based": 544,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 39,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00000263697.6",
+          "gene_symbol": "DNAJC8",
+          "position_1based": 89,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 2,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000468074.1",
+          "gene_symbol": "DNAJC8P2",
+          "position_1based": 48,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 2,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000482674.5",
+          "gene_symbol": "DNAJC8",
+          "position_1based": 64,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 2,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000488868.1",
+          "gene_symbol": "DNAJC8",
+          "position_1based": 80,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 2,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00000489277.6",
+          "gene_symbol": "DNAJC8",
+          "position_1based": 85,
+          "strand": "reverse",
+          "mismatches": 2,
+          "seed_mismatches": 2,
+          "pam": null
+        }
+      ],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.4465,
+      "huesken_b3_knockdown_activity": 0.5044,
+      "huesken_b3_ci90": [
+        0.3015,
+        0.7073
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.39,
+      "turner_ext_wt_dg_kcal": -30.26,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -0.32,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS16-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 16,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TTCATGCCCTTCTACAGTGGC",
+      "sense_target_wt_dna": "TTCATCCCCTTCTACAGTGGC",
+      "guide_5to3_rna": "GCCACUGUAGAAGGGCAUGAA",
+      "query_20nt_dna": "GCCACTGTAGAAGGGCATGA",
+      "cdna_start_0based": 545,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.1717,
+      "huesken_b3_knockdown_activity": 0.4067,
+      "huesken_b3_ci90": [
+        0.2038,
+        0.6096
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -41.19,
+      "turner_ext_wt_dg_kcal": -34.06,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -3.47,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS16-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 16,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TTCATGCCCTTCTACAGTGGC",
+      "sense_target_wt_dna": "TTCATCCCCTTCTACAGTGGC",
+      "guide_5to3_rna": "UCCACUGUAGAAGGGCAUGAA",
+      "query_20nt_dna": "TCCACTGTAGAAGGGCATGA",
+      "cdna_start_0based": 545,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 47.6,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.6136,
+      "huesken_b3_knockdown_activity": 0.5802,
+      "huesken_b3_ci90": [
+        0.3773,
+        0.7831
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -36.97,
+      "turner_ext_wt_dg_kcal": -29.84,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.75,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS17-NAT",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 17,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "TCATGCCCTTCTACAGTGGCC",
+      "sense_target_wt_dna": "TCATCCCCTTCTACAGTGGCC",
+      "guide_5to3_rna": "GGCCACUGUAGAAGGGCAUGA",
+      "query_20nt_dna": "GGCCACTGTAGAAGGGCATG",
+      "cdna_start_0based": 546,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 57.1,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.151,
+      "huesken_b3_knockdown_activity": 0.3934,
+      "huesken_b3_ci90": [
+        0.1905,
+        0.5963
+      ],
+      "huesken_b3_conformal_set": [
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -41.84,
+      "turner_ext_wt_dg_kcal": -34.71,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -3.81,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PNPLA3-I148M-POS17-5U",
+      "family": "allele_specific_i148m",
+      "snp_guide_pos_1based": 17,
+      "five_prime_u_engineered": true,
+      "sense_target_i148m_dna": "TCATGCCCTTCTACAGTGGCC",
+      "sense_target_wt_dna": "TCATCCCCTTCTACAGTGGCC",
+      "guide_5to3_rna": "UGCCACUGUAGAAGGGCAUGA",
+      "query_20nt_dna": "TGCCACTGTAGAAGGGCATG",
+      "cdna_start_0based": 546,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 2,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [
+        {
+          "record_id": "ENST00001123503.1",
+          "gene_symbol": "MIEF2",
+          "position_1based": 571,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        },
+        {
+          "record_id": "ENST00001123504.1",
+          "gene_symbol": "MIEF2",
+          "position_1based": 584,
+          "strand": "forward",
+          "mismatches": 2,
+          "seed_mismatches": 0,
+          "pam": null
+        }
+      ],
+      "gc_percent": 52.4,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.4559,
+      "huesken_b3_knockdown_activity": 0.5291,
+      "huesken_b3_ci90": [
+        0.3262,
+        0.732
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -37.78,
+      "turner_ext_wt_dg_kcal": -30.65,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.25,
+      "favorable_risc_loading": true
+    },
+    {
+      "proposal_id": "PAN-GRCH38-PNPLA3-SIRNA-01",
+      "family": "pan_pnpla3_comparator",
+      "snp_guide_pos_1based": null,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "ATTATCCCTCCTTCCTTCAGA",
+      "sense_target_wt_dna": "ATTATCCCTCCTTCCTTCAGA",
+      "guide_5to3_rna": "UCUGAAGGAAGGAGGGAUAAU",
+      "query_20nt_dna": "TCTGAAGGAAGGAGGGATAA",
+      "cdna_start_0based": null,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 42.9,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.5649,
+      "huesken_b3_knockdown_activity": 0.538,
+      "huesken_b3_ci90": [
+        0.3351,
+        0.7409
+      ],
+      "huesken_b3_conformal_set": [
+        1,
+        0
+      ],
+      "turner_ext_i148m_dg_kcal": -38.21,
+      "turner_ext_wt_dg_kcal": -38.21,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 0.0,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": -1.76,
+      "favorable_risc_loading": false
+    },
+    {
+      "proposal_id": "PAN-GRCH38-PNPLA3-SIRNA-02",
+      "family": "pan_pnpla3_comparator",
+      "snp_guide_pos_1based": null,
+      "five_prime_u_engineered": false,
+      "sense_target_i148m_dna": "ACTTGGTATGTTCCTGCTTCA",
+      "sense_target_wt_dna": "ACTTGGTATGTTCCTGCTTCA",
+      "guide_5to3_rna": "UGAAGCAGGAACAUACCAAGU",
+      "query_20nt_dna": "TGAAGCAGGAACATACCAAG",
+      "cdna_start_0based": null,
+      "full_grch38_verified": true,
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "grch38_non_target_hits_le2mm": 0,
+      "grch38_on_target_pnpla3_hits": 28,
+      "grch38_sample_offtargets": [],
+      "gc_percent": 42.9,
+      "has_tlr78_motif": false,
+      "has_homopolymer_or_g4": false,
+      "huesken_b3_high_efficacy_prob": 0.7218,
+      "huesken_b3_knockdown_activity": 0.5881,
+      "huesken_b3_ci90": [
+        0.3852,
+        0.791
+      ],
+      "huesken_b3_conformal_set": [
+        1
+      ],
+      "turner_ext_i148m_dg_kcal": -35.64,
+      "turner_ext_wt_dg_kcal": -35.64,
+      "allele_discrimination_ddg_wt_minus_i148m_kcal": 0.0,
+      "approx_delta_tm_celsius": 8.0,
+      "risc_asymmetry_ddg_5_minus_3_kcal": 0.91,
+      "favorable_risc_loading": true
+    }
+  ]
+}

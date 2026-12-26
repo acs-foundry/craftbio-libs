@@ -1,0 +1,1338 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-PROG-PNPLA3-I148M-eea1c92dd584",
+  "created_at": "2026-12-26T16:15:00Z",
+  "source": {
+    "component": "craftbio_rna.pnpla3_i148m_program",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD"
+    ],
+    "human_targets": [
+      "PNPLA3"
+    ],
+    "modalities": [
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Ensembl GRCh38 ENST00000216180.8 (465,769 transcripts) + Option B B3 Huesken + ClinicalTrials.gov v2 + EuropePMC live snapshots",
+    "url_or_path": "programs/pnpla3_i148m_masld/pnpla3_i148m_pre_g7_candidates_wp01.json",
+    "version": "1.0.0",
+    "sha256": "76cb32f07b739854b16de0fd34dc14dd15e2f92c902381c45fa9d3ecc3cd3391",
+    "date": "2026-12-26T16:15:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-pnpla3-i148m-pre-g7-dossier/1.0",
+    "program_id": "PROG-PNPLA3-I148M-MASLD-V1",
+    "generated_at": "2026-12-26T16:15:00Z",
+    "synthetic_pilot": false,
+    "human_target_biology": {
+      "gene_symbol": "PNPLA3",
+      "ensembl_gene_id": "ENSG00000100344.13",
+      "hgnc_id": "HGNC:18590",
+      "mane_select_transcript": "ENST00000216180.8",
+      "protein_length_aa": 481,
+      "rs738409_codon148_wt": "ATC (Ile148)",
+      "rs738409_codon148_i148m": "ATG (Met148)",
+      "exon3_flank_63nt_wt": "GTCGTGGATGCCTTGGTATGTTCCTGCTTCATCCCCTTCTACAGTGGCCTTATCCCTCCTTCC",
+      "exon3_flank_63nt_i148m": "GTCGTGGATGCCTTGGTATGTTCCTGCTTCATGCCCTTCTACAGTGGCCTTATCCCTCCTTCC",
+      "n_total_ensembl_pnpla3_transcripts": 29,
+      "n_protein_coding_with_rs738409_flank": 10,
+      "source_fasta_sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1"
+    },
+    "screening_funnel": {
+      "grch38_records_scanned": 465769,
+      "grch38_bases_indexed": 1276790359,
+      "full_grch38_verified": true,
+      "n_proposals_evaluated": 30,
+      "n_zero_offtarget_cleared_grch38": 14,
+      "n_shortlisted_pre_g7": 5,
+      "n_allele_specific_shortlisted": 3,
+      "n_pan_comparators_shortlisted": 2,
+      "n_rejected_preserved": 25,
+      "n_unconditional_pass": 0,
+      "all_shortlist_g4_conditional_pass": true,
+      "all_shortlist_g6_conditional_pass": true,
+      "all_shortlist_compliance_allowed": true,
+      "all_shortlist_pbpk_mass_conserved": true
+    },
+    "promoted_empirical_models_used": [
+      "MC-OPTB-B0-IEDB-MHCI",
+      "MC-OPTB-B2-HAPPENN-HEMOLYSIS",
+      "MC-OPTB-B3-HUESKEN-SIRNA",
+      "MC-OPTB-B4-DOENCH-SPCAS9"
+    ],
+    "shortlisted_leads": [
+      {
+        "candidate_id": "PNPLA3-I148M-POS06-5U",
+        "family": "allele_specific_i148m",
+        "allele_position_class": "seed_discrimination_pos6_7",
+        "snp_guide_pos_1based": 6,
+        "five_prime_u_engineered": true,
+        "explainable_priority_score": 1.1653,
+        "esc_plus_design": {
+          "antisense_guide_5to3_rna": "UAGGGCAUGAAGCAGGAACAU",
+          "antisense_esc_plus_notation": "5VP-mU*-fA*-mG-mG-mG-fC-mA-mU-mG-mA-mA-mG-mC-fA-mG-fG-mA-mA-mC*-mA*-mU",
+          "sense_passenger_5to3_19nt_rna": "GUUCCUGCUUCAUGCCCUA",
+          "sense_conjugate_attachment": "3'-sense-L96-triantennary-GalNAc",
+          "guide_2f_positions_1based": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "terminal_ps_linkages": "2x 5'-PS + 2x 3'-PS on antisense; 2x 5'-PS on sense"
+        },
+        "grch38_465k_audit": {
+          "full_grch38_verified": true,
+          "records_scanned": 465769,
+          "bases_indexed": 1276790359,
+          "non_target_hits_le2mm": 0,
+          "on_target_pnpla3_hits": 28
+        },
+        "empirical_huesken_b3": {
+          "high_efficacy_prob": 0.7853,
+          "predicted_knockdown_activity": 0.6273,
+          "ci90": [
+            0.4244,
+            0.8302
+          ],
+          "conformal_90_set": [
+            1
+          ],
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA"
+        },
+        "turner2004_extended_esc_plus": {
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "i148m_duplex_dg_kcal_mol": -37.99,
+          "wt_duplex_dg_kcal_mol": -30.86,
+          "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+          "approx_delta_tm_celsius": 8.0,
+          "risc_asymmetry_ddg_5_minus_3_kcal": 0.98,
+          "favorable_risc_loading": true
+        },
+        "g4_decision": "conditional_pass",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_empirical_b3_verdict": "pass",
+        "g6_decision": "conditional_pass",
+        "pbpk_mass_conserved": true,
+        "predicted_plasma_t_half_h": 31.245,
+        "predicted_peak_pd_pct": 91.89,
+        "predicted_trough_pd_pct": 90.75,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_allowed": true,
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances": 9,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "family": "allele_specific_i148m",
+        "allele_position_class": "flanking_pos",
+        "snp_guide_pos_1based": 12,
+        "five_prime_u_engineered": true,
+        "explainable_priority_score": 1.1181,
+        "esc_plus_design": {
+          "antisense_guide_5to3_rna": "UUGUAGAAGGGCAUGAAGCAG",
+          "antisense_esc_plus_notation": "5VP-mU*-fU*-mG-mU-mA-fG-mA-mA-mG-mG-mG-mC-mA-fU-mG-fA-mA-mG-mC*-mA*-mG",
+          "sense_passenger_5to3_19nt_rna": "GCUUCAUGCCCUUCUACAA",
+          "sense_conjugate_attachment": "3'-sense-L96-triantennary-GalNAc",
+          "guide_2f_positions_1based": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "terminal_ps_linkages": "2x 5'-PS + 2x 3'-PS on antisense; 2x 5'-PS on sense"
+        },
+        "grch38_465k_audit": {
+          "full_grch38_verified": true,
+          "records_scanned": 465769,
+          "bases_indexed": 1276790359,
+          "non_target_hits_le2mm": 0,
+          "on_target_pnpla3_hits": 28
+        },
+        "empirical_huesken_b3": {
+          "high_efficacy_prob": 0.8781,
+          "predicted_knockdown_activity": 0.6733,
+          "ci90": [
+            0.4704,
+            0.8762
+          ],
+          "conformal_90_set": [
+            1
+          ],
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA"
+        },
+        "turner2004_extended_esc_plus": {
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "i148m_duplex_dg_kcal_mol": -36.91,
+          "wt_duplex_dg_kcal_mol": -29.78,
+          "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+          "approx_delta_tm_celsius": 8.0,
+          "risc_asymmetry_ddg_5_minus_3_kcal": 2.03,
+          "favorable_risc_loading": true
+        },
+        "g4_decision": "conditional_pass",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_empirical_b3_verdict": "pass",
+        "g6_decision": "conditional_pass",
+        "pbpk_mass_conserved": true,
+        "predicted_plasma_t_half_h": 31.245,
+        "predicted_peak_pd_pct": 91.89,
+        "predicted_trough_pd_pct": 90.75,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_allowed": true,
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances": 9,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "PNPLA3-I148M-POS07-5U",
+        "family": "allele_specific_i148m",
+        "allele_position_class": "seed_discrimination_pos6_7",
+        "snp_guide_pos_1based": 7,
+        "five_prime_u_engineered": true,
+        "explainable_priority_score": 1.0829,
+        "esc_plus_design": {
+          "antisense_guide_5to3_rna": "UAAGGGCAUGAAGCAGGAACA",
+          "antisense_esc_plus_notation": "5VP-mU*-fA*-mA-mG-mG-fG-mC-mA-mU-mG-mA-mA-mG-fC-mA-fG-mG-mA-mA*-mC*-mA",
+          "sense_passenger_5to3_19nt_rna": "UUCCUGCUUCAUGCCCUUA",
+          "sense_conjugate_attachment": "3'-sense-L96-triantennary-GalNAc",
+          "guide_2f_positions_1based": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "terminal_ps_linkages": "2x 5'-PS + 2x 3'-PS on antisense; 2x 5'-PS on sense"
+        },
+        "grch38_465k_audit": {
+          "full_grch38_verified": true,
+          "records_scanned": 465769,
+          "bases_indexed": 1276790359,
+          "non_target_hits_le2mm": 0,
+          "on_target_pnpla3_hits": 28
+        },
+        "empirical_huesken_b3": {
+          "high_efficacy_prob": 0.7029,
+          "predicted_knockdown_activity": 0.5902,
+          "ci90": [
+            0.3873,
+            0.7931
+          ],
+          "conformal_90_set": [
+            1
+          ],
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA"
+        },
+        "turner2004_extended_esc_plus": {
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "i148m_duplex_dg_kcal_mol": -36.18,
+          "wt_duplex_dg_kcal_mol": -29.05,
+          "allele_discrimination_ddg_wt_minus_i148m_kcal": 7.13,
+          "approx_delta_tm_celsius": 8.0,
+          "risc_asymmetry_ddg_5_minus_3_kcal": 3.83,
+          "favorable_risc_loading": true
+        },
+        "g4_decision": "conditional_pass",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_empirical_b3_verdict": "pass",
+        "g6_decision": "conditional_pass",
+        "pbpk_mass_conserved": true,
+        "predicted_plasma_t_half_h": 31.245,
+        "predicted_peak_pd_pct": 91.89,
+        "predicted_trough_pd_pct": 90.75,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_allowed": true,
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances": 9,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "PAN-GRCH38-PNPLA3-SIRNA-02",
+        "family": "pan_pnpla3_comparator",
+        "allele_position_class": "pan_isoform_comparator",
+        "snp_guide_pos_1based": null,
+        "five_prime_u_engineered": false,
+        "explainable_priority_score": 0.7818,
+        "esc_plus_design": {
+          "antisense_guide_5to3_rna": "UGAAGCAGGAACAUACCAAGU",
+          "antisense_esc_plus_notation": "5VP-mU*-fG*-mA-mA-mG-fC-mA-mG-mG-mA-mA-mC-mA-fU-mA-fC-mC-mA-mA*-mG*-mU",
+          "sense_passenger_5to3_19nt_rna": "UUGGUAUGUUCCUGCUUCA",
+          "sense_conjugate_attachment": "3'-sense-L96-triantennary-GalNAc",
+          "guide_2f_positions_1based": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "terminal_ps_linkages": "2x 5'-PS + 2x 3'-PS on antisense; 2x 5'-PS on sense"
+        },
+        "grch38_465k_audit": {
+          "full_grch38_verified": true,
+          "records_scanned": 465769,
+          "bases_indexed": 1276790359,
+          "non_target_hits_le2mm": 0,
+          "on_target_pnpla3_hits": 28
+        },
+        "empirical_huesken_b3": {
+          "high_efficacy_prob": 0.7218,
+          "predicted_knockdown_activity": 0.5881,
+          "ci90": [
+            0.3852,
+            0.791
+          ],
+          "conformal_90_set": [
+            1
+          ],
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA"
+        },
+        "turner2004_extended_esc_plus": {
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "i148m_duplex_dg_kcal_mol": -35.64,
+          "wt_duplex_dg_kcal_mol": -35.64,
+          "allele_discrimination_ddg_wt_minus_i148m_kcal": 0.0,
+          "approx_delta_tm_celsius": 8.0,
+          "risc_asymmetry_ddg_5_minus_3_kcal": 0.91,
+          "favorable_risc_loading": true
+        },
+        "g4_decision": "conditional_pass",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_empirical_b3_verdict": "pass",
+        "g6_decision": "conditional_pass",
+        "pbpk_mass_conserved": true,
+        "predicted_plasma_t_half_h": 31.245,
+        "predicted_peak_pd_pct": 91.89,
+        "predicted_trough_pd_pct": 90.75,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_allowed": true,
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances": 9,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "PAN-GRCH38-PNPLA3-SIRNA-01",
+        "family": "pan_pnpla3_comparator",
+        "allele_position_class": "pan_isoform_comparator",
+        "snp_guide_pos_1based": null,
+        "five_prime_u_engineered": false,
+        "explainable_priority_score": 0.5649,
+        "esc_plus_design": {
+          "antisense_guide_5to3_rna": "UCUGAAGGAAGGAGGGAUAAU",
+          "antisense_esc_plus_notation": "5VP-mU*-fC*-mU-mG-mA-fA-mG-mG-mA-mA-mG-mG-mA-fG-mG-fG-mA-mU-mA*-mA*-mU",
+          "sense_passenger_5to3_19nt_rna": "UAUCCCUCCUUCCUUCAGA",
+          "sense_conjugate_attachment": "3'-sense-L96-triantennary-GalNAc",
+          "guide_2f_positions_1based": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "terminal_ps_linkages": "2x 5'-PS + 2x 3'-PS on antisense; 2x 5'-PS on sense"
+        },
+        "grch38_465k_audit": {
+          "full_grch38_verified": true,
+          "records_scanned": 465769,
+          "bases_indexed": 1276790359,
+          "non_target_hits_le2mm": 0,
+          "on_target_pnpla3_hits": 28
+        },
+        "empirical_huesken_b3": {
+          "high_efficacy_prob": 0.5649,
+          "predicted_knockdown_activity": 0.538,
+          "ci90": [
+            0.3351,
+            0.7409
+          ],
+          "conformal_90_set": [
+            1,
+            0
+          ],
+          "model_card_ref": "MC-OPTB-B3-HUESKEN-SIRNA"
+        },
+        "turner2004_extended_esc_plus": {
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "i148m_duplex_dg_kcal_mol": -38.21,
+          "wt_duplex_dg_kcal_mol": -38.21,
+          "allele_discrimination_ddg_wt_minus_i148m_kcal": 0.0,
+          "approx_delta_tm_celsius": 8.0,
+          "risc_asymmetry_ddg_5_minus_3_kcal": -1.76,
+          "favorable_risc_loading": false
+        },
+        "g4_decision": "conditional_pass",
+        "delivery_criterion": "wp06_conditional_uncalibrated",
+        "g4_failed_endpoints": [],
+        "g4_empirical_b3_verdict": "pass",
+        "g6_decision": "conditional_pass",
+        "pbpk_mass_conserved": true,
+        "predicted_plasma_t_half_h": 31.245,
+        "predicted_peak_pd_pct": 91.89,
+        "predicted_trough_pd_pct": 90.75,
+        "cmc_selected_route": "phosphoramidite_oligo",
+        "cmc_route_applicable": true,
+        "compliance_allowed": true,
+        "wp09_fda_center": "CDER (New Chemical Entity / Synthetic Oligonucleotide)",
+        "wp09_matched_guidances": 9,
+        "unconditional_pass_issued": false
+      }
+    ],
+    "rejected_candidates_audit": [
+      {
+        "proposal_id": "PNPLA3-I148M-POS03-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 3,
+        "guide_5to3_rna": "GGCAUGAAGCAGGAACAUACC",
+        "grch38_non_target_hits_le2mm": 1,
+        "huesken_b3_high_efficacy_prob": 0.1082,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=1"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000471351.2",
+            "gene_symbol": "GLRA1",
+            "position_1based": 1406,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS03-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 3,
+        "guide_5to3_rna": "UGCAUGAAGCAGGAACAUACC",
+        "grch38_non_target_hits_le2mm": 2,
+        "huesken_b3_high_efficacy_prob": 0.3791,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=2"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000649167.1",
+            "gene_symbol": "SEMA5B",
+            "position_1based": 1487,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000703758.1",
+            "gene_symbol": "GRIA2",
+            "position_1based": 4382,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS04-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 4,
+        "guide_5to3_rna": "UGGCAUGAAGCAGGAACAUAC",
+        "grch38_non_target_hits_le2mm": 7,
+        "huesken_b3_high_efficacy_prob": 0.409,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=7"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000685429.1",
+            "gene_symbol": "BCAS1",
+            "position_1based": 4368,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000324731.7",
+            "gene_symbol": "GLULP4",
+            "position_1based": 395,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000471351.2",
+            "gene_symbol": "GLRA1",
+            "position_1based": 1407,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS06-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 6,
+        "guide_5to3_rna": "AAGGGCAUGAAGCAGGAACAU",
+        "grch38_non_target_hits_le2mm": 3,
+        "huesken_b3_high_efficacy_prob": 0.6518,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=3"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000867189.2",
+            "gene_symbol": "SV2B",
+            "position_1based": 452,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000957283.2",
+            "gene_symbol": "SV2B",
+            "position_1based": 101,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000957284.2",
+            "gene_symbol": "SV2B",
+            "position_1based": 101,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS07-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 7,
+        "guide_5to3_rna": "GAAGGGCAUGAAGCAGGAACA",
+        "grch38_non_target_hits_le2mm": 6,
+        "huesken_b3_high_efficacy_prob": 0.3163,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=6"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000380055.6",
+            "gene_symbol": "LRRC19",
+            "position_1based": 1015,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000482770.1",
+            "gene_symbol": "LRRC19",
+            "position_1based": 238,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000903358.2",
+            "gene_symbol": "LRRC19",
+            "position_1based": 1170,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS08-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 8,
+        "guide_5to3_rna": "UGAAGGGCAUGAAGCAGGAAC",
+        "grch38_non_target_hits_le2mm": 9,
+        "huesken_b3_high_efficacy_prob": 0.753,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=9"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000308497.9",
+            "gene_symbol": "STOX2",
+            "position_1based": 469,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000883698.2",
+            "gene_symbol": "STOX2",
+            "position_1based": 469,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00001076373.1",
+            "gene_symbol": "STOX2",
+            "position_1based": 469,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS09-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 9,
+        "guide_5to3_rna": "UAGAAGGGCAUGAAGCAGGAA",
+        "grch38_non_target_hits_le2mm": 4,
+        "huesken_b3_high_efficacy_prob": 0.8935,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=4"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000308497.9",
+            "gene_symbol": "STOX2",
+            "position_1based": 470,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000883698.2",
+            "gene_symbol": "STOX2",
+            "position_1based": 470,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00001076373.1",
+            "gene_symbol": "STOX2",
+            "position_1based": 470,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS10-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 10,
+        "guide_5to3_rna": "GUAGAAGGGCAUGAAGCAGGA",
+        "grch38_non_target_hits_le2mm": 1,
+        "huesken_b3_high_efficacy_prob": 0.5887,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=1"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000423391.3",
+            "gene_symbol": "ACTBL2",
+            "position_1based": 617,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS10-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 10,
+        "guide_5to3_rna": "UUAGAAGGGCAUGAAGCAGGA",
+        "grch38_non_target_hits_le2mm": 29,
+        "huesken_b3_high_efficacy_prob": 0.8876,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=29"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000393125.7",
+            "gene_symbol": "GRIA4",
+            "position_1based": 168,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000525187.6",
+            "gene_symbol": "GRIA4",
+            "position_1based": 168,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000527669.2",
+            "gene_symbol": "GRIA4",
+            "position_1based": 168,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS11-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 11,
+        "guide_5to3_rna": "UGUAGAAGGGCAUGAAGCAGG",
+        "grch38_non_target_hits_le2mm": 80,
+        "huesken_b3_high_efficacy_prob": 0.6939,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=80"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000892834.2",
+            "gene_symbol": "SYNDIG1",
+            "position_1based": 1325,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000959354.2",
+            "gene_symbol": "SYNDIG1",
+            "position_1based": 1325,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000959356.2",
+            "gene_symbol": "SYNDIG1",
+            "position_1based": 1672,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS12-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 12,
+        "guide_5to3_rna": "CUGUAGAAGGGCAUGAAGCAG",
+        "grch38_non_target_hits_le2mm": 94,
+        "huesken_b3_high_efficacy_prob": 0.5765,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=94"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000243167.9",
+            "gene_symbol": "FAAH",
+            "position_1based": 1635,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000265140.10",
+            "gene_symbol": "SLF1",
+            "position_1based": 1434,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000466957.1",
+            "gene_symbol": "SLF1",
+            "position_1based": 542,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 1,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS13-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 13,
+        "guide_5to3_rna": "UCUGUAGAAGGGCAUGAAGCA",
+        "grch38_non_target_hits_le2mm": 15,
+        "huesken_b3_high_efficacy_prob": 0.7832,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=15"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000265140.10",
+            "gene_symbol": "SLF1",
+            "position_1based": 1435,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000466957.1",
+            "gene_symbol": "SLF1",
+            "position_1based": 543,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000908676.2",
+            "gene_symbol": "SLF1",
+            "position_1based": 1603,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS14-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 14,
+        "guide_5to3_rna": "CACUGUAGAAGGGCAUGAAGC",
+        "grch38_non_target_hits_le2mm": 21,
+        "huesken_b3_high_efficacy_prob": 0.2069,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=21"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000238667.9",
+            "gene_symbol": "FLVCR2",
+            "position_1based": 686,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000852182.1",
+            "gene_symbol": "FLVCR2",
+            "position_1based": 712,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000852184.1",
+            "gene_symbol": "FLVCR2",
+            "position_1based": 712,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS14-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 14,
+        "guide_5to3_rna": "UACUGUAGAAGGGCAUGAAGC",
+        "grch38_non_target_hits_le2mm": 87,
+        "huesken_b3_high_efficacy_prob": 0.5446,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=87"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000265140.10",
+            "gene_symbol": "SLF1",
+            "position_1based": 1436,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000466957.1",
+            "gene_symbol": "SLF1",
+            "position_1based": 544,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000908676.2",
+            "gene_symbol": "SLF1",
+            "position_1based": 1604,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS15-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 15,
+        "guide_5to3_rna": "UCACUGUAGAAGGGCAUGAAG",
+        "grch38_non_target_hits_le2mm": 39,
+        "huesken_b3_high_efficacy_prob": 0.4465,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=39"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00000263697.6",
+            "gene_symbol": "DNAJC8",
+            "position_1based": 89,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000468074.1",
+            "gene_symbol": "DNAJC8P2",
+            "position_1based": 48,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00000482674.5",
+            "gene_symbol": "DNAJC8",
+            "position_1based": 64,
+            "strand": "reverse",
+            "mismatches": 2,
+            "seed_mismatches": 2,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS17-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 17,
+        "guide_5to3_rna": "UGCCACUGUAGAAGGGCAUGA",
+        "grch38_non_target_hits_le2mm": 2,
+        "huesken_b3_high_efficacy_prob": 0.4559,
+        "rejection_reasons": [
+          "GRCh38_465k_offtarget_hits=2"
+        ],
+        "sample_offtargets": [
+          {
+            "record_id": "ENST00001123503.1",
+            "gene_symbol": "MIEF2",
+            "position_1based": 571,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          },
+          {
+            "record_id": "ENST00001123504.1",
+            "gene_symbol": "MIEF2",
+            "position_1based": 584,
+            "strand": "forward",
+            "mismatches": 2,
+            "seed_mismatches": 0,
+            "pam": null
+          }
+        ]
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS16-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 16,
+        "guide_5to3_rna": "UCCACUGUAGAAGGGCAUGAA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.6136,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS08-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 8,
+        "guide_5to3_rna": "AGAAGGGCAUGAAGCAGGAAC",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.5862,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS13-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 13,
+        "guide_5to3_rna": "ACUGUAGAAGGGCAUGAAGCA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.642,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS05-5U",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 5,
+        "guide_5to3_rna": "UGGGCAUGAAGCAGGAACAUA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.3937,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS05-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 5,
+        "guide_5to3_rna": "AGGGCAUGAAGCAGGAACAUA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.2318,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS16-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 16,
+        "guide_5to3_rna": "GCCACUGUAGAAGGGCAUGAA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.1717,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS15-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 15,
+        "guide_5to3_rna": "CCACUGUAGAAGGGCAUGAAG",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.1572,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS17-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 17,
+        "guide_5to3_rna": "GGCCACUGUAGAAGGGCAUGA",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.151,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      },
+      {
+        "proposal_id": "PNPLA3-I148M-POS04-NAT",
+        "family": "allele_specific_i148m",
+        "snp_guide_pos_1based": 4,
+        "guide_5to3_rna": "GGGCAUGAAGCAGGAACAUAC",
+        "grch38_non_target_hits_le2mm": 0,
+        "huesken_b3_high_efficacy_prob": 0.1157,
+        "rejection_reasons": [
+          "cleared_grch38_lower_priority_or_duplicate_snp_position"
+        ],
+        "sample_offtargets": []
+      }
+    ],
+    "live_competitive_and_preliminary_fto": {
+      "snapshot_provenance": {
+        "clinicaltrials_v2_file": "clinicaltrials_pnpla3_oligos_live.json",
+        "clinicaltrials_v2_sha256": "51fbcc404ba512610dd7b95383bf09d7cf914071178fe982f322ace07f0059c4",
+        "europepmc_lit_file": "europepmc_lit_pnpla3_live.json",
+        "europepmc_lit_sha256": "a77c8e002cc9e77b7274d3fbf5549b895ac36ed0548a1aa1c9b2c5c3aadae0dd",
+        "europepmc_patents_file": "europepmc_patents_pnpla3_live.json",
+        "europepmc_patents_sha256": "72eb93cc4eaa278bc4f451ca2733dcf8b0504b1353d36ff51dd5e1d67b1b99be"
+      },
+      "active_clinical_competitors": [
+        {
+          "nct_id": "NCT07527910",
+          "sponsor": "Regeneron Pharmaceuticals",
+          "phases": [
+            "PHASE2"
+          ],
+          "status": "RECRUITING",
+          "interventions": [
+            "ALN-PNP",
+            "Tirzepatide",
+            "Placebo"
+          ],
+          "brief_title": "A Phase 2a Study of ALN-PNP With and Without a GLP1R Agonist in Adult Patients With Homozygous PNPLA3-Related MASLD"
+        },
+        {
+          "nct_id": "NCT05648214",
+          "sponsor": "Regeneron Pharmaceuticals",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "status": "ACTIVE_NOT_RECRUITING",
+          "interventions": [
+            "ALN-PNP",
+            "Placebo (PB)"
+          ],
+          "brief_title": "A Trial to Learn if ALN-PNP is Safe and Well Tolerated in Healthy Adults and Adult Participants With Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)"
+        },
+        {
+          "nct_id": "NCT05395481",
+          "sponsor": "Eli Lilly and Company",
+          "phases": [
+            "PHASE1"
+          ],
+          "status": "COMPLETED",
+          "interventions": [
+            "LY3849891",
+            "Placebo"
+          ],
+          "brief_title": "A Single-Ascending and Repeated Dose Study of LY3849891 in Participants With Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)"
+        },
+        {
+          "nct_id": "NCT06024408",
+          "sponsor": "Regeneron Pharmaceuticals",
+          "phases": [
+            "PHASE1"
+          ],
+          "status": "COMPLETED",
+          "interventions": [
+            "ALN-PNP",
+            "Placebo"
+          ],
+          "brief_title": "A Trial to Learn if Receiving ALN-PNP siRNA is Safe and Well Tolerated, and How it Works in Adult Participants With Nonalcoholic Fatty Liver Disease (NAFLD) and a Genetic Risk Factor"
+        },
+        {
+          "nct_id": "NCT05809934",
+          "sponsor": "AstraZeneca",
+          "phases": [
+            "PHASE2"
+          ],
+          "status": "COMPLETED",
+          "interventions": [
+            "AZD2693",
+            "Placebo"
+          ],
+          "brief_title": "A Study to Evaluate AZD2693 in Participants Who Are Carriers of the PNPLA3 148M Risk Allele With Non-cirrhotic Non-alcoholic Steatohepatitis With Fibrosis"
+        },
+        {
+          "nct_id": "NCT04483947",
+          "sponsor": "AstraZeneca",
+          "phases": [
+            "PHASE1"
+          ],
+          "status": "COMPLETED",
+          "interventions": [
+            "AZD2693",
+            "Placebo"
+          ],
+          "brief_title": "A Study to Assess Safety, Tolerability, PK and PD of AZD2693 in Non-alcoholic Steatohepatitis Patients"
+        }
+      ],
+      "europepmc_total_literature_hits": 290,
+      "europepmc_literature_highlights": [
+        {
+          "pmid": "42653643",
+          "year": "2026",
+          "journal": "Pharmaceuticals (Basel)",
+          "title": "Beyond Fat: Reframing MASLD Through Genetics, Clonal Biology, and Precision Hepatology."
+        },
+        {
+          "pmid": "41752069",
+          "year": "2026",
+          "journal": "Int J Mol Sci",
+          "title": "Genetic Predisposition to MASLD: Potential for Therapeutic Management."
+        },
+        {
+          "pmid": "42241512",
+          "year": "2026",
+          "journal": "Circ Res",
+          "title": "Hepatic Lipoprotein Production, Cardiometabolic Phenotypes, and Subtypes of Steatotic Liver Disease."
+        },
+        {
+          "pmid": "42559078",
+          "year": "2026",
+          "journal": "Front Cell Dev Biol",
+          "title": "Mitochondrial dysfunction and lipid droplet dynamics in MASH: HSD17B13 as a therapeutic target."
+        },
+        {
+          "pmid": "40899091",
+          "year": "2025",
+          "journal": "Nucleic Acid Ther",
+          "title": "Use of a Transgenic Human PNPLA3&lt;sup&gt;I148M&lt;/sup&gt; Knock-in Mouse for Translational Safety Evaluations of siRNA Therapeutics."
+        },
+        {
+          "pmid": "42634400",
+          "year": "2026",
+          "journal": "J Clin Pharmacol",
+          "title": "Pharmacokinetic/Pharmacodynamic Translation and Model-Informed Drug Development for Oligonucleotide Therapeutics."
+        },
+        {
+          "pmid": "42394201",
+          "year": "2026",
+          "journal": "Liver Int",
+          "title": "PNPLA3 I148M Variant Activates Hepatic Stellate Cells via AMIGO2 Upregulation Using iPSC-Derived Model."
+        },
+        {
+          "pmid": "42215843",
+          "year": "2026",
+          "journal": "Mol Biomed",
+          "title": "Metabolic dysfunction-associated steatotic liver disease: pathogenesis and novel treatment options."
+        }
+      ],
+      "europepmc_patent_abstract_hits": [
+        {
+          "patent_id": "WO2010028110",
+          "year": "2010",
+          "title": "SEQUENCE VARIATIONS IN PNPLA3 ASSOCIATED WITH HEPATIC STEATOSIS"
+        },
+        {
+          "patent_id": "US2010056384",
+          "year": "2010",
+          "title": "Sequence Variations in PNPLA3 Associated with Hepatic Steatosis"
+        }
+      ],
+      "preliminary_fto_assessment": {
+        "fto_clearance_status": "unclear_requires_patent_counsel_sequence_search",
+        "fto_risk_level": "HIGH",
+        "disclaimer": "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+        "key_ip_zones_to_clear": [
+          "Target-sequence & allele-specific I148M siRNA composition claims (Regeneron/Alnylam ALN-PNP, Arrowhead/Madrigal ARO-PNPLA3/JNJ-75220795, Eli Lilly LY3849891, Ionis/AstraZeneca AZD2693).",
+          "Triantennary GalNAc-L96 ligand & conjugate chemistry patents (Alnylam / Arrowhead / Ionis estates; evaluate alternative non-L96 GalNAc linkers or license path).",
+          "ESC+ 2'-OMe / 2'-F / 5'-vinylphosphonate positional modification pattern claims.",
+          "Foundational PNPLA3 I148M genetic-association diagnostics (WO2010028110 / US2010056384 — 2010 priority, approaching ~2029-2030 expiry)."
+        ],
+        "strategic_differentiation_hypothesis": "Unlike pan-PNPLA3 knockdown (which removes functional wild-type Ile148 enzyme in heterozygous I148M/WT carriers, ~35-40% of MASLD patients), allele-specific I148M (rs738409 c.444C>G) silencing at Ago2 central cleavage positions (pos 9-11) or seed positions (pos 6-7) aims to spare WT hepatic PNPLA3 while eliminating toxic lipid-droplet-trapped Met148 protein — subject to empirical G7 allele selectivity >=10x and independent patent-counsel FTO clearance."
+      }
+    },
+    "minimal_cost_g7_wet_lab_blueprint": [
+      {
+        "tier": 1,
+        "assay": "Primary Human Hepatocyte (I148M/I148M vs WT/WT vs Heterozygous I148M/WT) Free-Uptake GalNAc Dose-Response RT-qPCR",
+        "readouts": [
+          "I148M mRNA IC50 (nM)",
+          "WT mRNA IC50 (nM)",
+          "Allele selectivity ratio (IC50_WT / IC50_I148M)",
+          "CellTiter-Glo cytotoxicity"
+        ],
+        "go_criterion": "I148M IC50 <= 1.0 nM AND max knockdown >= 75% AND allele selectivity >= 10x (for allele-specific leads) AND viability >= 85% at 100 nM",
+        "falsification_stop_criterion": "Discard any lead with I148M IC50 > 5 nM OR selectivity < 5x (allele-specific) OR viability < 75%",
+        "resolves_uncertainty": "Huesken B3 unmodified-to-ESC+ potency translation & Ago2 allele cleavage discrimination"
+      },
+      {
+        "tier": 2,
+        "assay": "Human Serum Nuclease Stability (24h & 72h LC-MS intact strand %) + UV Optical Melting (Tm I148M vs WT)",
+        "readouts": [
+          "% intact antisense strand at 24h / 72h in 90% human serum",
+          "Measured Tm(I148M) vs Tm(WT) (delta-Tm C)"
+        ],
+        "go_criterion": ">= 80% intact antisense at 24h AND measured delta-Tm(I148M - WT) >= +4.0 C",
+        "falsification_stop_criterion": "Discard or re-pattern 2'-OMe/2'-F/PS if < 50% intact at 24h",
+        "resolves_uncertainty": "Calibrates WP-04 serum stability & Option D turner2004_extended modified ddG/dTm"
+      },
+      {
+        "tier": 3,
+        "assay": "Fresh Human PBMC Innate Immunogenicity Cytokine Panel (IFN-alpha, TNF-alpha, IL-6, IP-10)",
+        "readouts": [
+          "Cytokine fold-induction vs vehicle & positive R848/UGUGU control across 3 human donors"
+        ],
+        "go_criterion": "< 2-fold induction over vehicle across all 4 cytokines up to 100 nM",
+        "falsification_stop_criterion": "Hard stop if >= 3-fold IFN-alpha or TNF-alpha induction in >= 2/3 donors",
+        "resolves_uncertainty": "Empirical confirmation of WP-04 TLR7/8/RIG-I/PKR silencing on ESC+ duplexes"
+      },
+      {
+        "tier": 4,
+        "assay": "Unbiased Primary Human Hepatocyte RNA-Seq Transcriptomic Off-Target Audit (Top 2 Leads Only)",
+        "readouts": [
+          "Number of downregulated non-PNPLA3 transcripts (log2FC <= -1.0, FDR < 0.01) & seed-matched 3'-UTR miRNA-like hits"
+        ],
+        "go_criterion": "<= 5 downregulated off-target transcripts at 10x IC50, zero essential hepatocyte/oncogene hits",
+        "falsification_stop_criterion": "Hold or redesign seed GNA/2'-OMe position-7 chemistry if > 15 seed-mediated off-targets appear",
+        "resolves_uncertainty": "Closes miRNA-like 7-mer seed off-target gap beyond exact <=2mm GRCh38 alignment"
+      }
+    ],
+    "explicit_limitations": [
+      "All 5 shortlisted leads are strictly `conditional_pass` in G4 and G6 (0 unconditional passes): cellular ESC+ potency, I148M/WT allele selectivity, serum stability, PBMC safety, and RNA-seq seed off-targets MUST be measured at Gate G7.",
+      "Preliminary FTO status is `unclear_requires_patent_counsel_sequence_search` (HIGH FTO risk across active ALN-PNP, ARO-PNPLA3, AZD2693, LY3849891, and GalNAc-L96/ESC+ patent estates); independent patent counsel review is mandatory prior to synthesis or commercialization.",
+      "Huesken B3 empirical calibration (ROC AUC=0.8074) was trained on unmodified cellular siRNAs; ESC+ 2'-OMe/2'-F/5'-VP shifts and Ago2 mismatch kinetics are modeled via uncalibrated_pending_wp02 biophysical increments.",
+      "Strictly in silico descriptor/PNT package: zero purchasing, synthesis orders, shipments, or wet-lab execution performed."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Decision-grade Pre-G7 selection package for human PNPLA3 I148M (rs738409 c.444C>G) MASLD: 5 GRCh38-cleared GalNAc-siRNA leads (0 <=2mm off-targets across 465,769 transcripts; 3 allele-specific I148M + 2 pan-PNPLA3 comparators) ranked with Huesken B3 empirical efficacy (AUC=0.8074), ESC+ modified thermodynamics, PBPK/ASGPR/RISC, CMC, and live ClinicalTrials.gov/EuropePMC FTO snapshots. 0 unconditional passes; Gate G7 wet-lab validation & independent patent counsel FTO review mandatory.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Real-target in silico Pre-G7 selection dossier (`synthetic_pilot=False`): zero purchasing, synthesis, shipping, or wet execution authorized; independent FTO patent counsel and Gate G7 wet-lab measurements mandatory."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "f40e9c3341d6b3e67268938c3669017837c1b7f6bc9afcdf0f01ae3d8dc572c4"
+}

@@ -130,6 +130,7 @@ def assess_candidates(
     allowlist_path: Path | None = None,
     delivery_status: str = "pending_wp06",
     evaluate_delivery: bool = False,
+    use_empirical_option_b_models: bool = False,
     author: str = "CraftBio WP-04 Developability Triage",
     date: str = "2026-12-25T12:30:00Z",
 ) -> dict[str, Any]:
@@ -145,6 +146,12 @@ def assess_candidates(
         from craftbio_delivery.triage_integration import assess_candidate_delivery as _assess_deliv
 
         assess_delivery_fn = _assess_deliv
+
+    assess_empirical_fn = None
+    if use_empirical_option_b_models:
+        from craftbio_develop.empirical_scorers import evaluate_empirical_option_b_endpoints as _eval_emp
+
+        assess_empirical_fn = _eval_emp
 
     assessed: list[dict[str, Any]] = []
     delivery_dossiers: dict[str, dict[str, Any]] = {}
@@ -165,6 +172,11 @@ def assess_candidates(
                 ot_index = Grch38OffTargetIndex(fasta_path)
             ep_results = assess_nucleic_candidate(
                 cand, offtarget_index=ot_index, allowlist_path=allowlist_path
+            )
+
+        if assess_empirical_fn is not None:
+            ep_results = list(ep_results) + list(
+                assess_empirical_fn(cand, allowlist_path=allowlist_path)
             )
 
         cand_delivery_status = delivery_status
