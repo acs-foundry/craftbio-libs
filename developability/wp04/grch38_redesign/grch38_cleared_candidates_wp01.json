@@ -1,0 +1,1324 @@
+[
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PNPLA3-SIRNA-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "UCUGAAGGAAGGAGGGAUAAU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + 3' triantennary GalNAc-L96",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "conjugate": "3'-sense triantennary GalNAc-L96",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP",
+        "GalNAc-L96"
+      ]
+    },
+    "mechanism": "Ago2-RISC catalytic cleavage of human PNPLA3 mRNA (ENST00000216180.8 pos 568)",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "subcutaneous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PNPLA3-SIRNA-01",
+      "target_indication": "MASLD",
+      "route_of_administration": "subcutaneous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human PNPLA3 mRNA knockdown IC50 <= 1 nM in primary human hepatocytes",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PNPLA3-SIRNA-01",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PNPLA3-SIRNA-01-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 28 on-target PNPLA3 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000216180.8:pos_568",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PNPLA3-SIRNA-02",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "UGAAGCAGGAACAUACCAAGU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + 3' triantennary GalNAc-L96",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "conjugate": "3'-sense triantennary GalNAc-L96",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP",
+        "GalNAc-L96"
+      ]
+    },
+    "mechanism": "Ago2-RISC catalytic cleavage of human PNPLA3 mRNA (ENST00000216180.8 pos 530)",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "subcutaneous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PNPLA3-SIRNA-02",
+      "target_indication": "MASLD",
+      "route_of_administration": "subcutaneous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human PNPLA3 mRNA knockdown IC50 <= 1 nM in primary human hepatocytes",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PNPLA3-SIRNA-02",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PNPLA3-SIRNA-02-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 28 on-target PNPLA3 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000216180.8:pos_530",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PNPLA3-ASO-01",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "GATAAGGCCACTGTAGAAGG",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA gapmer with full phosphorothioate (PS) backbone and 5-methyl-C",
+      "backbone": "5-10-5 2'-MOE wings + 10-nt DNA RNase H1 gap, full PS",
+      "modifications": [
+        "2'-MOE",
+        "full_PS",
+        "5-MeC"
+      ]
+    },
+    "mechanism": "RNase H1-mediated cleavage of human PNPLA3 transcript (ENST00000216180.8 pos 553)",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "subcutaneous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PNPLA3-ASO-01",
+      "target_indication": "MASLD",
+      "route_of_administration": "subcutaneous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human PNPLA3 transcript knockdown IC50 <= 50 nM in human cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite 20-nt MOE/DNA PS synthesis, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PNPLA3-ASO-01",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PNPLA3-ASO-01-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 28 on-target PNPLA3 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000216180.8:pos_553",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PNPLA3-CAS9-02",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "ATGACAGGTGTTTGGATGGG",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified MS sgRNA (3x 2'-OMe + 3x PS at 5' and 3' termini) for somatic SpCas9 RNP/LNP-mRNA",
+      "backbone": "End-modified 2'-OMe / PS sgRNA spacer",
+      "modifications": [
+        "2'-OMe",
+        "terminal_PS",
+        "end_modified_sgRNA"
+      ]
+    },
+    "mechanism": "Somatic-only SpCas9 (PAM TGG) disruption of human PNPLA3 coding sequence (ENST00000216180.8 pos 1874)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PNPLA3-CAS9-02",
+      "target_indication": "MASLD",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Somatic editing >= 50% on-target allele modification in human liver cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "100-nt MS end-modified sgRNA synthesis + Cap1/m1Psi SpCas9 mRNA co-formulated in LNP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PNPLA3-CAS9-02",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PNPLA3-CAS9-02-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 20 on-target PNPLA3 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000216180.8:pos_1874",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PNPLA3-CAS9-04",
+    "indication": "MASLD",
+    "human_target": "PNPLA3",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "CATGAGTCTGGATTCTTCCC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified MS sgRNA (3x 2'-OMe + 3x PS at 5' and 3' termini) for somatic SpCas9 RNP/LNP-mRNA",
+      "backbone": "End-modified 2'-OMe / PS sgRNA spacer",
+      "modifications": [
+        "2'-OMe",
+        "terminal_PS",
+        "end_modified_sgRNA"
+      ]
+    },
+    "mechanism": "Somatic-only SpCas9 (PAM CGG) disruption of human PNPLA3 coding sequence (ENST00000216180.8 pos 947)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PNPLA3-CAS9-04",
+      "target_indication": "MASLD",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Somatic editing >= 50% on-target allele modification in human liver cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "100-nt MS end-modified sgRNA synthesis + Cap1/m1Psi SpCas9 mRNA co-formulated in LNP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PNPLA3-CAS9-04",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PNPLA3-CAS9-04-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 23 on-target PNPLA3 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000216180.8:pos_947",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PCSK9-SIRNA-04",
+    "indication": "MASLD",
+    "human_target": "PCSK9",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "UGGAGACCUGAGGAUUGAAUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + 3' triantennary GalNAc-L96",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "conjugate": "3'-sense triantennary GalNAc-L96",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP",
+        "GalNAc-L96"
+      ]
+    },
+    "mechanism": "Ago2-RISC catalytic cleavage of human PCSK9 mRNA (ENST00000302118.5 pos 2724)",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "subcutaneous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PCSK9-SIRNA-04",
+      "target_indication": "MASLD",
+      "route_of_administration": "subcutaneous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human PCSK9 mRNA knockdown IC50 <= 1 nM in primary human hepatocytes",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PCSK9-SIRNA-04",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PCSK9-SIRNA-04-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PCSK9",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 15 on-target PCSK9 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000302118.5:pos_2724",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PCSK9-SIRNA-05",
+    "indication": "MASLD",
+    "human_target": "PCSK9",
+    "modality": "sirna_galnac",
+    "sequence_or_structure": "UAGAUGCCAUCCAGAAAGCUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + 3' triantennary GalNAc-L96",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "conjugate": "3'-sense triantennary GalNAc-L96",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP",
+        "GalNAc-L96"
+      ]
+    },
+    "mechanism": "Ago2-RISC catalytic cleavage of human PCSK9 mRNA (ENST00000302118.5 pos 2899)",
+    "delivery": {
+      "system": "galnac_conjugate",
+      "route": "subcutaneous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PCSK9-SIRNA-05",
+      "target_indication": "MASLD",
+      "route_of_administration": "subcutaneous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human PCSK9 mRNA knockdown IC50 <= 1 nM in primary human hepatocytes",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PCSK9-SIRNA-05",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PCSK9-SIRNA-05-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PCSK9",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 15 on-target PCSK9 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000302118.5:pos_2899",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PCSK9-CAS9-01",
+    "indication": "MASLD",
+    "human_target": "PCSK9",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "ACTGTATGGTCAGCACACTC",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified MS sgRNA (3x 2'-OMe + 3x PS at 5' and 3' termini) for somatic SpCas9 RNP/LNP-mRNA",
+      "backbone": "End-modified 2'-OMe / PS sgRNA spacer",
+      "modifications": [
+        "2'-OMe",
+        "terminal_PS",
+        "end_modified_sgRNA"
+      ]
+    },
+    "mechanism": "Somatic-only SpCas9 (PAM GGG) disruption of human PCSK9 coding sequence (ENST00000302118.5 pos 1665)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PCSK9-CAS9-01",
+      "target_indication": "MASLD",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Somatic editing >= 50% on-target allele modification in human liver cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "100-nt MS end-modified sgRNA synthesis + Cap1/m1Psi SpCas9 mRNA co-formulated in LNP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PCSK9-CAS9-01",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PCSK9-CAS9-01-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PCSK9",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 15 on-target PCSK9 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000302118.5:pos_1665",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-PCSK9-CAS9-04",
+    "indication": "MASLD",
+    "human_target": "PCSK9",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "GGAAGAAACCTGGAACCAGA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified MS sgRNA (3x 2'-OMe + 3x PS at 5' and 3' termini) for somatic SpCas9 RNP/LNP-mRNA",
+      "backbone": "End-modified 2'-OMe / PS sgRNA spacer",
+      "modifications": [
+        "2'-OMe",
+        "terminal_PS",
+        "end_modified_sgRNA"
+      ]
+    },
+    "mechanism": "Somatic-only SpCas9 (PAM GGG) disruption of human PCSK9 coding sequence (ENST00000302118.5 pos 3146)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "liver"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-PCSK9-CAS9-04",
+      "target_indication": "MASLD",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Somatic editing >= 50% on-target allele modification in human liver cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "100-nt MS end-modified sgRNA synthesis + Cap1/m1Psi SpCas9 mRNA co-formulated in LNP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-PCSK9-CAS9-04",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-PCSK9-CAS9-04-GRCH38-OT",
+        "indication": "MASLD",
+        "human_target": "PCSK9",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 15 on-target PCSK9 hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000302118.5:pos_3146",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-VEGFA-SIRNA-03",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "sirna",
+    "sequence_or_structure": "UUGUUGUGCUGUAGGAAGCUU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + LNP/local conjugate descriptor",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP"
+      ]
+    },
+    "mechanism": "Ago2-RISC knockdown of human VEGFA mRNA (ENST00000523873.6 pos 1397)",
+    "delivery": {
+      "system": "lnp",
+      "route": "local_or_iv",
+      "target_tissue": "retina_pancreas_vasculature"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-VEGFA-SIRNA-03",
+      "target_indication": "diabetes",
+      "route_of_administration": "local_or_iv",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human VEGFA mRNA knockdown IC50 <= 5 nM in target human cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-VEGFA-SIRNA-03",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-VEGFA-SIRNA-03-GRCH38-OT",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 24 on-target VEGFA hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000523873.6:pos_1397",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-VEGFA-SIRNA-04",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "sirna",
+    "sequence_or_structure": "UGCACCCAAGACAGCAGAAAU",
+    "sequence_representation": "rna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "ESC+ 2'-OMe / 2'-F alternating positional pattern + terminal PS + 5'-VP + LNP/local conjugate descriptor",
+      "backbone": "Alternating 2'-OMe / 2'-F RNA with terminal phosphorothioate linkages",
+      "termini_or_cap": "5'-(E)-vinylphosphonate on guide strand",
+      "modifications": [
+        "2'-OMe",
+        "2'-F",
+        "terminal_PS",
+        "5'-VP"
+      ]
+    },
+    "mechanism": "Ago2-RISC knockdown of human VEGFA mRNA (ENST00000523873.6 pos 1043)",
+    "delivery": {
+      "system": "lnp",
+      "route": "local_or_iv",
+      "target_tissue": "retina_pancreas_vasculature"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-VEGFA-SIRNA-04",
+      "target_indication": "diabetes",
+      "route_of_administration": "local_or_iv",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human VEGFA mRNA knockdown IC50 <= 5 nM in target human cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite solid-phase oligo synthesis <= 23 nt per strand, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-VEGFA-SIRNA-04",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-VEGFA-SIRNA-04-GRCH38-OT",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 21 on-target VEGFA hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000523873.6:pos_1043",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-VEGFA-ASO-02",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "GGATGGCTTGAAGATGTACT",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA gapmer with full phosphorothioate (PS) backbone and 5-methyl-C",
+      "backbone": "5-10-5 2'-MOE wings + 10-nt DNA RNase H1 gap, full PS",
+      "modifications": [
+        "2'-MOE",
+        "full_PS",
+        "5-MeC"
+      ]
+    },
+    "mechanism": "RNase H1-mediated cleavage of human VEGFA transcript (ENST00000523873.6 pos 1245)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "retina_pancreas_vasculature"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-VEGFA-ASO-02",
+      "target_indication": "diabetes",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human VEGFA transcript knockdown IC50 <= 50 nM in human cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite 20-nt MOE/DNA PS synthesis, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-VEGFA-ASO-02",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-VEGFA-ASO-02-GRCH38-OT",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 24 on-target VEGFA hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000523873.6:pos_1245",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-VEGFA-ASO-04",
+    "indication": "diabetes",
+    "human_target": "VEGFA",
+    "modality": "aso_gapmer",
+    "sequence_or_structure": "TGCACCCAAGACAGCAGAAA",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "5-10-5 2'-MOE / DNA gapmer with full phosphorothioate (PS) backbone and 5-methyl-C",
+      "backbone": "5-10-5 2'-MOE wings + 10-nt DNA RNase H1 gap, full PS",
+      "modifications": [
+        "2'-MOE",
+        "full_PS",
+        "5-MeC"
+      ]
+    },
+    "mechanism": "RNase H1-mediated cleavage of human VEGFA transcript (ENST00000523873.6 pos 1043)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "retina_pancreas_vasculature"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-VEGFA-ASO-04",
+      "target_indication": "diabetes",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Human VEGFA transcript knockdown IC50 <= 50 nM in human cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "Phosphoramidite 20-nt MOE/DNA PS synthesis, >= 90% FLP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-VEGFA-ASO-04",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-VEGFA-ASO-04-GRCH38-OT",
+        "indication": "diabetes",
+        "human_target": "VEGFA",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 21 on-target VEGFA hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": false,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000523873.6:pos_1043",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  },
+  {
+    "schema_version": "craftbio-pnt/1.0",
+    "id": "GRCH38-KRAS-CAS9-05",
+    "indication": "cancer",
+    "human_target": "KRAS",
+    "modality": "somatic_crispr_cas9",
+    "sequence_or_structure": "GGCAGACCCAGTATGAAATG",
+    "sequence_representation": "dna_5_to_3",
+    "modifications_chemistry": {
+      "summary": "End-modified MS sgRNA (3x 2'-OMe + 3x PS at 5' and 3' termini) for somatic SpCas9 RNP/LNP-mRNA",
+      "backbone": "End-modified 2'-OMe / PS sgRNA spacer",
+      "modifications": [
+        "2'-OMe",
+        "terminal_PS",
+        "end_modified_sgRNA"
+      ]
+    },
+    "mechanism": "Somatic-only SpCas9 (PAM GGG) disruption of human KRAS coding sequence (ENST00000256078.10 pos 1597)",
+    "delivery": {
+      "system": "lnp",
+      "route": "intravenous",
+      "target_tissue": "solid_tumor"
+    },
+    "TPP": {
+      "id": "TPP-GRCH38-KRAS-CAS9-05",
+      "target_indication": "cancer",
+      "route_of_administration": "intravenous",
+      "dosing_frequency": "once_quarterly_or_monthly_in_silico_target",
+      "potency_target": "Somatic editing >= 50% on-target allele modification in human solid_tumor cells",
+      "selectivity_target": "0 non-target <=2mm hits across 465769 Ensembl GRCh38 human transcripts; confirm by GUIDE-seq/RNA-seq",
+      "safety_margin_target": "Low innate TLR7/8/9/RIG-I/PKR burden; no hepatotoxicity or genotoxicity signals at G7",
+      "cmc_constraints": "100-nt MS end-modified sgRNA synthesis + Cap1/m1Psi SpCas9 mRNA co-formulated in LNP"
+    },
+    "stage": "stage_4",
+    "gate_ref": "GD-G4-GRCH38-KRAS-CAS9-05",
+    "evidence": [
+      {
+        "schema_version": "craftbio-pnt/1.0",
+        "id": "EV-GRCH38-KRAS-CAS9-05-GRCH38-OT",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "type": "predicted",
+        "value": 0.0,
+        "unit": "non_target_hits_le_2mm",
+        "source": "Ensembl GRCh38 cDNA (465769 transcripts, 1276790359 bp)",
+        "tool": "craftbio_develop.offtarget_index",
+        "tool_version": "1.1.0",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+        "date": "2026-12-26T12:45:00Z",
+        "interpretation": "Exact <=2mm 7-mer pigeonhole scan across 465769 real human Ensembl GRCh38 transcripts: 18 on-target KRAS hits, 0 non-target hits (full_grch38_verified=True).",
+        "model_card_ref": "MC-WP04-GRCH38-OFFTARGET-V1",
+        "gate_ref": "G4",
+        "is_negative_result": false,
+        "provenance_author": "CraftBio Option A GRCh38 Designer",
+        "synthetic_pilot": false
+      }
+    ],
+    "uncertainty": {
+      "level": "moderate",
+      "applicability_domain_status": "in_domain",
+      "abstention_recommended": false,
+      "summary": "Full human Ensembl GRCh38 cDNA transcriptome off-target screen verified (0 <=2mm non-target hits), but intronic/intergenic DNA off-targets, cellular potency, delivery f_esc, and Gate G7 wet assays remain unmeasured.",
+      "missing_data": [
+        "Intronic/intergenic genomic DNA off-target and GUIDE-seq/RNA-seq validation (G7)",
+        "Experimental cellular knockdown or somatic editing potency curve (G7)",
+        "Human serum nuclease stability and innate cytokine PBMC screen (G7)"
+      ]
+    },
+    "next_action": {
+      "action": "Advance GRCh38-cleared descriptor to Gate G7 experimental validation when wet-lab capacity opens.",
+      "falsification_criterion": "Discard if measured cellular potency fails TPP or empirical RNA-seq/GUIDE-seq reveals unpredicted off-target cleavage.",
+      "target_gate": "G7",
+      "owner": "CraftBio Nucleic Acid Lead Reviewer"
+    },
+    "scope_flags": {
+      "in_silico_only": true,
+      "descriptor_only": true,
+      "human_target_confirmed": true,
+      "human_approval_required": true,
+      "somatic_only": true,
+      "privacy_tier": "public_only",
+      "compliance_gate_status": "allowed"
+    },
+    "provenance": {
+      "author": "CraftBio Option A GRCh38 Designer",
+      "date": "2026-12-26T12:45:00Z",
+      "source": "ensembl_grch38_cdna:ENST00000256078.10:pos_1597",
+      "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1",
+      "tool": "craftbio_develop.grch38_designer",
+      "tool_version": "1.0.0"
+    },
+    "synthetic_pilot": false
+  }
+]

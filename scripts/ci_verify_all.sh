@@ -47,6 +47,7 @@ echo "[7/8] Verifying Rust ContractEnvelope parity on WP-04 real-evidence, WP-11
 for envf in \
   developability/wp04/references/grch38_full_transcriptome_mount_audit.json \
   developability/wp04/calibration/iedb_mhci_benchmark_results.json \
+  developability/wp04/grch38_redesign/grch38_redesign_dossier.json \
   interoperability/wp11/handoff_wp12.json \
   structure/wp12/pilots_wp12_index.json \
   structure/wp12/handoff_wp13.json \

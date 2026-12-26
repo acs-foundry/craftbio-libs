@@ -185,3 +185,15 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
   1. Fusión fast-forward de `feat/wp01-wp13-in-silico-pipeline` en `main` y `git push origin main` + etiquetas (`craftbio-contract-v1.0.0`, `wp01-wp13-in-silico-v1.0.0`, `wp01-wp13-in-silico-v1.1.0`), con 8/8 etapas CI verificadas (`173/173` pytest, `37/37` Rust, `0` warnings clippy, `43/43` ledgers Rust).
   2. Instalación gobernada del manifiesto `craftbio-campaign.json` en `/home/acs/Datos/CraftBio/registry.d/` (`--apply --confirm-install`).
   3. Aplicación en repositorios propietarios de `BiomolCraft` y `DockCraft` de las extensiones propuestas en `structure/wp12/biomolcraft_dockcraft_extension_proposal.md`.
+
+---
+
+## 2026-12-26 · Antigravity (`agy`) · Opción A: Rediseño real de candidatos nucleicos sobre Ensembl GRCh38 completo (`feat/option-a-grch38-full-redesign`)
+
+- **Rama lista para revisión / fusión:** `feat/option-a-grch38-full-redesign` (desde `main` `e0dd164`, sin commit directo en `main` ni `git push`).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` 6/6 SHA-256 intactos; 100% aditivo).
+- **Entregables verificados:**
+  - `python/craftbio_develop/grch38_designer.py`: extractor de transcritos reales Ensembl GRCh38 (`PNPLA3`, `PCSK9`, `VEGFA`, `KRAS`), proponente de ventanas conservadas en isoformas codificantes (`sirna_galnac`/`sirna` con `5'-U` auténtico, `aso_gapmer`, `somatic_crispr_cas9` con PAM `NGG` real y `somatic_only=True`), cribado paralelo CoW sobre los **465 769 transcritos (`1 276 790 359` pb)** y emisión de `TherapeuticCandidate` WP-01, `ContractEnvelope` v1.0 y ledger SHA-256.
+  - `developability/wp04/grch38_redesign/`: `14` candidatos limpios (`on_target >= 1`, **`0` off-targets `<=2mm`** en 465 769 transcritos, `nuc_grch38_offtarget_specificity = pass`, `G4 = conditional_pass`) + `28` descartes reales preservados como evidencia negativa (incluidos choques con `NRAS`/`KRASP1` en `KRAS` y `PTPN1`/`AKT1`/`AXIN1` en `PNPLA3`).
+  - Tests y CI: `python/tests/test_option_a_grch38_redesign.py` + Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
+- **Verificación (`./scripts/ci_verify_all.sh`):** 8/8 etapas verdes (`175/175` pytest, `37/37` Rust, `0` warnings clippy, `44/44` ledgers Rust, todos los `ContractEnvelope` Rust, `0` cachés).
