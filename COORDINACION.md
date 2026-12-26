@@ -227,3 +227,19 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
     - **Péptidos (`n=10`, 6 pos / 4 neg):** **`Especificidad=1.000`** (`TN=4/4`, `FP=0`: Melitina/KLW-12 en hemólisis, PADRE en HLA-DRB1, GLP-1 nativo en proteólisis/PBPK), pero **`Sensibilidad=0.000` (`FN=6/6`)** por un hallazgo real de cambio de dominio: `compute_proteolytic_stability_score` aplica `-0.55 * active_protease_sites` (calibrado en macrociclos cortos de 5–12 aa) a incretinas clínicas lineales de 29–39 aa con 16–22 sitios internos, causando cascada de fallo en WP-06 y WP-07, más fallo estricto `pep_mhc2_hla_drb1` en la unión quimérica GIP/exendin de Tirzepatide y Retatrutide.
     - **Global (`n=18`):** `TP=4, FN=6, TN=8, FP=0`, Sensibilidad `0.400`, Especificidad `1.000`, Precisión `1.000`, `F1=0.5714`, `Balanced Acc=0.7000`, `MCC=0.4781`; MAE ciego de $t_{1/2}$ PBPK = `0.8135 log10(h)` (`n=13`).
   - Artefactos sellados: `benchmarks/option_c/clinical_panel_wp01.json`, `option_c_clinical_blind_results.json` (`ContractEnvelope` Python + Rust), `option_c_clinical_blind_report.md`, `option_c_clinical_blind_ledger.jsonl` (`36` entradas: `18 EvidenceItem + 18 GateDecision`, verificado Python + Rust) y `python/tests/test_option_c_clinical_blind.py`.
+
+---
+
+## 2026-12-26 · Antigravity (`agy`) · Opción D: Endurecimiento estructural ARN (pseudoknots + ΔG modificado) y verificación live MCP/compañeros (`feat/option-d-struct-rna-and-live-mcp`)
+
+- **Rama lista para revisión / fusión:** `feat/option-d-struct-rna-and-live-mcp` (acumula Opción A + Opción B + Opción C + Opción D sobre `main` `e0dd164`; sin commit directo en `main` ni `git push`).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` 6/6 SHA-256 intactos; aditivo, sin modificar `turner2004.py` canónico ni los 48 `ModelCard` congelados de WP-10).
+- **Entregables verificados:**
+  - `python/craftbio_rna/turner2004_extended.py`: extensión estrictamente separada por escala (`turner_2004_modified_pk_kcal_mol`, `uncalibrated_pending_wp02`) que incorpora detección de pseudoknots H-type competidores (Dirks & Pierce 2003, recuperando con exactitud `hTERC` humano PDB `1YMO`: 6 pb P2b + 9 pb P3, $\Delta\Delta G_{\text{PK}}=-8.80\text{ kcal/mol}$, y 0 falsos positivos en `UUCG`) e incrementos $\Delta\Delta G$ citados para `m1Psi`, `2'-OMe`, `2'-F`, `2'-MOE`, `LNA` y `PS`.
+  - `python/craftbio_struct/option_d_hardening.py` + `structure/option_d/`: dossier determinista `craftbio-contract/1.0` (`option_d_hardening_dossier.json`), informe (`option_d_hardening_report.md`) y ledger SHA-256 (`8` `EvidenceItem`, verificado Python + Rust) más sonda negra live `run_live_companion_probe()`.
+  - **Integración live verificada de punta a punta (4/4 verde):**
+    1. `craftbio-campaign mcp` (STDIO solo lectura, 5/5 herramientas, rechazo `-32601` a mutaciones).
+    2. `craftbiod mcp` → `suite.dispatch("campaign.status")` (`tool_id="craftbio-campaign"`, `is_private_tool=false`, `exit_code=0`).
+    3. `BiomolCraft` (`feat/wp12-rna-duplex-gbsa-hairpin` `77911c2`, instalado en `~/.local/bin/biomolcraft-cli`): `--dot-bracket` hairpin + dúplex A-form sin choques con carga GB/SA `-24.0 e` y dipolo `11.68 D`.
+    4. `DockCraft` (`feat/wp12-nucleic-typing-cofold` `a77d6fa`, corregido en esta ronda tras detectar campos faltantes en la prueba live y reinstalado en `~/.local/bin/dockcraft-cli`): `co-fold --dry-run --rna-seq` emite `cofold_contract_envelope.json` válido con SHA-256 canónico verificado tanto en Python como en Rust `craftbio-pnt`.
+  - Tests y CI: `python/tests/test_option_d_struct_and_live_mcp.py` + Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.

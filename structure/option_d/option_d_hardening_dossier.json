@@ -1,0 +1,677 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-OPTION-D-HARD-76d6a857c561",
+  "created_at": "2026-12-26T15:30:00Z",
+  "source": {
+    "component": "craftbio_struct.option_d_hardening",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "APOC3",
+      "FGF21",
+      "GLP1R",
+      "KRAS",
+      "PCSK9",
+      "STAT3",
+      "TP53",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "aso_gapmer",
+      "circrna",
+      "mrna_linear",
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Extended Turner-2004 (Mathews 2004, Dirks & Pierce 2003, Mauger 2019, Kierzek 2006, Kawasaki 1993, McTigue 2004, Freier 1997) + WP-10 MCP contract audit",
+    "url_or_path": "python/craftbio_rna/turner2004_extended.py",
+    "version": "1.0.0",
+    "sha256": "76d6a857c56151d6b79122e7a942c0de607d8c31b166b9df5324f2c524650c11",
+    "date": "2026-12-26T15:30:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-option-d-hardening/1.0",
+    "generated_at": "2026-12-26T15:30:00Z",
+    "synthetic_pilot": false,
+    "summary": {
+      "n_rna_fold_cases": 5,
+      "n_pseudoknot_classifications_correct": 5,
+      "n_modified_duplex_cases": 3,
+      "modified_chemistries_supported": [
+        "2'-F",
+        "2'-MOE",
+        "2'-OMe",
+        "LNA",
+        "PS",
+        "m1Psi"
+      ],
+      "mcp_readonly_tools_verified": 5,
+      "mcp_all_readonly_passed": true,
+      "mcp_mutating_blocked_32601": true,
+      "companion_repos_ready": 3,
+      "optional_ai_cofold_engines_installed": false,
+      "n_unconditional_pass": 0
+    },
+    "rna_thermodynamics_extended": {
+      "energy_scale": "turner_2004_modified_pk_kcal_mol",
+      "strict_scale_separation_verified": true,
+      "calibration_status": "uncalibrated_pending_wp02",
+      "evidence_type": "predicted",
+      "modified_chemistries_supported": [
+        "2'-F",
+        "2'-MOE",
+        "2'-OMe",
+        "LNA",
+        "PS",
+        "m1Psi"
+      ],
+      "n_fold_cases": 5,
+      "n_pseudoknot_classifications_correct": 5,
+      "n_duplex_cases": 3,
+      "fold_results": [
+        {
+          "case_id": "OPT-D-PK-HTERC-1YMO",
+          "title": "Human Telomerase RNA (hTERC) P2b/P3 H-Type Pseudoknot (PDB 1YMO)",
+          "human_target": "TP53",
+          "indication": "cancer",
+          "modality": "circrna",
+          "reference": "Theimer et al., Mol Cell 2005 (PDB:1YMO, Homo sapiens TERC P2b/P3 core)",
+          "expected_pseudoknot": true,
+          "pseudoknot_match": true,
+          "sequence": "GGGCUGUUUUUCUCGCUGACUUUCAGCCCCAAACAAAAAAGUCAGCA",
+          "folded_len": 47,
+          "truncated": false,
+          "canonical_dot_bracket": "((((((....((.....))....))))))..................",
+          "extended_dot_bracket": "((((((........[[[[[[[[[))))))........]]]]]]]]].",
+          "canonical_mfe_kcal_mol": -9.77,
+          "pseudoknot_ddg_kcal_mol": -8.8,
+          "modification_ddg_kcal_mol": 0.0,
+          "extended_mfe_kcal_mol": -18.57,
+          "pseudoknot_detected": true,
+          "pseudoknot_count": 1,
+          "pseudoknots": [
+            {
+              "orientation": "3_prime_h_type",
+              "stem1_pairs": [
+                [
+                  0,
+                  28
+                ],
+                [
+                  1,
+                  27
+                ],
+                [
+                  2,
+                  26
+                ],
+                [
+                  3,
+                  25
+                ],
+                [
+                  4,
+                  24
+                ],
+                [
+                  5,
+                  23
+                ]
+              ],
+              "stem2_pairs": [
+                [
+                  14,
+                  45
+                ],
+                [
+                  15,
+                  44
+                ],
+                [
+                  16,
+                  43
+                ],
+                [
+                  17,
+                  42
+                ],
+                [
+                  18,
+                  41
+                ],
+                [
+                  19,
+                  40
+                ],
+                [
+                  20,
+                  39
+                ],
+                [
+                  21,
+                  38
+                ],
+                [
+                  22,
+                  37
+                ]
+              ],
+              "stem2_bp": 9,
+              "loop1_nt": 8,
+              "loop2_nt": 0,
+              "loop3_nt": 8,
+              "stem2_stack_dg_kcal_mol": -15.64,
+              "pk_penalty_kcal_mol": 11.2,
+              "net_ddg_kcal_mol": -8.8,
+              "accepted_mfe_stabilizing": true
+            }
+          ],
+          "best_suboptimal_pseudoknot": null,
+          "modifications_applied": [],
+          "modification_breakdown": {},
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "distinct_from_canonical_turner_and_biomolcraft_2d": true,
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004; 101(19):7287-7292 (Turner-2004 NNDB)",
+            "Dirks & Pierce, J Comput Chem 2003; 24(13):1664-1677 (H-type pseudoknot penalties)"
+          ],
+          "engine": "craftbio_rna.turner2004_extended",
+          "version": "1.0.0"
+        },
+        {
+          "case_id": "OPT-D-PK-5PRIME-CTRL",
+          "title": "5'-Exterior H-Type Pseudoknot Structural Control",
+          "human_target": "KRAS",
+          "indication": "cancer",
+          "modality": "circrna",
+          "reference": "Canonical 5' H-type crossing stem benchmark (Dirks & Pierce 2003)",
+          "expected_pseudoknot": true,
+          "pseudoknot_match": true,
+          "sequence": "GCGCGCAAAGGGCCCGCGCGCAAAAGGGCCC",
+          "folded_len": 31,
+          "truncated": false,
+          "canonical_dot_bracket": ".........((((((..........))))))",
+          "extended_dot_bracket": "[[[[[[...((((((]]]]]]....))))))",
+          "canonical_mfe_kcal_mol": -11.05,
+          "pseudoknot_ddg_kcal_mol": -10.39,
+          "modification_ddg_kcal_mol": 0.0,
+          "extended_mfe_kcal_mol": -21.44,
+          "pseudoknot_detected": true,
+          "pseudoknot_count": 1,
+          "pseudoknots": [
+            {
+              "orientation": "5_prime_h_type",
+              "stem1_pairs": [
+                [
+                  9,
+                  30
+                ],
+                [
+                  10,
+                  29
+                ],
+                [
+                  11,
+                  28
+                ],
+                [
+                  12,
+                  27
+                ],
+                [
+                  13,
+                  26
+                ],
+                [
+                  14,
+                  25
+                ]
+              ],
+              "stem2_pairs": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  1,
+                  19
+                ],
+                [
+                  2,
+                  18
+                ],
+                [
+                  3,
+                  17
+                ],
+                [
+                  4,
+                  16
+                ],
+                [
+                  5,
+                  15
+                ]
+              ],
+              "stem2_bp": 6,
+              "loop1_nt": 3,
+              "loop2_nt": 0,
+              "loop3_nt": 4,
+              "stem2_stack_dg_kcal_mol": -14.98,
+              "pk_penalty_kcal_mol": 10.0,
+              "net_ddg_kcal_mol": -10.39,
+              "accepted_mfe_stabilizing": true
+            }
+          ],
+          "best_suboptimal_pseudoknot": null,
+          "modifications_applied": [],
+          "modification_breakdown": {},
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "distinct_from_canonical_turner_and_biomolcraft_2d": true,
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004; 101(19):7287-7292 (Turner-2004 NNDB)",
+            "Dirks & Pierce, J Comput Chem 2003; 24(13):1664-1677 (H-type pseudoknot penalties)"
+          ],
+          "engine": "craftbio_rna.turner2004_extended",
+          "version": "1.0.0"
+        },
+        {
+          "case_id": "OPT-D-HAIRPIN-UUCG-NEG",
+          "title": "Canonical UNCG Hairpin Non-Pseudoknot Control (GGGCUUCGGCCC)",
+          "human_target": "GLP1R",
+          "indication": "diabetes",
+          "modality": "mrna_linear",
+          "reference": "Mathews et al., PNAS 2004 (canonical tetraloop hairpin negative control)",
+          "expected_pseudoknot": false,
+          "pseudoknot_match": true,
+          "sequence": "GGGCUUCGGCCC",
+          "folded_len": 12,
+          "truncated": false,
+          "canonical_dot_bracket": "((((....))))",
+          "extended_dot_bracket": "((((....))))",
+          "canonical_mfe_kcal_mol": -7.34,
+          "pseudoknot_ddg_kcal_mol": 0.0,
+          "modification_ddg_kcal_mol": 0.0,
+          "extended_mfe_kcal_mol": -7.34,
+          "pseudoknot_detected": false,
+          "pseudoknot_count": 0,
+          "pseudoknots": [],
+          "best_suboptimal_pseudoknot": null,
+          "modifications_applied": [],
+          "modification_breakdown": {},
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "distinct_from_canonical_turner_and_biomolcraft_2d": true,
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004; 101(19):7287-7292 (Turner-2004 NNDB)",
+            "Dirks & Pierce, J Comput Chem 2003; 24(13):1664-1677 (H-type pseudoknot penalties)"
+          ],
+          "engine": "craftbio_rna.turner2004_extended",
+          "version": "1.0.0"
+        },
+        {
+          "case_id": "OPT-D-MOD-PEGAPTANIB",
+          "title": "Pegaptanib Anti-VEGF165 Aptamer (2'-OMe purines + 2'-F pyrimidines)",
+          "human_target": "VEGFA",
+          "indication": "diabetes",
+          "modality": "aptamer",
+          "reference": "FDA NDA 021756 (Macugen); Kierzek NAR 2006 & Kawasaki JMC 1993",
+          "expected_pseudoknot": false,
+          "pseudoknot_match": true,
+          "sequence": "CGGAAUCAGUGAAUGCUUAUACAUCCG",
+          "folded_len": 27,
+          "truncated": false,
+          "canonical_dot_bracket": "((((((.(((....))).))...))))",
+          "extended_dot_bracket": "((((((.(((....))).))...))))",
+          "canonical_mfe_kcal_mol": -1.86,
+          "pseudoknot_ddg_kcal_mol": 0.0,
+          "modification_ddg_kcal_mol": -2.56,
+          "extended_mfe_kcal_mol": -4.42,
+          "pseudoknot_detected": false,
+          "pseudoknot_count": 0,
+          "pseudoknots": [],
+          "best_suboptimal_pseudoknot": null,
+          "modifications_applied": [
+            "2'-OMe",
+            "2'-F"
+          ],
+          "modification_breakdown": {
+            "2'-OMe": -1.125,
+            "2'-F": -1.44
+          },
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "distinct_from_canonical_turner_and_biomolcraft_2d": true,
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004; 101(19):7287-7292 (Turner-2004 NNDB)",
+            "Dirks & Pierce, J Comput Chem 2003; 24(13):1664-1677 (H-type pseudoknot penalties)",
+            "2'-OMe: Kierzek et al., Nucleic Acids Res 2006 (PMID:16877568); Majlessi et al., NAR 1998",
+            "2'-F: Kawasaki et al., J Med Chem 1993 (PMID:8464037)"
+          ],
+          "engine": "craftbio_rna.turner2004_extended",
+          "version": "1.0.0"
+        },
+        {
+          "case_id": "OPT-D-MOD-FGF21-M1PSI",
+          "title": "FGF21 Therapeutic mRNA 5'-UTR + Kozak (100% N1-Methylpseudouridine m1Psi)",
+          "human_target": "FGF21",
+          "indication": "MASLD",
+          "modality": "mrna_linear",
+          "reference": "WP-05 FGF21 mRNA pilot; Mauger et al., PNAS 2019 (PMID:31712433)",
+          "expected_pseudoknot": false,
+          "pseudoknot_match": true,
+          "sequence": "GGGAAUAAGAGAGAAAAGAAGAGUAAGAAGAAAUAUAAGACCCCGGCGCCGCCACCAUGGACUCGGACGAGACC",
+          "folded_len": 74,
+          "truncated": false,
+          "canonical_dot_bracket": "..........................................((((..(((......)))..))))........",
+          "extended_dot_bracket": "..........................................((((..(((......)))..))))........",
+          "canonical_mfe_kcal_mol": -5.02,
+          "pseudoknot_ddg_kcal_mol": 0.0,
+          "modification_ddg_kcal_mol": -0.3,
+          "extended_mfe_kcal_mol": -5.32,
+          "pseudoknot_detected": false,
+          "pseudoknot_count": 0,
+          "pseudoknots": [],
+          "best_suboptimal_pseudoknot": {
+            "orientation": "5_prime_h_type",
+            "stem1_pairs": [
+              [
+                42,
+                65
+              ],
+              [
+                43,
+                64
+              ],
+              [
+                44,
+                63
+              ],
+              [
+                45,
+                62
+              ]
+            ],
+            "stem2_pairs": [
+              [
+                33,
+                58
+              ],
+              [
+                34,
+                57
+              ],
+              [
+                35,
+                56
+              ]
+            ],
+            "stem2_bp": 3,
+            "loop1_nt": 6,
+            "loop2_nt": 10,
+            "loop3_nt": 3,
+            "stem2_stack_dg_kcal_mol": -1.1,
+            "pk_penalty_kcal_mol": 12.2,
+            "net_ddg_kcal_mol": 9.47,
+            "accepted_mfe_stabilizing": false
+          },
+          "modifications_applied": [
+            "m1Psi"
+          ],
+          "modification_breakdown": {
+            "m1Psi": -0.3
+          },
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "distinct_from_canonical_turner_and_biomolcraft_2d": true,
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004; 101(19):7287-7292 (Turner-2004 NNDB)",
+            "Dirks & Pierce, J Comput Chem 2003; 24(13):1664-1677 (H-type pseudoknot penalties)",
+            "m1Psi: Mauger et al., PNAS 2019 (PMID:31712433); Hudson et al., JACS 2013 (PMID:23565852)"
+          ],
+          "engine": "craftbio_rna.turner2004_extended",
+          "version": "1.0.0"
+        }
+      ],
+      "duplex_results": [
+        {
+          "case_id": "OPT-D-DUP-INCLISIRAN",
+          "title": "Inclisiran GalNAc-siRNA Duplex (2'-OMe + 2'-F + terminal PS)",
+          "human_target": "PCSK9",
+          "indication": "MASLD",
+          "modality": "sirna_galnac",
+          "reference": "FDA NDA 214012 (Leqvio)",
+          "guide_core_5to3": "AAGAUCUGGACAAAACGAA",
+          "duplex_len_bp": 19,
+          "duplex_dg_kcal_mol": -28.54,
+          "dg_5prime_4bp_kcal_mol": -4.86,
+          "dg_3prime_4bp_kcal_mol": -5.14,
+          "asymmetry_ddg_5_minus_3_kcal_mol": 0.28,
+          "favorable_risc_guide_loading": true,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004)",
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "canonical_duplex_dg_kcal_mol": -28.54,
+          "modification_ddg_kcal_mol": -3.79,
+          "modified_duplex_dg_kcal_mol": -32.33,
+          "approx_delta_tm_celsius": 8.0,
+          "modifications_applied": [
+            "2'-OMe",
+            "2'-F",
+            "PS"
+          ],
+          "modification_breakdown": {
+            "2'-OMe": -2.375,
+            "2'-F": -3.04,
+            "PS": 1.62
+          },
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004 (Turner-2004 canonical duplex)",
+            "2'-OMe: Kierzek et al., Nucleic Acids Res 2006 (PMID:16877568); Majlessi et al., NAR 1998",
+            "2'-F: Kawasaki et al., J Med Chem 1993 (PMID:8464037)",
+            "PS: Freier & Altmann, Nucleic Acids Res 1997 (PMID:9358149)"
+          ]
+        },
+        {
+          "case_id": "OPT-D-DUP-OLEZARSEN",
+          "title": "Olezarsen 5-10-5 2'-MOE Gapmer ASO Duplex (2'-MOE + full PS)",
+          "human_target": "APOC3",
+          "indication": "MASLD",
+          "modality": "aso_gapmer",
+          "reference": "FDA NDA 218614 (Tryngolza)",
+          "guide_core_5to3": "AGCUUCUUGUCCAGCUUUA",
+          "duplex_len_bp": 19,
+          "duplex_dg_kcal_mol": -31.62,
+          "dg_5prime_4bp_kcal_mol": -7.08,
+          "dg_3prime_4bp_kcal_mol": -2.69,
+          "asymmetry_ddg_5_minus_3_kcal_mol": -4.39,
+          "favorable_risc_guide_loading": false,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004)",
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "canonical_duplex_dg_kcal_mol": -31.62,
+          "modification_ddg_kcal_mol": -2.66,
+          "modified_duplex_dg_kcal_mol": -34.28,
+          "approx_delta_tm_celsius": 5.6,
+          "modifications_applied": [
+            "2'-MOE",
+            "PS"
+          ],
+          "modification_breakdown": {
+            "2'-MOE": -4.275,
+            "PS": 1.62
+          },
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004 (Turner-2004 canonical duplex)",
+            "2'-MOE: Freier & Altmann, Nucleic Acids Res 1997 (PMID:9358149)",
+            "PS: Freier & Altmann, Nucleic Acids Res 1997 (PMID:9358149)"
+          ]
+        },
+        {
+          "case_id": "OPT-D-DUP-DANVATIRSEN",
+          "title": "Danvatirsen 3-10-3 cEt/LNA Gapmer ASO Duplex (LNA + full PS)",
+          "human_target": "STAT3",
+          "indication": "cancer",
+          "modality": "aso_gapmer",
+          "reference": "WHO INN 10443 (AZD9150); McTigue Biochemistry 2004",
+          "guide_core_5to3": "CUAUUUGGAUGUCAGC",
+          "duplex_len_bp": 16,
+          "duplex_dg_kcal_mol": -25.41,
+          "dg_5prime_4bp_kcal_mol": -4.51,
+          "dg_3prime_4bp_kcal_mol": -7.61,
+          "asymmetry_ddg_5_minus_3_kcal_mol": 3.1,
+          "favorable_risc_guide_loading": true,
+          "parameter_set": "Turner-2004 (Mathews et al. PNAS 2004)",
+          "energy_scale": "turner_2004_modified_pk_kcal_mol",
+          "canonical_duplex_dg_kcal_mol": -25.41,
+          "modification_ddg_kcal_mol": -5.09,
+          "modified_duplex_dg_kcal_mol": -30.5,
+          "approx_delta_tm_celsius": 10.7,
+          "modifications_applied": [
+            "LNA",
+            "PS"
+          ],
+          "modification_breakdown": {
+            "LNA": -6.44,
+            "PS": 1.35
+          },
+          "evidence_type": "predicted",
+          "calibration_status": "uncalibrated_pending_wp02",
+          "parameter_citations": [
+            "Mathews et al., PNAS 2004 (Turner-2004 canonical duplex)",
+            "LNA: McTigue et al., Biochemistry 2004 (PMID:15122905)",
+            "PS: Freier & Altmann, Nucleic Acids Res 1997 (PMID:9358149)"
+          ]
+        }
+      ]
+    },
+    "mcp_readonly_contract_audit": {
+      "protocol_version": "2024-11-05",
+      "server_name": "craftbio-campaign-readonly-mcp",
+      "n_tools": 5,
+      "tool_names": [
+        "campaign_status",
+        "campaign_gates",
+        "model_registry",
+        "drift_alerts",
+        "next_round_proposal"
+      ],
+      "n_resources": 5,
+      "all_readonly_tools_passed": true,
+      "mutating_call_blocked_32601": true,
+      "tool_checks": {
+        "campaign_status": {
+          "ok": true,
+          "read_only": true,
+          "campaign_id": "CAMP-CRAFTBIO-WP10-FIVE-PILOTS-R1",
+          "n_pilots": 5,
+          "n_drift_alerts": 14,
+          "ledger_final_chain_sha256": "a2d5d305359288cdfa8e51c605b601fe98fb00596600c88832f531536878062f"
+        },
+        "campaign_gates": {
+          "ok": true,
+          "read_only": true
+        },
+        "model_registry": {
+          "ok": true,
+          "read_only": true,
+          "n_models": 48
+        },
+        "drift_alerts": {
+          "ok": true,
+          "read_only": true
+        },
+        "next_round_proposal": {
+          "ok": true,
+          "read_only": true
+        }
+      }
+    },
+    "companion_repo_readiness": [
+      {
+        "repository": "BiomolCraft",
+        "branch": "feat/wp12-rna-duplex-gbsa-hairpin",
+        "commit_sha": "77911c2",
+        "installed_binary": "biomolcraft-cli",
+        "capabilities_added": [
+          "Clash-free A-form RNA duplex builder (0 clashes, 12/12 bp, tetrahedral OP1/OP2)",
+          "Phosphate -1.0 e GB/SA partial charges (-24.0 e duplex, 14.53 D dipole)",
+          "Single-chain --dot-bracket RNA hairpin builder (0 clashes, 4/4 stem pairs)"
+        ],
+        "merge_push_status": "local_feature_branch_verified_pending_user_merge_approval"
+      },
+      {
+        "repository": "DockCraft",
+        "branch": "feat/wp12-nucleic-typing-cofold",
+        "commit_sha": "a77d6fa",
+        "installed_binary": "dockcraft-cli",
+        "capabilities_added": [
+          "Canonical nucleic acid receptor atom typing (A/C/G/U/DA/DC/DG/DT) in struct-core",
+          "CoFoldEntity::Rna & CoFoldEntity::Dna CLI flags (--rna-seq / --dna-seq)",
+          "Direct craftbio-contract/1.0 cofold_contract_envelope.json output"
+        ],
+        "merge_push_status": "local_feature_branch_verified_pending_user_merge_approval"
+      },
+      {
+        "repository": "craftbio-daemon (private consumer)",
+        "branch": "installed_operator_binary",
+        "commit_sha": "v0.1.0",
+        "installed_binary": "craftbiod",
+        "capabilities_added": [
+          "Registry drop-in craftbio-campaign.json mounted in $CRAFT_DATA_DIR/registry.d/",
+          "Live MCP suite.dispatch verified end-to-end for campaign.status & campaign.next_round"
+        ],
+        "merge_push_status": "external_private_consumer_never_modified_by_craftbio_libs"
+      }
+    ],
+    "explicit_remaining_gaps": [
+      "Extended Turner-2004 H-type pseudoknot penalties (Dirks & Pierce 2003) and modified-base ddG increments (m1Psi, 2'-OMe, 2'-F, 2'-MOE, LNA, PS) are literature biophysical parameters tagged `uncalibrated_pending_wp02`; UV melting calibration & Gate G7 remain required.",
+      "Complex kissing-loop / non-H-type pseudoknots, divalent Mg2+ tertiary folding, and full atomistic MD are NOT modeled.",
+      "External optional engines ViennaRNA (`RNAfold`), `Boltz-2`, and `Chai-1` are NOT installed in this environment; all co-folding remains explicitly stub/dry-run with zero fabricated 3D predictions.",
+      "Merging & pushing `BiomolCraft` (`feat/wp12-rna-duplex-gbsa-hairpin`), `DockCraft` (`feat/wp12-nucleic-typing-cofold`), and `craftbio-libs` Option A/B/C/D branches to `main`/`origin` awaits explicit user confirmation."
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Deterministic H-type pseudoknot recovery (5/5 fold benchmarks including hTERC PDB 1YMO) and literature-cited modified-base ddG increments (m1Psi, 2'-OMe, 2'-F, 2'-MOE, LNA, PS) under strictly separated energy scale `turner_2004_modified_pk_kcal_mol` (`uncalibrated_pending_wp02`), plus verified read-only WP-10 MCP contract and companion binary readiness.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Structural pseudoknot and modified-base thermodynamic shifts are `predicted` (`uncalibrated_pending_wp02`) and strictly separated from canonical unmodified Turner-2004, BiomolCraft 2D, and 3D coarse-grained scales; Gate G7 wet-lab UV melting and functional validation remain mandatory."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "98d136aca4fce2d057187e61f3c2c48098c1aa976d050f3ca76ef49e9b93c302"
+}
