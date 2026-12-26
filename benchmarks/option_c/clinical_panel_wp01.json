@@ -1,0 +1,1704 @@
+{
+  "schema_version": "craftbio-option-c-clinical-panel/1.0",
+  "generated_at": "2026-12-26T14:00:00Z",
+  "synthetic_pilot": false,
+  "n_candidates": 18,
+  "n_clinical_positives": 10,
+  "n_clinical_negatives": 8,
+  "candidates": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-SEMAGLUTIDE",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].E.G.T.F.T.S.D.V.S.S.Y.L.E.G.Q.A.A.K.E.F.I.A.W.L.V.R.G.R.G}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "Aib8 DPP-4 resistant GLP-1(7-37) analog with K34R substitution and Lys26 C18 fatty diacid-gammaGlu-2xOEG albumin-binding acylation",
+        "backbone": "Linear 31-aa L-peptide with alpha-aminoisobutyric acid (Aib) at pos 2 (GLP-1 pos 8)",
+        "conjugate": "C18_diacid_gammaGlu_2xOEG_Lys26",
+        "termini_or_cap": "Free N-term His, free C-term Gly-OH",
+        "modifications": [
+          "Aib2_DPP4_shield",
+          "K34R",
+          "C18_diacid_acylation",
+          "albumin_binding"
+        ]
+      },
+      "mechanism": "Long-acting human GLP1R agonist enhancing glucose-dependent insulin secretion and glycemic control",
+      "delivery": {
+        "system": "albumin_binding_acylation",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Aqueous isotonic SC solution (pH 7.4) with reversible human serum albumin binding"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-SEMAGLUTIDE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "GLP1R EC50 < 0.1 nM",
+        "selectivity_target": "Selective GLP1R agonist",
+        "safety_margin_target": "GI-manageable therapeutic index in T2D/obesity"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-SEMAGLUTIDE",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "FDA_EMA_approved_NDA_209637",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 209637 (Ozempic) / WHO INN 10185 / Lau et al. J Med Chem 2015 (PMID:26308095)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "a93b0b5ed9a773388c2926a38616f75fa757c214b1d06829dcb401779e11fc2e",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA/EMA-approved once-weekly SC GLP-1R agonist (Aib8 DPP-4 resistance + Lys26 C18 diacid-gammaGlu-2xOEG albumin binding, human t1/2 ~7 days).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 209637 (Ozempic) / WHO INN 10185 / Lau et al. J Med Chem 2015 (PMID:26308095)",
+        "sha256": "a93b0b5ed9a773388c2926a38616f75fa757c214b1d06829dcb401779e11fc2e",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA/WHO INN sequence (31 aa, Aib at position 2)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-LIRAGLUTIDE",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "GLP-1(7-37) K34R analog with Lys26 C16 palmitoyl-gammaGlu albumin-binding acylation",
+        "backbone": "Canonical 31-aa L-peptide backbone (Ala8 retained, slow SC depot + albumin shielding)",
+        "conjugate": "C16_palmitoyl_gammaGlu_Lys26",
+        "termini_or_cap": "Free N-term His, free C-term Gly-OH",
+        "modifications": [
+          "K34R",
+          "C16_palmitoyl_acylation",
+          "albumin_binding"
+        ]
+      },
+      "mechanism": "Albumin-bound human GLP1R agonist for once-daily glycemic control",
+      "delivery": {
+        "system": "albumin_binding_acylation",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "SC heptamer depot with high plasma albumin binding (~98%)"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-LIRAGLUTIDE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_daily",
+        "potency_target": "GLP1R EC50 < 0.2 nM",
+        "selectivity_target": "Selective GLP1R agonist",
+        "safety_margin_target": "Established T2D chronic safety margin"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-LIRAGLUTIDE",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "FDA_EMA_approved_NDA_022341",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 022341 (Victoza) / WHO INN 8491 / Knudsen et al. J Med Chem 2000 (PMID:10794683)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "4ddcfae12b8562e9fb292b6a1fdf0bf12d2ff2eef5379cd962dfa53225fa0adc",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA/EMA-approved once-daily SC GLP-1R agonist (Lys26 C16 palmitoyl-gammaGlu acylation, K34R, human SC t1/2 ~13 h).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 022341 (Victoza) / WHO INN 8491 / Knudsen et al. J Med Chem 2000 (PMID:10794683)",
+        "sha256": "4ddcfae12b8562e9fb292b6a1fdf0bf12d2ff2eef5379cd962dfa53225fa0adc",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 022341 31-aa sequence (palmitoylated at Lys26)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-TIRZEPATIDE",
+      "indication": "diabetes",
+      "human_target": "GIPR",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{Y.[Aib].E.G.T.F.T.S.D.Y.S.I.[Aib].L.D.K.I.A.Q.K.A.F.V.Q.W.L.I.A.G.G.P.S.S.G.A.P.P.P.S.[am]}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "39-aa dual GIPR/GLP1R agonist with Aib2, Aib13, Lys20 C20 fatty diacid-gammaGlu-2xAEEA acylation and C-terminal amide",
+        "backbone": "39-aa GIP/exendin hybrid peptide with Aib at positions 2 and 13",
+        "conjugate": "C20_diacid_gammaGlu_2xAEEA_Lys20",
+        "termini_or_cap": "C-terminal serinamide (-NH2)",
+        "modifications": [
+          "Aib2_DPP4_shield",
+          "Aib13",
+          "C20_diacid_acylation",
+          "C_term_amide",
+          "albumin_binding"
+        ]
+      },
+      "mechanism": "Unimolecular dual GIPR/GLP1R agonist improving beta-cell insulin sensitivity and glycemic control",
+      "delivery": {
+        "system": "albumin_binding_acylation",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Once-weekly SC solution via C20 diacid albumin binding"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-TIRZEPATIDE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "GIPR/GLP1R sub-nanomolar dual EC50",
+        "selectivity_target": "Dual GIPR + GLP1R co-agonist",
+        "safety_margin_target": "Established Phase 3 SURPASS safety margin"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-TIRZEPATIDE",
+          "indication": "diabetes",
+          "human_target": "GIPR",
+          "type": "literature",
+          "value": "FDA_EMA_approved_NDA_215866",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 215866 (Mounjaro) / WHO INN 11262 / Coskun et al. Mol Metab 2018 (PMID:30473097)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "3f72137c4ff117d921e621806fc406ebf67f1d4e65a18d0acdeaaa3f276d2c03",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA/EMA-approved once-weekly dual GIPR/GLP1R agonist (39 aa, Aib2 & Aib13, Lys20 C20 diacid, C-term amide, human t1/2 ~5 days).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 215866 (Mounjaro) / WHO INN 11262 / Coskun et al. Mol Metab 2018 (PMID:30473097)",
+        "sha256": "3f72137c4ff117d921e621806fc406ebf67f1d4e65a18d0acdeaaa3f276d2c03",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 215866 39-aa sequence with Aib2, Aib13, and C-terminal amide."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-EXENATIDE",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{H.G.E.G.T.F.T.S.D.L.S.K.Q.M.E.E.E.A.V.R.L.F.I.E.W.L.K.N.G.G.P.S.S.G.A.P.P.P.S.[am]}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "39-aa synthetic exendin-4 with Gly2 natural DPP-4 resistance and C-terminal serinamide (-NH2)",
+        "backbone": "39-aa canonical L-peptide with Gly2 and C-terminal Trp-cage fold",
+        "conjugate": "none",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "Gly2_DPP4_resistant",
+          "C_term_amide"
+        ]
+      },
+      "mechanism": "Direct human GLP1R agonist stimulating glucose-dependent insulin release",
+      "delivery": {
+        "system": "free_peptide",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Twice-daily SC aqueous acetate buffer injection (cleared predominantly via glomerular filtration)"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-EXENATIDE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "twice_daily",
+        "potency_target": "GLP1R EC50 < 0.1 nM",
+        "selectivity_target": "Selective GLP1R agonist",
+        "safety_margin_target": "Approved chronic BID T2D safety profile"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-EXENATIDE",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "FDA_EMA_approved_NDA_021773",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 021773 (Byetta) / WHO INN 8358 / Eng et al. J Biol Chem 1992 (PMID:1313797)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "e22c7f659b7658dff33b24a392d96117d07c2ca0ca9fa3ee285c8b698f624bf6",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA/EMA-approved twice-daily SC GLP-1R agonist (39 aa, Gly2 natural DPP-4 resistance, Trp-cage C-terminal amide, human SC t1/2 ~2.4 h).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 021773 (Byetta) / WHO INN 8358 / Eng et al. J Biol Chem 1992 (PMID:1313797)",
+        "sha256": "e22c7f659b7658dff33b24a392d96117d07c2ca0ca9fa3ee285c8b698f624bf6",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 021773 39-aa sequence; unconjugated linear peptide with renal clearance (~2.4 h)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-SURVODUTIDE",
+      "indication": "MASLD",
+      "human_target": "GCGR",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{H.[Aib].Q.G.T.F.T.S.D.Y.S.K.Y.L.D.E.R.A.A.K.D.F.I.K.W.L.E.S.A.[am]}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "29-aa glucagon/GLP-1 dual agonist with pos-2 Ac4c (modeled as alpha,alpha-disubstituted [Aib] surrogate for GeneCraft parser), Lys24 C18 diacid-gammaGlu-EGSGSGG linker, C-term amide",
+        "backbone": "29-aa modified glucagon analog (pos-2 Ac4c -> [Aib] steric surrogate in HELM)",
+        "conjugate": "C18_diacid_gammaGlu_EGSGSGG_Lys24",
+        "termini_or_cap": "C-terminal alaninamide (-NH2)",
+        "modifications": [
+          "Ac4c2_modeled_as_Aib",
+          "C18_diacid_acylation",
+          "C_term_amide",
+          "albumin_binding"
+        ]
+      },
+      "mechanism": "Dual hepatic GCGR + GLP1R agonist driving hepatic lipid oxidation and MASH resolution",
+      "delivery": {
+        "system": "albumin_binding_acylation",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Once-weekly SC lipopeptide solution targeting hepatic GCGR"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-SURVODUTIDE",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Balanced GCGR/GLP1R sub-nanomolar agonism",
+        "selectivity_target": "Dual GCGR + GLP1R co-agonist",
+        "safety_margin_target": "Phase 2b MASH safety profile supporting Phase 3 LIVERAGE"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-SURVODUTIDE",
+          "indication": "MASLD",
+          "human_target": "GCGR",
+          "type": "literature",
+          "value": "Phase3_MASH_MASLD_NCT06309992",
+          "unit": "clinical_regulatory_status",
+          "source": "WHO INN 12445 (Survodutide) / Sanyal et al. NEJM 2024 (PMID:38847460) / NCT06309992",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "f37f9ecc54b681ea4318862b18f6bd91606b93748507e863099d06883f39e16f",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Phase 3 dual GCGR/GLP1R agonist with positive NEJM 2024 Phase 2b MASH fibrosis/steatohepatitis biopsy outcomes; Ac4c2 DPP-4 protection + Lys24 C18 diacid acylation.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "WHO INN 12445 (Survodutide) / Sanyal et al. NEJM 2024 (PMID:38847460) / NCT06309992",
+        "sha256": "f37f9ecc54b681ea4318862b18f6bd91606b93748507e863099d06883f39e16f",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "WHO INN 12445 29-aa sequence (HXQGTFTSDYSKYLDERAAKDFIKWLESA-NH2, X=Ac4c modeled as [Aib])."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-PEP-RETATRUTIDE",
+      "indication": "MASLD",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "PEPTIDE1{Y.[Aib].Q.G.T.F.T.S.D.Y.S.I.L.L.D.K.K.A.Q.[Aib].A.F.I.E.Y.L.L.E.G.G.P.S.S.G.A.P.P.P.S.[am]}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "39-aa triple GLP1R/GIPR/GCGR agonist with Aib2, alpha-MeLeu13 (represented as Leu in HELM parser), Aib20, Lys17 C20 diacid-gammaGlu-AEEA, C-term amide",
+        "backbone": "39-aa GIP-backbone triple incretin/glucagon agonist",
+        "conjugate": "C20_diacid_gammaGlu_AEEA_Lys17",
+        "termini_or_cap": "C-terminal serinamide (-NH2)",
+        "modifications": [
+          "Aib2_DPP4_shield",
+          "aMeLeu13",
+          "Aib20",
+          "C20_diacid_acylation",
+          "C_term_amide",
+          "albumin_binding"
+        ]
+      },
+      "mechanism": "Triple human GLP1R/GIPR/GCGR agonist resolving hepatic steatosis in MASLD",
+      "delivery": {
+        "system": "albumin_binding_acylation",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Once-weekly SC injection with C20 fatty diacid albumin binding"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-RETATRUTIDE",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Sub-nanomolar triple GLP1R/GIPR/GCGR agonism",
+        "selectivity_target": "Triple incretin/glucagon receptor agonist",
+        "safety_margin_target": "Phase 2 MASLD/obesity tolerability supporting Phase 3 TRIUMPH"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-PEP-RETATRUTIDE",
+          "indication": "MASLD",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "Phase3_MASLD_Obesity_NCT05929066",
+          "unit": "clinical_regulatory_status",
+          "source": "WHO INN 12422 (Retatrutide) / Sanyal et al. Nat Med 2024 (PMID:38858523) / NCT05929066",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "e2488c3c4dd4908eb1222c15f838e1948d953f0afdf972fb587349d2e35cc4b6",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Phase 3 triple GLP1R/GIPR/GCGR agonist achieving >80% liver fat reduction in MASLD Phase 2a (Nat Med 2024); Aib2/Aib20/aMeL13 + Lys17 C20 diacid, human t1/2 ~6 days.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "WHO INN 12422 (Retatrutide) / Sanyal et al. Nat Med 2024 (PMID:38858523) / NCT05929066",
+        "sha256": "e2488c3c4dd4908eb1222c15f838e1948d953f0afdf972fb587349d2e35cc4b6",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official WHO INN 12422 39-aa sequence (Aib2, aMeL13, Aib20, C20 diacid at Lys17)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-NUC-INCLISIRAN",
+      "indication": "MASLD",
+      "human_target": "PCSK9",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "AAGAUCUGGACAAAACGAAAACA",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "23-nt ESC+ antisense siRNA strand with full 2'-OMe and 2'-F sugar modification pattern, terminal phosphorothioate (terminal_PS) linkages, and 3'-sense triantennary L96 GalNAc",
+        "backbone": "Modified RNA duplex with terminal phosphorothioate (PS) caps",
+        "conjugate": "L96_triantennary_GalNAc",
+        "termini_or_cap": "terminal_PS_caps",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "terminal_PS",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Hepatocyte ASGPR-mediated uptake and Ago2-RISC cleavage of human PCSK9 mRNA",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "SC aqueous solution of triantennary L96 GalNAc-conjugated siRNA"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-INCLISIRAN",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "every_6_months",
+        "potency_target": ">=50% sustained hepatic PCSK9 / LDL-C reduction",
+        "selectivity_target": "Hepatocyte PCSK9 specific with zero toxic off-target cleavage",
+        "safety_margin_target": "Approved chronic SC safety profile (ORION-9/10/11)"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-NUC-INCLISIRAN",
+          "indication": "MASLD",
+          "human_target": "PCSK9",
+          "type": "literature",
+          "value": "FDA_EMA_approved_NDA_214012",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 214012 (Leqvio) / WHO INN 10548 / Ray et al. NEJM 2020 (PMID:32187462)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "58046f9e30ed0fd957568812483900796d57d378fe396f4958fc2b779d545c77",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA/EMA-approved twice-yearly SC GalNAc-siRNA targeting hepatic PCSK9 (ESC+ 2'-OMe/2'-F/terminal PS, triantennary L96 GalNAc; plasma t1/2 ~9 h, durable liver RISC PD ~6 months).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 214012 (Leqvio) / WHO INN 10548 / Ray et al. NEJM 2020 (PMID:32187462)",
+        "sha256": "58046f9e30ed0fd957568812483900796d57d378fe396f4958fc2b779d545c77",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 214012 23-nt antisense sequence (AAGAUCUGGACAAAACGAAAACA)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-NUC-OLEZARSEN",
+      "indication": "MASLD",
+      "human_target": "APOC3",
+      "modality": "aso_gapmer",
+      "sequence_or_structure": "AGCTTCTTGTCCAGCTTTAT",
+      "sequence_representation": "dna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "20-nt 5-10-5 2'-MOE gapmer ASO with full phosphorothioate backbone, 5-methylcytosine (5-Me-C), and 5'-THA-GalNAc3 hepatic conjugate",
+        "backbone": "Full phosphorothioate (PS) DNA/2'-MOE chimeric gapmer",
+        "conjugate": "THA_triantennary_GalNAc",
+        "termini_or_cap": "5'-GalNAc3_THA_linker",
+        "modifications": [
+          "2'-MOE",
+          "full phosphorothioate",
+          "5-methylcytosine",
+          "GalNAc_conjugate"
+        ]
+      },
+      "mechanism": "Hepatocyte ASGPR-targeted RNase H1 degradation of human APOC3 mRNA lowering hepatic/plasma triglycerides",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Once-monthly SC GalNAc-conjugated ASO autoinjector solution"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-OLEZARSEN",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_monthly",
+        "potency_target": ">=50% sustained hepatic APOC3 and triglyceride reduction",
+        "selectivity_target": "Human APOC3 selective hepatic gapmer",
+        "safety_margin_target": "Approved SC hepatic safety profile without severe thrombocytopenia"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-NUC-OLEZARSEN",
+          "indication": "MASLD",
+          "human_target": "APOC3",
+          "type": "literature",
+          "value": "FDA_approved_NDA_218614_2024",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 218614 (Tryngolza, Dec 2024) / WHO INN 11520 / Stroes et al. NEJM 2024 (PMID:38587247)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "f9972fc6a340b082ef16db914f771d2d3eb4b3c181139b0071ee145d70f1a447",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "FDA-approved monthly SC GalNAc-conjugated 5-10-5 2'-MOE gapmer ASO targeting hepatic APOC3 mRNA (full PS, 5-MeC, terminal elimination t1/2 ~20 days).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 218614 (Tryngolza, Dec 2024) / WHO INN 11520 / Stroes et al. NEJM 2024 (PMID:38587247)",
+        "sha256": "f9972fc6a340b082ef16db914f771d2d3eb4b3c181139b0071ee145d70f1a447",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 218614 / EMA 20-nt sequence (AGCTTCTTGTCCAGCTTTAT)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-NUC-DANVATIRSEN",
+      "indication": "cancer",
+      "human_target": "STAT3",
+      "modality": "aso_gapmer",
+      "sequence_or_structure": "CTATTTGGATGTCAGC",
+      "sequence_representation": "dna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "16-nt Gen-2.5 3-10-3 cEt (LNA-class bicyclic) wing gapmer ASO with full phosphorothioate backbone and 5-methylcytosine (5-Me-C)",
+        "backbone": "Full phosphorothioate (PS) DNA/cEt-LNA chimeric gapmer",
+        "conjugate": "none",
+        "termini_or_cap": "3-10-3_cEt_LNA_wings",
+        "modifications": [
+          "cEt_LNA_wings",
+          "full phosphorothioate",
+          "5-methylcytosine"
+        ]
+      },
+      "mechanism": "Gymnotic RNase H1-mediated cleavage of human STAT3 mRNA in tumor and myeloid compartments",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "Unconjugated gymnotic weekly IV infusion with high plasma protein binding via PS backbone"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-DANVATIRSEN",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Tumor/PBMC STAT3 mRNA knockdown >=50%",
+        "selectivity_target": "Selective human STAT3 RNase H1 gapmer",
+        "safety_margin_target": "Manageable oncology IV tolerability (transaminase/platelet monitoring)"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-NUC-DANVATIRSEN",
+          "indication": "cancer",
+          "human_target": "STAT3",
+          "type": "literature",
+          "value": "Phase2_Oncology_NCT01563302",
+          "unit": "clinical_regulatory_status",
+          "source": "WHO INN 10443 (Danvatirsen) / Hong et al. Sci Transl Med 2015 (PMID:26582898) / NCT01563302",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "ad55c75a9e6bb83eae43a20916bd9cf4b463b42b987bd2b1c7236094c43dd684",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Clinical Phase 2 Gen-2.5 3-10-3 cEt/LNA-class bicyclic gapmer ASO targeting STAT3 mRNA in oncology (full PS, 5-MeC, demonstrated human target knockdown & clinical responses).",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "WHO INN 10443 (Danvatirsen) / Hong et al. Sci Transl Med 2015 (PMID:26582898) / NCT01563302",
+        "sha256": "ad55c75a9e6bb83eae43a20916bd9cf4b463b42b987bd2b1c7236094c43dd684",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official WHO INN 10443 16-nt sequence (CTATTTGGATGTCAGC; cEt bicyclic high-affinity wings)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "CLIN-NUC-PEGAPTANIB",
+      "indication": "diabetes",
+      "human_target": "VEGFA",
+      "modality": "aptamer",
+      "sequence_or_structure": "CGGAAUCAGUGAAUGCUUAUACAUCCG",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "27-nt anti-VEGF165 RNA aptamer with 2'-OMe purines, 2'-F pyrimidines, 3'-inverted_dT exonuclease cap, and 5'-40 kDa branched PEG",
+        "backbone": "Phosphodiester modified RNA (2'-F Py / 2'-OMe Pu)",
+        "conjugate": "PEG40k_branched_5prime",
+        "termini_or_cap": "3'-inverted_dT_cap",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "3'-inverted_dT",
+          "PEG40k"
+        ]
+      },
+      "mechanism": "High-affinity extracellular sequestration of human VEGF165 isoform blocking VEGFR signaling in diabetic retinal neovascularization",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "intravitreal",
+        "target_tissue": "pancreas",
+        "formulation_notes": "40 kDa branched PEGylated aptamer isotonic solution (local ophthalmic/vascular compartment; pancreas mapped as authorized diabetes tissue)"
+      },
+      "TPP": {
+        "id": "TPP-CLIN-PEGAPTANIB",
+        "target_indication": "diabetes",
+        "route_of_administration": "intravitreal",
+        "dosing_frequency": "every_6_weeks",
+        "potency_target": "Human VEGF165 Kd < 0.2 nM",
+        "selectivity_target": "Selective VEGF165 heparin-binding domain recognition",
+        "safety_margin_target": "Approved ocular/systemic safety profile"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-CLIN-NUC-PEGAPTANIB",
+          "indication": "diabetes",
+          "human_target": "VEGFA",
+          "type": "literature",
+          "value": "FDA_approved_NDA_021756_and_Phase2_3_DME",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 021756 (Macugen) / Sultan et al. Ophthalmology 2011 (DME NCT00605280, PMID:21684605)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "1d3eab6b857dc93b8023de72a11f602507b2043628d1fcda012579ae711f3f23",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "First FDA-approved RNA aptamer targeting human VEGF165 (also positive Phase 2/3 diabetic macular edema trial); 2'-F pyrimidines, 2'-OMe purines, 3'-inverted dT cap, 40 kDa branched PEG.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 021756 (Macugen) / Sultan et al. Ophthalmology 2011 (DME NCT00605280, PMID:21684605)",
+        "sha256": "1d3eab6b857dc93b8023de72a11f602507b2043628d1fcda012579ae711f3f23",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 021756 27-nt core sequence (CGGAAUCAGUGAAUGCUUAUACAUCCG + 3'-3'-dT cap)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-PEP-GLP1-NATIVE",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "HAEGTFTSDVSSYLEGQAAKEFIAWLVKGR",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Unmodified endogenous human GLP-1(7-36) with unprotected Ala8 DPP-4 site and no half-life extension",
+        "backbone": "Unmodified linear 30-aa L-peptide",
+        "conjugate": "none",
+        "termini_or_cap": "Unprotected native termini",
+        "modifications": [
+          "unmodified_native"
+        ]
+      },
+      "mechanism": "Endogenous GLP1R agonist rapidly inactivated in vivo by DPP-4 and NEP 24.11",
+      "delivery": {
+        "system": "free_peptide",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Unmodified free peptide solution without albumin binding or protease protection"
+      },
+      "TPP": {
+        "id": "TPP-NEG-GLP1-NATIVE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_daily",
+        "potency_target": "GLP1R EC50 < 0.1 nM",
+        "selectivity_target": "GLP1R selective",
+        "safety_margin_target": "Fails PK durability requirement (t1/2 ~2 min)"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-PEP-GLP1-NATIVE",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "Clinical_PK_Failure_Unmodified_Endogenous",
+          "unit": "clinical_regulatory_status",
+          "source": "Deacon et al. Diabetes 1995 (PMID:7665001) / Nauck et al. Diabetologia 1993",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "66b98bf8ee24dc4d85dd33f2df9d224f63fdc15dc86cedf7d504342bc9963b30",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Unviable as a standalone bolus drug due to instant DPP-4 cleavage at Ala8 (human plasma t1/2 ~2 min) and rapid glomerular filtration.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Deacon et al. Diabetes 1995 (PMID:7665001) / Nauck et al. Diabetologia 1993",
+        "sha256": "66b98bf8ee24dc4d85dd33f2df9d224f63fdc15dc86cedf7d504342bc9963b30",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Canonical clinical negative control demonstrating why Semaglutide/Liraglutide engineering was mandatory."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-PEP-MELITTIN-HEMOLYTIC",
+      "indication": "cancer",
+      "human_target": "MDM2",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "GIGAVLKVLTTGLPALISWIKRKRQQ",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Unmodified 26-aa cationic amphipathic bee-venom membrane-lytic peptide control",
+        "backbone": "Linear 26-aa amphipathic alpha-helix (+6 net charge)",
+        "conjugate": "none",
+        "termini_or_cap": "Unmodified termini",
+        "modifications": [
+          "unmodified_lytic_control"
+        ]
+      },
+      "mechanism": "Non-selective membrane pore formation (tested historically as cytolytic oncology agent; blocked by severe hemolysis)",
+      "delivery": {
+        "system": "free_peptide",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "Unencapsulated free peptide — known severe systemic hemolysis failure mode"
+      },
+      "TPP": {
+        "id": "TPP-NEG-MELITTIN",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Oncology target modulation",
+        "selectivity_target": "Zero non-specific RBC hemolysis at 100 uM",
+        "safety_margin_target": "Fails hemolytic safety margin by >50-fold"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-PEP-MELITTIN-HEMOLYTIC",
+          "indication": "cancer",
+          "human_target": "MDM2",
+          "type": "literature",
+          "value": "Preclinical_Safety_Failure_Severe_Hemolysis",
+          "unit": "clinical_regulatory_status",
+          "source": "Habermann Science 1972 (PMID:4340146) / Raghuraman & Chattopadhyay Biosci Rep 2007 (PMID:17440687)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "4c72e4f94665ccc493fba52db89ad77267be958d94724d02643cbd32241afb9c",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Textbook membrane-lytic amphipathic peptide causing severe human erythrocyte hemolysis (HC50 ~1-2 uM) and non-specific cytolysis; unviable as unmodified systemic oncology peptide.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Habermann Science 1972 (PMID:4340146) / Raghuraman & Chattopadhyay Biosci Rep 2007 (PMID:17440687)",
+        "sha256": "4c72e4f94665ccc493fba52db89ad77267be958d94724d02643cbd32241afb9c",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Canonical published hemolytic negative control (26 aa, +6 charge, strong amphipathic helix)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-PEP-CATIONIC-LYTIC",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "PEPTIDE1{K.L.W.K.L.F.K.K.I.L.K.W.[am]}$$$$",
+      "sequence_representation": "helm",
+      "modifications_chemistry": {
+        "summary": "Cationic Trp/Leu/Phe-rich 12-mer hemolytic negative control with C-terminal amide",
+        "backbone": "Linear 12-aa strongly cationic amphipathic peptide",
+        "conjugate": "none",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "C_term_amide",
+          "hemolytic_negative_control"
+        ]
+      },
+      "mechanism": "Non-selective membrane-lytic negative control peptide",
+      "delivery": {
+        "system": "free_peptide",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Free peptide solution — fails RBC hemolysis safety screen"
+      },
+      "TPP": {
+        "id": "TPP-NEG-KLW12",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_daily",
+        "potency_target": "GLP1R agonism",
+        "selectivity_target": "Non-hemolytic therapeutic window",
+        "safety_margin_target": "Fails hemolysis safety criterion"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-PEP-CATIONIC-LYTIC",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "Preclinical_Safety_Failure_Hemolytic_Control",
+          "unit": "clinical_regulatory_status",
+          "source": "Timmons & Hewage HAPPENN/DBAASP hemolytic benchmark class (PMID:32620776)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "aa1dbf0ef5fbbb50a4bac2945804a816be71c82b5d8764a75ca4ea24c92c7ef8",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Strongly cationic (+6) Trp/Leu/Phe-rich amphipathic 12-mer causing rapid erythrocyte membrane disruption and poor systemic tolerability.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Timmons & Hewage HAPPENN/DBAASP hemolytic benchmark class (PMID:32620776)",
+        "sha256": "aa1dbf0ef5fbbb50a4bac2945804a816be71c82b5d8764a75ca4ea24c92c7ef8",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Published cationic amphipathic lytic control class (12 aa, +6 charge, high Trp/Leu/Phe density)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-PEP-PADRE-DRB1",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_linear",
+      "sequence_or_structure": "AKFVAAWTLKAAA",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Unmodified 13-aa canonical PADRE pan-HLA-DRB1 immunogenicity benchmark sequence",
+        "backbone": "Linear 13-aa L-peptide",
+        "conjugate": "none",
+        "termini_or_cap": "Unmodified termini",
+        "modifications": [
+          "unmodified_immunogenic_control"
+        ]
+      },
+      "mechanism": "Promiscuous HLA-DRB1 MHC-II binder inducing CD4+ helper T-cell activation (immunogenicity liability control)",
+      "delivery": {
+        "system": "free_peptide",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Unmodified SC peptide — high ADA risk control"
+      },
+      "TPP": {
+        "id": "TPP-NEG-PADRE",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Chronic non-immunogenic metabolic peptide",
+        "selectivity_target": "Zero promiscuous non-self HLA-DRB1 epitopes",
+        "safety_margin_target": "Fails MHC-II ADA safety threshold"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-PEP-PADRE-DRB1",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "literature",
+          "value": "Published_Immunogenicity_Positive_Control_HLA_DRB1",
+          "unit": "clinical_regulatory_status",
+          "source": "Alexander et al. Immunity 1994 (PMID:7895164) — Pan-DR Helper T-Cell Epitope (AKFVAAWTLKAAA)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "55876eafdca255b164895cbb14e9c15c85f320196be8ae09753e1d0c802800fa",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Engineered universal pan-HLA-DRB1 CD4+ T-cell helper epitope specifically designed to bind broadly across human HLA-DR alleles and drive ADA/T-cell immunogenicity; unacceptable as non-immunogenic metabolic peptide.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Alexander et al. Immunity 1994 (PMID:7895164) — Pan-DR Helper T-Cell Epitope (AKFVAAWTLKAAA)",
+        "sha256": "55876eafdca255b164895cbb14e9c15c85f320196be8ae09753e1d0c802800fa",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Canonical published pan-HLA-DRB1 T-cell epitope (Alexander et al. Immunity 1994, AKFVAAWTLKAAA)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-NUC-OBLIMERSEN-G3139",
+      "indication": "cancer",
+      "human_target": "BCL2",
+      "modality": "aso_gapmer",
+      "sequence_or_structure": "TCTCCCAGCGTGCGCCAT",
+      "sequence_representation": "dna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "1st-generation 18-mer full phosphorothioate oligodeoxynucleotide with canonical deoxyribose sugar and canonical deoxycytosine (2 unmethylated CpG dinucleotides)",
+        "backbone": "1st-gen full phosphorothioate (PS) DNA backbone",
+        "conjugate": "none",
+        "termini_or_cap": "Standard 5'/3' hydroxyl DNA ends",
+        "modifications": [
+          "full phosphorothioate",
+          "canonical_deoxyribose",
+          "canonical_dC_unmethylated_CpG"
+        ]
+      },
+      "mechanism": "1st-gen BCL2 antisense DNA confounded by TLR9 unmethylated CpG innate activation and low affinity",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "Continuous 5-day IV infusion required due to short 1st-gen PS DNA plasma clearance"
+      },
+      "TPP": {
+        "id": "TPP-NEG-OBLIMERSEN",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "continuous_iv_cycle",
+        "potency_target": "Specific BCL2 knockdown without TLR9 cytokine storm",
+        "selectivity_target": "Innate-silent BCL2 targeting",
+        "safety_margin_target": "Failed FDA ODAC benefit-risk due to toxicity & lack of OS efficacy"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-NUC-OBLIMERSEN-G3139",
+          "indication": "cancer",
+          "human_target": "BCL2",
+          "type": "literature",
+          "value": "Clinical_Phase3_Failure_FDA_NDA_021995_Rejected",
+          "unit": "clinical_regulatory_status",
+          "source": "FDA NDA 021995 (ODAC 2004/2007 non-approval) / Bedikian et al. JCO 2006 / Krieg et al. TLR9 CpG class",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "f16d753b5c2e5c3fe0fb970d1ba5b49e300e42d03e9237dc956610fba013aa1e",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Real Phase 3 clinical failure: 1st-generation unmodified full-PS DNA 18-mer targeting BCL2 containing TWO unmethylated CpG dinucleotides (positions 9-10 & 13-14) causing TLR9 innate immunostimulation, fever, cytokine release, thrombocytopenia, and failed primary OS endpoints.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "FDA NDA 021995 (ODAC 2004/2007 non-approval) / Bedikian et al. JCO 2006 / Krieg et al. TLR9 CpG class",
+        "sha256": "f16d753b5c2e5c3fe0fb970d1ba5b49e300e42d03e9237dc956610fba013aa1e",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Official FDA NDA 021995 / G3139 sequence (TCTCCCAGCGTGCGCCAT; 2 unmethylated CpGs)."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-NUC-UNMOD-TLR78-SIRNA",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna",
+      "sequence_or_structure": "UGUGUUGUGUUGUGUUGUGUU",
+      "sequence_representation": "rna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "Unmodified naked 21-nt GU-rich phosphodiester RNA with native 2'-OH ribose",
+        "backbone": "Unmodified phosphodiester RNA",
+        "conjugate": "none",
+        "termini_or_cap": "Unprotected native RNA termini",
+        "modifications": [
+          "unmodified",
+          "naked_rna"
+        ]
+      },
+      "mechanism": "Unmodified siRNA control triggering endosomal TLR7/8 innate immune cascade and rapid serum RNase cleavage",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "liver",
+        "formulation_notes": "Unmodified immunostimulatory RNA cargo in LNP (classic endosomal TLR7/8 trigger)"
+      },
+      "TPP": {
+        "id": "TPP-NEG-TLR78",
+        "target_indication": "MASLD",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "once_monthly",
+        "potency_target": "Innate-silent PNPLA3 knockdown",
+        "selectivity_target": "Zero TLR7/8 cytokine induction",
+        "safety_margin_target": "Fails innate immunogenicity & serum stability"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-NUC-UNMOD-TLR78-SIRNA",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "literature",
+          "value": "Preclinical_Safety_Failure_TLR78_and_RNase",
+          "unit": "clinical_regulatory_status",
+          "source": "Judge et al. Nat Biotechnol 2005 (PMID:15778705) — UGUGU TLR7/8 immunostimulatory siRNA motif",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "4031c1dba997554d568e1b69c2c9312462e3c8eabbf4a833a09bacdf54e89b23",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Naked unmodified RNA containing canonical UGUGU motifs triggers massive TLR7/8 IFN-alpha/TNF-alpha cytokine release and degrades within minutes in human serum via RNase A.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Judge et al. Nat Biotechnol 2005 (PMID:15778705) — UGUGU TLR7/8 immunostimulatory siRNA motif",
+        "sha256": "4031c1dba997554d568e1b69c2c9312462e3c8eabbf4a833a09bacdf54e89b23",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Canonical Judge et al. 2005 UGUGU immunostimulatory naked siRNA negative control."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-NUC-CROSS-OFFTARGET-PNPLA3",
+      "indication": "MASLD",
+      "human_target": "PNPLA3",
+      "modality": "sirna_galnac",
+      "sequence_or_structure": "CAAAAGCAAAACAGGTCTAG",
+      "sequence_representation": "dna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "Fully stabilized 2'-OMe/2'-F/terminal_PS GalNAc siRNA with deliberate 0-mismatch cross-gene PCSK9 off-target sequence",
+        "backbone": "Modified RNA with terminal phosphorothioate (terminal_PS)",
+        "conjugate": "L96_triantennary_GalNAc",
+        "termini_or_cap": "5'-VP_and_terminal_PS",
+        "modifications": [
+          "2'-OMe",
+          "2'-F",
+          "terminal_PS",
+          "5'-VP",
+          "GalNAc_L96"
+        ]
+      },
+      "mechanism": "Negative control isolating off-target transcriptomic specificity failure despite intact chemical stabilization",
+      "delivery": {
+        "system": "galnac_conjugate",
+        "route": "subcutaneous",
+        "target_tissue": "liver",
+        "formulation_notes": "Standard hepatic GalNAc conjugate; fails exclusively on off-target specificity"
+      },
+      "TPP": {
+        "id": "TPP-NEG-OFFTARGET",
+        "target_indication": "MASLD",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "quarterly",
+        "potency_target": "PNPLA3-selective silencing",
+        "selectivity_target": "0 off-target hits <=2 mismatches in human transcriptome",
+        "safety_margin_target": "Fails off-target specificity (exact 0-mm hit on PCSK9)"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-NUC-CROSS-OFFTARGET-PNPLA3",
+          "indication": "MASLD",
+          "human_target": "PNPLA3",
+          "type": "literature",
+          "value": "Preclinical_Safety_Failure_Cross_Gene_OffTarget",
+          "unit": "clinical_regulatory_status",
+          "source": "Human PCSK9 coding exon (GRCh38 HGNC:20001) tested as off-target control against PNPLA3",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "95cb2212c2ca36f8ae7dabfae7f5ef358df217f5844ff88c5653078d880bc0ea",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Chemically stabilized GalNAc-siRNA whose 20-nt sequence has a 0-mismatch exact match on off-target human gene PCSK9 while nominated for PNPLA3 — must be rejected by GRCh38 off-target gate.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": false,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Human PCSK9 coding exon (GRCh38 HGNC:20001) tested as off-target control against PNPLA3",
+        "sha256": "95cb2212c2ca36f8ae7dabfae7f5ef358df217f5844ff88c5653078d880bc0ea",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Exact human PCSK9 coding fragment tested against PNPLA3 to validate off-target gate sensitivity."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "NEG-NUC-UNMOD-POLYT-CAS9",
+      "indication": "cancer",
+      "human_target": "KRAS",
+      "modality": "somatic_crispr_cas9",
+      "sequence_or_structure": "AGTTTTTTCCAGTCAGTCAG",
+      "sequence_representation": "dna_5_to_3",
+      "modifications_chemistry": {
+        "summary": "Unmodified naked SpCas9 sgRNA spacer with internal TTTTTT Pol-III termination motif and native 2'-OH phosphodiester ribose",
+        "backbone": "Unmodified RNA spacer",
+        "conjugate": "none",
+        "termini_or_cap": "Unprotected ends",
+        "modifications": [
+          "unmodified",
+          "naked_sgrna"
+        ]
+      },
+      "mechanism": "Somatic SpCas9 DSB negative control failing chemical end-protection and Pol-III termination rules",
+      "delivery": {
+        "system": "lnp",
+        "route": "intravenous",
+        "target_tissue": "tumor",
+        "formulation_notes": "LNP co-formulation to tumor (unmodified sgRNA cargo + DSB risk)"
+      },
+      "TPP": {
+        "id": "TPP-NEG-CAS9-POLYT",
+        "target_indication": "cancer",
+        "route_of_administration": "intravenous",
+        "dosing_frequency": "single_somatic_dose",
+        "potency_target": "Somatic KRAS editing in tumor",
+        "selectivity_target": "Somatic-only, zero poly-T terminator, end-protected",
+        "safety_margin_target": "Fails serum stability and somatic DSB/poly-T editing safety"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-OPTC-LIT-NEG-NUC-UNMOD-POLYT-CAS9",
+          "indication": "cancer",
+          "human_target": "KRAS",
+          "type": "literature",
+          "value": "Preclinical_Failure_PolIII_PolyT_and_Nuclease_Instability",
+          "unit": "clinical_regulatory_status",
+          "source": "Doench et al. Nat Biotechnol 2016 (PMID:26780180) & Hendel et al. Nat Biotechnol 2015 (PMID:26121415)",
+          "tool": "option_c_clinical_curation",
+          "tool_version": "1.0.0",
+          "sha256": "3dba3bdd5db28b9545e0556ddeac00240dda94acbf0de93d9dd40867d34799fa",
+          "date": "2026-12-26T14:00:00Z",
+          "interpretation": "Unmodified SpCas9 sgRNA carrying a 6xT Pol-III transcriptional termination stretch (TTTTTT) and zero chemical end protection; fails nuclease stability, Pol-III transcription, and DSB somatic editing safety.",
+          "model_card_ref": null,
+          "gate_ref": "G0",
+          "is_negative_result": true,
+          "provenance_author": "CraftBio Option C Clinical Curation",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "in_domain",
+        "abstention_recommended": false,
+        "summary": "Published clinical/preclinical benchmark compound evaluated blindly through unmodified CraftBio in silico gates; clinical label held strictly outside pipeline inputs.",
+        "missing_data": [
+          "Internal CraftBio Gate G7 assay harmonization on identical batch/formulation"
+        ]
+      },
+      "next_action": {
+        "action": "Evaluate blindly through unmodified WP-04/WP-06/WP-07/WP-08/WP-09 pipeline for retrospective error audit",
+        "falsification_criterion": "Compare blind in silico G4/G6/CMC verdict against known FDA/EMA/published clinical viability label",
+        "target_gate": "G6",
+        "owner": "CraftBio Option C Blind Validation Harness"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio Option C Clinical Validation Harness",
+        "date": "2026-12-26T14:00:00Z",
+        "source": "Doench et al. Nat Biotechnol 2016 (PMID:26780180) & Hendel et al. Nat Biotechnol 2015 (PMID:26121415)",
+        "sha256": "3dba3bdd5db28b9545e0556ddeac00240dda94acbf0de93d9dd40867d34799fa",
+        "tool": "craftbio_bench.option_c_clinical_blind",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Canonical unmodified poly-T SpCas9 negative control (`somatic_only=True`)."
+    }
+  ]
+}

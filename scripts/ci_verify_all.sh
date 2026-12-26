@@ -49,6 +49,7 @@ for envf in \
   developability/wp04/calibration/iedb_mhci_benchmark_results.json \
   developability/wp04/grch38_redesign/grch38_redesign_dossier.json \
   benchmarks/option_b/option_b_calibration_results.json \
+  benchmarks/option_c/option_c_clinical_blind_results.json \
   interoperability/wp11/handoff_wp12.json \
   structure/wp12/pilots_wp12_index.json \
   structure/wp12/handoff_wp13.json \
