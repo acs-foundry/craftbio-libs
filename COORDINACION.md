@@ -175,3 +175,13 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
   2. **Calibración empírica real NIH IEDB MHC Clase I (`n=199` ensayos humanos `NCBITaxon:9606`, `CC0-1.0`, `synthetic=False`):** `developability/wp04/datasets/iedb_human_mhci_9mer_v1.jsonl` + manifiesto, módulo limpio `python/craftbio_develop/mhci_iedb.py` (Rammensee 1999 + Platt 1999 solo en split cal) y reporte sellado `developability/wp04/calibration/iedb_mhci_benchmark_results.json` (`n_test=129`, `zero_leakage_verified=True`, `ROC AUC=0.8865`, `PR AUC=0.8774`, `ECE=0.1145`, `Brier=0.1501`, cobertura split-conformal `93.80%`, estado honesto `conditional_wp02`).
   3. **Tests y CI actualizados:** `python/tests/test_grch38_full_and_iedb_mhci_calibration.py` (`5` tests) y ambos sobres `ContractEnvelope` añadidos a Stage 7 de `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
 - **Pendiente reservado a SM / G7:** fusión en `main` + `git push` tras revisión escrita de Claude; validación húmeda G7 (`pending_experimental`); instalación opcional en `craftbiod` (sigue en `--dry-run`); parches a `BiomolCraft`/`DockCraft` fuera de este repo.
+
+---
+
+## 2026-12-26 · Autorización expresa de SM · Fusión en `main`, `git push` e integración operativa
+
+- **Autorización de SM (2026-12-26):** «1) Hazlo tu y tienes autorizacion ... 3) aplica».
+- **Acciones ejecutadas bajo mandato directo de SM:**
+  1. Fusión fast-forward de `feat/wp01-wp13-in-silico-pipeline` en `main` y `git push origin main` + etiquetas (`craftbio-contract-v1.0.0`, `wp01-wp13-in-silico-v1.0.0`, `wp01-wp13-in-silico-v1.1.0`), con 8/8 etapas CI verificadas (`173/173` pytest, `37/37` Rust, `0` warnings clippy, `43/43` ledgers Rust).
+  2. Instalación gobernada del manifiesto `craftbio-campaign.json` en `/home/acs/Datos/CraftBio/registry.d/` (`--apply --confirm-install`).
+  3. Aplicación en repositorios propietarios de `BiomolCraft` y `DockCraft` de las extensiones propuestas en `structure/wp12/biomolcraft_dockcraft_extension_proposal.md`.
