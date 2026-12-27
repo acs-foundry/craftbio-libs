@@ -1,0 +1,45 @@
+{
+  "schema_version": "craft-compute/1.0",
+  "job_id": "J-G5-KRAS-G12V-P11-5U-MUT-MIDPIWI-BOLTZ2",
+  "name": "G5-KRAS-G12V-P11-5U-MUT-MIDPIWI-BOLTZ2",
+  "project_ref": "craftbio/gate-g5-cofold",
+  "producer": "craftbio-struct",
+  "runbook": "boltz2",
+  "entrypoint": "run_cofold.py",
+  "command": [
+    "boltz",
+    "predict",
+    "inputs/complex.yaml",
+    "--diffusion_samples",
+    "3",
+    "--use_msa_server"
+  ],
+  "galaxy_tool_id": null,
+  "galaxy_tool_version": null,
+  "galaxy_workflow_id": null,
+  "galaxy_params": {},
+  "inputs": [
+    {
+      "path": "inputs/complex.yaml",
+      "role": "cofold_manifest",
+      "sha256": "21b0e0bdb650a187be19dfa07bc588921fbc4ac2700bc2b38d934c6ca4d70fad",
+      "size_bytes": 678
+    }
+  ],
+  "expected_outputs": [
+    "outputs/**/*.cif",
+    "outputs/**/*.pdb",
+    "outputs/**/*.json"
+  ],
+  "resources": {
+    "gpu": "L4",
+    "vram_gb": 24,
+    "cpus": 4,
+    "ram_gb": 16,
+    "timeout_s": 3600,
+    "use_msa_server": true
+  },
+  "data_tier": "public_only",
+  "ip_tier": "public",
+  "created_at": "2026-12-26T16:30:00Z"
+}

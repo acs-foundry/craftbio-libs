@@ -40,11 +40,11 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
 
     payload = committed_env["payload"]
     sm = payload["summary"]
-    assert sm["n_bundles_staged"] == 12
-    assert sm["n_boltz2_bundles"] == 11
+    assert sm["n_bundles_staged"] == 16
+    assert sm["n_boltz2_bundles"] == 15
     assert sm["n_chai1_bundles"] == 1
     assert sm["n_pnpla3_i148m_bundles"] == 6
-    assert sm["n_kras_g12dv_bundles"] == 4
+    assert sm["n_kras_g12dv_bundles"] == 8
     assert sm["n_clinical_positive_benchmarks"] == 2
     assert sm["n_unconditional_pass"] == 0
     assert sm["craft_compute_schema_version"] == CRAFT_COMPUTE_SCHEMA_VERSION
@@ -99,12 +99,12 @@ def test_staged_gate_g5_bundles_structure_biology_and_determinism(tmp_path: Path
     for rec in payload["staged_bundles"]:
         assert rec["bundle_id"] in nb_txt
 
-    # Verify SHA-256 ledger integrity (12 EvidenceItems, 4 WT negative controls, 0 ModelCard)
+    # Verify SHA-256 ledger integrity (16 EvidenceItems, 6 WT negative controls, 0 ModelCard)
     ledger_p = committed_dir / "cofold_g5_staging_ledger.jsonl"
     lrep = verify_ledger_file(ledger_p)
     assert lrep.valid, f"Staging ledger invalid: {lrep}"
-    assert lrep.entries_checked == 12
-    assert lrep.negative_results_preserved == 4
+    assert lrep.entries_checked == 16
+    assert lrep.negative_results_preserved == 6
     assert lrep.gate_decisions_preserved == 0
     for line in ledger_p.read_text(encoding="utf-8").splitlines():
         assert json.loads(line)["entity_type"] == "EvidenceItem"
@@ -392,5 +392,51 @@ def test_committed_real_gpu_clinical_and_kras_g5_dossier_and_ledger() -> None:
     assert lrep.gate_decisions_preserved == 4
     for line in ledger_p.read_text(encoding="utf-8").splitlines():
         assert json.loads(line)["entity_type"] in ("EvidenceItem", "GateDecision")
+
+
+def test_committed_openmm_amber14_relax_and_kras_central_slicer_dossiers() -> None:
+    """Validate committed OpenMM Amber14+OBC2 12-complex relaxation dossier and KRAS central-slicer redesign."""
+    ing_dir = default_cofold_g5_dir() / "ingested"
+    relax_p = ing_dir / "g5_openmm_amber14_relax_dossier.json"
+    relax_ledger = ing_dir / "g5_openmm_amber14_relax_ledger.jsonl"
+    assert relax_p.is_file() and relax_ledger.is_file()
+
+    renv = json.loads(relax_p.read_text(encoding="utf-8"))
+    assert validate_contract_envelope(renv)["valid"]
+    assert renv["synthetic_pilot"] is False
+    assert renv["evidence_type"] == "predicted"
+    assert renv["calibration_status"] == "uncalibrated_pending_wp02"
+    rsm = renv["payload"]["summary"]
+    assert rsm["n_complexes_relaxed"] == 12
+    assert rsm["unconditional_pass_issued"] is False
+    assert rsm["max_heavy_atom_rmsd_a"] < 0.25
+    assert rsm["n_raw_fail_rescued_by_clash_relaxation"] >= 3
+    # Low-confidence VEGFA+Pegaptanib MUST remain fail even after clash removal
+    by_id = {r["bundle_id"]: r for r in renv["payload"]["relaxed_complexes"]}
+    assert by_id["G5-VEGFA-PEGAPTANIB-BOLTZ2"]["g5_decision_post_relax"] == "fail"
+    assert by_id["G5-KRAS-G12V-P16-MUT-MIDPIWI-BOLTZ2"]["g5_decision_post_relax"] == "conditional_pass"
+    # Every single complex must have 0 non-metal steric clashes after Amber14 relaxation
+    for rec in renv["payload"]["relaxed_complexes"]:
+        assert rec["non_metal_steric_clashes_after_lt_2a"] == 0
+
+    rlrep = verify_ledger_file(relax_ledger)
+    assert rlrep.valid and rlrep.entries_checked == 12
+
+    cs_dir = _repo_root() / "programs" / "kras_g12dv_cancer"
+    cs_p = cs_dir / "kras_central_slicer_redesign_dossier.json"
+    cs_ledger = cs_dir / "kras_central_slicer_redesign_ledger.jsonl"
+    assert cs_p.is_file() and cs_ledger.is_file()
+    cs_env = json.loads(cs_p.read_text(encoding="utf-8"))
+    assert validate_contract_envelope(cs_env)["valid"]
+    assert cs_env["payload"]["summary"]["full_grch38_verified"] is True
+    assert cs_env["payload"]["summary"]["n_zero_offtarget_cleared"] >= 40
+    assert cs_env["payload"]["summary"]["n_unconditional_pass"] == 0
+    for lead in cs_env["payload"]["selected_central_slicer_leads"]:
+        assert lead["grch38_non_target_hits_le2mm"] == 0
+        assert lead["snp_guide_pos_1based"] in (10, 11)
+        assert lead["favorable_risc_loading"] is True
+    cslrep = verify_ledger_file(cs_ledger)
+    assert cslrep.valid and cslrep.entries_checked == 8
+
 
 

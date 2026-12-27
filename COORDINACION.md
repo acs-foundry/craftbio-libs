@@ -346,4 +346,15 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
      - **`KRAS` G12D (`P15-NAT`, pos. 15) vs WT (wobble `G:U`):** mut `ipTM=0.9458`, `5` choques (`conditional_pass`) vs WT `ipTM=0.9501`, `7` choques (`fail`), Mg²⁺ estable (`3.43 Å` vs `3.58 Å`), confirmando baja discriminación estructural en pos. 15 frente a wobble `G:U` (coherente con $\Delta\Delta G=+0.56\text{ kcal/mol}$).
      - **`KRAS` G12V (`P16-5U`, pos. 16) vs WT (choque `A:G`):** mut `ipTM=0.9654`, `pLDDT=90.87`, `8` choques `<2 Å` sin minimización → **`fail` honesto** por choques (`>5`) vs WT `ipTM=0.9622`, `4` choques (`conditional_pass`), demostrando que la salida cruda de difusión requiere relajación/minimización local (OpenMM/Amber) y que pos. 16 no desplaza el Mg²⁺ catalítico como pos. 12 en `PNPLA3`.
 
+---
+
+## 2026-12-27 · Autorización expresa de SM · Fusión/push `v1.7.0` + Relajación física `OpenMM Amber14+OBC2` (12 complejos) + Rediseño central `KRAS` pos. 10–11 + Capa física/interop *clean-room* frente a Schrödinger (`feat/g5-openmm-relax-and-kras-central-slicer`)
+
+- **Autorización de SM (2026-12-26 / 2026-12-27):** fusión fast-forward de `feat/g5-clinical-kras-real-runs-and-colab-wrapper` (`98fab52`) en `main`, `git push origin main --follow-tags` con etiqueta **`wp01-wp13-in-silico-v1.7.0`**, y aplicación de la hoja de ruta física e interoperable *clean-room* inspirada en el análisis frente a Schrödinger (`OPLS/PrepWizard`, `Protein/RNA FEP+`, `Prime-MCS` macrociclos e ingesta gobernada comercial), respetando estrictamente `AGENTS.md` línea 52.
+- **Rama activa (sin commit directo en `main` ni `git push`):** `feat/g5-openmm-relax-and-kras-central-slicer` (desde `main` `98fab52` / `v1.7.0`).
+- **Bloque A — Relajación física `OpenMM 8.6.1 Amber14 + OBC2` (`python/craftbio_struct/mm_relax.py`) + Rediseño central `KRAS` pos. 10–11 (`python/craftbio_rna/kras_central_slicer.py`):**
+  - Cribados `76` diseños `5'-U` centrales (`Ago2` pos. 10–11) con mismatch secundario frente a `465 769` transcritos humanos GRCh38 → **`41` con `0` off-targets `<=2mm`** y **`27` con asimetría RISC positiva** (`KRAS-G12D-P10-5U-MM13C` `B3=0.6614`, `KRAS-G12V-P11-5U` `0` mismatches internos vs G12V, $\Delta\Delta G=+4.93$, `asym=+2.68`), empaquetados y ejecutados en `Boltz-2 v2.2.1` (`16/16` bundles verificados en Rust).
+  - Relajados los **`12` complejos reales `Boltz-2`** con `amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml` en GPU `OpenCL`: **`12/12` quedan con `0` choques estéricos no metálicos `<2.0 Å` y RMSD pesado `0.112–0.156 Å`** (distinguiendo contactos genuinos de coordinación interna `Asp597.OD1–Mg²⁺ = 1.937 Å` y `OP1–Mg²⁺ = 1.910 Å`), rescatando `4` falsos `fail` de difusión cruda mientras `VEGF165+Pegaptanib` (`ipTM=0.5429`) permanece honestamente en `fail`.
+
+
 

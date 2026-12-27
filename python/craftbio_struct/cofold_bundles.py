@@ -344,6 +344,20 @@ def _build_real_complex_specs() -> list[dict[str, Any]]:
     kras_g12d = kras_by_id["KRAS-G12D-SIRNA-P15-NAT"]
     kras_g12v = kras_by_id["KRAS-G12V-SIRNA-P16-5U"]
 
+    # Load verified central-slicer (pos 10-11) engineered KRAS leads
+    cs_screen = json.loads(
+        (
+            _repo_root()
+            / "programs"
+            / "kras_g12dv_cancer"
+            / "snapshots"
+            / "grch38_465k_central_slicer_secondary_mismatch_screen.json"
+        ).read_text(encoding="utf-8")
+    )
+    cs_by_id = {r["proposal_id"]: r for r in cs_screen["results"]}
+    kras_g12d_p10 = cs_by_id["KRAS-G12D-P10-5U-MM13C"]
+    kras_g12v_p11 = cs_by_id["KRAS-G12V-P11-5U"]
+
     return [
         {
             "bundle_id": "G5-PNPLA3-POS12-I148M-BOLTZ2",
@@ -612,6 +626,98 @@ def _build_real_complex_specs() -> list[dict[str, Any]]:
             "g5_hypothesis": (
                 "Paired WT KRAS Gly12 negative control introduces a bulky purine-purine A:G mismatch at guide pos 16 "
                 "(strong thermodynamic ddG=+4.93 kcal/mol) to test allele-selective 3D distortion relative to G12V."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12D-P10-MM13C-MUT-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+            "title": "12-16 GB Central-Slicer Lead: Human AGO2 MID-PIWI + KRAS-G12D-P10-5U-MM13C + Pathogenic G12D mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "pathogenic_kras_g12d_central_slicer_pos10_midpiwi",
+            "paired_control_bundle_id": "G5-KRAS-G12D-P10-MM13C-WTCTRL-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12D-P10-5U-MM13C_guide", "sequence": kras_g12d_p10["guide_5to3_rna"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_G12D_c35A_target_mRNA", "sequence": kras_g12d_p10["sense_target_mut_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Engineered central-slicer KRAS G12D lead (`KRAS-G12D-P10-5U-MM13C`, 0 GRCh38 off-targets <=2mm, B3=0.661) "
+                "places oncogenic c.35G>A directly at Ago2 DEDH catalytic cleavage pos. 10 with 5'-U anchor and pos-13 secondary mismatch."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12D-P10-MM13C-WTCTRL-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+            "title": "12-16 GB Central-Slicer WT Control: Human AGO2 MID-PIWI + KRAS-G12D-P10-5U-MM13C + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "wt_kras_gly12_central_slicer_mismatch_negative_control",
+            "paired_control_bundle_id": "G5-KRAS-G12D-P10-MM13C-MUT-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12D-P10-5U-MM13C_guide", "sequence": kras_g12d_p10["guide_5to3_rna"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_WT_c35G_target_mRNA", "sequence": kras_g12d_p10["sense_target_wt_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Paired healthy WT KRAS Gly12 control creates a double central-region perturbation (pos. 10 G:U wobble + pos. 13 C:C mismatch) "
+                "directly over the Ago2 DEDH catalytic core."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12V-P11-5U-MUT-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12V-P11-5U",
+            "title": "12-16 GB Central-Slicer Lead: Human AGO2 MID-PIWI + KRAS-G12V-P11-5U + Pathogenic G12V mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "pathogenic_kras_g12v_central_slicer_pos11_midpiwi",
+            "paired_control_bundle_id": "G5-KRAS-G12V-P11-5U-WTCTRL-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12V-P11-5U_guide", "sequence": kras_g12v_p11["guide_5to3_rna"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_G12V_c35U_target_mRNA", "sequence": kras_g12v_p11["sense_target_mut_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Engineered central-slicer KRAS G12V lead (`KRAS-G12V-P11-5U`, 0 GRCh38 off-targets <=2mm, 0 internal duplex mismatches vs G12V, "
+                "ddG=+4.93, asym=+2.68) places oncogenic c.35G>T directly at Ago2 catalytic cleavage pos. 11."
+            ),
+        },
+        {
+            "bundle_id": "G5-KRAS-G12V-P11-5U-WTCTRL-MIDPIWI-BOLTZ2",
+            "candidate_id": "KRAS-G12V-P11-5U",
+            "title": "12-16 GB Central-Slicer WT Control: Human AGO2 MID-PIWI + KRAS-G12V-P11-5U + Healthy WT Gly12 mRNA + 2x Mg2+ (Boltz-2)",
+            "backend": "boltz",
+            "indication": "cancer",
+            "human_target": "KRAS",
+            "modality": "sirna",
+            "allele_role": "wt_kras_gly12_central_slicer_mismatch_negative_control",
+            "paired_control_bundle_id": "G5-KRAS-G12V-P11-5U-MUT-MIDPIWI-BOLTZ2",
+            "gpu_recommendation": "T4 (16 GB) / local RTX 4080 (12 GB) — 464 tokens fits <=12 GB VRAM",
+            "entities": [
+                {"kind": "protein", "chain_id": "A", "label": "Human_AGO2_MID_PIWI_440_859_ENST00000220592", "sequence": ago2_mid_piwi_aa},
+                {"kind": "rna", "chain_id": "R", "label": "KRAS-G12V-P11-5U_guide", "sequence": kras_g12v_p11["guide_5to3_rna"]},
+                {"kind": "rna", "chain_id": "T", "label": "KRAS_WT_c35G_target_mRNA", "sequence": kras_g12v_p11["sense_target_wt_dna"].replace("T", "U")},
+                {"kind": "ion", "chain_id": "M", "label": "Catalytic_Mg2_siteA", "ccd_code": "MG"},
+                {"kind": "ion", "chain_id": "N", "label": "Catalytic_Mg2_siteB", "ccd_code": "MG"},
+            ],
+            "g5_hypothesis": (
+                "Paired healthy WT KRAS Gly12 control introduces a bulky purine-purine A:G clash directly at scissile pos. 11 "
+                "over the Ago2 PIWI DEDH Mg2+ catalytic site."
             ),
         },
     ]
