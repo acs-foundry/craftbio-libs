@@ -1193,7 +1193,7 @@ fn contains_spanish_dni_nie(s: &str) -> bool {
     for tok in s.split(|c: char| !c.is_ascii_alphanumeric()) {
         let b = tok.as_bytes();
         if b.len() == 9 {
-            let first_ok = b[0].is_ascii_digit() || matches!(b[0], b'X' | b'Y' | b'Z');
+            let first_ok = b[0].is_ascii_digit() || matches!(b[0], b'X'..=b'Z');
             let mid_ok = b[1..8].iter().all(u8::is_ascii_digit);
             let last_ok = b[8].is_ascii_uppercase() && !matches!(b[8], b'I' | b'O' | b'U');
             if first_ok && mid_ok && last_ok {

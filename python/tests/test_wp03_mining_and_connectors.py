@@ -40,6 +40,7 @@ def test_catalog_manifest_valid_and_detects_tampering(tmp_path: Path) -> None:
     assert any("SHA-256 mismatch" in e for e in tampered["errors"])
 
 
+@pytest.mark.needs_cli("genecraft-cli")
 def test_mine_peptides_covers_sources_live_genecraft_and_pathcraft_uncalibrated_tag() -> None:
     res_diab = mine_peptides(indication="diabetes")
     assert res_diab["n_seeds"] >= 5
@@ -62,6 +63,7 @@ def test_mine_peptides_covers_sources_live_genecraft_and_pathcraft_uncalibrated_
         mine_peptides(indication="neurology")
 
 
+@pytest.mark.needs_cli("biomolcraft-cli")
 def test_mine_nucleic_grch38_coordinates_isoforms_snps_mirna_and_accessibility() -> None:
     res_masld = mine_nucleic_loci(indication="MASLD", target="PNPLA3")
     assert res_masld["assembly"] == "GRCh38.p14"
@@ -92,6 +94,7 @@ def test_mine_nucleic_grch38_coordinates_isoforms_snps_mirna_and_accessibility()
         mine_nucleic_loci(indication="diabetes", target="PNPLA3")
 
 
+@pytest.mark.needs_cli("dockcraft-cli")
 def test_external_connectors_honest_stubs_strict_mode_and_dry_run_bundle(tmp_path: Path) -> None:
     conns = list_connectors()
     names = {c["name"] for c in conns}

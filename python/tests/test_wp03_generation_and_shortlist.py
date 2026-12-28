@@ -25,6 +25,7 @@ PEP_PILOT_DIR = ROOT / "discovery" / "wp03" / "pilots" / "peptide_glp1r_diabetes
 NUC_PILOT_DIR = ROOT / "discovery" / "wp03" / "pilots" / "nucleic_pnpla3_masld"
 
 
+@pytest.mark.needs_cli("genecraft-cli")
 def test_peptide_generation_covers_all_8_modes_and_enforces_scope() -> None:
     lib = generate_peptide_library(
         target="GLP1R",
@@ -42,6 +43,7 @@ def test_peptide_generation_covers_all_8_modes_and_enforces_scope() -> None:
         generate_peptide_library(target="OUT_OF_SCOPE", indication="diabetes")
 
 
+@pytest.mark.needs_cli("seqcraft-cli", "biomolcraft-cli")
 def test_nucleic_generation_covers_oligos_mrna_somatic_editing_aptamer_and_cassette() -> None:
     # siRNA + ASO + Cas9 + Prime Editing on MASLD / PNPLA3
     lib_masld = generate_nucleic_library(
@@ -94,6 +96,7 @@ def test_nucleic_generation_covers_oligos_mrna_somatic_editing_aptamer_and_casse
     assert lib_vec["candidates"][0]["somatic_only"] is True
 
 
+@pytest.mark.needs_cli("seqcraft-cli", "biomolcraft-cli")
 def test_shortlist_reproducibility_wp01_compliance_and_negatives_preserved(tmp_path: Path) -> None:
     out_a = tmp_path / "run_a"
     out_b = tmp_path / "run_b"

@@ -347,3 +347,13 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
      - **`KRAS` G12V (`P16-5U`, pos. 16) vs WT (choque `A:G`):** mut `ipTM=0.9654`, `pLDDT=90.87`, `8` choques `<2 Å` sin minimización → **`fail` honesto** por choques (`>5`) vs WT `ipTM=0.9622`, `4` choques (`conditional_pass`), demostrando que la salida cruda de difusión requiere relajación/minimización local (OpenMM/Amber) y que pos. 16 no desplaza el Mg²⁺ catalítico como pos. 12 en `PNPLA3`.
 
 
+
+---
+
+## 2026-12-28 · Claude · CI en verde (`fix/ci-clippy-kb`)
+
+- **Origen:** SM, 28-12-2026: sí a saltar los 12 tests cuando falte el programa y a subir la rama como PR, sin fusionar. Programado por Claude; fusiona SM.
+- **Commits:** `001d6ba` (clippy 1.101, `crates/kb/src/pnt.rs:1196`, sin cambio de comportamiento) y `61c6bf6` (marca `needs_cli` en 12 tests de WP-02 a WP-07 y Option C).
+- **Cambios de contrato:** ninguno. Sin tocar sellos, ledgers, dossieres ni envelopes.
+- **Verificación:** `PYTHONPATH=python pytest -q python/tests` → sin los CLIs compañeros, 180 en verde y 21 saltados con motivo; con todos instalados, 198 en verde y 3 saltados (paridad con Rust, si no se ha compilado `craftbio-pnt`). `docs-check` limpio.
+- **Queda como norma:** antes de cada versión, pasar la batería en local con todos los CLIs instalados, porque la CI pública no los tiene.
