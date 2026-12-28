@@ -1,0 +1,258 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "gate_decision",
+  "envelope_id": "ENV-G5-MODCHEM-f05ced8ebbb2",
+  "created_at": "2026-12-27T12:10:00Z",
+  "source": {
+    "component": "craftbio_struct.modified_chemistry_mm",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R",
+      "KRAS",
+      "PNPLA3",
+      "VEGFA"
+    ],
+    "modalities": [
+      "aptamer",
+      "peptide_lipopeptide",
+      "sirna",
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Clean-room OpenMM 3D modified-chemistry relaxation (2'-F, 2'-OMe, chiral Rp/Sp PS, Aib2) on real Boltz-2 complexes",
+    "url_or_path": "structure/cofold_g5/ingested/g5_modified_chemistry_openmm_dossier.json",
+    "version": "1.0.0",
+    "sha256": "f05ced8ebbb28b7ccb65ced885befa5691a473323098c26d9a74d1c8ed140c71",
+    "date": "2026-12-27T12:10:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-g5-modified-chemistry-openmm/1.0",
+    "generated_at": "2026-12-27T12:10:00Z",
+    "synthetic_pilot": false,
+    "clean_room_statement": "100% clean-room implementation from published academic forcefield literature (Aduri et al. 2007 JCTC modrna08 2'-F/2'-OMe; Amber/GAFF phosphorothioate P-S & Aib Cα-dimethyl). Zero proprietary Schrödinger OPLS/PrepWizard code or parameters.",
+    "modified_complexes": [
+      {
+        "record_id": "SEMAGLUTIDE-AIB2",
+        "label": "GLP1R + Semaglutide (Aib2)",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "modality": "peptide_lipopeptide",
+        "chemistry_summary": "Pos. 2 Ala→Aib (Cα-dimetil resistente a DPP-4)",
+        "status": "ok",
+        "engine": "OpenMM_CleanRoom_ModifiedChemistry",
+        "openmm_version": "8.6.1",
+        "platform": "OpenCL",
+        "forcefield_base": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
+        "literature_mod_params": "Aduri et al. 2007 JCTC (modrna08 2'-F / 2'-OMe) + Amber/GAFF PS (P-S=1.95 A) + Aib (Cα-dimethyl)",
+        "applied_modifications": {
+          "2prime_F": 0,
+          "2prime_OMe": 0,
+          "phosphorothioate_PS": 0,
+          "aib_ca_dimethyl": 1
+        },
+        "total_modifications_applied": 1,
+        "charge_conservation_drift_e": 0.0,
+        "input_cif_sha256": "182a39f4df313ef1602773e68df06e69b7a9ccff8ffe0e4d85da729814cb0288",
+        "output_cif_sha256": "ed94b22331fc09578b569c22aafa67d60b93b52357da624e3dff80421bd44a0e",
+        "potential_energy_before_kcal_mol": -16835.7,
+        "potential_energy_after_kcal_mol": -17095.63,
+        "delta_energy_kcal_mol": -259.92,
+        "heavy_atom_rmsd_a": 0.057,
+        "elapsed_s": 4.55,
+        "non_metal_steric_clashes_after_lt_2a": 0,
+        "mg_oxygen_coordination_contacts_after": []
+      },
+      {
+        "record_id": "PEGAPTANIB-2F-2OME",
+        "label": "VEGF165 + Pegaptanib (2-F + 2-OMe)",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "modality": "aptamer",
+        "chemistry_summary": "Macugen: 13x 2-F pirimidinas + 12x 2-OMe purinas",
+        "status": "ok",
+        "engine": "OpenMM_CleanRoom_ModifiedChemistry",
+        "openmm_version": "8.6.1",
+        "platform": "OpenCL",
+        "forcefield_base": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
+        "literature_mod_params": "Aduri et al. 2007 JCTC (modrna08 2'-F / 2'-OMe) + Amber/GAFF PS (P-S=1.95 A) + Aib (Cα-dimethyl)",
+        "applied_modifications": {
+          "2prime_F": 13,
+          "2prime_OMe": 12,
+          "phosphorothioate_PS": 0,
+          "aib_ca_dimethyl": 0
+        },
+        "total_modifications_applied": 25,
+        "charge_conservation_drift_e": 0.0,
+        "input_cif_sha256": "831782b72497ef34ca0f09dd0b307bd6de872776265981d677cf2459e08fbd90",
+        "output_cif_sha256": "ff3fb70d17843586b07b243a672c6ff2640719474f108e387247b2fc9fa20d05",
+        "potential_energy_before_kcal_mol": 84769.23,
+        "potential_energy_after_kcal_mol": -22731.83,
+        "delta_energy_kcal_mol": -107501.07,
+        "heavy_atom_rmsd_a": 0.0778,
+        "elapsed_s": 4.77,
+        "non_metal_steric_clashes_after_lt_2a": 0,
+        "mg_oxygen_coordination_contacts_after": []
+      },
+      {
+        "record_id": "PNPLA3-POS12-ESC-RP",
+        "label": "AGO2 + PNPLA3-I148M-POS12-5U (ESC PS-Rp)",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "chemistry_summary": "ESC: 4x 2-F + 17x 2-OMe + 4x PS (Rp)",
+        "status": "ok",
+        "engine": "OpenMM_CleanRoom_ModifiedChemistry",
+        "openmm_version": "8.6.1",
+        "platform": "OpenCL",
+        "forcefield_base": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
+        "literature_mod_params": "Aduri et al. 2007 JCTC (modrna08 2'-F / 2'-OMe) + Amber/GAFF PS (P-S=1.95 A) + Aib (Cα-dimethyl)",
+        "applied_modifications": {
+          "2prime_F": 4,
+          "2prime_OMe": 17,
+          "phosphorothioate_PS": 4,
+          "aib_ca_dimethyl": 0
+        },
+        "total_modifications_applied": 25,
+        "charge_conservation_drift_e": 0.0,
+        "input_cif_sha256": "8c592c5c8caafd934c4c27d4cd09b097b4a92e6eba2f47129159334b7e57dee9",
+        "output_cif_sha256": "be323d7f06ebd420b51aae36442a45e6ebf3a5e623a6c9e78a66dad2483e2e74",
+        "potential_energy_before_kcal_mol": 17299.38,
+        "potential_energy_after_kcal_mol": -29858.17,
+        "delta_energy_kcal_mol": -47157.55,
+        "heavy_atom_rmsd_a": 0.0594,
+        "elapsed_s": 4.89,
+        "non_metal_steric_clashes_after_lt_2a": 0,
+        "mg_oxygen_coordination_contacts_after": [
+          "A:ASP158.OD1<->M:MG1.MG=1.950A",
+          "A:ASP230.OD2<->M:MG1.MG=1.941A"
+        ],
+        "catalytic_mg_after": {
+          "mg_M_closest_target_P_pos": 12,
+          "mg_M_closest_target_P_dist_a": 4.73,
+          "mg_N_closest_target_P_pos": 8,
+          "mg_N_closest_target_P_dist_a": 10.07,
+          "min_mg_to_target_backbone_a": 4.73
+        }
+      },
+      {
+        "record_id": "PNPLA3-POS12-ESC-SP",
+        "label": "AGO2 + PNPLA3-I148M-POS12-5U (ESC PS-Sp)",
+        "human_target": "PNPLA3",
+        "indication": "MASLD",
+        "modality": "sirna_galnac",
+        "chemistry_summary": "ESC: 4x 2-F + 17x 2-OMe + 4x PS (Sp)",
+        "status": "ok",
+        "engine": "OpenMM_CleanRoom_ModifiedChemistry",
+        "openmm_version": "8.6.1",
+        "platform": "OpenCL",
+        "forcefield_base": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
+        "literature_mod_params": "Aduri et al. 2007 JCTC (modrna08 2'-F / 2'-OMe) + Amber/GAFF PS (P-S=1.95 A) + Aib (Cα-dimethyl)",
+        "applied_modifications": {
+          "2prime_F": 4,
+          "2prime_OMe": 17,
+          "phosphorothioate_PS": 4,
+          "aib_ca_dimethyl": 0
+        },
+        "total_modifications_applied": 25,
+        "charge_conservation_drift_e": 0.0,
+        "input_cif_sha256": "8c592c5c8caafd934c4c27d4cd09b097b4a92e6eba2f47129159334b7e57dee9",
+        "output_cif_sha256": "498bb1245144ab444149c8728e25326b8263bcafd13a46e79027cfe2f3ea764d",
+        "potential_energy_before_kcal_mol": 35454.99,
+        "potential_energy_after_kcal_mol": -29892.05,
+        "delta_energy_kcal_mol": -65347.04,
+        "heavy_atom_rmsd_a": 0.058,
+        "elapsed_s": 4.89,
+        "non_metal_steric_clashes_after_lt_2a": 0,
+        "mg_oxygen_coordination_contacts_after": [
+          "A:ASP158.OD1<->M:MG1.MG=1.951A",
+          "A:ASP230.OD2<->M:MG1.MG=1.944A"
+        ],
+        "catalytic_mg_after": {
+          "mg_M_closest_target_P_pos": 12,
+          "mg_M_closest_target_P_dist_a": 4.74,
+          "mg_N_closest_target_P_pos": 8,
+          "mg_N_closest_target_P_dist_a": 10.07,
+          "min_mg_to_target_backbone_a": 4.74
+        }
+      },
+      {
+        "record_id": "KRAS-G12V-P11-ESC-RP",
+        "label": "AGO2 + KRAS-G12V-P11-5U (ESC PS-Rp)",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "modality": "sirna",
+        "chemistry_summary": "ESC: 4x 2-F + 17x 2-OMe + 4x PS (Rp)",
+        "status": "ok",
+        "engine": "OpenMM_CleanRoom_ModifiedChemistry",
+        "openmm_version": "8.6.1",
+        "platform": "OpenCL",
+        "forcefield_base": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
+        "literature_mod_params": "Aduri et al. 2007 JCTC (modrna08 2'-F / 2'-OMe) + Amber/GAFF PS (P-S=1.95 A) + Aib (Cα-dimethyl)",
+        "applied_modifications": {
+          "2prime_F": 4,
+          "2prime_OMe": 17,
+          "phosphorothioate_PS": 4,
+          "aib_ca_dimethyl": 0
+        },
+        "total_modifications_applied": 25,
+        "charge_conservation_drift_e": 0.0,
+        "input_cif_sha256": "5bd2c186ea961a70be027806f0be75288c059aa0c585b6365300e0381c26477b",
+        "output_cif_sha256": "a85a2c61e2689c14ac8f4b0de22650e3d08cabaaa1ccd3c6d839b5647649aa8e",
+        "potential_energy_before_kcal_mol": -25532.94,
+        "potential_energy_after_kcal_mol": -30042.72,
+        "delta_energy_kcal_mol": -4509.78,
+        "heavy_atom_rmsd_a": 0.0734,
+        "elapsed_s": 5.66,
+        "non_metal_steric_clashes_after_lt_2a": 0,
+        "mg_oxygen_coordination_contacts_after": [],
+        "catalytic_mg_after": {
+          "mg_M_closest_target_P_pos": 13,
+          "mg_M_closest_target_P_dist_a": 5.87,
+          "mg_N_closest_target_P_pos": 11,
+          "mg_N_closest_target_P_dist_a": 8.66,
+          "min_mg_to_target_backbone_a": 5.87
+        }
+      }
+    ],
+    "summary": {
+      "n_modified_complexes_evaluated": 5,
+      "total_chemical_modifications_modeled_3d": 101,
+      "n_zero_non_metal_clashes": 5,
+      "max_charge_drift_e": 0.0,
+      "unconditional_pass_issued": false
+    }
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Modeled 101 explicit 3D chemical modifications (2'-F, 2'-OMe, chiral Rp/Sp PS, Aib2) across 5 real Boltz-2 complexes in OpenMM GPU (0 non-metal clashes in 5/5, max charge drift=0.0 e). United-CH3 representation used for 2'-OMe/Aib; full lipid C18 tail dynamics and Gate G7 assays remain mandatory.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Clean-room 3D modified-chemistry OpenMM evaluation (`synthetic_pilot=False`): strictly `predicted` (`uncalibrated_pending_wp02`), never replaces experimental SPR/cryo-EM or Gate G7."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "8bd76d91962764401ba28e464f7fcb4c2e62807d91f89603a702c4af3f47d2ac"
+}
