@@ -123,6 +123,7 @@ def test_interspecies_scaling_and_deterministic_sensitivity_uncertainty() -> Non
     assert lo <= med <= hi
 
 
+@pytest.mark.needs_cli("admetcraft-cli")
 def test_admetcraft_hard_blocked_on_peptides_and_scoped_for_small_mol_components() -> None:
     # Hard block on peptide PK
     with pytest.raises(ExcludedModelError):

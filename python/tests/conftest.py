@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,21 @@ RUST_BIN = REPO_ROOT / "target" / "debug" / "craftbio-pnt"
 
 if str(PYTHON_DIR) not in sys.path:
     sys.path.insert(0, str(PYTHON_DIR))
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    config.addinivalue_line(
+        "markers",
+        "needs_cli(*names): needs these companion CraftBio CLIs on PATH; skipped with a reason where they are absent "
+        "(the public CI has none of them), so run the suite with all of them installed before every release.",
+    )
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    for mark in item.iter_markers("needs_cli"):
+        missing = [name for name in mark.args if shutil.which(name) is None]
+        if missing:
+            pytest.skip(f"{', '.join(missing)} not installed in minimal CI")
 
 
 def _load_example(filename: str) -> dict[str, Any]:

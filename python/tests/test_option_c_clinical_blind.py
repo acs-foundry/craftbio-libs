@@ -6,6 +6,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from craftbio_bench.option_c_clinical_blind import (
     build_clinical_retrospective_panel,
     default_option_c_dir,
@@ -77,6 +79,7 @@ def test_option_c_v1_frozen_blind_baseline_preserved_verbatim() -> None:
     assert len(payload["false_positive_diagnoses"]) == 0
 
 
+@pytest.mark.needs_cli("genecraft-cli", "biomolcraft-cli")
 def test_option_c_v2_post_fix_deterministic_and_honest_delta(tmp_path: Path) -> None:
     """Post-fix v2 comparative retest is deterministic, explicitly labeled non-blind, and improves peptide recall cleanly."""
     out_dir = default_option_c_dir()

@@ -77,6 +77,7 @@ def test_committed_baseline_and_prospective_ledgers_verify_in_python_and_rust() 
         assert py_prosp.final_chain_sha256 in r_prosp.stdout
 
 
+@pytest.mark.needs_cli("genecraft-cli", "biomolcraft-cli")
 def test_harness_is_bit_for_bit_reproducible_same_seed(tmp_path: Path) -> None:
     """Running the full baseline config twice with the same seed yields identical canonical hashes."""
     # Use a compact 2-track subset (1 peptide + 1 nucleic) pointing to real manifest for fast CI runtime
