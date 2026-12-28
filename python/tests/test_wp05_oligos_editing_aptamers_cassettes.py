@@ -15,6 +15,7 @@ from craftbio_rna.oligo_editing_designer import (
 )
 
 
+@pytest.mark.needs_cli("seqcraft-cli", "biomolcraft-cli")
 def test_positional_oligo_chemistry_patterns_and_turner2004_duplex() -> None:
     res = design_positional_oligos(
         target="PNPLA3",
@@ -51,6 +52,7 @@ def test_positional_oligo_chemistry_patterns_and_turner2004_duplex() -> None:
     assert any(d["is_negative_control"] for d in res["designs"])
 
 
+@pytest.mark.needs_cli("seqcraft-cli")
 def test_somatic_editing_library_bystander_pbs_rtt_and_somatic_only_guard() -> None:
     res = design_somatic_editing_library(
         target="PNPLA3",

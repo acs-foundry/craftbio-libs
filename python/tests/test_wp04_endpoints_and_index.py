@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from craftbio_develop.nucleic_endpoints import assess_nucleic_candidate
 from craftbio_develop.offtarget_index import Grch38OffTargetIndex, default_47gene_fasta
 from craftbio_develop.peptide_endpoints import (
@@ -35,6 +37,7 @@ def test_biomolcraft_hla_drb1_tepitope_peptide_ad_and_self_tolerance() -> None:
     assert mod_pep["ad_status"] == "borderline"
 
 
+@pytest.mark.needs_cli("genecraft-cli")
 def test_peptide_hemolytic_stress_control_fails_g4_and_mhci_is_not_evaluated() -> None:
     hemolytic_cand = {
         "id": "PEP-HEM-FAIL",
