@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://craftbio.acs-foundry.org/schemas/pnt/v1.3/sop_equipment_registry.schema.json",
+  "version": "1.3.0",
+  "title": "SopEquipmentRegistry",
+  "description": "Read-only compiled registry of SOP markdown descriptors and laboratory equipment availability. Strictly descriptor-only; purchasing and equipment booking are disabled.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version",
+    "descriptor_only",
+    "in_silico_only",
+    "purchasing_enabled",
+    "sources_sha256",
+    "inventory_sha256",
+    "sops",
+    "ignored",
+    "equipment"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "craftbio-sop-registry/1.3"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "descriptor_only": {
+      "const": true
+    },
+    "in_silico_only": {
+      "const": true
+    },
+    "purchasing_enabled": {
+      "const": false
+    },
+    "sources_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inventory_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "estado",
+          "modelo",
+          "equipos",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(SOP|PNT)-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3,}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "type": "string",
+            "enum": ["borrador", "revision", "validado", "obsoleto"]
+          },
+          "modelo": {
+            "type": "string"
+          },
+          "equipos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "ignored": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "reason"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "equipo", "estado", "available"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "equipo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "type": "string"
+          },
+          "available": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
