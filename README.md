@@ -1,4 +1,4 @@
-# CraftBio Shared Libraries (`craftbio-libs` v2.5.0)
+# CraftBio Shared Libraries (`craftbio-libs` v2.6.0)
 
 Shared pure-Rust bio-chemical foundation libraries for the **CraftBio** suite (`BiomolCraft`, `ChemCraft`, `AdmetCraft`, `DockCraft`, `SeqCraft`, `PathCraft`, `GeneCraft`), aligned with [storytold/craft-libs](https://github.com/storytold/craft-libs) and [storytold/craft-contrib](https://github.com/storytold/craft-contrib).
 
