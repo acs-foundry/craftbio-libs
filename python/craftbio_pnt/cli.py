@@ -8,6 +8,11 @@ import sys
 from pathlib import Path
 
 from craftbio_pnt.ledger import append_ledger_entry, verify_ledger_file
+from craftbio_pnt.sop_registry import (
+    check_protocol_pnt,
+    compile_registry,
+    write_registry,
+)
 from craftbio_pnt.schemas import (
     LEDGER_SCHEMA_VERSION,
     PNT_SCHEMA_SEMVER,
@@ -137,6 +142,71 @@ def _cmd_schemas(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sop_compile(args: argparse.Namespace) -> int:
+    try:
+        registry = compile_registry(Path(args.protocols_dir), Path(args.inventory_path))
+        out_path = write_registry(registry, Path(args.out))
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "out": str(out_path),
+                    "schema_version": registry["schema_version"],
+                    "sops_count": len(registry["sops"]),
+                    "ignored_count": len(registry["ignored"]),
+                    "equipment_count": len(registry["equipment"]),
+                    "sources_sha256": registry["sources_sha256"],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+    else:
+        print(
+            f"OK sop-compile wrote '{out_path}' (sops={len(registry['sops'])}, "
+            f"ignored={len(registry['ignored'])}, equipment={len(registry['equipment'])}, "
+            f"sources_sha256={registry['sources_sha256']})"
+        )
+    return 0
+
+
+def _cmd_sop_check(args: argparse.Namespace) -> int:
+    try:
+        pnt_path = Path(args.pnt_file)
+        pnt = json.loads(read_text_bounded(pnt_path))
+        registry = compile_registry(Path(args.protocols_dir), Path(args.inventory_path))
+        report = check_protocol_pnt(pnt, registry, strict=bool(args.strict))
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    elif report["ok"]:
+        print(
+            f"OK [sop-check] '{args.pnt_file}' sop={report['sop_id']} ({report['sop_status']}) "
+            f"equipment_status={report['equipment_status']}"
+        )
+        for warn in report["warnings"]:
+            print(f"  WARNING: {warn}", file=sys.stderr)
+    else:
+        print(
+            f"FAILED [sop-check] '{args.pnt_file}' sop={report['sop_id']} ({report['sop_status']}) "
+            f"equipment_status={report['equipment_status']}:",
+            file=sys.stderr,
+        )
+        for err in report["errors"]:
+            print(f"  - {err}", file=sys.stderr)
+        for warn in report["warnings"]:
+            print(f"  WARNING: {warn}", file=sys.stderr)
+    return 0 if report["ok"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="craftbio-pnt",
@@ -186,6 +256,27 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sch = sub.add_parser("schemas", help="List available versioned WP-01 schemas")
     p_sch.set_defaults(func=_cmd_schemas)
+
+    p_sc = sub.add_parser(
+        "sop-compile",
+        help="Compile read-only SOP markdown descriptors and equipment inventory into a JSON registry",
+    )
+    p_sc.add_argument("--protocols-dir", required=True, help="Directory containing SOP markdown files")
+    p_sc.add_argument("--inventory-path", required=True, help="Equipment inventory (.xlsx or .csv)")
+    p_sc.add_argument("--out", required=True, help="Output JSON path (must lie outside the git repository)")
+    p_sc.add_argument("--json", action="store_true", help="Emit structured JSON summary")
+    p_sc.set_defaults(func=_cmd_sop_compile)
+
+    p_chk = sub.add_parser(
+        "sop-check",
+        help="Cross-check a ProtocolPNT against SOP validity and laboratory equipment availability",
+    )
+    p_chk.add_argument("pnt_file", help="Path to ProtocolPNT JSON file")
+    p_chk.add_argument("--protocols-dir", required=True, help="Directory containing SOP markdown files")
+    p_chk.add_argument("--inventory-path", required=True, help="Equipment inventory (.xlsx or .csv)")
+    p_chk.add_argument("--strict", action="store_true", help="Fail on obsolete SOP or unavailable/missing equipment")
+    p_chk.add_argument("--json", action="store_true", help="Emit structured JSON report")
+    p_chk.set_defaults(func=_cmd_sop_check)
 
     return parser
 

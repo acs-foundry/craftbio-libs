@@ -1,0 +1,56 @@
+{
+  "schema_version": "craftbio-pnt/1.0",
+  "id": "SOP-BIO-MET-001",
+  "title": "Synthetic Pilot ProtocolPNT for SOP and Equipment Cross-Check",
+  "version": "1.0.0",
+  "indication": "MASLD",
+  "human_target": "PNPLA3",
+  "modality": "sirna_galnac",
+  "status": "validado",
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Scope Verification",
+      "instruction": "Confirm allowlisted human target PNPLA3 in MASLD and descriptor-only execution mode.",
+      "critical_control_point": true,
+      "expected_output": "Scope check summary."
+    }
+  ],
+  "parameters": {
+    "assay_temperature_c": {
+      "value": 25,
+      "unit": "C"
+    }
+  },
+  "responsible": "Synthetic Assay Reviewer",
+  "equipment": [
+    "eq-001",
+    "  Centrifuga Refrigerada  "
+  ],
+  "success_criteria": [
+    {
+      "metric": "Equipment readiness",
+      "threshold": "100% available",
+      "unit": "percent",
+      "action_on_failure": "Block before execution and log unavailability."
+    }
+  ],
+  "gate_ref": "G4",
+  "provenance": {
+    "author": "Synthetic Test Suite",
+    "date": "2026-12-29T10:00:00Z",
+    "source": "synthetic_fixture:sop_equipment_registry",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tool": "craftbio-pnt",
+    "tool_version": "1.0.0"
+  },
+  "scope_flags": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "human_approval_required": true,
+    "somatic_only": false,
+    "privacy_tier": "synthetic",
+    "compliance_gate_status": "allowed"
+  },
+  "synthetic_pilot": true
+}
