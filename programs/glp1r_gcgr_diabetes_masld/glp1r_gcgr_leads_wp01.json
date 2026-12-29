@@ -1,0 +1,396 @@
+{
+  "schema_version": "craftbio-glp1r-gcgr-leads/1.0",
+  "generated_at": "2026-12-29T10:30:00Z",
+  "synthetic_pilot": false,
+  "n_leads": 4,
+  "candidates": [
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "DUAL-GG-08",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "HAQGTFTSDYEEYEEAKQAQEFAEWLEAG",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "backbone": "Aib2 DPP-4-resistant helical peptide with i,i+4 salt-bridge stabilization",
+        "conjugate": "Lys17/Lys20 gammaGlu-2xOEG-C18-diacid reversible HSA albumin binder",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "Aib2",
+          "C18-diacid",
+          "gammaGlu-2xOEG",
+          "C_term_amide"
+        ]
+      },
+      "mechanism": "Dual Class B GPCR agonist targeting pancreatic GLP1R (glycemic control/insulinotropic) and hepatic GCGR (MASLD/MASH steatosis clearance & energy expenditure), engineered for reduced HLA-DRB1/MHC-I ADA risk",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Subcutaneous once-weekly aqueous depot formulation leveraging reversible HSA binding (C18-diacid) for systemic GLP1R and first-pass/portal hepatic GCGR dual exposure"
+      },
+      "TPP": {
+        "id": "TPP-DUAL-GG-08",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Human GLP1R cAMP EC50 <= 100 pM AND human GCGR cAMP EC50 <= 500 pM (1:1 to 1:5 dual ratio)",
+        "selectivity_target": "Reduced HLA-DRB1/MHC-I T-cell epitope liability vs Tirzepatide/Survodutide; zero Met/Asp-Ser/Asn chemical liabilities",
+        "safety_margin_target": "Non-hemolytic (<5% at 100 uM), stable in human plasma (>=85% at 24 h), acceptable GI/cardiovascular tolerability"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-GLP1R-INIT-DUAL-GG-08",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "predicted",
+          "value": 0.5117,
+          "unit": "track2a_hla_drb1_low_immuno_prob",
+          "source": "Track 2A IEDB HLA-DRB1 + B0 MHC-I + B2 HAPPENN multi-endpoint screen",
+          "tool": "craftbio_develop.glp1r_gcgr_program",
+          "tool_version": "1.0.0",
+          "sha256": "7614de51191212fbfe668e99ab47ba7f60239bb5356a834deac20d41d1875ec6",
+          "date": "2026-12-29T10:30:00Z",
+          "interpretation": "Track2A HLA-DRB1=0.5117 (pass), B0 MHC-I=0.6555 (pass), B2 HAPPENN=0.8415, 0 chemical liabilities.",
+          "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Immunogenicity (HLA-DRB1, MHC-I), hemolysis (HAPPENN), and PBPK t1/2 evaluated with promoted empirical calibrators; dual GLP1R/GCGR cAMP EC50 potency ratio and ex vivo human PBMC ADA reduction require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 human GLP1R-CHO and GCGR-CHO cAMP EC50 dual potency ratio",
+          "Gate G7 20-donor human PBMC/MAPPs ex vivo immunogenicity vs Tirzepatide/Survodutide",
+          "Gate G7 human plasma LC-MS stability and HSA SPR Kd"
+        ]
+      },
+      "next_action": {
+        "action": "Advance DUAL-GG-08 to Gate G5 Boltz-2 dual-receptor (GLP1R & GCGR) 3D co-folding and Gate G7 Tier-1 cAMP assay",
+        "falsification_criterion": "FAIL if GLP1R EC50 > 100 pM, GCGR EC50 > 500 pM, or PBMC responder index fails to beat Tirzepatide",
+        "target_gate": "G7",
+        "owner": "CraftBio Metabolic Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+        "date": "2026-12-29T10:30:00Z",
+        "source": "Ensembl GRCh38 ENST00000373256.5 (GLP1R) + ENST00000400723.8 (GCGR)",
+        "sha256": "7614de51191212fbfe668e99ab47ba7f60239bb5356a834deac20d41d1875ec6",
+        "tool": "craftbio_develop.glp1r_gcgr_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Dual GLP1R/GCGR agonist candidate (Anionic solubility & HLA-DRB1/MHC-I suppression design); secondary indication MASLD / target GCGR."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "DUAL-GG-29",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "HAQGTFTSDYEQQEEAKEAQEFQAWLLEG",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "backbone": "Aib2 DPP-4-resistant helical peptide with i,i+4 salt-bridge stabilization",
+        "conjugate": "Lys17/Lys20 gammaGlu-2xOEG-C18-diacid reversible HSA albumin binder",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "Aib2",
+          "C18-diacid",
+          "gammaGlu-2xOEG",
+          "C_term_amide"
+        ]
+      },
+      "mechanism": "Dual Class B GPCR agonist targeting pancreatic GLP1R (glycemic control/insulinotropic) and hepatic GCGR (MASLD/MASH steatosis clearance & energy expenditure), engineered for reduced HLA-DRB1/MHC-I ADA risk",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Subcutaneous once-weekly aqueous depot formulation leveraging reversible HSA binding (C18-diacid) for systemic GLP1R and first-pass/portal hepatic GCGR dual exposure"
+      },
+      "TPP": {
+        "id": "TPP-DUAL-GG-29",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Human GLP1R cAMP EC50 <= 100 pM AND human GCGR cAMP EC50 <= 500 pM (1:1 to 1:5 dual ratio)",
+        "selectivity_target": "Reduced HLA-DRB1/MHC-I T-cell epitope liability vs Tirzepatide/Survodutide; zero Met/Asp-Ser/Asn chemical liabilities",
+        "safety_margin_target": "Non-hemolytic (<5% at 100 uM), stable in human plasma (>=85% at 24 h), acceptable GI/cardiovascular tolerability"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-GLP1R-INIT-DUAL-GG-29",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "predicted",
+          "value": 0.4007,
+          "unit": "track2a_hla_drb1_low_immuno_prob",
+          "source": "Track 2A IEDB HLA-DRB1 + B0 MHC-I + B2 HAPPENN multi-endpoint screen",
+          "tool": "craftbio_develop.glp1r_gcgr_program",
+          "tool_version": "1.0.0",
+          "sha256": "3ad843f796118498f8864ead51eba766ceab411648c651f2963886cd2c091227",
+          "date": "2026-12-29T10:30:00Z",
+          "interpretation": "Track2A HLA-DRB1=0.4007 (pass), B0 MHC-I=0.7089 (pass), B2 HAPPENN=0.8559, 0 chemical liabilities.",
+          "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Immunogenicity (HLA-DRB1, MHC-I), hemolysis (HAPPENN), and PBPK t1/2 evaluated with promoted empirical calibrators; dual GLP1R/GCGR cAMP EC50 potency ratio and ex vivo human PBMC ADA reduction require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 human GLP1R-CHO and GCGR-CHO cAMP EC50 dual potency ratio",
+          "Gate G7 20-donor human PBMC/MAPPs ex vivo immunogenicity vs Tirzepatide/Survodutide",
+          "Gate G7 human plasma LC-MS stability and HSA SPR Kd"
+        ]
+      },
+      "next_action": {
+        "action": "Advance DUAL-GG-29 to Gate G5 Boltz-2 dual-receptor (GLP1R & GCGR) 3D co-folding and Gate G7 Tier-1 cAMP assay",
+        "falsification_criterion": "FAIL if GLP1R EC50 > 100 pM, GCGR EC50 > 500 pM, or PBMC responder index fails to beat Tirzepatide",
+        "target_gate": "G7",
+        "owner": "CraftBio Metabolic Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+        "date": "2026-12-29T10:30:00Z",
+        "source": "Ensembl GRCh38 ENST00000373256.5 (GLP1R) + ENST00000400723.8 (GCGR)",
+        "sha256": "3ad843f796118498f8864ead51eba766ceab411648c651f2963886cd2c091227",
+        "tool": "craftbio_develop.glp1r_gcgr_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Dual GLP1R/GCGR agonist candidate (Max-de-immunization 29-aa dual agonist (R17K-C18)); secondary indication MASLD / target GCGR."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "DUAL-GG-18",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "HAQGTFTSDYSEQEEAKQAQEFAEWLEGGGPSS",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "backbone": "Aib2 DPP-4-resistant helical peptide with i,i+4 salt-bridge stabilization",
+        "conjugate": "Lys17/Lys20 gammaGlu-2xOEG-C18-diacid reversible HSA albumin binder",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "Aib2",
+          "C18-diacid",
+          "gammaGlu-2xOEG",
+          "C_term_amide"
+        ]
+      },
+      "mechanism": "Dual Class B GPCR agonist targeting pancreatic GLP1R (glycemic control/insulinotropic) and hepatic GCGR (MASLD/MASH steatosis clearance & energy expenditure), engineered for reduced HLA-DRB1/MHC-I ADA risk",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Subcutaneous once-weekly aqueous depot formulation leveraging reversible HSA binding (C18-diacid) for systemic GLP1R and first-pass/portal hepatic GCGR dual exposure"
+      },
+      "TPP": {
+        "id": "TPP-DUAL-GG-18",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Human GLP1R cAMP EC50 <= 100 pM AND human GCGR cAMP EC50 <= 500 pM (1:1 to 1:5 dual ratio)",
+        "selectivity_target": "Reduced HLA-DRB1/MHC-I T-cell epitope liability vs Tirzepatide/Survodutide; zero Met/Asp-Ser/Asn chemical liabilities",
+        "safety_margin_target": "Non-hemolytic (<5% at 100 uM), stable in human plasma (>=85% at 24 h), acceptable GI/cardiovascular tolerability"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-GLP1R-INIT-DUAL-GG-18",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "predicted",
+          "value": 0.4445,
+          "unit": "track2a_hla_drb1_low_immuno_prob",
+          "source": "Track 2A IEDB HLA-DRB1 + B0 MHC-I + B2 HAPPENN multi-endpoint screen",
+          "tool": "craftbio_develop.glp1r_gcgr_program",
+          "tool_version": "1.0.0",
+          "sha256": "e04d10f3bdc83700a49287884c7dde793df44236d0e1d5e0f5fc7ea0b0653ccc",
+          "date": "2026-12-29T10:30:00Z",
+          "interpretation": "Track2A HLA-DRB1=0.4445 (pass), B0 MHC-I=0.6555 (pass), B2 HAPPENN=0.8201, 0 chemical liabilities.",
+          "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Immunogenicity (HLA-DRB1, MHC-I), hemolysis (HAPPENN), and PBPK t1/2 evaluated with promoted empirical calibrators; dual GLP1R/GCGR cAMP EC50 potency ratio and ex vivo human PBMC ADA reduction require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 human GLP1R-CHO and GCGR-CHO cAMP EC50 dual potency ratio",
+          "Gate G7 20-donor human PBMC/MAPPs ex vivo immunogenicity vs Tirzepatide/Survodutide",
+          "Gate G7 human plasma LC-MS stability and HSA SPR Kd"
+        ]
+      },
+      "next_action": {
+        "action": "Advance DUAL-GG-18 to Gate G5 Boltz-2 dual-receptor (GLP1R & GCGR) 3D co-folding and Gate G7 Tier-1 cAMP assay",
+        "falsification_criterion": "FAIL if GLP1R EC50 > 100 pM, GCGR EC50 > 500 pM, or PBMC responder index fails to beat Tirzepatide",
+        "target_gate": "G7",
+        "owner": "CraftBio Metabolic Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+        "date": "2026-12-29T10:30:00Z",
+        "source": "Ensembl GRCh38 ENST00000373256.5 (GLP1R) + ENST00000400723.8 (GCGR)",
+        "sha256": "e04d10f3bdc83700a49287884c7dde793df44236d0e1d5e0f5fc7ea0b0653ccc",
+        "tool": "craftbio_develop.glp1r_gcgr_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Dual GLP1R/GCGR agonist candidate (33-aa de-immunized C-capped dual agonist); secondary indication MASLD / target GCGR."
+    },
+    {
+      "schema_version": "craftbio-pnt/1.0",
+      "id": "DUAL-GG-12",
+      "indication": "diabetes",
+      "human_target": "GLP1R",
+      "modality": "peptide_lipopeptide",
+      "sequence_or_structure": "HAQGTFTSDYSEQEEAAKAKEFAEWLAGG",
+      "sequence_representation": "amino_acid",
+      "modifications_chemistry": {
+        "summary": "Aib2 (DPP-4 resistant), Lys20(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "backbone": "Aib2 DPP-4-resistant helical peptide with i,i+4 salt-bridge stabilization",
+        "conjugate": "Lys17/Lys20 gammaGlu-2xOEG-C18-diacid reversible HSA albumin binder",
+        "termini_or_cap": "C-terminal amide (-NH2)",
+        "modifications": [
+          "Aib2",
+          "C18-diacid",
+          "gammaGlu-2xOEG",
+          "C_term_amide"
+        ]
+      },
+      "mechanism": "Dual Class B GPCR agonist targeting pancreatic GLP1R (glycemic control/insulinotropic) and hepatic GCGR (MASLD/MASH steatosis clearance & energy expenditure), engineered for reduced HLA-DRB1/MHC-I ADA risk",
+      "delivery": {
+        "system": "other_therapeutic_delivery",
+        "route": "subcutaneous",
+        "target_tissue": "pancreas",
+        "formulation_notes": "Subcutaneous once-weekly aqueous depot formulation leveraging reversible HSA binding (C18-diacid) for systemic GLP1R and first-pass/portal hepatic GCGR dual exposure"
+      },
+      "TPP": {
+        "id": "TPP-DUAL-GG-12",
+        "target_indication": "diabetes",
+        "route_of_administration": "subcutaneous",
+        "dosing_frequency": "once_weekly",
+        "potency_target": "Human GLP1R cAMP EC50 <= 100 pM AND human GCGR cAMP EC50 <= 500 pM (1:1 to 1:5 dual ratio)",
+        "selectivity_target": "Reduced HLA-DRB1/MHC-I T-cell epitope liability vs Tirzepatide/Survodutide; zero Met/Asp-Ser/Asn chemical liabilities",
+        "safety_margin_target": "Non-hemolytic (<5% at 100 uM), stable in human plasma (>=85% at 24 h), acceptable GI/cardiovascular tolerability"
+      },
+      "stage": "stage_4",
+      "gate_ref": "G4",
+      "evidence": [
+        {
+          "schema_version": "craftbio-pnt/1.0",
+          "id": "EV-GLP1R-INIT-DUAL-GG-12",
+          "indication": "diabetes",
+          "human_target": "GLP1R",
+          "type": "predicted",
+          "value": 0.4445,
+          "unit": "track2a_hla_drb1_low_immuno_prob",
+          "source": "Track 2A IEDB HLA-DRB1 + B0 MHC-I + B2 HAPPENN multi-endpoint screen",
+          "tool": "craftbio_develop.glp1r_gcgr_program",
+          "tool_version": "1.0.0",
+          "sha256": "98668fa093928d428f07695bbedc51d02c0f44fbe7a24a7d225fefd4ef112237",
+          "date": "2026-12-29T10:30:00Z",
+          "interpretation": "Track2A HLA-DRB1=0.4445 (pass), B0 MHC-I=0.5373 (pass), B2 HAPPENN=0.8058, 0 chemical liabilities.",
+          "model_card_ref": "MC-TRACK2A-IEDB-HLA-DRB1",
+          "gate_ref": "G4",
+          "is_negative_result": false,
+          "provenance_author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+          "synthetic_pilot": false
+        }
+      ],
+      "uncertainty": {
+        "level": "moderate",
+        "applicability_domain_status": "borderline",
+        "abstention_recommended": false,
+        "summary": "Immunogenicity (HLA-DRB1, MHC-I), hemolysis (HAPPENN), and PBPK t1/2 evaluated with promoted empirical calibrators; dual GLP1R/GCGR cAMP EC50 potency ratio and ex vivo human PBMC ADA reduction require Gate G7 wet-lab validation.",
+        "missing_data": [
+          "Gate G7 human GLP1R-CHO and GCGR-CHO cAMP EC50 dual potency ratio",
+          "Gate G7 20-donor human PBMC/MAPPs ex vivo immunogenicity vs Tirzepatide/Survodutide",
+          "Gate G7 human plasma LC-MS stability and HSA SPR Kd"
+        ]
+      },
+      "next_action": {
+        "action": "Advance DUAL-GG-12 to Gate G5 Boltz-2 dual-receptor (GLP1R & GCGR) 3D co-folding and Gate G7 Tier-1 cAMP assay",
+        "falsification_criterion": "FAIL if GLP1R EC50 > 100 pM, GCGR EC50 > 500 pM, or PBMC responder index fails to beat Tirzepatide",
+        "target_gate": "G7",
+        "owner": "CraftBio Metabolic Pre-G7 Program"
+      },
+      "scope_flags": {
+        "in_silico_only": true,
+        "descriptor_only": true,
+        "human_target_confirmed": true,
+        "human_approval_required": true,
+        "somatic_only": true,
+        "privacy_tier": "public_only",
+        "compliance_gate_status": "pending"
+      },
+      "provenance": {
+        "author": "CraftBio GLP1R/GCGR Dual-Agonist Program",
+        "date": "2026-12-29T10:30:00Z",
+        "source": "Ensembl GRCh38 ENST00000373256.5 (GLP1R) + ENST00000400723.8 (GCGR)",
+        "sha256": "98668fa093928d428f07695bbedc51d02c0f44fbe7a24a7d225fefd4ef112237",
+        "tool": "craftbio_develop.glp1r_gcgr_program",
+        "tool_version": "1.0.0"
+      },
+      "synthetic_pilot": false,
+      "notes": "Dual GLP1R/GCGR agonist candidate (Compact GLP1R/GCGR chimera with full oxidation/isomerization/deamidation removal); secondary indication MASLD / target GCGR."
+    }
+  ]
+}

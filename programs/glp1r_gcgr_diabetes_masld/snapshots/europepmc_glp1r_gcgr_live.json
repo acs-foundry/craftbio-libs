@@ -1,0 +1,278 @@
+{
+  "source": "EuropePMC REST API (live snapshot)",
+  "fetched_at": "2026-12-29T10:25:00Z",
+  "hit_count_total": 930,
+  "n_top_records_saved": 30,
+  "articles": [
+    {
+      "pmid": "39289339",
+      "pmcid": "PMC11408715",
+      "doi": "10.1038/s41392-024-01931-z",
+      "title": "Glucagon-like peptide-1 receptor: mechanisms and advances in therapy.",
+      "journal": "Signal Transduct Target Ther",
+      "pub_year": "2024",
+      "cited_by_count": 916
+    },
+    {
+      "pmid": "34815532",
+      "pmcid": "PMC8609996",
+      "doi": "10.1038/s41573-021-00337-8",
+      "title": "Anti-obesity drug discovery: advances and challenges.",
+      "journal": "Nat Rev Drug Discov",
+      "pub_year": "2022",
+      "cited_by_count": 731
+    },
+    {
+      "pmid": "35773269",
+      "pmcid": "PMC9247101",
+      "doi": "10.1038/s41392-022-01070-3",
+      "title": "Targeting fibrosis, mechanisms and cilinical trials.",
+      "journal": "Signal Transduct Target Ther",
+      "pub_year": "2022",
+      "cited_by_count": 516
+    },
+    {
+      "pmid": "38847460",
+      "pmcid": null,
+      "doi": "10.1056/nejmoa2401755",
+      "title": "A Phase 2 Randomized Trial of Survodutide in MASH and Fibrosis.",
+      "journal": "N Engl J Med",
+      "pub_year": "2024",
+      "cited_by_count": 489
+    },
+    {
+      "pmid": "39353925",
+      "pmcid": "PMC11445387",
+      "doi": "10.1038/s41392-024-01951-9",
+      "title": "Type 2 diabetes mellitus in adults: pathogenesis, prevention and therapy.",
+      "journal": "Signal Transduct Target Ther",
+      "pub_year": "2024",
+      "cited_by_count": 475
+    },
+    {
+      "pmid": "38286487",
+      "pmcid": "PMC10823535",
+      "doi": "10.1136/bmj-2023-076410",
+      "title": "Comparative effectiveness of GLP-1 receptor agonists on glycaemic control, body weight, and lipid profile for type 2 diabetes: systematic review and network meta-analysis.",
+      "journal": "BMJ",
+      "pub_year": "2024",
+      "cited_by_count": 449
+    },
+    {
+      "pmid": "34626851",
+      "pmcid": "PMC8859548",
+      "doi": "10.1016/j.molmet.2021.101351",
+      "title": "GLP-1 physiology informs the pharmacotherapy of obesity.",
+      "journal": "Mol Metab",
+      "pub_year": "2022",
+      "cited_by_count": 439
+    },
+    {
+      "pmid": "38339160",
+      "pmcid": "PMC10855901",
+      "doi": "10.3390/ijms25031882",
+      "title": "The Role of Obesity in Type 2 Diabetes Mellitus-An Overview.",
+      "journal": "Int J Mol Sci",
+      "pub_year": "2024",
+      "cited_by_count": 349
+    },
+    {
+      "pmid": "36031641",
+      "pmcid": "PMC9420733",
+      "doi": "10.1038/s41392-022-01149-x",
+      "title": "Signaling pathways in obesity: mechanisms and therapeutic interventions.",
+      "journal": "Signal Transduct Target Ther",
+      "pub_year": "2022",
+      "cited_by_count": 325
+    },
+    {
+      "pmid": "35963848",
+      "pmcid": "PMC9376100",
+      "doi": "10.1038/s41392-022-01119-3",
+      "title": "Targeted therapeutics and novel signaling pathways in non-alcohol-associated fatty liver/steatohepatitis (NAFL/NASH).",
+      "journal": "Signal Transduct Target Ther",
+      "pub_year": "2022",
+      "cited_by_count": 296
+    },
+    {
+      "pmid": "38843460",
+      "pmcid": null,
+      "doi": "10.2337/dci24-0003",
+      "title": "Efficacy and Safety of GLP-1 Medicines for Type 2 Diabetes and Obesity.",
+      "journal": "Diabetes Care",
+      "pub_year": "2024",
+      "cited_by_count": 292
+    },
+    {
+      "pmid": "37061196",
+      "pmcid": "PMC12164378",
+      "doi": "10.1016/j.jhep.2023.03.038",
+      "title": "An integrated view of anti-inflammatory and antifibrotic targets for the treatment of NASH.",
+      "journal": "J Hepatol",
+      "pub_year": "2023",
+      "cited_by_count": 282
+    },
+    {
+      "pmid": "38858523",
+      "pmcid": "PMC11271400",
+      "doi": "10.1038/s41591-024-03018-2",
+      "title": "Triple hormone receptor agonist retatrutide for metabolic dysfunction-associated steatotic liver disease: a randomized phase 2a trial.",
+      "journal": "Nat Med",
+      "pub_year": "2024",
+      "cited_by_count": 276
+    },
+    {
+      "pmid": "34016612",
+      "pmcid": "PMC8247525",
+      "doi": "10.2337/dc20-2151",
+      "title": "Effects of Cotadutide on Metabolic and Hepatic Parameters in Adults With Overweight or Obesity and Type 2 Diabetes: A 54-Week Randomized Phase 2b Study.",
+      "journal": "Diabetes Care",
+      "pub_year": "2021",
+      "cited_by_count": 258
+    },
+    {
+      "pmid": "32987188",
+      "pmcid": "PMC8085566",
+      "doi": "10.1016/j.molmet.2020.101090",
+      "title": "Glucagon-like peptide-1 receptor co-agonists for treating metabolic disease.",
+      "journal": "Mol Metab",
+      "pub_year": "2021",
+      "cited_by_count": 251
+    },
+    {
+      "pmid": "38302593",
+      "pmcid": "PMC11971045",
+      "doi": "10.1038/s41366-024-01473-y",
+      "title": "What is the pipeline for future medications for obesity?",
+      "journal": "Int J Obes (Lond)",
+      "pub_year": "2025",
+      "cited_by_count": 238
+    },
+    {
+      "pmid": "32478287",
+      "pmcid": "PMC7258337",
+      "doi": "10.1038/s42255-020-0209-6",
+      "title": "Resolution of NASH and hepatic fibrosis by the GLP-1R/GcgR dual-agonist Cotadutide via modulating mitochondrial function and lipogenesis.",
+      "journal": "Nat Metab",
+      "pub_year": "2020",
+      "cited_by_count": 238
+    },
+    {
+      "pmid": "29945727",
+      "pmcid": null,
+      "doi": "10.1016/s0140-6736(18)30726-8",
+      "title": "MEDI0382, a GLP-1 and glucagon receptor dual agonist, in obese or overweight patients with type 2 diabetes: a randomised, controlled, double-blind, ascending dose and phase 2a study.",
+      "journal": "Lancet",
+      "pub_year": "2018",
+      "cited_by_count": 235
+    },
+    {
+      "pmid": "33410104",
+      "pmcid": "PMC7787121",
+      "doi": "10.1007/s13679-020-00422-w",
+      "title": "Long-Term Efficacy and Safety of Anti-Obesity Treatment: Where Do We Stand?",
+      "journal": "Curr Obes Rep",
+      "pub_year": "2021",
+      "cited_by_count": 229
+    },
+    {
+      "pmid": "39059357",
+      "pmcid": "PMC11299851",
+      "doi": "10.1016/j.cell.2024.06.029",
+      "title": "Diabetes mellitus-Progress and opportunities in the evolving epidemic.",
+      "journal": "Cell",
+      "pub_year": "2024",
+      "cited_by_count": 226
+    },
+    {
+      "pmid": "36675217",
+      "pmcid": "PMC9865319",
+      "doi": "10.3390/ijms24021703",
+      "title": "GLP-1 Receptor Agonists in Non-Alcoholic Fatty Liver Disease: Current Evidence and Future Perspectives.",
+      "journal": "Int J Mol Sci",
+      "pub_year": "2023",
+      "cited_by_count": 218
+    },
+    {
+      "pmid": "39651988",
+      "pmcid": "PMC11635044",
+      "doi": "10.2337/dc25-s004",
+      "title": "4. Comprehensive Medical Evaluation and Assessment of Comorbidities: Standards of Care in Diabetes-2025.",
+      "journal": "Diabetes Care",
+      "pub_year": "2025",
+      "cited_by_count": 216
+    },
+    {
+      "pmid": "27377054",
+      "pmcid": "PMC5129521",
+      "doi": "10.1111/dom.12735",
+      "title": "Robust anti-obesity and metabolic effects of a dual GLP-1/glucagon receptor peptide agonist in rodents and non-human primates.",
+      "journal": "Diabetes Obes Metab",
+      "pub_year": "2016",
+      "cited_by_count": 210
+    },
+    {
+      "pmid": "38852583",
+      "pmcid": "PMC11299976",
+      "doi": "10.1159/000539371",
+      "title": "EASL-EASD-EASO Clinical Practice Guidelines on the Management of Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD).",
+      "journal": "Obes Facts",
+      "pub_year": "2024",
+      "cited_by_count": 200
+    },
+    {
+      "pmid": "39281096",
+      "pmcid": "PMC11402415",
+      "doi": "10.1016/j.eclinm.2024.102782",
+      "title": "GLP-1 single, dual, and triple receptor agonists for treating type 2 diabetes and obesity: a narrative review.",
+      "journal": "EClinicalMedicine",
+      "pub_year": "2024",
+      "cited_by_count": 193
+    },
+    {
+      "pmid": "38330987",
+      "pmcid": null,
+      "doi": "10.1016/s2213-8587(23)00356-x",
+      "title": "Glucagon and GLP-1 receptor dual agonist survodutide for obesity: a randomised, double-blind, placebo-controlled, dose-finding phase 2 trial.",
+      "journal": "Lancet Diabetes Endocrinol",
+      "pub_year": "2024",
+      "cited_by_count": 174
+    },
+    {
+      "pmid": "39342178",
+      "pmcid": "PMC11439309",
+      "doi": "10.1186/s12933-024-02434-5",
+      "title": "Metabolic dysfunction-associated steatotic liver disease and cardiovascular risk: a comprehensive review.",
+      "journal": "Cardiovasc Diabetol",
+      "pub_year": "2024",
+      "cited_by_count": 162
+    },
+    {
+      "pmid": "32381514",
+      "pmcid": "PMC7497577",
+      "doi": "10.1136/gutjnl-2019-319104",
+      "title": "Combination therapy for non-alcoholic steatohepatitis: rationale, opportunities and challenges.",
+      "journal": "Gut",
+      "pub_year": "2020",
+      "cited_by_count": 156
+    },
+    {
+      "pmid": "39583092",
+      "pmcid": "PMC11582433",
+      "doi": "10.1016/j.jhepr.2024.101185",
+      "title": "Lipid metabolism in MASLD and MASH: From mechanism to the clinic.",
+      "journal": "JHEP Rep",
+      "pub_year": "2024",
+      "cited_by_count": 152
+    },
+    {
+      "pmid": "39002641",
+      "pmcid": null,
+      "doi": "10.1016/j.jhep.2024.07.006",
+      "title": "Effect of pemvidutide, a GLP-1/glucagon dual receptor agonist, on MASLD: A randomized, double-blind, placebo-controlled study.",
+      "journal": "J Hepatol",
+      "pub_year": "2025",
+      "cited_by_count": 146
+    }
+  ]
+}

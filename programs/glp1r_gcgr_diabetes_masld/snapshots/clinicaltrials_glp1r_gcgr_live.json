@@ -1,0 +1,1110 @@
+{
+  "source": "ClinicalTrials.gov REST API v2 (live snapshot)",
+  "fetched_at": "2026-12-29T10:25:00Z",
+  "queries": [
+    "survodutide",
+    "pemvidutide",
+    "mazdutide",
+    "cotadutide"
+  ],
+  "n_unique_studies": 81,
+  "studies": [
+    {
+      "nct_id": "NCT02394314",
+      "query_term": "cotadutide",
+      "brief_title": "A Phase 1, Single Dose Study to Evaluate the Safety and Pharmacokinetics of MEDI0382 in Healthy Volunteers",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Healthy Volunteers"
+      ]
+    },
+    {
+      "nct_id": "NCT02548585",
+      "query_term": "cotadutide",
+      "brief_title": "A Multiple-ascending-dose Study to Evaluate the Efficacy, Safety, and Pharmacokinetics (PK) of MEDI0382 in Overweight and Obese Participants With Type 2 Diabetes Mellitus",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT03235050",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate the Efficacy and Safety of MEDI0382 in the Treatment of Overweight and Obese Subjects With Type 2 Diabetes",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ]
+    },
+    {
+      "nct_id": "NCT03235375",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate Pharmacokinetics, Safety and Tolerability of MEDI0382 in Renal Impairment Subjects",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Renal Insufficiency"
+      ]
+    },
+    {
+      "nct_id": "NCT03244800",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Investigate Different Doses of 0382 in Overweight and Obese Subjects With Type 2 Diabetes Mellitus.",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT03347968",
+      "query_term": "cotadutide",
+      "brief_title": "Study to Compare Pharmacokinetics & Pharmacodynamics of Warfarin & Esmolol in the Absence & Presence of MEDI0382",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Healthy Volunteers"
+      ]
+    },
+    {
+      "nct_id": "NCT03385369",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate the Safety and Pharmacokinetics of MEDI0382 in Overweight/Obese Subjects of Japanese or Chinese Descent",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Safety",
+        "Healthy Subjects"
+      ]
+    },
+    {
+      "nct_id": "NCT03444584",
+      "query_term": "cotadutide",
+      "brief_title": "Study of MEDI0382 in Combination With Dapagliflozin and Metformin in Overweight/Obese Participants With Type 2 Diabetes",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT03550378",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Look at the Effect MEDI0382 Has on Blood Sugar in People With Type 2 Diabetes and Kidney Problems and Also to Check That MEDI0382 is Well Tolerated",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type II Diabetes Mellitus",
+        "Renal Insufficiency"
+      ]
+    },
+    {
+      "nct_id": "NCT03555994",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Investigate the Effect of MEDI0382 on Hepatic Glycogen Metabolism in Overweight and Obese Subjects With Type 2 Diabetes Mellitus.",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT03596177",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate the Effect of MEDI0382 on Energy Balance in Overweight and Obese Participants With Type 2 Diabetes Mellitus",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Diabetes Mellitus, Type II",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT03625778",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Assess Safety, Tolerability, and Pharmacokinetics of MEDI0382 in Non-diabetic Obese Participants",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT03645421",
+      "query_term": "cotadutide",
+      "brief_title": "Safety and Tolerability Study of MEDI0382 in Japanese Preobese or Obese Subjects With Type 2 Diabetes",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT03745937",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate the Safety and Tolerability of MEDI0382 in Overweight and Obese Participants With Type 2 Diabetes Mellitus",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT03928379",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of LY3305677 in Participants With Type 2 Diabetes",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ]
+    },
+    {
+      "nct_id": "NCT04019561",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate Safety and Pharmacodynamic Efficacy of 0382 in Obese Subjects With NAFLD/NASH.",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Non-alcoholic Fatty Liver Disease (NAFLD)",
+        "Non-alcoholic Steatohepatitis (NASH)"
+      ]
+    },
+    {
+      "nct_id": "NCT04091373",
+      "query_term": "cotadutide",
+      "brief_title": "A Study Investigating the Pharmacokinetics of a Single Dose Administration of Cotadutide",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "MedImmune LLC",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ]
+    },
+    {
+      "nct_id": "NCT04208620",
+      "query_term": "cotadutide",
+      "brief_title": "Safety and Tolerability Study of Cotadutide in Japanese Obese Subjects With Type 2 Diabetes Melitus",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT04440345",
+      "query_term": "mazdutide",
+      "brief_title": "Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of IBI362 in Overweight or Obesity Subjects",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Overweight or Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT04515849",
+      "query_term": "cotadutide",
+      "brief_title": "A Study of Cotadutide in Participants Who Have Chronic Kidney Disease With Type 2 Diabetes Mellitus",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Type 2 Diabetes Mellitus",
+        "Chronic Kidney Diseases"
+      ]
+    },
+    {
+      "nct_id": "NCT04561245",
+      "query_term": "pemvidutide",
+      "brief_title": "ALT-801 (Pemvidutide) in Healthy Overweight and Obese Volunteers to Study Safety and Tolerability",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Obesity",
+        "Nonalcoholic Steatohepatitis"
+      ]
+    },
+    {
+      "nct_id": "NCT04771273",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Safety and Efficacy of Survodutide (BI456906) in Adults With Non-alcoholic Steatohepatitis (NASH) and Fibrosis (F1-F3)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Non-alcoholic Steatohepatitis (NASH)"
+      ]
+    },
+    {
+      "nct_id": "NCT04972396",
+      "query_term": "pemvidutide",
+      "brief_title": "Pemvidutide (ALT-801) DDI Study in Healthy Volunteers",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "NASH - Nonalcoholic Steatohepatitis"
+      ]
+    },
+    {
+      "nct_id": "NCT05006885",
+      "query_term": "pemvidutide",
+      "brief_title": "ALT-801 in Diabetic and Non-Diabetic Overweight and Obese Subjects With Non-alcoholic Fatty Liver Disease (NAFLD)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Non-Alcoholic Fatty Liver Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT05202353",
+      "query_term": "survodutide",
+      "brief_title": "A Study in People With Obesity to Test the Effects of BI 456906 Compared With Semaglutide on Glucagon Receptor Activity in the Liver",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT05292911",
+      "query_term": "pemvidutide",
+      "brief_title": "Extension of ALT-801 in Diabetic and Non-Diabetic Overweight and Obese Subjects With (NAFLD)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Non-Alcoholic Fatty Liver Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT05294458",
+      "query_term": "cotadutide",
+      "brief_title": "A Randomised, Open-Label Study to Evaluate the Relative and Absolute Bioavailability of Cotadutide in Healthy Subjects",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Non-alcoholic Steatohepatitis",
+        "Type 2 Diabetes Mellitus (T2DM)",
+        "Chronic Kidney Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT05296733",
+      "query_term": "survodutide",
+      "brief_title": "A Study to (1) Compare How BI 456906 is Taken up in the Body of Healthy People and People With Liver Problems and (2) Find Out How People With Overweight and Obesity, With and Without Liver Problems, Tolerate Different Doses of BI 456906",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy",
+        "Liver Diseases",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT05364931",
+      "query_term": "cotadutide",
+      "brief_title": "A Study to Evaluate the Safety and Efficacy of Cotadutide Given by Subcutaneous Injection in Adult Participants With Non-cirrhotic Non-alcoholic Steatohepatitis With Fibrosis",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Non-cirrhotic Non-alcoholic Steatohepatitis With Fibrosis"
+      ]
+    },
+    {
+      "nct_id": "NCT05437848",
+      "query_term": "cotadutide",
+      "brief_title": "Chinese Multiple Dose Escalation (MDE) High Dose Study",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT05517226",
+      "query_term": "cotadutide",
+      "brief_title": "Pharmacokinetics of Cotadutide in Participants With Hepatic Impairment",
+      "status": "TERMINATED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Hepatic Impairment"
+      ]
+    },
+    {
+      "nct_id": "NCT05606913",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of IBI362 in Participants With Type 2 Diabetes",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT05607680",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of IBI362 in Participants With Obesity or Overweight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Obesity Or Overweight"
+      ]
+    },
+    {
+      "nct_id": "NCT05668936",
+      "query_term": "cotadutide",
+      "brief_title": "A Thorough QTC Study to Assess the Effect of Cotadutide on Cardiac Repolarization in Healthy Participants",
+      "status": "TERMINATED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Non-alcoholic Steatohepatitis"
+      ]
+    },
+    {
+      "nct_id": "NCT05793450",
+      "query_term": "mazdutide",
+      "brief_title": "Pharmacokinetics of IBI362 in Subjects With and Without Renal Impairment",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Renal Impairment"
+      ]
+    },
+    {
+      "nct_id": "NCT05815680",
+      "query_term": "mazdutide",
+      "brief_title": "A Study to Evaluate the Drug-drug Interactions (DDIs) of IBI362 With Metformin, Warfarin, Atorvastatin, Digoxin in Overweight or Obese Subjects",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Overweight Subjects",
+        "Obese Subjects"
+      ]
+    },
+    {
+      "nct_id": "NCT05896384",
+      "query_term": "survodutide",
+      "brief_title": "A Study in Women With Overweight or Obesity to Test Whether Different Doses of BI 456906 Influence the Amount of a Contraceptive in the Blood",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy"
+      ]
+    },
+    {
+      "nct_id": "NCT05989711",
+      "query_term": "pemvidutide",
+      "brief_title": "IMPACT TRIAL: Efficacy and Safety of Pemvidutide in Subjects With Nonalcoholic Steatohepatitis (NASH)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Non-Alcoholic Steatohepatitis (NASH)"
+      ]
+    },
+    {
+      "nct_id": "NCT06066515",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide (BI 456906) Helps People Living With Overweight or Obesity Who do Not Have Diabetes to Lose Weight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06066528",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide (BI 456906) Helps People Living With Overweight or Obesity Who Also Have Diabetes to Lose Weight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity",
+        "Diabetes Mellitus, Type 2"
+      ]
+    },
+    {
+      "nct_id": "NCT06077864",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test the Effect of Survodutide (BI 456906) on Cardiovascular Safety in People With Overweight or Obesity (SYNCHRONIZE™ - CVOT)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06124807",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of LY3305677 Compared With Placebo in Adult Participants With Obesity or Overweight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "conditions": [
+        "Obesity",
+        "Overweight and Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06143956",
+      "query_term": "mazdutide",
+      "brief_title": "A Master Protocol Study (LY900038) of Multiple Intervention-Specific-Appendices (ISAs) in Adult Participants With Obesity or Overweight",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "conditions": [
+        "Obesity",
+        "Overweight"
+      ]
+    },
+    {
+      "nct_id": "NCT06164873",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of IBI362 9 mg in Chinese Adults With Obesity",
+      "status": "UNKNOWN",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06176365",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide Helps Japanese People Living With Obesity Disease",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06184568",
+      "query_term": "mazdutide",
+      "brief_title": "A Study Comparing IBI362 vs Semaglutide in Chinese Adults With Early Type 2 Diabetes and Obesity",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Type 2 Diabetes",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06200467",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Multiple Doses of BI 456906 Have an Effect on Cardiac Safety in People With Overweight or Obesity",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Overweight",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06214741",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide (BI 456906) Helps Chinese People Living With Overweight or Obesity to Lose Weight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity",
+        "Overweight"
+      ]
+    },
+    {
+      "nct_id": "NCT06309992",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide Helps People Living With Obesity or Overweight and With a Confirmed or Presumed Liver Disease Called Non-alcoholic Steatohepatitis (NASH) to Reduce Liver Fat and to Lose Weight (SYNCHRONIZE-MASLD)",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity",
+        "Non-Alcoholic SteatoHepatitis (NASH)"
+      ]
+    },
+    {
+      "nct_id": "NCT06352411",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test How BI 456906 is Taken up in the Blood of People With and Without Kidney Problems",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy",
+        "Renal Impairment"
+      ]
+    },
+    {
+      "nct_id": "NCT06492135",
+      "query_term": "survodutide",
+      "brief_title": "A Study in Chinese People With Overweight or Obesity to Test How Different Doses of Survodutide Are Taken up in the Body",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Overweight",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06632457",
+      "query_term": "survodutide",
+      "brief_title": "LIVERAGE™ - Cirrhosis: A Study to Test Whether Survodutide Helps People With a Liver Disease Called NASH/MASH Who Have Cirrhosis",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Metabolic Dysfunction Associated Steatohepatitis"
+      ]
+    },
+    {
+      "nct_id": "NCT06745284",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide Improves How the Body Uses Energy and Breaks Down Fat in People With Obesity",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06817356",
+      "query_term": "mazdutide",
+      "brief_title": "A Study to Evaluate Mazdutide Compared With Placebo in Participants With Alcohol Use Disorder",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "conditions": [
+        "Alcohol Use Disorder"
+      ]
+    },
+    {
+      "nct_id": "NCT06931028",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of IBI362 in Chinese Subjects With Obstructive Sleep Apnea and BMI≥28 kg/m2",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Sleep Apnea",
+        "Obstructive",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT06987513",
+      "query_term": "pemvidutide",
+      "brief_title": "RECLAIM STUDY: Phase 2 Study of the Efficacy and Safety of Pemvidutide in the Treatment of Alcohol Use Disorder (AUD) in Subjects With Obesity or Overweight",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Alcohol Use Disorder (AUD)"
+      ]
+    },
+    {
+      "nct_id": "NCT07000955",
+      "query_term": "mazdutide",
+      "brief_title": "Tolerance and Pharmacokinetic/Pharmacokinetic Study of IBI362 15mg in Patients With Moderate to Severe Obesity",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07009860",
+      "query_term": "pemvidutide",
+      "brief_title": "RESTORE TRIAL: Study of the Efficacy and Safety of Pemvidutide in the Treatment of Alcohol-Associated Liver Disease (ALD)",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Alcohol-associated Liver Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT07071974",
+      "query_term": "survodutide",
+      "brief_title": "A Study in Healthy People to Compare How 2 Different Formulations of Survodutide Are Taken up in the Body",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy"
+      ]
+    },
+    {
+      "nct_id": "NCT07083154",
+      "query_term": "mazdutide",
+      "brief_title": "Mazdutide in Type 2 Diabetes With Early-Stage Cognitive Impairment (LIGHT-COG Study)",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "The Affiliated Nanjing Drum Tower Hospital of Nanjing University Medical School",
+      "conditions": [
+        "Dementia, Mild",
+        "Mild Cognitive Impairment",
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT07135141",
+      "query_term": "mazdutide",
+      "brief_title": "Mazdutide as Adjuvant Therapy Following Sleeve Gastrectomy in Severe Obesity",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Beijing Friendship Hospital",
+      "conditions": [
+        "Severe Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07206290",
+      "query_term": "survodutide",
+      "brief_title": "Albuminuria Reduction Study With Survodutide Treatment in Kidney Disease",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "University Medical Center Groningen",
+      "conditions": [
+        "Chronic Kidney Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT07221591",
+      "query_term": "survodutide",
+      "brief_title": "A Study in Healthy People to Compare How 2 Different Formulations of Survodutide Are Taken up by the Body",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy"
+      ]
+    },
+    {
+      "nct_id": "NCT07407348",
+      "query_term": "survodutide",
+      "brief_title": "A Study in People With Overweight or Obesity to Compare How 2 Different Formulations of Survodutide Are Taken up by the Body",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy",
+        "Obesity",
+        "Overweight"
+      ]
+    },
+    {
+      "nct_id": "NCT07413913",
+      "query_term": "survodutide",
+      "brief_title": "A Study in Healthy People or Otherwise Healthy With Overweight or Obesity to Compare 2 Formulations of Survodutide Given in Different Ways, Either as a Pre-filled Syringe or a Pen-like Injector",
+      "status": "COMPLETED",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy",
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07417306",
+      "query_term": "mazdutide",
+      "brief_title": "A Study of HDM1005 in Participants With T2DM Not Controlled With Metformin Alone or in Combination With a Sodium-Glucose Cotransporter 2 (SGLT2) Inhibitor",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Hangzhou Zhongmei Huadong Pharmaceutical Co., Ltd.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT07517042",
+      "query_term": "mazdutide",
+      "brief_title": "ASCEND-1: Lifestyle Intervention Plus Mazdutide for Weight Management",
+      "status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Shanghai Zhongshan Hospital",
+      "conditions": [
+        "Obesity",
+        "Weight Control"
+      ]
+    },
+    {
+      "nct_id": "NCT07633639",
+      "query_term": "mazdutide",
+      "brief_title": "GLP-1 Therapy After Bariatric Surgery in Chinese Patients With Obesity",
+      "status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "China-Japan Friendship Hospital",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07657676",
+      "query_term": "mazdutide",
+      "brief_title": "Effect of Mazdutide on Coronary Plaque in Patients With Coronary Atherosclerosis and Overweight or Obesity",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE4"
+      ],
+      "sponsor": "China National Center for Cardiovascular Diseases",
+      "conditions": [
+        "Obesity & Overweight",
+        "Coronary Heart Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT07713992",
+      "query_term": "mazdutide",
+      "brief_title": "Efficacy and Safety of Mazdutide in Patients With Type 2 Diabetes Mellitus and Moderate to Severe Nonalcoholic Fatty Liver Disease Previously Treated With Semaglutide",
+      "status": "RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Tianjin Medical University",
+      "conditions": [
+        "Type 2 Diabetes Mellitus (T2DM)",
+        "Nonalcoholic Fatty Liver Disease (NAFLD) With History of Diabetes Melitus"
+      ]
+    },
+    {
+      "nct_id": "NCT07718126",
+      "query_term": "mazdutide",
+      "brief_title": "Pre-hepatectomy Rehabilitation in Obese MASLD-Complicated Living Liver Donors With Mazdutide (PRIME)",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE4"
+      ],
+      "sponsor": "West China Hospital",
+      "conditions": [
+        "Metabolic Dysfunction-Associated Steatohepatitis",
+        "Hepatic Steatosis",
+        "Living Liver Donors"
+      ]
+    },
+    {
+      "nct_id": "NCT07754461",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Test Whether Survodutide Helps People With Type 2 Diabetes Control Their Blood Sugar",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Type 2 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT07767552",
+      "query_term": "mazdutide",
+      "brief_title": "Mazdutide for Remission of Type 2 Diabetes: Multicentre, Double Blind, Randomised, Placebo Controlled Trial",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Yanbing Li",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ]
+    },
+    {
+      "nct_id": "NCT07781150",
+      "query_term": "mazdutide",
+      "brief_title": "Mazdutide Plus LNG-IUS for Fertility-Sparing Treatment of AEH or Early Endometrial Cancer",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "PHASE2"
+      ],
+      "sponsor": "Tongji Hospital",
+      "conditions": [
+        "Obesity",
+        "Overweight",
+        "Atypical Endometrial Hyperplasia",
+        "Endometrial Carcinoma Stage I",
+        "Endometrioid Endometrial Cancer"
+      ]
+    },
+    {
+      "nct_id": "NCT07795164",
+      "query_term": "pemvidutide",
+      "brief_title": "Phase 3 Study of the Efficacy, Safety, and Clinical Outcomes of Pemvidutide in MASH",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Altimmune, Inc.",
+      "conditions": [
+        "Metabolic Dysfunction-Associated Steatohepatitis (MASH)"
+      ]
+    },
+    {
+      "nct_id": "NCT07850050",
+      "query_term": "survodutide",
+      "brief_title": "SYNCHRONIZE®-HERA: A Study to Test Whether Survodutide Helps Women Who Are Living With Overweight or Obesity and Are Going Through or Have Finished Menopause, to Lose Weight",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07850063",
+      "query_term": "survodutide",
+      "brief_title": "ELEVATE-LIVER: A Study to Test Whether Survodutide Helps Improve Heart Structure and Function in People With Overweight or Obesity and Fatty Liver Disease",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity",
+        "Metabolic Dysfunction-associated Steatotic Liver Disease"
+      ]
+    },
+    {
+      "nct_id": "NCT07855900",
+      "query_term": "survodutide",
+      "brief_title": "SYNCHRONIZE®-START- A Study to Test Whether Survodutide Helps People Living With Overweight or Obesity Who do Not Have Diabetes to Lose Weight",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Obesity"
+      ]
+    },
+    {
+      "nct_id": "NCT07897305",
+      "query_term": "mazdutide",
+      "brief_title": "Mazdutide for Reducing Atrial Fibrillation Recurrence After Catheter Ablation in Obese Patients",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Beijing Anzhen Hospital",
+      "conditions": [
+        "Atrial Fibrillation (AF)",
+        "Ablation Treatment",
+        "Obesity & Overweight",
+        "Mazdutide"
+      ]
+    },
+    {
+      "nct_id": "NCT07924553",
+      "query_term": "mazdutide",
+      "brief_title": "Efficacy, Safety and Cardiovascular Protection of Mazdutide in Type 1 Diabetes",
+      "status": "NOT_YET_RECRUITING",
+      "phases": [
+        "NA"
+      ],
+      "sponsor": "Peking University People's Hospital",
+      "conditions": [
+        "Type 1 Diabetes"
+      ]
+    },
+    {
+      "nct_id": "NCT07940244",
+      "query_term": "survodutide",
+      "brief_title": "A Study to Compare How Survodutide is Taken up by the Body When Given in 2 Formulations to People With Overweight or Obesity",
+      "status": "RECRUITING",
+      "phases": [
+        "PHASE1"
+      ],
+      "sponsor": "Boehringer Ingelheim",
+      "conditions": [
+        "Healthy",
+        "Obesity"
+      ]
+    }
+  ]
+}

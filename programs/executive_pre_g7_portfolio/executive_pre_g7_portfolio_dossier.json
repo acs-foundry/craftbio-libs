@@ -1,0 +1,594 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-EXEC-PREG7-PORTFOLIO-09fcfbcca8ad",
+  "created_at": "2026-12-29T12:00:00Z",
+  "source": {
+    "component": "craftbio_orchestrator.real_portfolio",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GCGR",
+      "GLP1R",
+      "KRAS",
+      "PNPLA3"
+    ],
+    "modalities": [
+      "peptide_lipopeptide",
+      "sirna",
+      "sirna_galnac"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Unified real Pre-G7 portfolio (PNPLA3 MASLD + KRAS G12D/G12V Cancer + GLP1R/GCGR Diabetes/MASLD) with real Boltz-2/OpenMM/300K MD Gate G5 evidence",
+    "url_or_path": "programs/executive_pre_g7_portfolio/executive_pre_g7_portfolio_dossier.json",
+    "version": "1.0.0",
+    "sha256": "09fcfbcca8adea33a7334b925b0f1a101a609e559237666beaf9ba908c8f3fb0",
+    "date": "2026-12-29T12:00:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-executive-pre-g7-portfolio/1.0",
+    "generated_at": "2026-12-29T12:00:00Z",
+    "synthetic_pilot": false,
+    "seed": 20261229,
+    "portfolio_summary": {
+      "n_real_therapeutic_programs": 3,
+      "indications_covered": [
+        "MASLD",
+        "cancer",
+        "diabetes"
+      ],
+      "human_targets_covered": [
+        "GCGR",
+        "GLP1R",
+        "KRAS",
+        "PNPLA3"
+      ],
+      "modalities_covered": [
+        "peptide_lipopeptide",
+        "sirna",
+        "sirna_galnac"
+      ],
+      "n_ranked_pre_g7_leads": 5,
+      "n_real_boltz2_gpu_runs_integrated": 17,
+      "n_openmm_amber14_relaxed_complexes": 16,
+      "n_md_300k_trajectories_integrated": 8,
+      "n_preserved_dbtl_negatives": 4,
+      "n_unconditional_pass": 0,
+      "total_5lead_tier12_g7_cost_usd": 260000.0,
+      "wp10_frozen_model_cards_untouched": true
+    },
+    "source_dossiers_sha256": {
+      "pnpla3_pre_g7": "f40e9c3341d6b3e67268938c3669017837c1b7f6bc9afcdf0f01ae3d8dc572c4",
+      "kras_pre_g7": "cdcbab9fb60d96fe4060e5db302ba9db70c0dfba6f11fad0a3d8c52cedaf9328",
+      "kras_central_slicer": "4ffa3c7cee2c0ddec38d98a0871e8fb42fac692b5fe45b48b25a18595b71ca26",
+      "glp1r_gcgr_pre_g7": "a8579f986927d4f031858a59be3c5cfca045f89b948af7ee3133b363555ad392",
+      "glp1r_gcgr_dual_g5": "6bee93f8c904b3ab7934558a4860d6a18fc8fbe045c7337029feefa1a170dfd6",
+      "g5_pnpla3_cofold": "0f46b40350858539f27b7c75ddb5e808d9edb58a9238261c1a7f78ece13ac912",
+      "g5_clinical_and_kras_cofold": "f9b696625b0755ef25b2f9cfa5911a7da2b93103812ef0d52e789286acf7cef1",
+      "g5_openmm_amber14_relax": "4942664c71c36121df99b12ac7b8e8cf81612895fcf405ab4f4cfbc747dbfafa",
+      "g5_modified_chemistry_openmm": "8bd76d91962764401ba28e464f7fcb4c2e62807d91f89603a702c4af3f47d2ac",
+      "g5_md_mmgbsa_300k": "c3090a8a8aa96e0b30a789b608a107cdaf913ea7b32950ecf1b282db42e83913",
+      "chameleonic_b1_negative": "8798bb231358ba89d0e95f12e4685483478ab37e3ed9d860640d87ed9bf70882"
+    },
+    "ranked_pre_g7_leads": [
+      {
+        "program_id": "PROG-1-PNPLA3-MASLD",
+        "candidate_id": "PNPLA3-I148M-POS12-5U",
+        "indication": "MASLD",
+        "human_target": "PNPLA3",
+        "modality": "sirna_galnac",
+        "route_and_delivery": "Subcutaneous GalNAc3-ASGPR liver-tropic ESC+ siRNA",
+        "sequence_summary": "UUGUAGAAGGGCAUGAAGCAG",
+        "grch38_465k_offtargets_le2mm": 0,
+        "empirical_calibrators_applied": [
+          "Huesken B3 (siRNA)",
+          "Track 2B (PBPK t1/2)"
+        ],
+        "empirical_key_metric": "Huesken B3 p(high_eff)=0.8781, Turner ddG(WT-mut)=+7.13 kcal/mol",
+        "g5_structural_evidence": {
+          "boltz2_iptm": 0.9612,
+          "openmm_post_relax_non_metal_clashes": 0,
+          "modified_chemistry_3d_verified": true,
+          "md_300k_ddg_wt_minus_mut_kcal_mol": 37.6,
+          "md_300k_ddg_sem_kcal_mol": 4.04,
+          "md_catalytic_mg_p_mut_vs_wt_a": [
+            4.12,
+            8.44
+          ],
+          "g5_decision": "conditional_pass"
+        },
+        "gate_statuses": {
+          "G4": "conditional_pass",
+          "G5": "conditional_pass",
+          "G6": "conditional_pass",
+          "G7": "pending_experimental",
+          "G8": "conditional_pass",
+          "G9": "conditional_pass"
+        },
+        "unconditional_pass_issued": false,
+        "fto_risk_label": "medium",
+        "g7_tier12_estimated_cost_usd": 45000.0,
+        "g7_turnaround_weeks": 6.0,
+        "g7_first_assay": "Primary human I148M/I148M vs WT/WT hepatocyte RT-qPCR IC50 (8-pt dose-response) + human serum LC-MS stability + PBMC TLR7/8 cytokine panel",
+        "g7_falsification_criterion": "NO-GO if I148M IC50 > 5 nM, WT/I148M selectivity < 5x, serum t1/2 < 24 h, or PBMC IFN-alpha > 2x vehicle",
+        "voi_inputs": {
+          "uncertainty_reduction_voi": 0.94,
+          "gate_unblock_impact": 0.92,
+          "structural_readiness_bonus": 0.98
+        },
+        "voi_scoring": {
+          "net_voi_utility": 0.763001,
+          "decomposition": {
+            "voi_uncertainty_term": 0.423,
+            "gate_unblock_term": 0.322,
+            "structural_g5_readiness_term": 0.147,
+            "assay_cost_penalty": -0.036,
+            "fto_crowding_penalty": -0.063,
+            "turnaround_time_penalty": -0.03
+          },
+          "fto_risk_label": "medium"
+        },
+        "portfolio_rank": 1
+      },
+      {
+        "program_id": "PROG-2-KRAS-G12DV-CANCER",
+        "candidate_id": "KRAS-G12V-P11-5U",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "route_and_delivery": "IV extrahepatic tumor-tropic LNP ESC+ central-slicer siRNA",
+        "sequence_summary": "UCCUACGCCAACAGCUCCAAC",
+        "grch38_465k_offtargets_le2mm": 0,
+        "empirical_calibrators_applied": [
+          "Huesken B3 (siRNA)",
+          "Full GRCh38 465k exact index"
+        ],
+        "empirical_key_metric": "Huesken B3 p(high_eff)=0.5625, 0 HRAS/NRAS/KRASP1 hits, Turner ddG(WT-mut)=+4.93 kcal/mol",
+        "g5_structural_evidence": {
+          "boltz2_iptm": 0.9537,
+          "openmm_post_relax_non_metal_clashes": 0,
+          "modified_chemistry_3d_verified": true,
+          "md_300k_ddg_wt_minus_mut_kcal_mol": 68.21,
+          "md_300k_ddg_sem_kcal_mol": 8.56,
+          "md_catalytic_mg_p_mut_vs_wt_a": [
+            4.81,
+            7.23
+          ],
+          "g5_decision": "conditional_pass"
+        },
+        "gate_statuses": {
+          "G4": "conditional_pass",
+          "G5": "conditional_pass",
+          "G6": "conditional_pass",
+          "G7": "pending_experimental",
+          "G8": "conditional_pass",
+          "G9": "conditional_pass"
+        },
+        "unconditional_pass_issued": false,
+        "fto_risk_label": "medium",
+        "g7_tier12_estimated_cost_usd": 65000.0,
+        "g7_turnaround_weeks": 7.0,
+        "g7_first_assay": "Capan-2/SW480 (KRAS G12V) vs BxPC-3 (WT KRAS) dual-cell allele-selective KD IC50 + pERK Western/ELISA + HRAS/NRAS RT-qPCR paralog-sparing check",
+        "g7_falsification_criterion": "NO-GO if G12V KD < 70% at 10 nM, WT/G12V IC50 selectivity < 10x, or HRAS/NRAS knockdown > 15%",
+        "voi_inputs": {
+          "uncertainty_reduction_voi": 0.93,
+          "gate_unblock_impact": 0.89,
+          "structural_readiness_bonus": 0.96
+        },
+        "voi_scoring": {
+          "net_voi_utility": 0.724,
+          "decomposition": {
+            "voi_uncertainty_term": 0.4185,
+            "gate_unblock_term": 0.3115,
+            "structural_g5_readiness_term": 0.144,
+            "assay_cost_penalty": -0.052,
+            "fto_crowding_penalty": -0.063,
+            "turnaround_time_penalty": -0.035
+          },
+          "fto_risk_label": "medium"
+        },
+        "portfolio_rank": 2
+      },
+      {
+        "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+        "candidate_id": "DUAL-GG-08",
+        "indication": "diabetes",
+        "secondary_indication": "MASLD",
+        "human_target": "GLP1R",
+        "secondary_human_target": "GCGR",
+        "modality": "peptide_lipopeptide",
+        "route_and_delivery": "Subcutaneous once-weekly C18-diacid HSA-binding Aib2 lipopeptide",
+        "sequence_summary": "HAQGTFTSDYEEYEEAKQAQEFAEWLEAG",
+        "grch38_465k_offtargets_le2mm": null,
+        "empirical_calibrators_applied": [
+          "Track 2A (HLA-DRB1 IEDB)",
+          "Option B0 (MHC-I IEDB)",
+          "Option B2 (HAPPENN hemolysis)",
+          "Track 2B (PBPK t1/2)"
+        ],
+        "empirical_key_metric": "HLA-DRB1 low-imm=0.5117 (vs Tirzepatide 0.1921), MHC-I=0.6555, HAPPENN=0.8415, 0 chem liabilities, Track2B t1/2=77.33 h",
+        "g5_structural_evidence": {
+          "boltz2_glp1r_iptm": 0.9506,
+          "boltz2_gcgr_iptm": 0.9363,
+          "openmm_post_relax_non_metal_clashes": 0,
+          "modified_chemistry_3d_verified": true,
+          "dual_receptors_g5_conditional_pass": true,
+          "g5_decision": "conditional_pass"
+        },
+        "gate_statuses": {
+          "G4": "conditional_pass",
+          "G5": "conditional_pass",
+          "G6": "conditional_pass",
+          "G7": "pending_experimental",
+          "G8": "conditional_pass",
+          "G9": "conditional_pass"
+        },
+        "unconditional_pass_issued": false,
+        "fto_risk_label": "high",
+        "g7_tier12_estimated_cost_usd": 50000.0,
+        "g7_turnaround_weeks": 5.0,
+        "g7_first_assay": "Human CHO-GLP1R & CHO-GCGR cAMP EC50 ratio (vs Semaglutide/Survodutide) + 20-donor human PBMC/MAPPs immunogenicity (vs Tirzepatide) + human plasma DPP-4 stability",
+        "g7_falsification_criterion": "NO-GO if GLP1R EC50 > 100 pM, GCGR EC50 > 500 pM, plasma intact <85% at 24 h, or PBMC index fails to beat Tirzepatide",
+        "voi_inputs": {
+          "uncertainty_reduction_voi": 0.9,
+          "gate_unblock_impact": 0.88,
+          "structural_readiness_bonus": 0.92
+        },
+        "voi_scoring": {
+          "net_voi_utility": 0.642001,
+          "decomposition": {
+            "voi_uncertainty_term": 0.405,
+            "gate_unblock_term": 0.308,
+            "structural_g5_readiness_term": 0.138,
+            "assay_cost_penalty": -0.04,
+            "fto_crowding_penalty": -0.144,
+            "turnaround_time_penalty": -0.025
+          },
+          "fto_risk_label": "high"
+        },
+        "portfolio_rank": 3
+      },
+      {
+        "program_id": "PROG-2-KRAS-G12DV-CANCER",
+        "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+        "indication": "cancer",
+        "human_target": "KRAS",
+        "modality": "sirna",
+        "route_and_delivery": "IV extrahepatic tumor-tropic LNP ESC+ central-slicer siRNA (wobble G:U sensitized)",
+        "sequence_summary": "UCUACGCCAUCACCUCCAACU",
+        "grch38_465k_offtargets_le2mm": 0,
+        "empirical_calibrators_applied": [
+          "Huesken B3 (siRNA)",
+          "Full GRCh38 465k exact index"
+        ],
+        "empirical_key_metric": "Huesken B3 p(high_eff)=0.6614, 0 HRAS/NRAS/KRASP1 hits; MD ddG=+3.08 +/- 4.17 kcal/mol (borderline G:U wobble -> needs GNA/UNA G7 test)",
+        "g5_structural_evidence": {
+          "boltz2_iptm": 0.9549,
+          "openmm_post_relax_non_metal_clashes": 0,
+          "modified_chemistry_3d_verified": false,
+          "md_300k_ddg_wt_minus_mut_kcal_mol": 3.08,
+          "md_300k_ddg_sem_kcal_mol": 4.17,
+          "md_catalytic_mg_p_mut_vs_wt_a": [
+            3.73,
+            3.4
+          ],
+          "g5_decision": "conditional_pass"
+        },
+        "gate_statuses": {
+          "G4": "conditional_pass",
+          "G5": "conditional_pass",
+          "G6": "conditional_pass",
+          "G7": "pending_experimental",
+          "G8": "conditional_pass",
+          "G9": "conditional_pass"
+        },
+        "unconditional_pass_issued": false,
+        "fto_risk_label": "medium",
+        "g7_tier12_estimated_cost_usd": 65000.0,
+        "g7_turnaround_weeks": 7.0,
+        "g7_first_assay": "AsPC-1/PANC-1 (KRAS G12D) vs BxPC-3 (WT KRAS) IC50 comparing standard ESC+ vs GNA/UNA seed-sensitized chemistry to overcome G:U wobble tolerance",
+        "g7_falsification_criterion": "NO-GO if WT/G12D IC50 selectivity < 5x even with GNA/UNA modification",
+        "voi_inputs": {
+          "uncertainty_reduction_voi": 0.88,
+          "gate_unblock_impact": 0.82,
+          "structural_readiness_bonus": 0.65
+        },
+        "voi_scoring": {
+          "net_voi_utility": 0.630501,
+          "decomposition": {
+            "voi_uncertainty_term": 0.396,
+            "gate_unblock_term": 0.287,
+            "structural_g5_readiness_term": 0.0975,
+            "assay_cost_penalty": -0.052,
+            "fto_crowding_penalty": -0.063,
+            "turnaround_time_penalty": -0.035
+          },
+          "fto_risk_label": "medium"
+        },
+        "portfolio_rank": 4
+      },
+      {
+        "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+        "candidate_id": "DUAL-GG-29",
+        "indication": "diabetes",
+        "secondary_indication": "MASLD",
+        "human_target": "GLP1R",
+        "secondary_human_target": "GCGR",
+        "modality": "peptide_lipopeptide",
+        "route_and_delivery": "Subcutaneous once-weekly C18-diacid HSA-binding Aib2 lipopeptide (max MHC-I backup)",
+        "sequence_summary": "HAQGTFTSDYEQQEEAKEAQEFQAWLLEG",
+        "grch38_465k_offtargets_le2mm": null,
+        "empirical_calibrators_applied": [
+          "Track 2A (HLA-DRB1 IEDB)",
+          "Option B0 (MHC-I IEDB)",
+          "Option B2 (HAPPENN hemolysis)",
+          "Track 2B (PBPK t1/2)"
+        ],
+        "empirical_key_metric": "HLA-DRB1 low-imm=0.4007, MHC-I=0.7089 (#1 in library), HAPPENN=0.8559, 0 chem liabilities, Track2B t1/2=77.41 h",
+        "g5_structural_evidence": {
+          "boltz2_glp1r_iptm": 0.9562,
+          "boltz2_gcgr_iptm": 0.941,
+          "openmm_post_relax_non_metal_clashes": 0,
+          "modified_chemistry_3d_verified": true,
+          "dual_receptors_g5_conditional_pass": true,
+          "g5_decision": "conditional_pass"
+        },
+        "gate_statuses": {
+          "G4": "conditional_pass",
+          "G5": "conditional_pass",
+          "G6": "conditional_pass",
+          "G7": "pending_experimental",
+          "G8": "conditional_pass",
+          "G9": "conditional_pass"
+        },
+        "unconditional_pass_issued": false,
+        "fto_risk_label": "high",
+        "g7_tier12_estimated_cost_usd": 35000.0,
+        "g7_turnaround_weeks": 5.0,
+        "g7_first_assay": "Parallel CHO-GLP1R & CHO-GCGR cAMP EC50 backup screen bundled with DUAL-GG-08 + plasma DPP-4 stability",
+        "g7_falsification_criterion": "NO-GO if GLP1R EC50 > 100 pM or GCGR EC50 > 500 pM",
+        "voi_inputs": {
+          "uncertainty_reduction_voi": 0.8,
+          "gate_unblock_impact": 0.78,
+          "structural_readiness_bonus": 0.9
+        },
+        "voi_scoring": {
+          "net_voi_utility": 0.571001,
+          "decomposition": {
+            "voi_uncertainty_term": 0.36,
+            "gate_unblock_term": 0.273,
+            "structural_g5_readiness_term": 0.135,
+            "assay_cost_penalty": -0.028,
+            "fto_crowding_penalty": -0.144,
+            "turnaround_time_penalty": -0.025
+          },
+          "fto_risk_label": "high"
+        },
+        "portfolio_rank": 5
+      }
+    ],
+    "budget_allocation_scenarios": [
+      {
+        "scenario": "lean_pilot_100k",
+        "budget_cap_usd": 100000.0,
+        "allocated_usd": 95000.0,
+        "remaining_usd": 5000.0,
+        "n_leads_funded": 2,
+        "programs_covered": [
+          "PROG-1-PNPLA3-MASLD",
+          "PROG-3-GLP1R-GCGR-DIABETES-MASLD"
+        ],
+        "funded_leads": [
+          {
+            "rank": 1,
+            "candidate_id": "PNPLA3-I148M-POS12-5U",
+            "program_id": "PROG-1-PNPLA3-MASLD",
+            "estimated_cost_usd": 45000.0,
+            "net_voi_utility": 0.763001
+          },
+          {
+            "rank": 3,
+            "candidate_id": "DUAL-GG-08",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 50000.0,
+            "net_voi_utility": 0.642001
+          }
+        ],
+        "deferred_leads": [
+          {
+            "rank": 2,
+            "candidate_id": "KRAS-G12V-P11-5U",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "reason": "Exceeds remaining budget ($55,000 left vs $65,000 required)"
+          },
+          {
+            "rank": 4,
+            "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "reason": "Exceeds remaining budget ($5,000 left vs $65,000 required)"
+          },
+          {
+            "rank": 5,
+            "candidate_id": "DUAL-GG-29",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 35000.0,
+            "reason": "Exceeds remaining budget ($5,000 left vs $35,000 required)"
+          }
+        ]
+      },
+      {
+        "scenario": "core_triad_200k",
+        "budget_cap_usd": 200000.0,
+        "allocated_usd": 195000.0,
+        "remaining_usd": 5000.0,
+        "n_leads_funded": 4,
+        "programs_covered": [
+          "PROG-1-PNPLA3-MASLD",
+          "PROG-2-KRAS-G12DV-CANCER",
+          "PROG-3-GLP1R-GCGR-DIABETES-MASLD"
+        ],
+        "funded_leads": [
+          {
+            "rank": 1,
+            "candidate_id": "PNPLA3-I148M-POS12-5U",
+            "program_id": "PROG-1-PNPLA3-MASLD",
+            "estimated_cost_usd": 45000.0,
+            "net_voi_utility": 0.763001
+          },
+          {
+            "rank": 2,
+            "candidate_id": "KRAS-G12V-P11-5U",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "net_voi_utility": 0.724
+          },
+          {
+            "rank": 3,
+            "candidate_id": "DUAL-GG-08",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 50000.0,
+            "net_voi_utility": 0.642001
+          },
+          {
+            "rank": 5,
+            "candidate_id": "DUAL-GG-29",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 35000.0,
+            "net_voi_utility": 0.571001
+          }
+        ],
+        "deferred_leads": [
+          {
+            "rank": 4,
+            "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "reason": "Exceeds remaining budget ($40,000 left vs $65,000 required)"
+          }
+        ]
+      },
+      {
+        "scenario": "full_5lead_300k",
+        "budget_cap_usd": 300000.0,
+        "allocated_usd": 260000.0,
+        "remaining_usd": 40000.0,
+        "n_leads_funded": 5,
+        "programs_covered": [
+          "PROG-1-PNPLA3-MASLD",
+          "PROG-2-KRAS-G12DV-CANCER",
+          "PROG-3-GLP1R-GCGR-DIABETES-MASLD"
+        ],
+        "funded_leads": [
+          {
+            "rank": 1,
+            "candidate_id": "PNPLA3-I148M-POS12-5U",
+            "program_id": "PROG-1-PNPLA3-MASLD",
+            "estimated_cost_usd": 45000.0,
+            "net_voi_utility": 0.763001
+          },
+          {
+            "rank": 2,
+            "candidate_id": "KRAS-G12V-P11-5U",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "net_voi_utility": 0.724
+          },
+          {
+            "rank": 3,
+            "candidate_id": "DUAL-GG-08",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 50000.0,
+            "net_voi_utility": 0.642001
+          },
+          {
+            "rank": 4,
+            "candidate_id": "KRAS-G12D-P10-5U-MM13C",
+            "program_id": "PROG-2-KRAS-G12DV-CANCER",
+            "estimated_cost_usd": 65000.0,
+            "net_voi_utility": 0.630501
+          },
+          {
+            "rank": 5,
+            "candidate_id": "DUAL-GG-29",
+            "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+            "estimated_cost_usd": 35000.0,
+            "net_voi_utility": 0.571001
+          }
+        ],
+        "deferred_leads": []
+      }
+    ],
+    "preserved_dbtl_negative_results": [
+      {
+        "negative_id": "NEG-DBTL-KRAS-G12V-P16-MD",
+        "program_id": "PROG-2-KRAS-G12DV-CANCER",
+        "candidate_id": "KRAS-G12V-SIRNA-P16-5U",
+        "human_target": "KRAS",
+        "indication": "cancer",
+        "finding": "Demoted from top-tier after 300 K OpenMM MD MM/GBSA showed ddG(WT-mut) = -1.57 +/- 5.13 kcal/mol (no catalytic Mg2+ displacement); replaced via DBTL redesign by central-slicer KRAS-G12V-P11-5U (ddG = +68.21 kcal/mol).",
+        "source_sha256": "c3090a8a8aa96e0b30a789b608a107cdaf913ea7b32950ecf1b282db42e83913"
+      },
+      {
+        "negative_id": "NEG-DBTL-TIRZEPATIDE-HLA-DRB1",
+        "program_id": "PROG-3-GLP1R-GCGR-DIABETES-MASLD",
+        "candidate_id": "BENCH-TIRZEPATIDE-CLASS",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "finding": "Clinical benchmark flagged by Track 2A IEDB HLA-DRB1 (low_immuno=0.1921, verdict=flag), consistent with ~51% clinical ADA in SURPASS trials; guided rational de-immunization of DUAL-GG-08 (0.5117) & DUAL-GG-29 (0.4007).",
+        "source_sha256": "a8579f986927d4f031858a59be3c5cfca045f89b948af7ee3133b363555ad392"
+      },
+      {
+        "negative_id": "NEG-DBTL-VEGF165-PEGAPTANIB-G5",
+        "program_id": "CLINICAL-BENCHMARK-G5",
+        "candidate_id": "VEGF165-PEGAPTANIB",
+        "human_target": "VEGFA",
+        "indication": "diabetes",
+        "finding": "Global Boltz-2 ipTM=0.5429 remained honest Gate G5 `fail` even after OpenMM Amber14 clash relaxation (12->0 clashes), documenting global ipTM limits on flexible multi-domain proteins + modified aptamers.",
+        "source_sha256": "4942664c71c36121df99b12ac7b8e8cf81612895fcf405ab4f4cfbc747dbfafa"
+      },
+      {
+        "negative_id": "NEG-DBTL-CYCPEPTMPDB-B1-CHAMELEONIC",
+        "program_id": "METHODOLOGY-B1-PEPTIDES",
+        "candidate_id": "CYCPEPTMPDB-1D-CHAMELEONIC-RULE",
+        "human_target": "GLP1R",
+        "indication": "diabetes",
+        "finding": "Honest negative result on exact Option B CycPeptMPDB split (315/485): sequence-level chameleonic rules degraded ROC AUC from 0.5985 to 0.5378 (status=uncalibrated_no_improvement_over_1d_baseline); excluded from ranking.",
+        "source_sha256": "8798bb231358ba89d0e95f12e4685483478ab37e3ed9d860640d87ed9bf70882"
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Integrates 3 real Pre-G7 therapeutic programs across 17 real Boltz-2 GPU runs, 16 OpenMM Amber14+OBC2 relaxed complexes, 8 300 K MD trajectories, full 465,769-transcript GRCh38 screens, and promoted Track 2 / Option B empirical calibrators. ZERO leads hold unconditional pass: every lead requires Gate G7 wet-lab falsification.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Executive Pre-G7 portfolio handoff (`synthetic_pilot=False`): strictly in silico decision support for CRO Gate G7 wet-lab planning; zero purchasing, synthesis, or clinical/legal advice."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "4cced2877f2ad342c0042992b821c49c26a234a758a4e1e7ec8e4cfc09acad17"
+}

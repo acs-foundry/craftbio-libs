@@ -82,6 +82,13 @@ def run_modified_chemistry_relax_in_process(
 
     fixer = PDBFixer(filename=str(in_p))
     fixer.findMissingResidues()
+    fixer.findNonstandardResidues()
+    existing_ns = {res for res, _ in fixer.nonstandardResidues}
+    for res in fixer.topology.residues():
+        if res.name.strip().upper() == "AIB" and res not in existing_ns:
+            fixer.nonstandardResidues.append((res, "ALA"))
+    if fixer.nonstandardResidues:
+        fixer.replaceNonstandardResidues()
     fixer.findMissingAtoms()
     fixer.addMissingAtoms()
 

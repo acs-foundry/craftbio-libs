@@ -377,3 +377,23 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
 - **Cambios de contrato:** ninguno. Sin tocar sellos, ledgers, dossieres ni envelopes.
 - **Verificación:** `PYTHONPATH=python pytest -q python/tests` → sin los CLIs compañeros, 180 en verde y 21 saltados con motivo; con todos instalados, 198 en verde y 3 saltados (paridad con Rust, si no se ha compilado `craftbio-pnt`). `docs-check` limpio.
 - **Queda como norma:** antes de cada versión, pasar la batería en local con todos los CLIs instalados, porque la CI pública no los tiene.
+
+---
+
+## 2026-12-29 · Antigravity (agy) · Programa Real #3 (`GLP1R/GCGR` péptido dual de-inmunizado + Gate G5 dual-receptor `Boltz-2` + `OpenMM Aib2`) y Portafolio Ejecutivo Pre-G7 (`feat/glp1r-gcgr-dual-peptide-and-portfolio-pre-g7`)
+
+- **Rama lista para revisión / fusión:** `feat/glp1r-gcgr-dual-peptide-and-portfolio-pre-g7` (desde `main` `7d92aad` / `wp01-wp13-in-silico-v1.8.0`; sin commit directo en `main` ni `git push`; cero cambios a repositorios externos).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` `6/6` SHA-256 intactos; `48` `ModelCard` congelados de WP-10 intactos — `0` entradas `ModelCard` en los nuevos ledgers).
+- **Entregables verificados (`synthetic_pilot=False`, `0` `pass` incondicionales):**
+  1. **Programa Terapéutico Real #3 (`Diabetes + MASLD`, péptidos) — `python/craftbio_develop/glp1r_gcgr_program.py` → `programs/glp1r_gcgr_diabetes_masld/`:**
+     - Receptores maduros humanos Ensembl GRCh38 reales: `GLP1R` (`ENST00000373256.5`, `406 aa`) y `GCGR` (`ENST00000400723.8`, `405 aa`); paisajes públicos vivos ClinicalTrials.gov v2 (`81` ensayos) y EuropePMC (`930` hits).
+     - Biblioteca de `30` agonistas duales `Aib2` + `C18-diácido` frente a `5` controles clínicos (`Semaglutide`, `Survodutide`, `Tirzepatide`, `GLP-1`, `Glucagon`) evaluados con **Track 2A `HLA-DRB1`**, **B0 `MHC-I`**, **B2 `HAPPENN`**, **Track 2B `PBPK t1/2`**, WP-04/WP-06/WP-07/WP-08/WP-09 y `ComplianceGate`.
+     - Benchmark clínico negativo preservado en ledger: `BENCH-TIRZEPATIDE-CLASS` (`Track 2A HLA-DRB1 = 0.1921`, `flag`, coherente con ~51 % de ADA clínico en SURPASS).
+     - Leads seleccionados (`0` liabilidades `Met`/`Asp-Ser`/`Asn`): **`DUAL-GG-08`** (`HLA-DRB1=0.5117`, `MHC-I=0.6555`, `HAPPENN=0.8415`, `t1/2=77.3 h`) y **`DUAL-GG-29`** (`HLA-DRB1=0.4007`, `MHC-I=0.7089`, `HAPPENN=0.8559`, `t1/2=77.4 h`).
+  2. **Co-folding 3D real dual-receptor (`Boltz-2 v2.2.1` + `OpenMM 8.6.1 Amber14+OBC2` `Aib2` en RTX 4080) → `glp1r_gcgr_dual_receptor_g5_{dossier.json,report.md,ledger.jsonl}`:**
+     - `modified_chemistry_mm.py` ampliado para mapear limpiamente residuos nativos `CCD AIB` de `Boltz-2` antes de la cirugía de campo de fuerzas `Aib2` (`ΔQ = 0.0000 e`).
+     - **`4/4` complejos reales en `0` choques tras `OpenMM Aib2` y `conditional_pass` en Gate G5** (`DUAL-GG-08`: `GLP1R ipTM=0.9506`, `GCGR ipTM=0.9363`; `DUAL-GG-29`: `GLP1R ipTM=0.9562`, `GCGR ipTM=0.9410`; `His1 → TMD = 2.698–2.936 Å`, RMSD `0.052–0.078 Å`).
+  3. **Orquestador Ejecutivo del Portafolio Real Pre-G7 — `python/craftbio_orchestrator/real_portfolio.py` → `programs/executive_pre_g7_portfolio/`:**
+     - Unifica los **3 programas reales** (`MASLD PNPLA3` + `Cancer KRAS G12D/G12V` + `Diabetes+MASLD GLP1R/GCGR`), **`17` corridas GPU reales `Boltz-2`**, **`16` complejos relajados `OpenMM`**, **`8` trayectorias MD 300 K** y **`4` resultados negativos DBTL preservados**.
+     - Ranking VOI WP-10 transparente (`#1 PNPLA3-I148M-POS12-5U 0.7630`, `#2 KRAS-G12V-P11-5U 0.7240`, `#3 DUAL-GG-08 0.6420`, `#4 KRAS-G12D-P10-5U-MM13C 0.6305`, `#5 DUAL-GG-29 0.5710`) con 3 escenarios presupuestarios CRO Gate G7 (`$100k` / `$200k` / `$300k`).
+  4. **Tests y CI:** `python/tests/test_glp1r_gcgr_program_and_portfolio.py` + 3 nuevos `ContractEnvelope` añadidos a Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.

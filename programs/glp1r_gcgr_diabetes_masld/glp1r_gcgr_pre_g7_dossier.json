@@ -1,0 +1,516 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "handoff",
+  "envelope_id": "ENV-GLP1R-GCGR-PREG7-f1f6b6ee24d3",
+  "created_at": "2026-12-29T10:30:00Z",
+  "source": {
+    "component": "craftbio_develop.glp1r_gcgr_program",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GCGR",
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_lipopeptide"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Ensembl GRCh38 GLP1R/GCGR + Track 2A HLA-DRB1 + B0 MHC-I + B2 HAPPENN + Track 2B PBPK + ClinicalTrials.gov v2 + EuropePMC",
+    "url_or_path": "programs/glp1r_gcgr_diabetes_masld/snapshots/ensembl_grch38_glp1r_gcgr_receptors.json",
+    "version": "1.0.0",
+    "sha256": "f1f6b6ee24d3f93ef5802461f8efe4ec112c895104339b5695bf82adb76a820e",
+    "date": "2026-12-29T10:30:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-glp1r-gcgr-pre-g7/1.0",
+    "generated_at": "2026-12-29T10:30:00Z",
+    "synthetic_pilot": false,
+    "primary_indication": "diabetes",
+    "secondary_indication": "MASLD",
+    "primary_human_target": "GLP1R",
+    "secondary_human_target": "GCGR",
+    "receptors_grch38": {
+      "GLP1R": {
+        "transcript_id": "ENST00000373256.5",
+        "full_length_aa": 463,
+        "mature_ecd_tmd_length_aa": 406
+      },
+      "GCGR": {
+        "transcript_id": "ENST00000400723.8",
+        "full_length_aa": 477,
+        "mature_ecd_tmd_length_aa": 405
+      }
+    },
+    "summary": {
+      "n_benchmarks_evaluated": 5,
+      "n_designed_variants_screened": 30,
+      "n_zero_chemical_liability_dual_core": 30,
+      "n_leads_selected": 4,
+      "n_unconditional_pass": 0,
+      "all_compliance_gates_passed": true,
+      "all_pbpk_mass_balance_verified": true,
+      "clinicaltrials_live_studies": 81,
+      "europepmc_live_hits": 930
+    },
+    "clinical_and_native_benchmarks": [
+      {
+        "candidate_id": "BENCH-NATIVE-GLUCAGON",
+        "role": "native_benchmark",
+        "modality": "peptide_linear",
+        "canonical_aa": "HSQGTFTSDYSKYLDSRRAQDFVQWLMNT",
+        "length_aa": 29,
+        "modifications_chemistry": "Unmodified native human glucagon (29 aa); DPP-4 sensitive Ser2, Met27 oxidation",
+        "rationale": "Native human GCGR agonist baseline (t1/2 ~ 10 min, fibrillation & Met27 oxidation).",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.95,
+        "track2a_hla_drb1_worst_allele_prob": 0.05,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.5373,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.7859,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.492,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [
+            27
+          ],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [
+            "DS@15"
+          ],
+          "asn_deamidation_motifs": [
+            "NT@28"
+          ],
+          "total_chemical_liabilities": 3
+        },
+        "composite_deimmunized_rank_score": 0.2724
+      },
+      {
+        "candidate_id": "BENCH-NATIVE-GLP1",
+        "role": "native_benchmark",
+        "modality": "peptide_linear",
+        "canonical_aa": "HAEGTFTSDVSSYLEGQAAKEFIAWLVKGRG",
+        "length_aa": 31,
+        "modifications_chemistry": "Unmodified native human GLP-1(7-37) (31 aa); DPP-4 sensitive Ala2",
+        "rationale": "Native human GLP1R agonist baseline (t1/2 ~ 2 min).",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": false,
+        "track2a_hla_drb1_low_immuno_prob": 0.95,
+        "track2a_hla_drb1_worst_allele_prob": 0.05,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.3564,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "flag",
+        "option_b2_happenn_non_hemolytic_prob": 0.7384,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.2491,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.6191
+      },
+      {
+        "candidate_id": "BENCH-SEMAGLUTIDE",
+        "role": "clinical_benchmark",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
+        "length_aa": 31,
+        "modifications_chemistry": "Aib2 (DPP-4 resistant), Lys26(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide",
+        "rationale": "Approved weekly selective GLP1R agonist control (no GCGR hepatosteatosis axis).",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": false,
+        "track2a_hla_drb1_low_immuno_prob": 0.4556,
+        "track2a_hla_drb1_worst_allele_prob": 0.5444,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.3564,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "flag",
+        "option_b2_happenn_non_hemolytic_prob": 0.751,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.5968
+      },
+      {
+        "candidate_id": "BENCH-SURVODUTIDE-CLASS",
+        "role": "clinical_benchmark",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAQGTFTSDYSKYLDSRRAQDFVQWLMNT",
+        "length_aa": 29,
+        "modifications_chemistry": "Aib2/Ac4c2 (DPP-4 resistant), Lys24/Lys17 C18-diacid albumin-binding GLP1R/GCGR lipopeptide",
+        "rationale": "Clinical GLP1R/GCGR dual-agonist class backbone (carries Asp15-Ser16, Met27, Asn28).",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.5564,
+        "track2a_hla_drb1_worst_allele_prob": 0.4436,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.5373,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.7754,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [
+            27
+          ],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [
+            "DS@15"
+          ],
+          "asn_deamidation_motifs": [
+            "NT@28"
+          ],
+          "total_chemical_liabilities": 3
+        },
+        "composite_deimmunized_rank_score": 0.2321
+      },
+      {
+        "candidate_id": "BENCH-TIRZEPATIDE-CLASS",
+        "role": "clinical_benchmark",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "YAEGTFTSDYSIAMDKIHQQDFVNWLLAQKGKKNDWKHNITQ",
+        "length_aa": 42,
+        "modifications_chemistry": "Aib2, Aib13, Lys20(gammaGlu-OEG2-C20-diacid) dual incretin benchmark (known ~51% clinical ADA)",
+        "rationale": "Clinical dual-incretin ADA high-risk positive benchmark for Track 2A HLA-DRB1 audit.",
+        "has_conserved_class_b_gpcr_core": false,
+        "has_gcgr_q3_y10_dual_motif": false,
+        "track2a_hla_drb1_low_immuno_prob": 0.1921,
+        "track2a_hla_drb1_worst_allele_prob": 0.8079,
+        "track2a_hla_drb1_high_risk_alleles": 3,
+        "track2a_hla_drb1_verdict": "flag",
+        "option_b0_mhci_low_immuno_prob": 0.4757,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.7244,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [
+            14
+          ],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 1
+        },
+        "composite_deimmunized_rank_score": 0.379
+      }
+    ],
+    "selected_leads": [
+      {
+        "candidate_id": "DUAL-GG-08",
+        "role": "designed_dual_agonist",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAQGTFTSDYEEYEEAKQAQEFAEWLEAG",
+        "length_aa": 29,
+        "modifications_chemistry": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "rationale": "Anionic solubility & HLA-DRB1/MHC-I suppression design",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.5117,
+        "track2a_hla_drb1_worst_allele_prob": 0.4883,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.6555,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.8415,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.7093,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "pep_proteolytic_stability": "pass",
+          "pep_bro5_permeability": "abstain",
+          "pep_renal_albumin_tmdd_pk": "pass",
+          "pep_aggregation_formulation": "pass",
+          "pep_hemolysis_risk": "pass",
+          "pep_mhc2_hla_drb1": "pass",
+          "pep_mhc1_immunogenicity": "not_evaluated",
+          "pep_mhc1_iedb_empirical": "pass",
+          "pep_hemolysis_happenn_empirical": "pass",
+          "pep_mhc2_hla_drb1_iedb_calibrated": "pass",
+          "deliv_conjugate_targeting_uptake": "pass"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_raw_t_half_h": 152.56,
+        "track2b_calibrated_t_half_h": 77.33,
+        "track2b_conformal_90_ci_h": [
+          2.6,
+          2312.3
+        ],
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "spps_fmoc_peptide",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "n_applicable_guidances": 10,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "DUAL-GG-29",
+        "role": "designed_dual_agonist",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAQGTFTSDYEQQEEAKEAQEFQAWLLEG",
+        "length_aa": 29,
+        "modifications_chemistry": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "rationale": "Max-de-immunization 29-aa dual agonist (R17K-C18)",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.4007,
+        "track2a_hla_drb1_worst_allele_prob": 0.5993,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.7089,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.8559,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.6866,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "pep_proteolytic_stability": "pass",
+          "pep_bro5_permeability": "abstain",
+          "pep_renal_albumin_tmdd_pk": "pass",
+          "pep_aggregation_formulation": "pass",
+          "pep_hemolysis_risk": "pass",
+          "pep_mhc2_hla_drb1": "pass",
+          "pep_mhc1_immunogenicity": "not_evaluated",
+          "pep_mhc1_iedb_empirical": "pass",
+          "pep_hemolysis_happenn_empirical": "pass",
+          "pep_mhc2_hla_drb1_iedb_calibrated": "pass",
+          "deliv_conjugate_targeting_uptake": "pass"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_raw_t_half_h": 152.73,
+        "track2b_calibrated_t_half_h": 77.41,
+        "track2b_conformal_90_ci_h": [
+          2.6,
+          2314.8
+        ],
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "spps_fmoc_peptide",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "n_applicable_guidances": 10,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "DUAL-GG-18",
+        "role": "designed_dual_agonist",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAQGTFTSDYSEQEEAKQAQEFAEWLEGGGPSS",
+        "length_aa": 33,
+        "modifications_chemistry": "Aib2 (DPP-4 resistant), Lys17(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "rationale": "33-aa de-immunized C-capped dual agonist",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.4445,
+        "track2a_hla_drb1_worst_allele_prob": 0.5555,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.6555,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.8201,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.6815,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "pep_proteolytic_stability": "pass",
+          "pep_bro5_permeability": "abstain",
+          "pep_renal_albumin_tmdd_pk": "pass",
+          "pep_aggregation_formulation": "pass",
+          "pep_hemolysis_risk": "pass",
+          "pep_mhc2_hla_drb1": "pass",
+          "pep_mhc1_immunogenicity": "not_evaluated",
+          "pep_mhc1_iedb_empirical": "pass",
+          "pep_hemolysis_happenn_empirical": "pass",
+          "pep_mhc2_hla_drb1_iedb_calibrated": "pass",
+          "deliv_conjugate_targeting_uptake": "pass"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_raw_t_half_h": 153.35,
+        "track2b_calibrated_t_half_h": 77.73,
+        "track2b_conformal_90_ci_h": [
+          2.6,
+          2324.3
+        ],
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "spps_fmoc_peptide",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "n_applicable_guidances": 10,
+        "unconditional_pass_issued": false
+      },
+      {
+        "candidate_id": "DUAL-GG-12",
+        "role": "designed_dual_agonist",
+        "modality": "peptide_lipopeptide",
+        "canonical_aa": "HAQGTFTSDYSEQEEAAKAKEFAEWLAGG",
+        "length_aa": 29,
+        "modifications_chemistry": "Aib2 (DPP-4 resistant), Lys20(gammaGlu-OEG2-C18-diacid) albumin-binding lipopeptide, C-term amide",
+        "rationale": "Compact GLP1R/GCGR chimera with full oxidation/isomerization/deamidation removal",
+        "has_conserved_class_b_gpcr_core": true,
+        "has_gcgr_q3_y10_dual_motif": true,
+        "track2a_hla_drb1_low_immuno_prob": 0.4445,
+        "track2a_hla_drb1_worst_allele_prob": 0.5555,
+        "track2a_hla_drb1_high_risk_alleles": 0,
+        "track2a_hla_drb1_verdict": "pass",
+        "option_b0_mhci_low_immuno_prob": 0.5373,
+        "option_b0_mhci_high_risk_epitopes": 0,
+        "option_b0_mhci_verdict": "pass",
+        "option_b2_happenn_non_hemolytic_prob": 0.8058,
+        "option_b2_happenn_verdict": "pass",
+        "wp04_proteolytic_stability": 0.99,
+        "chemical_liabilities": {
+          "met_oxidation_positions": [],
+          "free_cys_positions": [],
+          "asp_isomerization_motifs": [],
+          "asn_deamidation_motifs": [],
+          "total_chemical_liabilities": 0
+        },
+        "composite_deimmunized_rank_score": 0.6491,
+        "g4_decision": "conditional_pass",
+        "g4_endpoint_statuses": {
+          "pep_proteolytic_stability": "pass",
+          "pep_bro5_permeability": "abstain",
+          "pep_renal_albumin_tmdd_pk": "pass",
+          "pep_aggregation_formulation": "pass",
+          "pep_hemolysis_risk": "pass",
+          "pep_mhc2_hla_drb1": "pass",
+          "pep_mhc1_immunogenicity": "not_evaluated",
+          "pep_mhc1_iedb_empirical": "pass",
+          "pep_hemolysis_happenn_empirical": "pass",
+          "pep_mhc2_hla_drb1_iedb_calibrated": "pass",
+          "deliv_conjugate_targeting_uptake": "pass"
+        },
+        "g6_decision": "conditional_pass",
+        "pbpk_raw_t_half_h": 152.19,
+        "track2b_calibrated_t_half_h": 77.14,
+        "track2b_conformal_90_ci_h": [
+          2.6,
+          2306.7
+        ],
+        "pbpk_mass_balance_ok": true,
+        "cmc_selected_route": "spps_fmoc_peptide",
+        "cmc_route_applicable": true,
+        "compliance_gate_passed": true,
+        "regulatory_pathway": "CDER (Synthetic Peptide NCE; note historical rDNA ANDA guidance withdrawn Jul 2026)",
+        "n_applicable_guidances": 10,
+        "unconditional_pass_issued": false
+      }
+    ],
+    "fto_and_competitive_landscape": {
+      "overall_risk": "HIGH",
+      "legal_status": "unclear_requires_patent_counsel_sequence_and_conjugate_fto",
+      "key_clinical_competitors": [
+        "Survodutide (BI 456906, Boehringer Ingelheim / Zealand Pharma — Phase 3 MASH & obesity/T2D)",
+        "Pemvidutide (ALT-801, Altimmune — Phase 2b MASH IMPACT & obesity)",
+        "Mazdutide (IBI362 / LY3305677, Innovent / Eli Lilly — Phase 3 T2D/obesity)",
+        "Cotadutide (MEDI0382, AstraZeneca — Phase 2b/3 T2D/MASH)"
+      ],
+      "clinicaltrials_live_count": 81,
+      "europepmc_live_hit_count": 930,
+      "fto_disclaimer": "Preliminary public landscape ONLY (`HIGH` crowding in GLP1R/GCGR acylated peptides); novel multi-site de-immunized sequences still require full patent-counsel BLAST/Markush & linker/C18 FTO clearance."
+    },
+    "gate_g7_experimental_blueprint": {
+      "objective": "Falsifiable 4-tier wet-lab validation of de-immunized GLP1R/GCGR dual agonists (Diabetes + MASLD).",
+      "tiers": [
+        {
+          "tier": "Tier 1 — Dual GPCR Functional Potency & Ratio",
+          "assay": "Human GLP1R-CHO and Human GCGR-CHO cAMP accumulation EC50 (vs Semaglutide, Glucagon, Survodutide)",
+          "go_criterion": "GLP1R EC50 <= 100 pM AND GCGR EC50 <= 500 pM (balanced 1:1 to 1:5 GLP1R:GCGR potency ratio)"
+        },
+        {
+          "tier": "Tier 2 — Plasma Proteolysis & DPP-4 Stability",
+          "assay": "Human plasma + recombinant DPP-4 LC-MS intact peptide t1/2 + HSA albumin-binding SPR/BLI",
+          "go_criterion": "Intact peptide >= 85% at 24 h in human plasma; HSA Kd <= 5 uM"
+        },
+        {
+          "tier": "Tier 3 — Ex Vivo Human PBMC / MAPPs Immunogenicity",
+          "assay": "20-donor HLA-typed human PBMC CD4+ T-cell proliferation & MAPPs peptide presentation vs Tirzepatide/Survodutide",
+          "go_criterion": ">= 50% reduction in donor responder index vs Tirzepatide control"
+        },
+        {
+          "tier": "Tier 4 — Primary Human Hepatocyte MASLD & Insulinotropic Readouts",
+          "assay": "Primary human hepatocyte FFA beta-oxidation / steatosis reduction + human islet GSIS",
+          "go_criterion": ">= 30% hepatic triglyceride reduction without cytotoxicity or hemolysis (>5% at 100 uM)"
+        }
+      ]
+    }
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Screened 30 rational GLP1R/GCGR dual-agonist lipopeptides vs 5 clinical/native controls using promoted Track 2A (HLA-DRB1 ECE=0.077), B0 (MHC-I AUC=0.887), B2 (HAPPENN AUC=0.720), and Track 2B (PBPK t1/2 rho=0.877). Selected 4 zero-liability de-immunized leads; GPCR functional EC50 ratio & human PBMC immunogenicity require Gate G7 wet-lab assays.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "conditional_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "In silico GLP1R/GCGR dual-agonist Pre-G7 descriptor (`synthetic_pilot=False`): receptor EC50 balance and clinical ADA require Gate G7 validation; zero synthesis or purchasing."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "a8579f986927d4f031858a59be3c5cfca045f89b948af7ee3133b363555ad392"
+}
