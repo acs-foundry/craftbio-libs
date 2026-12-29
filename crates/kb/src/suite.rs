@@ -4,7 +4,7 @@
 //!
 //! All file access goes strictly through `craftbio-sandbox` (`PathSandbox`).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use craftbio_report::craft_data_dir;
@@ -64,14 +64,18 @@ pub fn load_active_suite_context() -> Option<SharedSuiteContext> {
     serde_json::from_str::<SharedSuiteContext>(&raw).ok()
 }
 
-/// Mount all `*.kbpack.zip` overlays present in `$CRAFT_DATA_DIR/knowledge/overlays/` via
-/// `PathSandbox`, plus every verified slot of the read-only content-addressed store
-/// `$CRAFT_DATA_DIR/knowledge/store/overlays/<hex>/` (see [`mount_store_overlays`]), returning the
-/// populated [`LayeredKb`] and any non-fatal mount warnings.
+/// Mount every verified slot of the read-only content-addressed store
+/// `$CRAFT_DATA_DIR/knowledge/store/overlays/<hex>/` (see [`mount_store_overlays`]), plus any
+/// `*.kbpack.zip` overlays present in `$CRAFT_DATA_DIR/knowledge/overlays/` whose `pack_id` was
+/// not already mounted from a verified store slot, returning the populated [`LayeredKb`] and any
+/// non-fatal mount warnings.
 pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> {
-    let dir = default_kb_overlays_dir();
     let mut kb = LayeredKb::new();
-    let mut warnings = Vec::new();
+    let mut warnings = mount_store_overlays(&default_kb_overlay_store_dir(), &mut kb);
+    let mut mounted_pack_ids: BTreeSet<String> =
+        kb.manifests().iter().map(|m| m.pack_id.clone()).collect();
+
+    let dir = default_kb_overlays_dir();
     if dir.is_dir() {
         let sb = PathSandbox::new(Some(dir.clone()), None, DEFAULT_MAX_FILE_BYTES)?;
         let mut files: Vec<PathBuf> = Vec::new();
@@ -88,23 +92,32 @@ pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> 
         files.sort();
         for f in files {
             match read_kbpack_sandboxed(&sb, &f) {
-                Ok(pack) => kb.mount_pack(pack),
+                Ok(pack) => {
+                    if mounted_pack_ids.contains(&pack.manifest.pack_id) {
+                        warnings.push(format!(
+                            "{}: skipped (pack '{}' already mounted)",
+                            f.display(),
+                            pack.manifest.pack_id
+                        ));
+                    } else {
+                        mounted_pack_ids.insert(pack.manifest.pack_id.clone());
+                        kb.mount_pack(pack);
+                    }
+                }
                 Err(e) => warnings.push(format!("{}: {e}", f.display())),
             }
         }
     }
-    warnings.extend(mount_store_overlays(
-        &default_kb_overlay_store_dir(),
-        &mut kb,
-    ));
     Ok((kb, warnings))
 }
 
-/// Mount the `kbpack_zip` of every slot of a `kb-overlay-store/1.0` store (`<store_root>/<hex>/`).
+/// Mount the `kbpack_zip` of the most recent slot per `pack_id` (according to
+/// `overlays_history.jsonl`) in a `kb-overlay-store/1.0` store (`<store_root>/<hex>/`).
 ///
-/// Mounting contract (N12): a slot is mounted only if its intrinsic verification and the cross-check
-/// against `overlays_history.jsonl` both pass (same rules as `craftbio-kb-promote verify`); anything
-/// else (corrupt slot, missing history line, tampered manifest) is skipped and reported as a warning.
+/// Mounting contract (N12): for each `pack_id`, only the latest slot in `overlays_history.jsonl`
+/// is eligible, and it is mounted only if its intrinsic verification and history cross-check both
+/// pass (same rules as `craftbio-kb-promote verify`). If the latest slot fails verification, it is
+/// skipped with a warning and older slots for the same `pack_id` are not mounted in its place.
 /// `.tmp-*`/`.quarantine-*` directories are ignored. A missing store is not an error.
 pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String> {
     let mut warnings = Vec::new();
@@ -129,15 +142,19 @@ pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String
         warnings.push(format!("{}: cannot sandbox store", store_root.display()));
         return warnings;
     };
-    let mut slots: Vec<PathBuf> = match std::fs::read_dir(store_root) {
+    let slot_dirs: BTreeMap<String, PathBuf> = match std::fs::read_dir(store_root) {
         Ok(rd) => rd
             .flatten()
-            .map(|e| e.path())
-            .filter(|p| {
-                p.is_dir()
-                    && p.file_name()
-                        .and_then(|n| n.to_str())
-                        .is_some_and(|n| !n.starts_with('.'))
+            .filter_map(|e| {
+                let p = e.path();
+                if !p.is_dir() {
+                    return None;
+                }
+                let name = p.file_name()?.to_str()?;
+                if name.starts_with('.') {
+                    return None;
+                }
+                Some((name.to_string(), p))
             })
             .collect(),
         Err(e) => {
@@ -145,22 +162,44 @@ pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String
             return warnings;
         }
     };
-    slots.sort();
-    for slot in slots {
-        let name = slot
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("")
-            .to_string();
-        let check = verify_slot_dir(&slot, &name, &history);
+
+    // Resolve the latest present slot per pack_id following overlays_history.jsonl order.
+    let mut latest_slot_by_pack: BTreeMap<String, String> = BTreeMap::new();
+    let mut slots_in_history: BTreeSet<String> = BTreeSet::new();
+    for entry in &history {
+        if slot_dirs.contains_key(&entry.hash_prefix) {
+            slots_in_history.insert(entry.hash_prefix.clone());
+            latest_slot_by_pack.insert(entry.pack_id.clone(), entry.hash_prefix.clone());
+        }
+    }
+
+    // Report unrecorded/orphan slot directories that do not appear in overlays_history.jsonl.
+    for (name, slot) in &slot_dirs {
+        if !slots_in_history.contains(name) {
+            let check = verify_slot_dir(slot, name, &history);
+            if !check.ok {
+                warnings.push(format!(
+                    "store slot '{name}' skipped (failed verification): {}",
+                    check.errors.join("; ")
+                ));
+            }
+        }
+    }
+
+    // Mount strictly the latest slot per pack_id; never downgrade to older slots on failure.
+    for chosen_prefix in latest_slot_by_pack.values() {
+        let Some(slot) = slot_dirs.get(chosen_prefix) else {
+            continue;
+        };
+        let check = verify_slot_dir(slot, chosen_prefix, &history);
         if !check.ok {
             warnings.push(format!(
-                "store slot '{name}' skipped (failed verification): {}",
+                "store slot '{chosen_prefix}' skipped (failed verification): {}",
                 check.errors.join("; ")
             ));
             continue;
         }
-        let zip = std::fs::read_dir(&slot).ok().and_then(|rd| {
+        let zip = std::fs::read_dir(slot).ok().and_then(|rd| {
             rd.flatten().map(|e| e.path()).find(|p| {
                 p.file_name()
                     .and_then(|n| n.to_str())
@@ -172,7 +211,7 @@ pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String
                 Ok(pack) => kb.mount_pack(pack),
                 Err(e) => warnings.push(format!("{}: {e}", z.display())),
             },
-            None => warnings.push(format!("store slot '{name}' has no .kbpack.zip")),
+            None => warnings.push(format!("store slot '{chosen_prefix}' has no .kbpack.zip")),
         }
     }
     warnings
