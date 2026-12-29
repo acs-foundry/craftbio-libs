@@ -9,7 +9,7 @@
   "rust_toolchain": {
     "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
     "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
-    "cargo_lock_sha256": "9fcdef9133f3ac8e39a7faf0c11c6d0eab79454180eeaaf88273c1b6c333f649"
+    "cargo_lock_sha256": "f5355d3cdbd981f7db03483bf103bb9adfba861f82a7761986de23b7ab2389b5"
   },
   "python_packages": {
     "pytest": "9.2.0",
