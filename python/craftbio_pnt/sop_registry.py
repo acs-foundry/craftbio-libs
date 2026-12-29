@@ -22,6 +22,7 @@ REGISTRY_SCHEMA_VERSION = "craftbio-sop-registry/1.3"
 REGISTRY_SEMVER = "1.3.0"
 
 SOP_ID_RE = re.compile(r"^(SOP|PNT)-[A-Z0-9]+-[A-Z0-9]+-[0-9]{3,}$")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 ALLOWED_SOP_STATES: tuple[str, ...] = ("borrador", "revision", "validado", "obsoleto")
 USED_FRONTMATTER_FIELDS: frozenset[str] = frozenset({"id", "version", "estado", "modelo", "equipos"})
 IN_USE_STATE = "En uso"
@@ -45,6 +46,27 @@ def default_registry_schema_path() -> Path:
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _strip_yaml_comment(raw: str) -> str:
+    """Strip a trailing YAML comment (`# ...` outside quotes) and outer whitespace."""
+    in_quote: str | None = None
+    escape = False
+    for idx, ch in enumerate(raw):
+        if escape:
+            escape = False
+            continue
+        if in_quote is not None:
+            if ch == "\\" and in_quote == '"':
+                escape = True
+            elif ch == in_quote:
+                in_quote = None
+            continue
+        if ch in ('"', "'"):
+            in_quote = ch
+        elif ch == "#" and (idx == 0 or raw[idx - 1].isspace()):
+            return raw[:idx].strip()
+    return raw.strip()
 
 
 def _unquote_scalar(raw: str, file_label: str, field: str) -> str:
@@ -141,7 +163,7 @@ def parse_frontmatter(text: str, file_label: str) -> dict[str, str | list[str]] 
         if ln and not ln[0].isspace() and ":" in ln:
             k, _, r = ln.partition(":")
             if k.strip() == "type":
-                raw_doc_type = r.strip().strip("'\"")
+                raw_doc_type = _strip_yaml_comment(r).strip("'\"")
                 break
     if raw_doc_type != "SOP":
         return {"type": raw_doc_type or ""}
@@ -163,7 +185,7 @@ def parse_frontmatter(text: str, file_label: str) -> dict[str, str | list[str]] 
             continue
         key, _, rest = line.partition(":")
         key = key.strip()
-        val_raw = rest.strip()
+        val_raw = _strip_yaml_comment(rest)
 
         if key not in USED_FRONTMATTER_FIELDS and key != "type":
             # Consume any indented continuation lines belonging to unused keys
@@ -191,7 +213,7 @@ def parse_frontmatter(text: str, file_label: str) -> dict[str, str | list[str]] 
                     continue
                 if sub_s.startswith("- ") or sub_s == "-":
                     saw_block_item = True
-                    item_raw = sub_s[1:].strip()
+                    item_raw = _strip_yaml_comment(sub_s[1:])
                     if not item_raw:
                         raise ValueError(
                             f"{file_label}: empty block list item in field '{key}'"
@@ -357,6 +379,7 @@ def load_equipment_inventory(inventory_path: Path) -> list[dict[str, Any]]:
         )
 
     items: list[dict[str, Any]] = []
+    seen_ids: dict[str, int] = {}
     for idx, row in enumerate(raw_rows, start=2):
         eq_id = str(row.get("ID") or "").strip()
         eq_name = str(row.get("Equipo") or "").strip()
@@ -367,6 +390,13 @@ def load_equipment_inventory(inventory_path: Path) -> list[dict[str, Any]]:
             raise ValueError(
                 f"inventory '{inventory_path}' row {idx}: both 'ID' and 'Equipo' are required"
             )
+        norm_id = _norm_key(eq_id)
+        if norm_id in seen_ids:
+            raise ValueError(
+                f"duplicate equipment ID '{eq_id}' in '{inventory_path}' "
+                f"(row {idx}, previously defined at row {seen_ids[norm_id]})"
+            )
+        seen_ids[norm_id] = idx
         items.append(
             {
                 "id": eq_id,
@@ -426,8 +456,10 @@ def compile_registry(protocols_dir: Path, inventory_path: Path) -> dict[str, Any
         if isinstance(version_raw, list):
             raise ValueError(f"{rel}: field 'version' must be a scalar string, not a list")
         version = (version_raw or "").strip()
-        if not version:
-            raise ValueError(f"{rel}: missing required SOP field 'version'")
+        if not version or not SEMVER_RE.match(version):
+            raise ValueError(
+                f"{rel}: invalid or missing SOP field 'version'={version!r} (expected semver x.y.z)"
+            )
 
         estado_raw = fm.get("estado")
         if isinstance(estado_raw, list):
@@ -439,9 +471,12 @@ def compile_registry(protocols_dir: Path, inventory_path: Path) -> dict[str, Any
             )
 
         modelo_raw = fm.get("modelo")
-        if isinstance(modelo_raw, list):
-            raise ValueError(f"{rel}: field 'modelo' must be a scalar string, not a list")
-        modelo = (modelo_raw or "").strip()
+        if modelo_raw is None or modelo_raw == "":
+            modelo: list[str] = []
+        elif isinstance(modelo_raw, list):
+            modelo = [m.strip() for m in modelo_raw if m.strip()]
+        else:
+            modelo = [modelo_raw.strip()] if modelo_raw.strip() else []
 
         equipos_raw = fm.get("equipos")
         if equipos_raw is None or equipos_raw == "":
@@ -539,11 +574,13 @@ def check_protocol_pnt(
 ) -> dict[str, Any]:
     """Cross-check a `ProtocolPNT` JSON object against a compiled SOP & equipment registry."""
     sop_id = str(pnt.get("id") or "").strip()
+    pnt_version = str(pnt.get("version") or "").strip()
     sops_by_id = {s["id"]: s for s in registry.get("sops", [])}
     sop_entry = sops_by_id.get(sop_id)
 
     warnings: list[str] = []
     errors: list[str] = []
+    version_match: bool | None = None
 
     if sop_entry is None:
         sop_status = "missing"
@@ -559,22 +596,42 @@ def check_protocol_pnt(
         elif sop_status in ("borrador", "revision"):
             warnings.append(f"SOP '{sop_id}' is in non-final estado '{sop_status}'")
 
+        sop_version = str(sop_entry.get("version") or "").strip()
+        version_match = pnt_version == sop_version
+        if not version_match:
+            ver_msg = (
+                f"ProtocolPNT version '{pnt_version}' does not match registered SOP "
+                f"'{sop_id}' version '{sop_version}'"
+            )
+            if strict:
+                errors.append(ver_msg)
+            else:
+                warnings.append(ver_msg)
+
     inv_by_id: dict[str, dict[str, Any]] = {}
-    inv_by_name: dict[str, dict[str, Any]] = {}
+    inv_by_name: dict[str, list[dict[str, Any]]] = {}
     for eq in registry.get("equipment", []):
         inv_by_id[_norm_key(str(eq["id"]))] = eq
-        inv_by_name[_norm_key(str(eq["equipo"]))] = eq
+        inv_by_name.setdefault(_norm_key(str(eq["equipo"])), []).append(eq)
 
     cited_equipment = pnt.get("equipment")
     if not isinstance(cited_equipment, list):
         raise ValueError("ProtocolPNT field 'equipment' must be a list of strings")
 
+    cleaned_equipment = [str(item) for item in cited_equipment if str(item).strip()]
     equipment_results: list[dict[str, Any]] = []
     all_available = True
-    for raw_item in cited_equipment:
-        label = str(raw_item)
+    if not cleaned_equipment:
+        all_available = False
+        errors.append("ProtocolPNT must cite at least one equipment item")
+
+    for label in cleaned_equipment:
         key = _norm_key(label)
-        matched = inv_by_id.get(key) or inv_by_name.get(key)
+        matched = inv_by_id.get(key)
+        if matched is None:
+            candidates = inv_by_name.get(key)
+            if candidates:
+                matched = next((u for u in candidates if u["available"]), candidates[0])
         if matched is None:
             all_available = False
             equipment_results.append(
@@ -634,6 +691,8 @@ def check_protocol_pnt(
         "sop_id": sop_id,
         "sop_status": sop_status,
         "sop_version": sop_entry["version"] if sop_entry else None,
+        "pnt_version": pnt_version,
+        "version_match": version_match,
         "equipment_status": overall_eq_status,
         "equipment_results": equipment_results,
         "warnings": warnings,

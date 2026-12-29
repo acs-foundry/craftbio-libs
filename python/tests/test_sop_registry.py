@@ -96,8 +96,10 @@ def test_compile_registry_parses_sops_ignores_notes_and_validates_schema() -> No
     assert sop_ids == ["SOP-BIO-MET-001", "SOP-BIO-MET-002", "SOP-BIO-MET-003"]
     by_id = {s["id"]: s for s in registry["sops"]}
     assert by_id["SOP-BIO-MET-001"]["estado"] == "validado"
+    assert by_id["SOP-BIO-MET-001"]["modelo"] == ["in_silico_assay", "hepatic_panel"]
     assert by_id["SOP-BIO-MET-001"]["equipos"] == ["EQ-001", "Centrifuga Refrigerada"]
     assert by_id["SOP-BIO-MET-002"]["estado"] == "borrador"
+    assert by_id["SOP-BIO-MET-002"]["modelo"] == ["in_silico_assay"]
     assert by_id["SOP-BIO-MET-002"]["equipos"] == ["EQ-001", "EQ-002"]
     assert by_id["SOP-BIO-MET-003"]["estado"] == "obsoleto"
 
@@ -201,7 +203,7 @@ def test_check_protocol_pnt_valid_borrador_obsoleto_and_equipment_states(tmp_pat
     assert rep_ok["warnings"] == []
 
     # 2. Borrador SOP passes with explicit warning
-    pnt_draft = {**pnt, "id": "SOP-BIO-MET-002", "equipment": ["EQ-001"]}
+    pnt_draft = {**pnt, "id": "SOP-BIO-MET-002", "version": "0.9.0", "equipment": ["EQ-001"]}
     rep_draft = check_protocol_pnt(pnt_draft, registry, strict=True)
     assert rep_draft["ok"] is True
     assert rep_draft["sop_status"] == "borrador"
@@ -303,3 +305,116 @@ def test_cli_sop_check_strict_and_json_output(tmp_path: Path, capsys: pytest.Cap
     payload_bad = json.loads(capsys.readouterr().out)
     assert payload_bad["ok"] is False
     assert payload_bad["sop_status"] == "obsoleto"
+
+
+def test_version_mismatch_warns_and_fails_in_strict_mode() -> None:
+    registry = compile_registry(PROTOCOLS_DIR, INVENTORY_CSV)
+    pnt = json.loads(PNT_VALIDO.read_text(encoding="utf-8"))
+    pnt_mismatch = {**pnt, "version": "9.9.9"}
+
+    rep_lenient = check_protocol_pnt(pnt_mismatch, registry, strict=False)
+    assert rep_lenient["ok"] is True
+    assert any("9.9.9" in w and "1.0.0" in w for w in rep_lenient["warnings"])
+
+    rep_strict = check_protocol_pnt(pnt_mismatch, registry, strict=True)
+    assert rep_strict["ok"] is False
+    assert any("9.9.9" in e and "1.0.0" in e for e in rep_strict["errors"])
+
+
+def test_same_equipment_name_available_if_any_unit_in_use_regardless_of_order(tmp_path: Path) -> None:
+    pnt = json.loads(PNT_VALIDO.read_text(encoding="utf-8"))
+    pnt_by_name = {**pnt, "equipment": ["HPLC Analitico"]}
+
+    inv_a = tmp_path / "inv_a.csv"
+    inv_a.write_text(
+        "ID,Equipo,Estado\nEQ-101,HPLC Analitico,En uso\nEQ-102,HPLC Analitico,Averiado\n",
+        encoding="utf-8",
+    )
+    inv_b = tmp_path / "inv_b.csv"
+    inv_b.write_text(
+        "ID,Equipo,Estado\nEQ-101,HPLC Analitico,Averiado\nEQ-102,HPLC Analitico,En uso\n",
+        encoding="utf-8",
+    )
+
+    for inv_path in (inv_a, inv_b):
+        reg = compile_registry(PROTOCOLS_DIR, inv_path)
+        rep = check_protocol_pnt(pnt_by_name, reg, strict=True)
+        assert rep["ok"] is True
+        assert rep["equipment_status"] == "available"
+
+
+def test_duplicate_equipment_id_in_inventory_is_rejected(tmp_path: Path) -> None:
+    dup_csv = tmp_path / "dup_inv.csv"
+    dup_csv.write_text(
+        "ID,Equipo,Estado\nEQ-001,HPLC A,En uso\neq-001,HPLC B,Averiado\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="EQ-001|eq-001"):
+        load_equipment_inventory(dup_csv)
+
+
+def test_yaml_inline_comments_stripped_and_semver_version_validated(tmp_path: Path) -> None:
+    ok_dir = tmp_path / "ok_comments"
+    ok_dir.mkdir()
+    (ok_dir / "sop_comment.md").write_text(
+        "---\n"
+        "type: SOP  # tipo de documento\n"
+        "id: SOP-BIO-COM-001  # identificador\n"
+        "version: 1.0.0  # semver\n"
+        "estado: validado  # vigente\n"
+        "modelo: [hepatico, metabolico]  # lista\n"
+        "equipos: [EQ-001]  # equipos\n"
+        "---\n# SOP con comentarios\n",
+        encoding="utf-8",
+    )
+    reg = compile_registry(ok_dir, INVENTORY_CSV)
+    assert len(reg["sops"]) == 1
+    sop = reg["sops"][0]
+    assert sop["version"] == "1.0.0"
+    assert sop["estado"] == "validado"
+    assert sop["modelo"] == ["hepatico", "metabolico"]
+    assert sop["equipos"] == ["EQ-001"]
+    assert validate_registry_schema(reg) == []
+
+    bad_dir = tmp_path / "bad_version"
+    bad_dir.mkdir()
+    (bad_dir / "sop_bad_ver.md").write_text(
+        "---\n"
+        "type: SOP\n"
+        "id: SOP-BIO-VER-001\n"
+        "version: uno\n"
+        "estado: validado\n"
+        "modelo: [demo]\n"
+        "equipos: [EQ-001]\n"
+        "---\n# Mala version\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError) as exc_info:
+        compile_registry(bad_dir, INVENTORY_CSV)
+    assert "sop_bad_ver.md" in str(exc_info.value)
+    assert "version" in str(exc_info.value)
+
+
+def test_empty_equipment_list_is_rejected(tmp_path: Path) -> None:
+    registry = compile_registry(PROTOCOLS_DIR, INVENTORY_CSV)
+    pnt = json.loads(PNT_VALIDO.read_text(encoding="utf-8"))
+    pnt_empty = {**pnt, "equipment": []}
+
+    rep = check_protocol_pnt(pnt_empty, registry, strict=False)
+    assert rep["ok"] is False
+    assert rep["equipment_status"] != "available"
+    assert rep["errors"]
+
+    empty_path = tmp_path / "pnt_empty_eq.json"
+    empty_path.write_text(json.dumps(pnt_empty), encoding="utf-8")
+    rc = cli_main(
+        [
+            "sop-check",
+            str(empty_path),
+            "--protocols-dir",
+            str(PROTOCOLS_DIR),
+            "--inventory-path",
+            str(INVENTORY_CSV),
+        ]
+    )
+    assert rc != 0

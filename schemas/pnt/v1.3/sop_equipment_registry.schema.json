@@ -65,14 +65,18 @@
           },
           "version": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
           },
           "estado": {
             "type": "string",
             "enum": ["borrador", "revision", "validado", "obsoleto"]
           },
           "modelo": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "equipos": {
             "type": "array",
