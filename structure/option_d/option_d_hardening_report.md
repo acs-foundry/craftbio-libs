@@ -1,6 +1,6 @@
 # Opción D — Endurecimiento Estructural ARN (Pseudoknots + $\Delta G$ Modificado) e Integración Operativa Live
 
-> **Resumen auditable:** Escala termodinámica extendida separada (`turner_2004_modified_pk_kcal_mol`, `uncalibrated_pending_wp02`): **`5/5`** clasificaciones de pseudoknot H-type exactas (incluido `hTERC` humano PDB `1YMO` con 6 pb P2b + 9 pb P3) y **`3` dúplex clínicos modificados** (`m1Psi`, `2'-OMe`, `2'-F`, `2'-MOE`, `LNA`, `PS`). Contrato MCP solo lectura WP-10 verificado (`5/5` herramientas OK, mutación rechazada `-32601`). **`0` `pass` incondicionales.**
+> **Resumen auditable:** Escala termodinámica extendida separada (`turner_2004_modified_pk_kcal_mol`, `uncalibrated_pending_wp02`): **`5/5`** clasificaciones de pseudoknot H-type exactas (incluido `hTERC` humano PDB `1YMO` con 6 pb P2b + 9 pb P3) y **`3` dúplex clínicos modificados** (`m1Psi`, `2'-OMe`, `2'-F`, `2'-MOE`, `LNA`, `PS`). Contrato MCP solo lectura WP-10 verificado (`6/5` herramientas OK, mutación rechazada `-32601`). **`0` `pass` incondicionales.**
 
 ## 1. Plegado Extendido Turner-2004 (Pseudoknots H-Type + Bases Modificadas)
 
@@ -22,7 +22,7 @@
 
 ## 3. Verificación MCP Solo Lectura WP-10 y Estado de Repositorios Compañeros
 
-- **Servidor MCP WP-10 (`craftbio-campaign-readonly-mcp`, protocolo `2024-11-05`):** `5` herramientas solo lectura (`campaign_status, campaign_gates, model_registry, drift_alerts, next_round_proposal`), `5` recursos, `all_readonly_tools_passed=True`, rechazo de mutación (`-32601`) = `True`.
+- **Servidor MCP WP-10 (`craftbio-campaign-readonly-mcp`, protocolo `2024-11-05`):** `6` herramientas solo lectura (`campaign_status, campaign_gates, model_registry, drift_alerts, next_round_proposal, executive_portfolio`), `6` recursos, `all_readonly_tools_passed=True`, rechazo de mutación (`-32601`) = `True`.
 - **Registro central congelado intacto:** `n_models=48`, `n_drift_alerts=14`.
 
 | Repositorio | Rama / versión | Commit | Binario instalado | Estado de integración |

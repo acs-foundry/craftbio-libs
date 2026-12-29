@@ -161,6 +161,9 @@ def build_executive_pre_g7_portfolio(
     p_glp_g5, sha_glp_g5 = _load_payload(
         root / "programs/glp1r_gcgr_diabetes_masld/glp1r_gcgr_dual_receptor_g5_dossier.json"
     )
+    p_glp_md, sha_glp_md = _load_payload(
+        root / "programs/glp1r_gcgr_diabetes_masld/glp1r_gcgr_md_mmgbsa_dossier.json"
+    )
     g5_pnpla3, sha_g5_pnpla3 = _load_payload(
         root / "structure/cofold_g5/ingested/g5_pnpla3_i148m_vs_wt_ingestion_dossier.json"
     )
@@ -181,6 +184,7 @@ def build_executive_pre_g7_portfolio(
     md_by_pair = {p["pair_id"]: p for p in g5_md["allele_pairs"]}
     glp_g5_by_cid = {d["candidate_id"]: d for d in p_glp_g5["dual_receptor_balance"]}
     glp_g5_complexes = {c["complex_id"]: c for c in p_glp_g5["complexes"]}
+    glp_md_by_cid = {d["candidate_id"]: d for d in p_glp_md["dual_receptor_comparisons"]}
     pnpla3_leads = {c["candidate_id"]: c for c in p_pnpla3["shortlisted_leads"]}
     kras_slicer_leads = {c["proposal_id"]: c for c in p_kras_slicer["selected_central_slicer_leads"]}
     glp_leads = {c["candidate_id"]: c for c in p_glp["selected_leads"]}
@@ -199,11 +203,13 @@ def build_executive_pre_g7_portfolio(
     gg08_bal = glp_g5_by_cid["DUAL-GG-08"]
     gg08_glp = glp_g5_complexes["GLP1R_DUAL_GG_08"]
     gg08_gcg = glp_g5_complexes["GCGR_DUAL_GG_08"]
+    gg08_md = glp_md_by_cid["DUAL-GG-08"]
 
     gg29 = glp_leads["DUAL-GG-29"]
     gg29_bal = glp_g5_by_cid["DUAL-GG-29"]
     gg29_glp = glp_g5_complexes["GLP1R_DUAL_GG_29"]
     gg29_gcg = glp_g5_complexes["GCGR_DUAL_GG_29"]
+    gg29_md = glp_md_by_cid["DUAL-GG-29"]
 
     raw_portfolio_leads: list[dict[str, Any]] = [
         {
@@ -294,6 +300,13 @@ def build_executive_pre_g7_portfolio(
                 ),
                 "modified_chemistry_3d_verified": True,
                 "dual_receptors_g5_conditional_pass": bool(gg08_bal["both_receptors_g5_conditional_pass"]),
+                "md_300k_glp1r_dg_kcal_mol": float(gg08_md["glp1r_dg_300k_kcal_mol"]),
+                "md_300k_gcgr_dg_kcal_mol": float(gg08_md["gcgr_dg_300k_kcal_mol"]),
+                "md_300k_his1_tmd_glp1r_gcgr_a": [
+                    float(gg08_md["glp1r_his1_tmd_300k_a"]),
+                    float(gg08_md["gcgr_his1_tmd_300k_a"]),
+                ],
+                "md_300k_dual_pocket_retained": bool(gg08_md["stable_dual_pocket_retention_300k"]),
                 "g5_decision": (
                     "conditional_pass" if gg08_bal["both_receptors_g5_conditional_pass"] else "fail"
                 ),
@@ -411,6 +424,13 @@ def build_executive_pre_g7_portfolio(
                 ),
                 "modified_chemistry_3d_verified": True,
                 "dual_receptors_g5_conditional_pass": bool(gg29_bal["both_receptors_g5_conditional_pass"]),
+                "md_300k_glp1r_dg_kcal_mol": float(gg29_md["glp1r_dg_300k_kcal_mol"]),
+                "md_300k_gcgr_dg_kcal_mol": float(gg29_md["gcgr_dg_300k_kcal_mol"]),
+                "md_300k_his1_tmd_glp1r_gcgr_a": [
+                    float(gg29_md["glp1r_his1_tmd_300k_a"]),
+                    float(gg29_md["gcgr_his1_tmd_300k_a"]),
+                ],
+                "md_300k_dual_pocket_retained": bool(gg29_md["stable_dual_pocket_retention_300k"]),
                 "g5_decision": (
                     "conditional_pass" if gg29_bal["both_receptors_g5_conditional_pass"] else "fail"
                 ),
@@ -600,7 +620,8 @@ def build_executive_pre_g7_portfolio(
             "n_real_boltz2_gpu_runs_integrated": total_real_gpu_runs,
             "n_openmm_amber14_relaxed_complexes": int(g5_openmm["summary"]["n_complexes_relaxed"])
             + int(p_glp_g5["summary"]["n_real_dual_receptor_runs"]),
-            "n_md_300k_trajectories_integrated": int(g5_md["summary"]["n_md_trajectories_run"]),
+            "n_md_300k_trajectories_integrated": int(g5_md["summary"]["n_md_trajectories_run"])
+            + int(p_glp_md["summary"]["n_gpcr_md_trajectories_run"]),
             "n_preserved_dbtl_negatives": len(preserved_negatives),
             "n_unconditional_pass": 0,
             "total_5lead_tier12_g7_cost_usd": sum(float(x["g7_tier12_estimated_cost_usd"]) for x in raw_portfolio_leads),
@@ -612,6 +633,7 @@ def build_executive_pre_g7_portfolio(
             "kras_central_slicer": sha_kras_slicer,
             "glp1r_gcgr_pre_g7": sha_glp,
             "glp1r_gcgr_dual_g5": sha_glp_g5,
+            "glp1r_gcgr_md_300k": sha_glp_md,
             "g5_pnpla3_cofold": sha_g5_pnpla3,
             "g5_clinical_and_kras_cofold": sha_g5_clin_kras,
             "g5_openmm_amber14_relax": sha_g5_openmm,
@@ -654,7 +676,7 @@ def build_executive_pre_g7_portfolio(
             "level": "moderate",
             "summary": (
                 "Integrates 3 real Pre-G7 therapeutic programs across 17 real Boltz-2 GPU runs, 16 OpenMM Amber14+OBC2 "
-                "relaxed complexes, 8 300 K MD trajectories, full 465,769-transcript GRCh38 screens, and promoted Track 2 / Option B "
+                "relaxed complexes, 13 300 K MD trajectories (8 AGO2 + 5 GPCR), full 465,769-transcript GRCh38 screens, and promoted Track 2 / Option B "
                 "empirical calibrators. ZERO leads hold unconditional pass: every lead requires Gate G7 wet-lab falsification."
             ),
             "applicability_domain_status": "borderline",
@@ -694,7 +716,7 @@ def build_executive_pre_g7_portfolio(
             f"**3 programas** (`MASLD` `PNPLA3`, `Cancer` `KRAS` G12D/G12V, `Diabetes+MASLD` `GLP1R/GCGR`), "
             f"**{len(raw_portfolio_leads)} leads priorizados por VOI**, **`{total_real_gpu_runs}` corridas GPU reales `Boltz-2 v2.2.1`**, "
             f"**`{payload['portfolio_summary']['n_openmm_amber14_relaxed_complexes']}` complejos relajados `OpenMM Amber14+OBC2`**, "
-            f"**`8` trayectorias MD 300 K** y **`{len(preserved_negatives)}` resultados negativos DBTL preservados**."
+            f"**`{payload['portfolio_summary']['n_md_300k_trajectories_integrated']}` trayectorias MD 300 K** y **`{len(preserved_negatives)}` resultados negativos DBTL preservados**."
         ),
         "",
         "## 1. Ranking Ejecutivo VOI para Gate G7 (Descomposición Transparente WP-10)",
@@ -707,7 +729,10 @@ def build_executive_pre_g7_portfolio(
         if "md_300k_ddg_wt_minus_mut_kcal_mol" in g5:
             ev3d = f"ipTM={g5['boltz2_iptm']:.3f}, MD ΔΔG=`{g5['md_300k_ddg_wt_minus_mut_kcal_mol']:+.1f}±{g5['md_300k_ddg_sem_kcal_mol']:.1f}`"
         else:
-            ev3d = f"GLP1R `{g5['boltz2_glp1r_iptm']:.3f}` / GCGR `{g5['boltz2_gcgr_iptm']:.3f}`, OpenMM `0` choques"
+            ev3d = (
+                f"GLP1R `{g5['boltz2_glp1r_iptm']:.3f}` (`{g5['md_300k_glp1r_dg_kcal_mol']:.0f}`) / "
+                f"GCGR `{g5['boltz2_gcgr_iptm']:.3f}` (`{g5['md_300k_gcgr_dg_kcal_mol']:.0f}` kcal/mol)"
+            )
         gs = r["gate_statuses"]
         md.append(
             f"| **{r['portfolio_rank']}** | `{r['program_id']}` | **`{r['candidate_id']}`** | `{r['modality']}` | "

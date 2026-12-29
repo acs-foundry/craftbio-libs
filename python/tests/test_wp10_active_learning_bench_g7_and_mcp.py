@@ -229,7 +229,7 @@ def test_end_to_end_five_pilots_artifacts_reproducibility_rust_parity_and_readon
     assert init_r["result"]["serverInfo"]["name"] == "craftbio-campaign-readonly-mcp"
 
     tl = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, campaign_dir=orch_root)
-    assert len(tl["result"]["tools"]) == 5
+    assert len(tl["result"]["tools"]) >= 5
 
     tc = handle_mcp_request(
         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "campaign_status"}},

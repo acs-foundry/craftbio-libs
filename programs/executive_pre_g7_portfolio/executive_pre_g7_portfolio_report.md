@@ -1,6 +1,6 @@
 # Paquete Ejecutivo de Portafolio Pre-G7 — CraftBio (3 Programas Terapéuticos Reales)
 
-> **Portafolio real unificado (`synthetic_pilot=False`, `0` `pass` incondicionales):** **3 programas** (`MASLD` `PNPLA3`, `Cancer` `KRAS` G12D/G12V, `Diabetes+MASLD` `GLP1R/GCGR`), **5 leads priorizados por VOI**, **`17` corridas GPU reales `Boltz-2 v2.2.1`**, **`16` complejos relajados `OpenMM Amber14+OBC2`**, **`8` trayectorias MD 300 K** y **`4` resultados negativos DBTL preservados**.
+> **Portafolio real unificado (`synthetic_pilot=False`, `0` `pass` incondicionales):** **3 programas** (`MASLD` `PNPLA3`, `Cancer` `KRAS` G12D/G12V, `Diabetes+MASLD` `GLP1R/GCGR`), **5 leads priorizados por VOI**, **`17` corridas GPU reales `Boltz-2 v2.2.1`**, **`16` complejos relajados `OpenMM Amber14+OBC2`**, **`13` trayectorias MD 300 K** y **`4` resultados negativos DBTL preservados**.
 
 ## 1. Ranking Ejecutivo VOI para Gate G7 (Descomposición Transparente WP-10)
 
@@ -8,9 +8,9 @@
 |---:|---|---|---|---:|---|---|---:|---|
 | **1** | `PROG-1-PNPLA3-MASLD` | **`PNPLA3-I148M-POS12-5U`** | `sirna_galnac` | **`0.7630`** | ipTM=0.961, MD ΔΔG=`+37.6±4.0` | `medium` | `$45,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
 | **2** | `PROG-2-KRAS-G12DV-CANCER` | **`KRAS-G12V-P11-5U`** | `sirna` | **`0.7240`** | ipTM=0.954, MD ΔΔG=`+68.2±8.6` | `medium` | `$65,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
-| **3** | `PROG-3-GLP1R-GCGR-DIABETES-MASLD` | **`DUAL-GG-08`** | `peptide_lipopeptide` | **`0.6420`** | GLP1R `0.951` / GCGR `0.936`, OpenMM `0` choques | `high` | `$50,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
+| **3** | `PROG-3-GLP1R-GCGR-DIABETES-MASLD` | **`DUAL-GG-08`** | `peptide_lipopeptide` | **`0.6420`** | GLP1R `0.951` (`-165`) / GCGR `0.936` (`-163` kcal/mol) | `high` | `$50,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
 | **4** | `PROG-2-KRAS-G12DV-CANCER` | **`KRAS-G12D-P10-5U-MM13C`** | `sirna` | **`0.6305`** | ipTM=0.955, MD ΔΔG=`+3.1±4.2` | `medium` | `$65,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
-| **5** | `PROG-3-GLP1R-GCGR-DIABETES-MASLD` | **`DUAL-GG-29`** | `peptide_lipopeptide` | **`0.5710`** | GLP1R `0.956` / GCGR `0.941`, OpenMM `0` choques | `high` | `$35,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
+| **5** | `PROG-3-GLP1R-GCGR-DIABETES-MASLD` | **`DUAL-GG-29`** | `peptide_lipopeptide` | **`0.5710`** | GLP1R `0.956` (`-180`) / GCGR `0.941` (`-179` kcal/mol) | `high` | `$35,000` | `conditional_pass` / `conditional_pass` / `conditional_pass` / `pending_experimental` |
 
 ## 2. Escenarios de Asignación Presupuestaria Gate G7 (CRO húmedo)
 

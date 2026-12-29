@@ -103,6 +103,39 @@ def read_next_round_proposal(campaign_dir: Path | None = None) -> dict[str, Any]
     return {"read_only": True, **_read_safe_json(cdir / "next_round_proposal.json")}
 
 
+def read_executive_portfolio(portfolio_dir: Path | None = None) -> dict[str, Any]:
+    """Read-only summary of CraftBio's real Executive Pre-G7 Therapeutic Portfolio (PNPLA3 + KRAS + GLP1R/GCGR)."""
+    pdir = Path(portfolio_dir) if portfolio_dir else (_repo_root() / "programs" / "executive_pre_g7_portfolio")
+    env = _read_safe_json(pdir / "executive_pre_g7_portfolio_dossier.json")
+    pl = env["payload"]
+    return {
+        "read_only": True,
+        "synthetic_pilot": bool(env.get("synthetic_pilot", False)),
+        "envelope_id": env["envelope_id"],
+        "content_sha256": env["content_sha256"],
+        "guardrails": env["guardrails"],
+        "portfolio_summary": pl["portfolio_summary"],
+        "ranked_pre_g7_leads": [
+            {
+                "portfolio_rank": r["portfolio_rank"],
+                "program_id": r["program_id"],
+                "candidate_id": r["candidate_id"],
+                "indication": r["indication"],
+                "human_target": r["human_target"],
+                "modality": r["modality"],
+                "net_voi_utility": r["voi_scoring"]["net_voi_utility"],
+                "g7_tier12_estimated_cost_usd": r["g7_tier12_estimated_cost_usd"],
+                "gate_statuses": r["gate_statuses"],
+                "unconditional_pass_issued": r["unconditional_pass_issued"],
+            }
+            for r in pl["ranked_pre_g7_leads"]
+        ],
+        "budget_allocation_scenarios": pl["budget_allocation_scenarios"],
+        "n_preserved_dbtl_negatives": len(pl["preserved_dbtl_negative_results"]),
+        "disclaimers": env.get("disclaimers", []),
+    }
+
+
 def build_craftbiod_tool_manifest(*, campaign_dir: Path | None = None) -> dict[str, Any]:
     """Emit a `craftbio-daemon` (`crates/daemon-core/src/registry.rs::ToolManifest`) compatible drop-in manifest."""
     # NOTE: Relative/symbolic binary reference avoids leaking private filesystem roots
@@ -144,6 +177,12 @@ def build_craftbiod_tool_manifest(*, campaign_dir: Path | None = None) -> dict[s
                 "cli_subcommand": ["next-round"],
                 "allows_external_network": False,
             },
+            {
+                "id": "campaign.portfolio",
+                "description": "Read-only Executive Pre-G7 Therapeutic Portfolio summary across PNPLA3 (MASLD), KRAS (cancer), and GLP1R/GCGR (diabetes/MASLD).",
+                "cli_subcommand": ["portfolio"],
+                "allows_external_network": False,
+            },
         ],
     }
 
@@ -174,6 +213,11 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "description": "Read-only explainable VOI Gate G7 experimental validation proposal (descriptor-only, zero execution).",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "executive_portfolio",
+        "description": "Read-only Executive Pre-G7 Therapeutic Portfolio (PNPLA3 MASLD + KRAS Cancer + GLP1R/GCGR Diabetes/MASLD) with VOI ranking & CRO budget scenarios.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 MCP_RESOURCES: list[dict[str, str]] = [
@@ -182,6 +226,7 @@ MCP_RESOURCES: list[dict[str, str]] = [
     {"uri": "craftbio://campaign/models", "name": "Model Registry", "mimeType": "application/json"},
     {"uri": "craftbio://campaign/drift", "name": "Drift Alerts", "mimeType": "application/json"},
     {"uri": "craftbio://campaign/next-round", "name": "Next-Round G7 Proposal", "mimeType": "application/json"},
+    {"uri": "craftbio://campaign/portfolio", "name": "Executive Pre-G7 Portfolio", "mimeType": "application/json"},
 ]
 
 
@@ -210,6 +255,7 @@ def handle_mcp_request(
                 "model_registry": read_model_registry,
                 "drift_alerts": read_drift_alerts,
                 "next_round_proposal": read_next_round_proposal,
+                "executive_portfolio": lambda _cdir: read_executive_portfolio(),
             }
             if tname not in dispatch:
                 return {
@@ -229,6 +275,7 @@ def handle_mcp_request(
                 "craftbio://campaign/models": read_model_registry,
                 "craftbio://campaign/drift": read_drift_alerts,
                 "craftbio://campaign/next-round": read_next_round_proposal,
+                "craftbio://campaign/portfolio": lambda _cdir: read_executive_portfolio(),
             }
             if uri not in uri_map:
                 return {

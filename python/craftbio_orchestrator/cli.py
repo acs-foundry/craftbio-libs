@@ -19,6 +19,7 @@ from craftbio_orchestrator.mcp_status import (
     read_campaign_gates,
     read_campaign_status,
     read_drift_alerts,
+    read_executive_portfolio,
     read_model_registry,
     read_next_round_proposal,
     serve_mcp_stdio,
@@ -138,6 +139,16 @@ def _cmd_next_round(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_portfolio(args: argparse.Namespace) -> int:
+    try:
+        _check_blocked_flags(args)
+        res = read_executive_portfolio(Path(args.portfolio_dir) if getattr(args, "portfolio_dir", None) else None)
+    except Exception as exc:
+        return _handle_err(exc)
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_bench_check(args: argparse.Namespace) -> int:
     try:
         _check_blocked_flags(args)
@@ -233,6 +244,11 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--campaign-dir", default=None)
         _add_guard_flags(p)
         p.set_defaults(func=fn)
+
+    p_pf = sub.add_parser("portfolio", help="Read-only Executive Pre-G7 Therapeutic Portfolio summary (PNPLA3 + KRAS + GLP1R/GCGR)")
+    p_pf.add_argument("--portfolio-dir", default=None)
+    _add_guard_flags(p_pf)
+    p_pf.set_defaults(func=_cmd_portfolio)
 
     p_bc = sub.add_parser("bench-check", help="Run continuous benchmark manifest/regression check")
     p_bc.add_argument("--history", default=None)

@@ -107,7 +107,7 @@ def test_executive_pre_g7_portfolio_unifies_all_three_real_programs() -> None:
     assert summary["n_ranked_pre_g7_leads"] == 5
     assert summary["n_real_boltz2_gpu_runs_integrated"] == 17
     assert summary["n_openmm_amber14_relaxed_complexes"] == 16
-    assert summary["n_md_300k_trajectories_integrated"] == 8
+    assert summary["n_md_300k_trajectories_integrated"] == 13
     assert summary["n_preserved_dbtl_negatives"] == 4
     assert summary["n_unconditional_pass"] == 0
     assert summary["wp10_frozen_model_cards_untouched"] is True
@@ -131,4 +131,61 @@ def test_executive_pre_g7_portfolio_unifies_all_three_real_programs() -> None:
     assert lrep.valid is True
     assert lrep.negative_results_preserved == 4
     raw_lines = [json.loads(x) for x in ledger_p.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert all(row["entity_type"] != "ModelCard" for row in raw_lines)
+
+
+def test_glp1r_gcgr_md_mmgbsa_300k_and_daemon_portfolio_hooks() -> None:
+    from craftbio_orchestrator.cli import main as camp_cli_main
+    from craftbio_orchestrator.mcp_status import build_craftbiod_tool_manifest, handle_mcp_request
+
+    md_p = GLP_DIR / "glp1r_gcgr_md_mmgbsa_dossier.json"
+    md_l = GLP_DIR / "glp1r_gcgr_md_mmgbsa_ledger.jsonl"
+    assert md_p.is_file() and md_l.is_file()
+    env = json.loads(md_p.read_text(encoding="utf-8"))
+    vrep = validate_contract_envelope(env)
+    assert vrep["valid"], vrep["errors"]
+    assert env["synthetic_pilot"] is False
+    assert env["evidence_type"] == "predicted"
+
+    pl = env["payload"]
+    assert pl["summary"]["n_gpcr_md_trajectories_run"] == 5
+    assert pl["summary"]["all_aib2_charge_conserved"] is True
+    assert pl["summary"]["n_leads_stable_dual_pocket_300k"] == 2
+    assert pl["summary"]["unconditional_pass_issued"] is False
+    assert verify_ledger_file(md_l).valid is True
+    raw_md_lines = [json.loads(x) for x in md_l.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert all(row["entity_type"] != "ModelCard" for row in raw_md_lines)
+
+    # Read-only portfolio CLI, MCP tool/resource, and craftbiod manifest capability
+    assert camp_cli_main(["portfolio"]) == 0
+    assert camp_cli_main(["portfolio", "--enable-purchasing"]) == 2
+    dm = build_craftbiod_tool_manifest()
+    cap_ids = {c["id"] for c in dm["capabilities"]}
+    assert "campaign.portfolio" in cap_ids
+    assert all(c["allows_external_network"] is False for c in dm["capabilities"])
+
+    tc = handle_mcp_request({"jsonrpc": "2.0", "id": 10, "method": "tools/call", "params": {"name": "executive_portfolio"}})
+    pf_json = json.loads(tc["result"]["content"][0]["text"])
+    assert pf_json["read_only"] is True
+    assert pf_json["portfolio_summary"]["n_real_therapeutic_programs"] == 3
+    rr = handle_mcp_request({"jsonrpc": "2.0", "id": 11, "method": "resources/read", "params": {"uri": "craftbio://campaign/portfolio"}})
+    pf_res = json.loads(rr["result"]["contents"][0]["text"])
+    assert pf_res["read_only"] is True and pf_res["guardrails"]["purchasing_enabled"] is False
+
+
+def test_dual_dielectric_3d_cycpeptmpdb_benchmark_integrity() -> None:
+    b1_dir = REPO / "benchmarks" / "chameleonic_b1"
+    res_p = b1_dir / "dual_dielectric_3d_b1_results.json"
+    led_p = b1_dir / "dual_dielectric_3d_b1_ledger.jsonl"
+    assert res_p.is_file() and led_p.is_file()
+    env = json.loads(res_p.read_text(encoding="utf-8"))
+    vrep = validate_contract_envelope(env)
+    assert vrep["valid"], vrep["errors"]
+    assert env["synthetic_pilot"] is False
+    pl = env["payload"]
+    assert pl["zero_leakage_split_audit"]["in_domain_3d_total"] >= 250
+    assert pl["zero_leakage_split_audit"]["in_domain_3d_n_test"] >= 100
+    assert pl["unconditional_pass_issued"] is False
+    assert verify_ledger_file(led_p).valid is True
+    raw_lines = [json.loads(x) for x in led_p.read_text(encoding="utf-8").splitlines() if x.strip()]
     assert all(row["entity_type"] != "ModelCard" for row in raw_lines)

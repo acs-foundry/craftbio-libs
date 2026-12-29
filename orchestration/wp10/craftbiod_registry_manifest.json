@@ -45,6 +45,14 @@
         "next-round"
       ],
       "allows_external_network": false
+    },
+    {
+      "id": "campaign.portfolio",
+      "description": "Read-only Executive Pre-G7 Therapeutic Portfolio summary across PNPLA3 (MASLD), KRAS (cancer), and GLP1R/GCGR (diabetes/MASLD).",
+      "cli_subcommand": [
+        "portfolio"
+      ],
+      "allows_external_network": false
     }
   ]
 }

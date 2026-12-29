@@ -397,3 +397,22 @@ Batería: `cargo test --offline` workspace en verde; `cargo clippy --offline --a
      - Unifica los **3 programas reales** (`MASLD PNPLA3` + `Cancer KRAS G12D/G12V` + `Diabetes+MASLD GLP1R/GCGR`), **`17` corridas GPU reales `Boltz-2`**, **`16` complejos relajados `OpenMM`**, **`8` trayectorias MD 300 K** y **`4` resultados negativos DBTL preservados**.
      - Ranking VOI WP-10 transparente (`#1 PNPLA3-I148M-POS12-5U 0.7630`, `#2 KRAS-G12V-P11-5U 0.7240`, `#3 DUAL-GG-08 0.6420`, `#4 KRAS-G12D-P10-5U-MM13C 0.6305`, `#5 DUAL-GG-29 0.5710`) con 3 escenarios presupuestarios CRO Gate G7 (`$100k` / `$200k` / `$300k`).
   4. **Tests y CI:** `python/tests/test_glp1r_gcgr_program_and_portfolio.py` + 3 nuevos `ContractEnvelope` añadidos a Stage 7 en `scripts/ci_verify_all.sh` y `.github/workflows/craftbio-wp01-wp13-ci.yml`.
+
+---
+
+## 2026-12-29 · Antigravity (agy) · MD 300 K + MM/GBSA `GLP1R/GCGR`, Física 3D Doble Dieléctrico `CycPeptMPDB` e Integración Viva `craftbiod` (`feat/glp1r-md-dual-dielectric-3d-and-daemon-portfolio`)
+
+- **Rama lista para revisión / fusión:** `feat/glp1r-md-dual-dielectric-3d-and-daemon-portfolio` (desde `main` `2e96a3b` / `wp01-wp13-in-silico-v1.9.0`; sin commit directo en `main` ni `git push`; cero cambios al repo `craftbio-daemon`).
+- **Cambios de contrato:** ninguno (`craftbio-contract/1.0` `6/6` SHA-256 intactos; `48` `ModelCard` congelados de WP-10 intactos).
+- **Entregables verificados (`synthetic_pilot=False`, `0` `pass` incondicionales):**
+  1. **MD 300 K + MM/GBSA en GPU RTX 4080 sobre 5 complejos GPCR–péptido (`python/craftbio_struct/md_mmgbsa_ddg.py` + `programs/glp1r_gcgr_diabetes_masld/glp1r_gcgr_md_mmgbsa_*`):**
+     - Cirugía `Aib2` explícita con conservación exacta de carga (`ΔQ = 0.0 e`) y eliminación quirúrgica únicamente de la restricción `CA-HA` (manteniendo `HBonds` en el resto).
+     - `GLP1R + Semaglutide` (control clínico positivo): `ΔG_MM/GBSA(300K) = -198.1 ± 3.1 kcal/mol`, `<His1→TMD> = 2.73 Å`.
+     - **`DUAL-GG-29`:** `GLP1R = -180.2 ± 4.6 kcal/mol` (`<His1→TMD> = 2.87 Å`) y `GCGR = -178.6 ± 3.4 kcal/mol` (`<His1→TMD> = 2.96 Å`) — balance dual ~1:1 (`ΔΔG = -1.6 kcal/mol`) y ~15 kcal/mol más fuerte que `DUAL-GG-08` en ambos receptores.
+     - **`DUAL-GG-08`:** `GLP1R = -165.1 ± 2.8 kcal/mol` (`<His1→TMD> = 2.93 Å`) y `GCGR = -162.5 ± 3.6 kcal/mol` (`<His1→TMD> = 3.05 Å`); ambos leads verifican `retención_dual_300K = True`.
+  2. **Física 3D real de doble dieléctrico ($\varepsilon = 78.5 \to 4.0$) en macrociclos `CycPeptMPDB` (`python/craftbio_develop/dual_dielectric_3d_b1.py` → `benchmarks/chameleonic_b1/dual_dielectric_3d_b1_*`):**
+     - `286 / 800` macrociclos reales (`35.75 %` en dominio 3D; `119 cal / 167 test` en split sin fuga por clúster de scaffold/Jaccard; `514` monómeros `Mono*` en abstención OOD explícita; `12` confórmeros `RDKit ETKDGv3 + MMFF94s + rdFreeSASA` por macrociclo = `3 432` confórmeros 3D).
+     - **Física 3D pura (8 descriptores Boltzmann $\varepsilon=78.5\to 4.0$) supera claramente al baseline 1D** en el mismo `n_test=167`: **`ROC AUC 0.6363 → 0.6875 (+0.0512)`**, **`PR AUC 0.6465 → 0.6777`**, **`Spearman ρ 0.2348 → 0.3234 (+0.0886)`**, **`MAE 1.0295 → 0.9571`**, cobertura conformal 90 % = `89.22 %`. La concatenación 1D+3D (15 variables en `n_cal=119`) mejora menos (`AUC 0.6539`, `ρ 0.2468`), por lo que el criterio pre-registrado sobre 1D+3D se mantiene honestamente en `uncalibrated_no_decisive_improvement_over_1d_baseline` sin reajustar umbrales post-hoc.
+  3. **Integración viva con `craftbio-daemon` (`craftbiod`) y Portafolio Ejecutivo actualizado (`13` trayectorias MD 300 K):**
+     - Nuevo subcomando CLI de solo lectura `craftbio-campaign portfolio`, nueva herramienta/recurso MCP (`executive_portfolio`, `craftbio://campaign/portfolio`) y nueva capacidad `campaign.portfolio` en `orchestration/wp10/craftbiod_registry_manifest.json`.
+     - Manifiesto instalado con `craftbio-interop registry-install --apply --confirm-install` (`0644`, SHA-256 verificado) en `/home/acs/Datos/CraftBio/registry.d/craftbio-campaign.json` y verificado en vivo mediante `craftbiod status`.

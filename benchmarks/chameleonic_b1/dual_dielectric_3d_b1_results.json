@@ -1,0 +1,311 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-B1-3D-DUAL-DIEL-3076ef921c5a",
+  "created_at": "2026-12-29T12:55:00Z",
+  "source": {
+    "component": "craftbio_develop.dual_dielectric_3d_b1",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R"
+    ],
+    "modalities": [
+      "peptide_cyclic"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "Real CycPeptMPDB PAMPA dataset (800 macrocycles) + RDKit ETKDGv3/MMFF94s/rdFreeSASA 3D Dual-Dielectric Boltzmann physics",
+    "url_or_path": "benchmarks/option_b/datasets/cycpeptmpdb_pampa_v1.jsonl",
+    "version": "1.0.0",
+    "sha256": "3076ef921c5a1ef8036512752cc439c62cd12da11be8d0a442aa07060b016674",
+    "date": "2026-12-29T12:55:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-dual-dielectric-3d-b1/1.0",
+    "generated_at": "2026-12-29T12:55:00Z",
+    "synthetic_pilot": false,
+    "clean_room_statement": "100% clean-room open physics: RDKit ETKDGv3 (useMacrocycleTorsions=True) + MMFF94s + Shrake-Rupley rdFreeSASA continuum dual-dielectric Boltzmann transfer (ε=78.5 water -> ε=4.0 membrane core).",
+    "zero_leakage_split_audit": {
+      "dataset": "benchmarks/option_b/datasets/cycpeptmpdb_pampa_v1.jsonl",
+      "split_strategy": "scaffold_and_kmer_jaccard_cluster (jaccard_threshold=0.95, seed=20261226)",
+      "in_domain_3d_split_sha256": "ff8a38a0dcc43d52a0cfb78a1df150e9c05a1286833ac6b29b66a4d011eafb2f",
+      "full_dataset_total": 800,
+      "in_domain_3d_n_cal": 119,
+      "in_domain_3d_n_test": 167,
+      "in_domain_3d_total": 286,
+      "in_domain_3d_coverage_pct": 35.75,
+      "ood_custom_monomer_abstained": 514,
+      "n_confs_per_macrocycle": 12
+    },
+    "held_out_3d_in_domain_comparison": {
+      "baseline_1d_same_subset": {
+        "roc_auc": 0.6363,
+        "roc_auc_ci95": [
+          0.551435,
+          0.710587
+        ],
+        "pr_auc": 0.6465,
+        "ece_10bin": 0.0934,
+        "brier": 0.2409,
+        "conformal_90_coverage_pct": 91.02,
+        "spearman_rho": 0.2348,
+        "mae_log_papp": 1.0295
+      },
+      "dual_dielectric_3d_only": {
+        "roc_auc": 0.6875,
+        "roc_auc_ci95": [
+          0.597274,
+          0.756185
+        ],
+        "pr_auc": 0.6777,
+        "ece_10bin": 0.1272,
+        "brier": 0.2377,
+        "conformal_90_coverage_pct": 89.22,
+        "spearman_rho": 0.3234,
+        "mae_log_papp": 0.9571
+      },
+      "combined_1d_plus_3d_dual_dielectric": {
+        "roc_auc": 0.6539,
+        "roc_auc_ci95": [
+          0.568723,
+          0.727986
+        ],
+        "pr_auc": 0.6687,
+        "ece_10bin": 0.1037,
+        "brier": 0.2364,
+        "conformal_90_coverage_pct": 90.42,
+        "spearman_rho": 0.2468,
+        "mae_log_papp": 1.0149
+      },
+      "delta_roc_auc_comb_vs_1d": 0.0176,
+      "delta_spearman_rho_comb_vs_1d": 0.012,
+      "improved_over_1d_baseline": false,
+      "honest_empirical_status": "uncalibrated_no_decisive_improvement_over_1d_baseline"
+    },
+    "top_chameleonic_3d_test_examples": [
+      {
+        "record_id": "CYCPEPT-0130",
+        "source_study": "2015_Wang",
+        "pampa_log_papp": -6.72,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -10.374,
+        "sasa_polar_water_a2": 177.46,
+        "sasa_polar_mem_a2": 157.36,
+        "delta_3d_psa_chameleonic_a2": 20.1,
+        "sasa_apolar_mem_a2": 795.89,
+        "polar_sasa_fraction_mem": 0.1651,
+        "imhb_3d_water_mean": 1.345,
+        "imhb_3d_mem_mean": 3.998,
+        "imhb_3d_max": 4,
+        "imhb_3d_span": 3,
+        "rg_mem_a": 4.983,
+        "conformer_reorg_strain_kcal_mol": 0.592
+      },
+      {
+        "record_id": "CYCPEPT-0561",
+        "source_study": "2022_Bhardwaj",
+        "pampa_log_papp": -5.44,
+        "is_permeable": 1,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -8.9924,
+        "sasa_polar_water_a2": 175.06,
+        "sasa_polar_mem_a2": 160.57,
+        "delta_3d_psa_chameleonic_a2": 14.49,
+        "sasa_apolar_mem_a2": 819.37,
+        "polar_sasa_fraction_mem": 0.1639,
+        "imhb_3d_water_mean": 0.005,
+        "imhb_3d_mem_mean": 1.676,
+        "imhb_3d_max": 3,
+        "imhb_3d_span": 3,
+        "rg_mem_a": 4.797,
+        "conformer_reorg_strain_kcal_mol": 2.523
+      },
+      {
+        "record_id": "CYCPEPT-0695",
+        "source_study": "2024_Bergeron",
+        "pampa_log_papp": -6.0,
+        "is_permeable": 1,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -6.7176,
+        "sasa_polar_water_a2": 201.6,
+        "sasa_polar_mem_a2": 187.18,
+        "delta_3d_psa_chameleonic_a2": 14.42,
+        "sasa_apolar_mem_a2": 899.83,
+        "polar_sasa_fraction_mem": 0.1722,
+        "imhb_3d_water_mean": 1.089,
+        "imhb_3d_mem_mean": 3.979,
+        "imhb_3d_max": 4,
+        "imhb_3d_span": 4,
+        "rg_mem_a": 5.197,
+        "conformer_reorg_strain_kcal_mol": 2.376
+      },
+      {
+        "record_id": "CYCPEPT-0005",
+        "source_study": "2006_Rezai_1",
+        "pampa_log_papp": -7.3,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -5.5229,
+        "sasa_polar_water_a2": 191.83,
+        "sasa_polar_mem_a2": 177.85,
+        "delta_3d_psa_chameleonic_a2": 13.98,
+        "sasa_apolar_mem_a2": 791.16,
+        "polar_sasa_fraction_mem": 0.1835,
+        "imhb_3d_water_mean": 0.304,
+        "imhb_3d_mem_mean": 2.994,
+        "imhb_3d_max": 3,
+        "imhb_3d_span": 3,
+        "rg_mem_a": 5.197,
+        "conformer_reorg_strain_kcal_mol": 1.21
+      },
+      {
+        "record_id": "CYCPEPT-0587",
+        "source_study": "2022_Bhardwaj",
+        "pampa_log_papp": -6.39,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -8.1557,
+        "sasa_polar_water_a2": 264.76,
+        "sasa_polar_mem_a2": 251.11,
+        "delta_3d_psa_chameleonic_a2": 13.65,
+        "sasa_apolar_mem_a2": 1124.61,
+        "polar_sasa_fraction_mem": 0.1825,
+        "imhb_3d_water_mean": 0.017,
+        "imhb_3d_mem_mean": 1.759,
+        "imhb_3d_max": 2,
+        "imhb_3d_span": 2,
+        "rg_mem_a": 6.064,
+        "conformer_reorg_strain_kcal_mol": 1.938
+      },
+      {
+        "record_id": "CYCPEPT-0543",
+        "source_study": "2021_Wang",
+        "pampa_log_papp": -6.5,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -3.7433,
+        "sasa_polar_water_a2": 308.11,
+        "sasa_polar_mem_a2": 294.96,
+        "delta_3d_psa_chameleonic_a2": 13.15,
+        "sasa_apolar_mem_a2": 1175.48,
+        "polar_sasa_fraction_mem": 0.2006,
+        "imhb_3d_water_mean": 0.094,
+        "imhb_3d_mem_mean": 0.888,
+        "imhb_3d_max": 2,
+        "imhb_3d_span": 2,
+        "rg_mem_a": 5.95,
+        "conformer_reorg_strain_kcal_mol": 0.749
+      },
+      {
+        "record_id": "CYCPEPT-0167",
+        "source_study": "2016_Frost",
+        "pampa_log_papp": -8.06,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -5.0511,
+        "sasa_polar_water_a2": 168.93,
+        "sasa_polar_mem_a2": 156.72,
+        "delta_3d_psa_chameleonic_a2": 12.21,
+        "sasa_apolar_mem_a2": 554.19,
+        "polar_sasa_fraction_mem": 0.2205,
+        "imhb_3d_water_mean": 1.086,
+        "imhb_3d_mem_mean": 4.999,
+        "imhb_3d_max": 5,
+        "imhb_3d_span": 4,
+        "rg_mem_a": 4.494,
+        "conformer_reorg_strain_kcal_mol": 2.286
+      },
+      {
+        "record_id": "CYCPEPT-0169",
+        "source_study": "2016_Frost",
+        "pampa_log_papp": -4.94,
+        "is_permeable": 1,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -10.2176,
+        "sasa_polar_water_a2": 156.45,
+        "sasa_polar_mem_a2": 144.4,
+        "delta_3d_psa_chameleonic_a2": 12.05,
+        "sasa_apolar_mem_a2": 747.07,
+        "polar_sasa_fraction_mem": 0.162,
+        "imhb_3d_water_mean": 2.618,
+        "imhb_3d_mem_mean": 3.977,
+        "imhb_3d_max": 4,
+        "imhb_3d_span": 4,
+        "rg_mem_a": 5.271,
+        "conformer_reorg_strain_kcal_mol": 0.25
+      },
+      {
+        "record_id": "CYCPEPT-0157",
+        "source_study": "2015_Wang",
+        "pampa_log_papp": -10.0,
+        "is_permeable": 0,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -11.0938,
+        "sasa_polar_water_a2": 165.59,
+        "sasa_polar_mem_a2": 153.76,
+        "delta_3d_psa_chameleonic_a2": 11.83,
+        "sasa_apolar_mem_a2": 871.65,
+        "polar_sasa_fraction_mem": 0.1499,
+        "imhb_3d_water_mean": 2.001,
+        "imhb_3d_mem_mean": 4.666,
+        "imhb_3d_max": 5,
+        "imhb_3d_span": 4,
+        "rg_mem_a": 5.077,
+        "conformer_reorg_strain_kcal_mol": 3.878
+      },
+      {
+        "record_id": "CYCPEPT-0412",
+        "source_study": "2020_Townsend",
+        "pampa_log_papp": -5.5,
+        "is_permeable": 1,
+        "n_confs_generated": 12,
+        "dg_transfer_3d_kcal_mol": -11.2013,
+        "sasa_polar_water_a2": 174.06,
+        "sasa_polar_mem_a2": 162.7,
+        "delta_3d_psa_chameleonic_a2": 11.36,
+        "sasa_apolar_mem_a2": 897.16,
+        "polar_sasa_fraction_mem": 0.1535,
+        "imhb_3d_water_mean": 0.012,
+        "imhb_3d_mem_mean": 1.848,
+        "imhb_3d_max": 2,
+        "imhb_3d_span": 2,
+        "rg_mem_a": 4.85,
+        "conformer_reorg_strain_kcal_mol": 2.209
+      }
+    ],
+    "unconditional_pass_issued": false
+  },
+  "uncertainty": {
+    "level": "high",
+    "summary": "Evaluated true 3D RDKit ETKDGv3/MMFF94s/rdFreeSASA dual-dielectric (ε=78.5->4.0) physics across 119 cal / 167 test real CycPeptMPDB macrocycles (exact zero-leakage cluster split). ROC AUC 1D=0.6363 -> 3D-only=0.6875 -> 1D+3D=0.6539 (Δ=+0.0176), Spearman ρ 1D=0.2348 -> 1D+3D=0.2468 (Δ=+0.0120); status=uncalibrated_no_decisive_improvement_over_1d_baseline.",
+    "applicability_domain_status": "borderline"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Clean-room 3D dual-dielectric macrocycle benchmark on real CycPeptMPDB PAMPA data; OOD custom monomers strictly abstained."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "eaa5cdb004ca932afa9cbd2b5060ab95ea3d8b32d0c523230c1c6255fe158afa"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "craftbio-contract/1.0",
   "kind": "handoff",
-  "envelope_id": "ENV-EXEC-PREG7-PORTFOLIO-09fcfbcca8ad",
+  "envelope_id": "ENV-EXEC-PREG7-PORTFOLIO-e9b2bafaac37",
   "created_at": "2026-12-29T12:00:00Z",
   "source": {
     "component": "craftbio_orchestrator.real_portfolio",
@@ -31,7 +31,7 @@
     "source": "Unified real Pre-G7 portfolio (PNPLA3 MASLD + KRAS G12D/G12V Cancer + GLP1R/GCGR Diabetes/MASLD) with real Boltz-2/OpenMM/300K MD Gate G5 evidence",
     "url_or_path": "programs/executive_pre_g7_portfolio/executive_pre_g7_portfolio_dossier.json",
     "version": "1.0.0",
-    "sha256": "09fcfbcca8adea33a7334b925b0f1a101a609e559237666beaf9ba908c8f3fb0",
+    "sha256": "e9b2bafaac37fc78a1795cb6aec918544eadaaaf6b06f77c110f4ce0f475ef8e",
     "date": "2026-12-29T12:00:00Z"
   },
   "evidence_type": "predicted",
@@ -61,7 +61,7 @@
       "n_ranked_pre_g7_leads": 5,
       "n_real_boltz2_gpu_runs_integrated": 17,
       "n_openmm_amber14_relaxed_complexes": 16,
-      "n_md_300k_trajectories_integrated": 8,
+      "n_md_300k_trajectories_integrated": 13,
       "n_preserved_dbtl_negatives": 4,
       "n_unconditional_pass": 0,
       "total_5lead_tier12_g7_cost_usd": 260000.0,
@@ -73,6 +73,7 @@
       "kras_central_slicer": "4ffa3c7cee2c0ddec38d98a0871e8fb42fac692b5fe45b48b25a18595b71ca26",
       "glp1r_gcgr_pre_g7": "a8579f986927d4f031858a59be3c5cfca045f89b948af7ee3133b363555ad392",
       "glp1r_gcgr_dual_g5": "6bee93f8c904b3ab7934558a4860d6a18fc8fbe045c7337029feefa1a170dfd6",
+      "glp1r_gcgr_md_300k": "ed410029d86b235003dcc144112055183af99f2bbc53e08b32b6682a08efd7a4",
       "g5_pnpla3_cofold": "0f46b40350858539f27b7c75ddb5e808d9edb58a9238261c1a7f78ece13ac912",
       "g5_clinical_and_kras_cofold": "f9b696625b0755ef25b2f9cfa5911a7da2b93103812ef0d52e789286acf7cef1",
       "g5_openmm_amber14_relax": "4942664c71c36121df99b12ac7b8e8cf81612895fcf405ab4f4cfbc747dbfafa",
@@ -223,6 +224,13 @@
           "openmm_post_relax_non_metal_clashes": 0,
           "modified_chemistry_3d_verified": true,
           "dual_receptors_g5_conditional_pass": true,
+          "md_300k_glp1r_dg_kcal_mol": -165.1,
+          "md_300k_gcgr_dg_kcal_mol": -162.53,
+          "md_300k_his1_tmd_glp1r_gcgr_a": [
+            2.931,
+            3.05
+          ],
+          "md_300k_dual_pocket_retained": true,
           "g5_decision": "conditional_pass"
         },
         "gate_statuses": {
@@ -341,6 +349,13 @@
           "openmm_post_relax_non_metal_clashes": 0,
           "modified_chemistry_3d_verified": true,
           "dual_receptors_g5_conditional_pass": true,
+          "md_300k_glp1r_dg_kcal_mol": -180.17,
+          "md_300k_gcgr_dg_kcal_mol": -178.63,
+          "md_300k_his1_tmd_glp1r_gcgr_a": [
+            2.874,
+            2.958
+          ],
+          "md_300k_dual_pocket_retained": true,
           "g5_decision": "conditional_pass"
         },
         "gate_statuses": {
@@ -571,7 +586,7 @@
   },
   "uncertainty": {
     "level": "moderate",
-    "summary": "Integrates 3 real Pre-G7 therapeutic programs across 17 real Boltz-2 GPU runs, 16 OpenMM Amber14+OBC2 relaxed complexes, 8 300 K MD trajectories, full 465,769-transcript GRCh38 screens, and promoted Track 2 / Option B empirical calibrators. ZERO leads hold unconditional pass: every lead requires Gate G7 wet-lab falsification.",
+    "summary": "Integrates 3 real Pre-G7 therapeutic programs across 17 real Boltz-2 GPU runs, 16 OpenMM Amber14+OBC2 relaxed complexes, 13 300 K MD trajectories (8 AGO2 + 5 GPCR), full 465,769-transcript GRCh38 screens, and promoted Track 2 / Option B empirical calibrators. ZERO leads hold unconditional pass: every lead requires Gate G7 wet-lab falsification.",
     "applicability_domain_status": "borderline"
   },
   "calibration_status": "conditional_wp02",
@@ -590,5 +605,5 @@
     "compliance_gate_verified": true
   },
   "synthetic_pilot": false,
-  "content_sha256": "4cced2877f2ad342c0042992b821c49c26a234a758a4e1e7ec8e4cfc09acad17"
+  "content_sha256": "a426387a78826542848f6af55fd9f0b43642e98a5fb791feb92eea04c6db228e"
 }

@@ -58,6 +58,85 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _apply_aib2_to_openmm_system(
+    topology: Any,
+    system: Any,
+    positions_nm: Any,
+    *,
+    chain_id: str = "B",
+    pos_1based: int = 2,
+) -> tuple[int, float]:
+    """Apply exact charge-conserving Aib2 Cα-dimethyl surgery to an OpenMM System (complex or isolated peptide)."""
+    import openmm as mm  # type: ignore[import-not-found]
+    import openmm.unit as unit  # type: ignore[import-not-found]
+
+    nb_force = None
+    bond_force = None
+    gb_force = None
+    for fi in range(system.getNumForces()):
+        f = system.getForce(fi)
+        if isinstance(f, mm.NonbondedForce):
+            nb_force = f
+        elif isinstance(f, mm.HarmonicBondForce):
+            bond_force = f
+        elif isinstance(f, (mm.GBSAOBCForce, mm.CustomGBForce)):
+            gb_force = f
+    assert nb_force is not None and bond_force is not None
+
+    q_before = sum(nb_force.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge) for i in range(nb_force.getNumParticles()))
+    applied = 0
+    for ch in topology.chains():
+        if ch.id != chain_id:
+            continue
+        res_list = list(ch.residues())
+        idx0 = int(pos_1based) - 1
+        if 0 <= idx0 < len(res_list):
+            by_name = {a.name: a for a in res_list[idx0].atoms()}
+            if "CA" in by_name and "HA" in by_name:
+                ca, ha = by_name["CA"].index, by_name["HA"].index
+                q_ca, ca_sig, ca_eps = nb_force.getParticleParameters(ca)
+                q_ha, _, _ = nb_force.getParticleParameters(ha)
+                q_ca_f = q_ca.value_in_unit(unit.elementary_charge)
+                q_ha_f = q_ha.value_in_unit(unit.elementary_charge)
+                q_cb2 = 0.0400
+                q_ca_new = (q_ca_f + q_ha_f) - q_cb2
+                nb_force.setParticleParameters(ca, q_ca_new * unit.elementary_charge, ca_sig, ca_eps)
+                nb_force.setParticleParameters(ha, q_cb2 * unit.elementary_charge, 0.3750 * unit.nanometer, 0.6800 * unit.kilojoules_per_mole)
+                if gb_force is not None:
+                    if gb_force.__class__.__name__ == "GBSAOBCForce":
+                        _, r_ca, s_ca = gb_force.getParticleParameters(ca)
+                        gb_force.setParticleParameters(ca, q_ca_new * unit.elementary_charge, r_ca, s_ca)
+                        gb_force.setParticleParameters(ha, q_cb2 * unit.elementary_charge, 0.190 * unit.nanometer, 0.85)
+                    elif gb_force.__class__.__name__ == "CustomGBForce":
+                        p_ca = list(gb_force.getParticleParameters(ca))
+                        p_ca[0] = q_ca_new
+                        gb_force.setParticleParameters(ca, p_ca)
+                        p_ha = list(gb_force.getParticleParameters(ha))
+                        p_ha[0] = q_cb2
+                        if len(p_ha) >= 2:
+                            p_ha[1] = 0.190
+                        gb_force.setParticleParameters(ha, p_ha)
+                # Remove any HBonds constraint on (ca, ha) so CA-CB2 methyl moves freely at 1.526 A
+                for ci in reversed(range(system.getNumConstraints())):
+                    p1, p2, _ = system.getConstraintParameters(ci)
+                    if (p1 == ca and p2 == ha) or (p1 == ha and p2 == ca):
+                        system.removeConstraint(ci)
+                # Update mass of HA -> united methyl CH3 (15.035 Da) & bond CA-CB2 = 0.1526 nm
+                system.setParticleMass(ha, 15.035 * unit.dalton)
+                for bi in range(bond_force.getNumBonds()):
+                    p1, p2, _, _ = bond_force.getBondParameters(bi)
+                    if (p1 == ca and p2 == ha) or (p1 == ha and p2 == ca):
+                        bond_force.setBondParameters(bi, p1, p2, 0.1526 * unit.nanometer, 259408.0 * unit.kilojoules_per_mole / unit.nanometer**2)
+                        break
+                v = positions_nm[ha] - positions_nm[ca]
+                nrm = float((v[0] ** 2 + v[1] ** 2 + v[2] ** 2) ** 0.5)
+                if nrm > 1e-6:
+                    positions_nm[ha] = positions_nm[ca] + v * (0.1526 / nrm)
+                applied += 1
+    q_after = sum(nb_force.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge) for i in range(nb_force.getNumParticles()))
+    return applied, abs(q_after - q_before)
+
+
 def run_ago2_md_mmgbsa_in_process(
     input_cif: Path,
     *,
@@ -67,6 +146,7 @@ def run_ago2_md_mmgbsa_in_process(
     steps_per_frame: int = 200,
     active_shell_a: float = 12.0,
     seed: int = 42,
+    aib_pos2_on_ligand: bool = False,
 ) -> dict[str, Any]:
     """Run seeded 300 K active-site Langevin MD and multi-frame single-trajectory MM/GBSA in OpenMM."""
     import numpy as np  # type: ignore[import-not-found]
@@ -80,6 +160,13 @@ def run_ago2_md_mmgbsa_in_process(
 
     fixer = PDBFixer(filename=str(in_p))
     fixer.findMissingResidues()
+    fixer.findNonstandardResidues()
+    existing_ns = {res for res, _ in fixer.nonstandardResidues}
+    for res in fixer.topology.residues():
+        if res.name.strip().upper() == "AIB" and res not in existing_ns:
+            fixer.nonstandardResidues.append((res, "ALA"))
+    if fixer.nonstandardResidues:
+        fixer.replaceNonstandardResidues()
     fixer.findMissingAtoms()
     fixer.addMissingAtoms()
 
@@ -98,34 +185,63 @@ def run_ago2_md_mmgbsa_in_process(
     ff = app.ForceField("amber14-all.xml", "amber14/tip3p.xml", "implicit/obc2.xml")
     modeller.addHydrogens(ff, pH=7.4)
 
+    # Keep HBonds constraints on all unmodified hydrogens; _apply_aib2_to_openmm_system removes only CA-CB2 constraint!
+    sys_constraints = app.HBonds
+    dt_ps = 0.0015 if aib_pos2_on_ligand else 0.002
+
     # Build Complex System (all physical forces in Force Group 0)
     sys_cplx = ff.createSystem(
         modeller.topology,
         nonbondedMethod=app.CutoffNonPeriodic,
         nonbondedCutoff=1.2 * unit.nanometer,
-        constraints=app.HBonds,
+        constraints=sys_constraints,
     )
-    for fi in range(sys_cplx.getNumForces()):
-        sys_cplx.getForce(fi).setForceGroup(0)
-
     atoms_all = list(modeller.topology.atoms())
     pos0_nm = np.array([p.value_in_unit(unit.nanometer) for p in modeller.positions], dtype=float)
 
-    # Partition indices into Receptor (AGO2 + Guide + Mg2+) vs Ligand (Target mRNA chain T)
+    aib_applied_cplx = 0
+    aib_q_drift = 0.0
+    if aib_pos2_on_ligand:
+        aib_applied_cplx, aib_q_drift = _apply_aib2_to_openmm_system(
+            modeller.topology, sys_cplx, pos0_nm, chain_id=target_chain_id, pos_1based=2
+        )
+        if aib_q_drift > 1e-4:
+            raise RuntimeError(f"Aib2 charge drift violation in complex: {aib_q_drift} e")
+
+    for fi in range(sys_cplx.getNumForces()):
+        sys_cplx.getForce(fi).setForceGroup(0)
+
+    # Partition indices into Receptor vs Ligand (target mRNA chain T or peptide chain B)
     rec_indices: list[int] = []
     lig_indices: list[int] = []
     rna_mg_indices: list[int] = []
     mg_indices: list[int] = []
     target_p_indices: list[int] = []
+    his1_heavy_indices: list[int] = []
+    tmd_core_heavy_indices: list[int] = []
+
+    rec_res_order: dict[int, int] = {}
+    for ch in modeller.topology.chains():
+        if ch.id == "A":
+            for r_ord, r_obj in enumerate(ch.residues(), start=1):
+                rec_res_order[r_obj.index] = r_ord
 
     for a in atoms_all:
         cid = a.residue.chain.id
+        is_heavy = a.element is not None and a.element.symbol != "H"
         if cid == target_chain_id:
             lig_indices.append(a.index)
             if a.name == "P":
                 target_p_indices.append(a.index)
+            if target_chain_id == "B" and is_heavy:
+                # 1st residue of peptide chain B = His1
+                b_res0 = next(c for c in modeller.topology.chains() if c.id == "B").residues()
+                if a.residue.index == next(iter(b_res0)).index:
+                    his1_heavy_indices.append(a.index)
         else:
             rec_indices.append(a.index)
+            if cid == "A" and is_heavy and rec_res_order.get(a.residue.index, 0) >= 120:
+                tmd_core_heavy_indices.append(a.index)
         if cid != "A":
             rna_mg_indices.append(a.index)
         if a.residue.name.strip() == "MG":
@@ -134,7 +250,7 @@ def run_ago2_md_mmgbsa_in_process(
     if not lig_indices or not rec_indices:
         raise ValueError(f"Invalid receptor/target split for target_chain_id={target_chain_id!r}")
 
-    # Outer boundary Cα restraint (> active_shell_a from RNA/Mg2+) in Force Group 1 (excluded from ΔG_bind!)
+    # Outer boundary Cα restraint (> active_shell_a from ligand/RNA/Mg2+) in Force Group 1 (excluded from ΔG_bind!)
     rna_mg_pos_a = pos0_nm[rna_mg_indices] * 10.0
     shell2 = float(active_shell_a) ** 2
     restraint = mm.CustomExternalForce("0.5*k*((x-x0)^2+(y-y0)^2+(z-z0)^2)")
@@ -155,14 +271,14 @@ def run_ago2_md_mmgbsa_in_process(
                 n_outer_restrained += 1
     sys_cplx.addForce(restraint)
 
-    # Build isolated Receptor (delete target chain) & isolated Target (delete non-target chains) Systems
+    # Build isolated Receptor (delete target chain) & isolated Ligand (delete non-target chains) Systems
     mod_rec = app.Modeller(modeller.topology, modeller.positions)
     mod_rec.delete([c for c in mod_rec.topology.chains() if c.id == target_chain_id])
     sys_rec = ff.createSystem(
         mod_rec.topology,
         nonbondedMethod=app.CutoffNonPeriodic,
         nonbondedCutoff=1.2 * unit.nanometer,
-        constraints=app.HBonds,
+        constraints=sys_constraints,
     )
 
     mod_lig = app.Modeller(modeller.topology, modeller.positions)
@@ -171,8 +287,11 @@ def run_ago2_md_mmgbsa_in_process(
         mod_lig.topology,
         nonbondedMethod=app.CutoffNonPeriodic,
         nonbondedCutoff=1.2 * unit.nanometer,
-        constraints=app.HBonds,
+        constraints=sys_constraints,
     )
+    if aib_pos2_on_ligand:
+        lig_pos_tmp = pos0_nm[lig_indices].copy()
+        _apply_aib2_to_openmm_system(mod_lig.topology, sys_lig, lig_pos_tmp, chain_id=target_chain_id, pos_1based=2)
 
     assert sys_rec.getNumParticles() == len(rec_indices)
     assert sys_lig.getNumParticles() == len(lig_indices)
@@ -191,18 +310,18 @@ def run_ago2_md_mmgbsa_in_process(
         except Exception:
             continue
 
-    integrator = mm.LangevinMiddleIntegrator(300 * unit.kelvin, 2.0 / unit.picosecond, 0.002 * unit.picoseconds)
+    integrator = mm.LangevinMiddleIntegrator(300 * unit.kelvin, 5.0 / unit.picosecond, dt_ps * unit.picoseconds)
     integrator.setRandomNumberSeed(int(seed))
     sim = app.Simulation(modeller.topology, sys_cplx, integrator, plat)
-    sim.context.setPositions(modeller.positions)
-    sim.minimizeEnergy(maxIterations=250)
+    sim.context.setPositions(pos0_nm * unit.nanometer)
+    sim.minimizeEnergy(maxIterations=600)
 
     int_rec = mm.VerletIntegrator(0.001 * unit.picoseconds)
     ctx_rec = mm.Context(sys_rec, int_rec, plat)
     int_lig = mm.VerletIntegrator(0.001 * unit.picoseconds)
     ctx_lig = mm.Context(sys_lig, int_lig, plat)
 
-    def _eval_dg_and_mg(pos_arr_nm: Any) -> tuple[float, float | None]:
+    def _eval_dg_and_geom(pos_arr_nm: Any) -> tuple[float, float | None, float | None]:
         # Force Group 0 ONLY -> pure physical Amber14 + OBC2 potential without outer restraint energy!
         e_c = sim.context.getState(getEnergy=True, groups={0}).getPotentialEnergy().value_in_unit(unit.kilocalories_per_mole)
         ctx_rec.setPositions(pos_arr_nm[rec_indices] * unit.nanometer)
@@ -217,12 +336,19 @@ def run_ago2_md_mmgbsa_in_process(
             tp_pts = pos_arr_nm[target_p_indices] * 10.0
             dmat = np.sqrt(np.sum((mg_pts[:, None, :] - tp_pts[None, :, :]) ** 2, axis=-1))
             min_mg_a = float(np.min(dmat))
-        return dg, min_mg_a
+
+        his1_tmd_a: float | None = None
+        if his1_heavy_indices and tmd_core_heavy_indices:
+            h1_pts = pos_arr_nm[his1_heavy_indices] * 10.0
+            tmd_pts = pos_arr_nm[tmd_core_heavy_indices] * 10.0
+            dmat2 = np.sqrt(np.sum((h1_pts[:, None, :] - tmd_pts[None, :, :]) ** 2, axis=-1))
+            his1_tmd_a = float(np.min(dmat2))
+        return dg, min_mg_a, his1_tmd_a
 
     # Post-minimization (0 K) single-point MM/GBSA
     st_min = sim.context.getState(getPositions=True)
     pos_min_nm = st_min.getPositions(asNumpy=True).value_in_unit(unit.nanometer)
-    dg_min_0k, mg_min_0k = _eval_dg_and_mg(pos_min_nm)
+    dg_min_0k, mg_min_0k, his1_min_0k = _eval_dg_and_geom(pos_min_nm)
 
     # 300 K thermal equilibration + multi-frame MD sampling
     sim.context.setVelocitiesToTemperature(300 * unit.kelvin, int(seed))
@@ -230,6 +356,7 @@ def run_ago2_md_mmgbsa_in_process(
 
     dg_frames: list[float] = []
     mg_frames: list[float] = []
+    his1_frames: list[float] = []
     lig_heavy_local = [i for i in lig_indices if atoms_all[i].element is not None and atoms_all[i].element.symbol != "H"]
     lig_traj: list[Any] = []
 
@@ -237,10 +364,12 @@ def run_ago2_md_mmgbsa_in_process(
         sim.step(int(steps_per_frame))
         st_f = sim.context.getState(getPositions=True)
         p_nm = st_f.getPositions(asNumpy=True).value_in_unit(unit.nanometer)
-        dg_f, mg_f = _eval_dg_and_mg(p_nm)
+        dg_f, mg_f, h1_f = _eval_dg_and_geom(p_nm)
         dg_frames.append(dg_f)
         if mg_f is not None:
             mg_frames.append(mg_f)
+        if h1_f is not None:
+            his1_frames.append(h1_f)
         lig_traj.append(p_nm[lig_heavy_local] * 10.0)
 
     del ctx_rec, ctx_lig, int_rec, int_lig
@@ -253,7 +382,7 @@ def run_ago2_md_mmgbsa_in_process(
     lig_mean_pos = np.mean(lig_stack, axis=0, keepdims=True)
     target_rmsf_a = float(np.sqrt(np.mean(np.sum((lig_stack - lig_mean_pos) ** 2, axis=-1))))
 
-    return {
+    out_dict: dict[str, Any] = {
         "status": "ok",
         "engine": "OpenMM_300K_MD_MMGBSA",
         "openmm_version": str(mm.__version__),
@@ -261,8 +390,8 @@ def run_ago2_md_mmgbsa_in_process(
         "forcefield": "amber14-all.xml + amber14/tip3p.xml + implicit/obc2.xml",
         "temperature_k": 300.0,
         "seed": seed,
-        "equil_ps": round(equil_steps * 0.002, 2),
-        "prod_ps": round(prod_frames * steps_per_frame * 0.002, 2),
+        "equil_ps": round(equil_steps * dt_ps, 2),
+        "prod_ps": round(prod_frames * steps_per_frame * dt_ps, 2),
         "n_frames_sampled": len(dg_frames),
         "active_shell_unrestrained_a": active_shell_a,
         "n_outer_ca_restrained": n_outer_restrained,
@@ -276,16 +405,26 @@ def run_ago2_md_mmgbsa_in_process(
         "target_mrna_rmsf_300k_a": round(target_rmsf_a, 3),
         "elapsed_s": round(time.time() - t0, 2),
     }
+    if aib_pos2_on_ligand:
+        out_dict["aib2_sites_applied"] = aib_applied_cplx
+        out_dict["aib2_charge_drift_e"] = round(aib_q_drift, 8)
+    if his1_min_0k is not None:
+        out_dict["his1_to_tmd_0k_a"] = round(his1_min_0k, 3)
+        out_dict["his1_to_tmd_300k_mean_a"] = round(float(np.mean(his1_frames)), 3)
+        out_dict["peptide_heavy_rmsf_300k_a"] = round(target_rmsf_a, 3)
+    return out_dict
 
 
 def run_ago2_md_mmgbsa_via_openmm(
     input_cif: Path,
     *,
     openmm_python: Path | str | None = None,
+    target_chain_id: str = "T",
     equil_steps: int = 750,
     prod_frames: int = 12,
     steps_per_frame: int = 200,
     seed: int = 42,
+    aib_pos2_on_ligand: bool = False,
 ) -> dict[str, Any]:
     """Execute seeded 300 K active-site MD + multi-frame MM/GBSA (in-process or via external OpenMM venv)."""
     py_bin = resolve_openmm_python(openmm_python)
@@ -295,7 +434,13 @@ def run_ago2_md_mmgbsa_via_openmm(
 
     if py_bin.resolve() == Path(sys.executable).resolve():
         return run_ago2_md_mmgbsa_in_process(
-            in_p, equil_steps=equil_steps, prod_frames=prod_frames, steps_per_frame=steps_per_frame, seed=seed
+            in_p,
+            target_chain_id=target_chain_id,
+            equil_steps=equil_steps,
+            prod_frames=prod_frames,
+            steps_per_frame=steps_per_frame,
+            seed=seed,
+            aib_pos2_on_ligand=aib_pos2_on_ligand,
         )
 
     env = dict(os.environ)
@@ -308,6 +453,8 @@ def run_ago2_md_mmgbsa_via_openmm(
         "craftbio_struct.md_mmgbsa_ddg",
         "--in-cif",
         str(in_p),
+        "--target-chain",
+        str(target_chain_id),
         "--equil-steps",
         str(equil_steps),
         "--prod-frames",
@@ -317,6 +464,8 @@ def run_ago2_md_mmgbsa_via_openmm(
         "--seed",
         str(seed),
     ]
+    if aib_pos2_on_ligand:
+        cmd.append("--aib2")
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
         raise RuntimeError(f"OpenMM 300K MD MM/GBSA failed: {proc.stderr or proc.stdout}")
@@ -479,17 +628,21 @@ def build_md_mmgbsa_allele_selectivity_dossier(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run 300 K OpenMM active-site MD & multi-frame MM/GBSA")
     parser.add_argument("--in-cif", required=True, type=Path)
+    parser.add_argument("--target-chain", default="T", type=str)
     parser.add_argument("--equil-steps", type=int, default=750)
     parser.add_argument("--prod-frames", type=int, default=12)
     parser.add_argument("--steps-per-frame", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--aib2", action="store_true")
     args = parser.parse_args(argv)
     res = run_ago2_md_mmgbsa_in_process(
         args.in_cif,
+        target_chain_id=args.target_chain,
         equil_steps=args.equil_steps,
         prod_frames=args.prod_frames,
         steps_per_frame=args.steps_per_frame,
         seed=args.seed,
+        aib_pos2_on_ligand=bool(args.aib2),
     )
     print(json.dumps(res, indent=2))
     return 0
