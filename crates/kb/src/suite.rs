@@ -64,14 +64,47 @@ pub fn load_active_suite_context() -> Option<SharedSuiteContext> {
     serde_json::from_str::<SharedSuiteContext>(&raw).ok()
 }
 
+fn resolve_pack_selection_from_env() -> Option<Vec<String>> {
+    let env_val = std::env::var("CRAFTBIO_KB_PACKS").ok()?;
+    let trimmed = env_val.trim();
+    if trimmed.is_empty() {
+        return Some(Vec::new());
+    }
+    let mut out = Vec::new();
+    let mut seen = BTreeSet::new();
+    for item in trimmed.split(',') {
+        let t = item.trim();
+        if t.is_empty() || t.eq_ignore_ascii_case("none") {
+            continue;
+        }
+        if seen.insert(t.to_string()) {
+            out.push(t.to_string());
+        }
+    }
+    Some(out)
+}
+
 /// Mount every verified slot of the read-only content-addressed store
 /// `$CRAFT_DATA_DIR/knowledge/store/overlays/<hex>/` (see [`mount_store_overlays`]), plus any
 /// `*.kbpack.zip` overlays present in `$CRAFT_DATA_DIR/knowledge/overlays/` whose `pack_id` was
 /// not already mounted from a verified store slot, returning the populated [`LayeredKb`] and any
 /// non-fatal mount warnings.
+///
+/// When `CRAFTBIO_KB_PACKS` is set, only the comma-separated `pack_id`s listed in it are mounted
+/// (an empty value or `none` mounts zero packs); readable packs outside the list are skipped
+/// silently, and each requested pack that could not be mounted emits a warning.
 pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> {
+    let selection = resolve_pack_selection_from_env();
+    let allowed: Option<BTreeSet<String>> = selection
+        .as_ref()
+        .map(|items| items.iter().cloned().collect());
+    if allowed.as_ref().is_some_and(BTreeSet::is_empty) {
+        return Ok((LayeredKb::new(), Vec::new()));
+    }
+
     let mut kb = LayeredKb::new();
-    let mut warnings = mount_store_overlays(&default_kb_overlay_store_dir(), &mut kb);
+    let mut warnings =
+        mount_store_overlays_filtered(&default_kb_overlay_store_dir(), &mut kb, allowed.as_ref());
     let mut mounted_pack_ids: BTreeSet<String> =
         kb.manifests().iter().map(|m| m.pack_id.clone()).collect();
 
@@ -93,6 +126,12 @@ pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> 
         for f in files {
             match read_kbpack_sandboxed(&sb, &f) {
                 Ok(pack) => {
+                    if allowed
+                        .as_ref()
+                        .is_some_and(|set| !set.contains(&pack.manifest.pack_id))
+                    {
+                        continue;
+                    }
                     if mounted_pack_ids.contains(&pack.manifest.pack_id) {
                         warnings.push(format!(
                             "{}: skipped (pack '{}' already mounted)",
@@ -108,6 +147,16 @@ pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> 
             }
         }
     }
+
+    if let Some(requested) = selection {
+        for req in requested {
+            if !mounted_pack_ids.contains(&req) {
+                warnings.push(format!(
+                    "requested KB pack '{req}' not found in store or overlays_dir"
+                ));
+            }
+        }
+    }
     Ok((kb, warnings))
 }
 
@@ -120,8 +169,16 @@ pub fn mount_default_kb_overlays() -> Result<(LayeredKb, Vec<String>), KbError> 
 /// skipped with a warning and older slots for the same `pack_id` are not mounted in its place.
 /// `.tmp-*`/`.quarantine-*` directories are ignored. A missing store is not an error.
 pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String> {
+    mount_store_overlays_filtered(store_root, kb, None)
+}
+
+fn mount_store_overlays_filtered(
+    store_root: &Path,
+    kb: &mut LayeredKb,
+    allowed: Option<&BTreeSet<String>>,
+) -> Vec<String> {
     let mut warnings = Vec::new();
-    if !store_root.is_dir() {
+    if !store_root.is_dir() || allowed.is_some_and(BTreeSet::is_empty) {
         return warnings;
     }
     // The sandbox compares canonical paths: resolve symlinked roots once, up front.
@@ -174,20 +231,25 @@ pub fn mount_store_overlays(store_root: &Path, kb: &mut LayeredKb) -> Vec<String
     }
 
     // Report unrecorded/orphan slot directories that do not appear in overlays_history.jsonl.
-    for (name, slot) in &slot_dirs {
-        if !slots_in_history.contains(name) {
-            let check = verify_slot_dir(slot, name, &history);
-            if !check.ok {
-                warnings.push(format!(
-                    "store slot '{name}' skipped (failed verification): {}",
-                    check.errors.join("; ")
-                ));
+    if allowed.is_none() {
+        for (name, slot) in &slot_dirs {
+            if !slots_in_history.contains(name) {
+                let check = verify_slot_dir(slot, name, &history);
+                if !check.ok {
+                    warnings.push(format!(
+                        "store slot '{name}' skipped (failed verification): {}",
+                        check.errors.join("; ")
+                    ));
+                }
             }
         }
     }
 
     // Mount strictly the latest slot per pack_id; never downgrade to older slots on failure.
-    for chosen_prefix in latest_slot_by_pack.values() {
+    for (pack_id, chosen_prefix) in &latest_slot_by_pack {
+        if allowed.is_some_and(|set| !set.contains(pack_id)) {
+            continue;
+        }
         let Some(slot) = slot_dirs.get(chosen_prefix) else {
             continue;
         };
