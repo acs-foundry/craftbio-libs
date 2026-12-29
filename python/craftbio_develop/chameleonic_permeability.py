@@ -385,7 +385,7 @@ def run_chameleonic_cycpeptmpdb_benchmark(
     *,
     output_dir: Path | None = None,
     date: str = "2026-12-27T12:35:00Z",
-    seed: int = 20260401,
+    seed: int = 20261226,
 ) -> dict[str, Any]:
     """Re-benchmark real CycPeptMPDB (`n=800`, `315 cal / 485 test`) with clean-room chameleonic physics + 3D RDKit."""
     repo = Path(__file__).resolve().parents[2]
@@ -393,7 +393,7 @@ def run_chameleonic_cycpeptmpdb_benchmark(
     opt_b_res = json.loads((repo / "benchmarks" / "option_b" / "option_b_calibration_results.json").read_text(encoding="utf-8"))
     b1_prev = next(t for t in opt_b_res["payload"]["tracks"] if t["track_id"] == "B1_cycpeptmpdb_pampa_permeability")
 
-    # Run on the BIT-EXACT same zero-leakage split (`seed=20260401`, `jaccard_threshold=0.95`)!
+    # Run on the BIT-EXACT same zero-leakage split (`seed=20261226`, `jaccard_threshold=0.95`)!
     b1_new = _run_track(
         track_id="B1_cycpeptmpdb_chameleonic_3d_v2",
         title="CycPeptMPDB Cyclic Peptide PAMPA Permeability (Clean-Room Chameleonic IMHB & Dielectric Transfer)",
@@ -434,17 +434,37 @@ def run_chameleonic_cycpeptmpdb_benchmark(
     old_reg = b1_prev["held_out_regression"]
     new_reg = b1_new["held_out_regression"]
 
-    new_auc = float(new_cls["roc_auc"])
-    new_rho = float(new_reg["spearman_rho"])
-    # Honest promotion rule: require ROC AUC >= 0.65 AND ECE <= 0.14 to upgrade from uncalibrated_weak_signal
-    honest_status = (
-        "conditional_wp02"
-        if (new_auc >= 0.65 and float(new_cls["ece_10bin"]) <= 0.15)
-        else "uncalibrated_moderate_improvement_below_promotion_bar"
-    )
+    old_auc = round(float(old_cls["ranking_and_enrichment"]["roc_auc"]), 4)
+    old_pr = round(float(old_cls["ranking_and_enrichment"]["pr_auc"]), 4)
+    old_ece = round(float(old_cls["calibration"]["ece"]), 4)
+    old_brier = round(float(old_cls["calibration"]["brier_score"]), 4)
+    old_rho = round(float(old_reg["spearman_rho"]), 4)
+    old_mae = round(float(old_reg["mae"]), 4)
+
+    new_auc = round(float(new_cls["ranking_and_enrichment"]["roc_auc"]), 4)
+    new_auc_ci = [round(float(x), 4) for x in new_cls["ranking_and_enrichment"]["roc_auc_ci95"]]
+    new_pr = round(float(new_cls["ranking_and_enrichment"]["pr_auc"]), 4)
+    new_ece = round(float(new_cls["calibration"]["ece"]), 4)
+    new_brier = round(float(new_cls["calibration"]["brier_score"]), 4)
+    new_cov = round(float(new_cls["coverage_and_abstention"]["harness_split_conformal"]["conformal_coverage_pct"]), 2)
+    new_rho = round(float(new_reg["spearman_rho"]), 4)
+    new_rho_ci = [round(float(x), 4) for x in new_reg["spearman_rho_ci95"]]
+    new_mae = round(float(new_reg["mae"]), 4)
+    new_rmse = round(float(new_reg["rmse"]), 4)
+
+    # Honest promotion rule: require ROC AUC >= 0.65 AND ECE <= 0.15 to upgrade from uncalibrated_weak_signal
+    if new_auc >= 0.65 and new_ece <= 0.15:
+        honest_status = "conditional_wp02"
+    elif new_auc > old_auc:
+        honest_status = "uncalibrated_moderate_improvement_below_promotion_bar"
+    else:
+        honest_status = "uncalibrated_no_improvement_over_1d_baseline"
 
     out_dir = output_dir or (repo / "benchmarks" / "chameleonic_b1")
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    sp_prev = b1_prev["anti_leakage_split"]
+    sp_new = b1_new["anti_leakage_split"]
 
     payload: dict[str, Any] = {
         "schema_version": "craftbio-b1-chameleonic-macrocycle-benchmark/1.0",
@@ -455,38 +475,40 @@ def run_chameleonic_cycpeptmpdb_benchmark(
             "RDKit ETKDGv3 (`useMacrocycleTorsions=True`) + MMFF94s. Zero proprietary Schrödinger Prime-MCS code."
         ),
         "zero_leakage_split_parity": {
-            "n_calibration": b1_new["split_audit"]["n_calibration"],
-            "n_held_out_test": b1_new["split_audit"]["n_test"],
-            "zero_leakage_verified": b1_new["split_audit"]["zero_leakage_verified"],
+            "n_calibration": sp_new["n_calibration"],
+            "n_held_out_test": sp_new["n_test"],
+            "zero_leakage_verified": sp_new["zero_leakage_verified"],
+            "split_sha256": sp_new["split_sha256"],
             "matches_option_b_split_exact": (
-                b1_new["split_audit"]["n_calibration"] == b1_prev["split_audit"]["n_calibration"]
-                and b1_new["split_audit"]["n_test"] == b1_prev["split_audit"]["n_test"]
+                sp_new["split_sha256"] == sp_prev["split_sha256"]
+                and sp_new["n_calibration"] == sp_prev["n_calibration"]
+                and sp_new["n_test"] == sp_prev["n_test"]
             ),
         },
         "before_vs_after_held_out_test": {
             "option_b_1d_baseline": {
-                "roc_auc": old_cls["roc_auc"],
-                "pr_auc": old_cls["pr_auc"],
-                "ece_10bin": old_cls["ece_10bin"],
-                "brier": old_cls["brier"],
-                "spearman_rho": old_reg["spearman_rho"],
-                "mae_log_papp": old_reg["mae"],
+                "roc_auc": old_auc,
+                "pr_auc": old_pr,
+                "ece_10bin": old_ece,
+                "brier": old_brier,
+                "spearman_rho": old_rho,
+                "mae_log_papp": old_mae,
             },
             "chameleonic_imhb_dielectric_v2": {
-                "roc_auc": new_cls["roc_auc"],
-                "roc_auc_ci95": new_cls["roc_auc_ci95"],
-                "pr_auc": new_cls["pr_auc"],
-                "ece_10bin": new_cls["ece_10bin"],
-                "brier": new_cls["brier"],
-                "conformal_90_coverage": new_cls["conformal_90_empirical_coverage"],
-                "spearman_rho": new_reg["spearman_rho"],
-                "spearman_ci95": new_reg["spearman_ci95"],
-                "mae_log_papp": new_reg["mae"],
-                "rmse_log_papp": new_reg["rmse"],
+                "roc_auc": new_auc,
+                "roc_auc_ci95": new_auc_ci,
+                "pr_auc": new_pr,
+                "ece_10bin": new_ece,
+                "brier": new_brier,
+                "conformal_90_coverage_pct": new_cov,
+                "spearman_rho": new_rho,
+                "spearman_ci95": new_rho_ci,
+                "mae_log_papp": new_mae,
+                "rmse_log_papp": new_rmse,
             },
-            "delta_roc_auc": round(new_auc - float(old_cls["roc_auc"]), 4),
-            "delta_spearman_rho": round(new_rho - float(old_reg["spearman_rho"]), 4),
-            "delta_mae_log_papp": round(float(new_reg["mae"]) - float(old_reg["mae"]), 4),
+            "delta_roc_auc": round(new_auc - old_auc, 4),
+            "delta_spearman_rho": round(new_rho - old_rho, 4),
+            "delta_mae_log_papp": round(new_mae - old_mae, 4),
             "honest_empirical_status": honest_status,
         },
         "rdkit_3d_etkdgv3_mmff94s_ensemble_panel": rdkit_3d_panel,
@@ -496,7 +518,7 @@ def run_chameleonic_cycpeptmpdb_benchmark(
     cal_status = "conditional_wp02" if honest_status == "conditional_wp02" else "uncalibrated_pending_wp02"
     envelope: dict[str, Any] = {
         "schema_version": CONTRACT_SCHEMA_VERSION,
-        "kind": "benchmark_report",
+        "kind": "evidence",
         "envelope_id": f"ENV-B1-CHAMELEONIC-{payload_sha[:12]}",
         "created_at": date,
         "source": {
@@ -522,9 +544,9 @@ def run_chameleonic_cycpeptmpdb_benchmark(
         "uncertainty": {
             "level": "moderate",
             "summary": (
-                f"Zero-leakage held-out CycPeptMPDB test (n_test=485): ROC AUC {old_cls['roc_auc']} -> {new_cls['roc_auc']} "
-                f"({payload['before_vs_after_held_out_test']['delta_roc_auc']:+.4f}), Spearman rho {old_reg['spearman_rho']} -> "
-                f"{new_reg['spearman_rho']} ({payload['before_vs_after_held_out_test']['delta_spearman_rho']:+.4f}), "
+                f"Zero-leakage held-out CycPeptMPDB test (n_test=485): ROC AUC {old_auc} -> {new_auc} "
+                f"({payload['before_vs_after_held_out_test']['delta_roc_auc']:+.4f}), Spearman rho {old_rho} -> "
+                f"{new_rho} ({payload['before_vs_after_held_out_test']['delta_spearman_rho']:+.4f}), "
                 f"status={honest_status}; 3D RDKit ETKDGv3+MMFF94s macrocycle ensembles audited on {len(rdkit_3d_panel)} real cyclic peptides."
             ),
             "applicability_domain_status": "in_domain",
@@ -560,16 +582,16 @@ def run_chameleonic_cycpeptmpdb_benchmark(
         "# Benchmark `CycPeptMPDB` (`B1`) — Física Camaleónica de Macrociclos (`IMHB` + Transferencia Dieléctrica + `RDKit 3D ETKDGv3`)",
         "",
         (
-            f"> **Comparación estricta sin fuga (`n_cal={b1_new['split_audit']['n_calibration']}`, `n_test={b1_new['split_audit']['n_test']}`, `synthetic_pilot=False`):** "
-            f"`ROC AUC` **`{old_cls['roc_auc']} → {new_cls['roc_auc']}`** (`{cmp['delta_roc_auc']:+.4f}`), "
-            f"`Spearman ρ` **`{old_reg['spearman_rho']} → {new_reg['spearman_rho']}`** (`{cmp['delta_spearman_rho']:+.4f}`), "
-            f"`MAE` `{old_reg['mae']} → {new_reg['mae']}`, estado honesto: **`{honest_status}`**."
+            f"> **Comparación estricta sin fuga (`n_cal={sp_new['n_calibration']}`, `n_test={sp_new['n_test']}`, `split_sha256` idéntico a Opción B, `synthetic_pilot=False`):** "
+            f"`ROC AUC` **`{old_auc} → {new_auc}`** (`{cmp['delta_roc_auc']:+.4f}`), "
+            f"`Spearman ρ` **`{old_rho} → {new_rho}`** (`{cmp['delta_spearman_rho']:+.4f}`), "
+            f"`MAE` `{old_mae} → {new_mae}`, estado honesto: **`{honest_status}`**."
         ),
         "",
         "| Modelo (mismo split `315 / 485`) | ROC AUC | PR AUC | ECE | Brier | Spearman ρ (`log Papp`) | MAE |",
         "|---|---:|---:|---:|---:|---:|---:|",
-        f"| Opción B v1 (descriptores 1D planos) | `{old_cls['roc_auc']}` | `{old_cls['pr_auc']}` | `{old_cls['ece_10bin']}` | `{old_cls['brier']}` | `{old_reg['spearman_rho']}` | `{old_reg['mae']}` |",
-        f"| **Física Camaleónica `IMHB` + `ΔG_transfer` v2** | **`{new_cls['roc_auc']}`** | **`{new_cls['pr_auc']}`** | **`{new_cls['ece_10bin']}`** | **`{new_cls['brier']}`** | **`{new_reg['spearman_rho']}`** | **`{new_reg['mae']}`** |",
+        f"| Opción B v1 (descriptores 1D planos) | `{old_auc}` | `{old_pr}` | `{old_ece}` | `{old_brier}` | `{old_rho}` | `{old_mae}` |",
+        f"| **Física Camaleónica `IMHB` + `ΔG_transfer` v2** | **`{new_auc}`** | **`{new_pr}`** | **`{new_ece}`** | **`{new_brier}`** | **`{new_rho}`** | **`{new_mae}`** |",
         "",
         f"## Ensambles 3D Reales `RDKit ETKDGv3 (useMacrocycleTorsions=True) + MMFF94s` (`n={len(rdkit_3d_panel)}` péptidos cíclicos)",
         "| Record ID | Conf. 3D | $E_{\\min}$ `MMFF94s` | `IMHB` ($E_{\\min}$) | Rango camaleónico `IMHB` | $<R_g>$ (Å) | `log Papp` exp. |",
@@ -593,7 +615,7 @@ def run_chameleonic_cycpeptmpdb_benchmark(
         "indication": "diabetes",
         "human_target": "GLP1R",
         "type": "predicted",
-        "value": round(new_auc, 4),
+        "value": new_auc,
         "unit": "roc_auc_held_out_485",
         "source": "CycPeptMPDB experimental PAMPA cyclic-peptide benchmark (n_cal=315, n_test=485)",
         "tool": "craftbio_develop.chameleonic_permeability",
@@ -601,8 +623,8 @@ def run_chameleonic_cycpeptmpdb_benchmark(
         "sha256": payload_sha,
         "date": date,
         "interpretation": (
-            f"Chameleonic IMHB + dielectric transfer physics improved held-out CycPeptMPDB ROC AUC {old_cls['roc_auc']} -> {new_cls['roc_auc']} "
-            f"and Spearman rho {old_reg['spearman_rho']} -> {new_reg['spearman_rho']} (honest status: {honest_status})."
+            f"Chameleonic IMHB + dielectric transfer physics evaluated on exact Option B CycPeptMPDB split: ROC AUC {old_auc} -> {new_auc} "
+            f"and Spearman rho {old_rho} -> {new_rho} (honest status: {honest_status})."
         ),
         "model_card_ref": "MC-WP04-PEP-BRO5",
         "gate_ref": "G4",

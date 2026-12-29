@@ -200,7 +200,7 @@ def ingest_commercial_cadd_export(
 
     envelope: dict[str, Any] = {
         "schema_version": CONTRACT_SCHEMA_VERSION,
-        "kind": "evidence_bundle",
+        "kind": "evidence",
         "envelope_id": f"ENV-COMM-INGEST-{payload_sha[:12]}",
         "created_at": date,
         "source": {

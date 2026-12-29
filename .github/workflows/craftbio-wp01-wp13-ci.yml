@@ -69,11 +69,14 @@ jobs:
             benchmarks/option_c/option_c_clinical_blind_results.json \
             benchmarks/option_c/option_c_v2_post_fix_results.json \
             benchmarks/track2_calibration/track2_calibration_results.json \
+            benchmarks/chameleonic_b1/chameleonic_b1_results.json \
             structure/option_d/option_d_hardening_dossier.json \
             structure/cofold_g5/cofold_g5_staging_dossier.json \
             structure/cofold_g5/ingested/g5_pnpla3_i148m_vs_wt_ingestion_dossier.json \
             structure/cofold_g5/ingested/g5_clinical_and_kras_ingestion_dossier.json \
             structure/cofold_g5/ingested/g5_openmm_amber14_relax_dossier.json \
+            structure/cofold_g5/ingested/g5_modified_chemistry_openmm_dossier.json \
+            structure/cofold_g5/ingested/g5_md_mmgbsa_allele_selectivity_dossier.json \
             programs/pnpla3_i148m_masld/pnpla3_i148m_pre_g7_dossier.json \
             programs/kras_g12dv_cancer/kras_g12dv_pre_g7_dossier.json \
             programs/kras_g12dv_cancer/kras_central_slicer_redesign_dossier.json \

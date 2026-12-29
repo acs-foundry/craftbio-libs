@@ -1,0 +1,248 @@
+{
+  "schema_version": "craftbio-contract/1.0",
+  "kind": "evidence",
+  "envelope_id": "ENV-B1-CHAMELEONIC-343ce67cb839",
+  "created_at": "2026-12-27T12:35:00Z",
+  "source": {
+    "component": "craftbio_develop.chameleonic_permeability",
+    "version": "1.0.0",
+    "layer": "package"
+  },
+  "scope": {
+    "indications": [
+      "MASLD",
+      "cancer",
+      "diabetes"
+    ],
+    "human_targets": [
+      "GLP1R",
+      "KRAS",
+      "PNPLA3"
+    ],
+    "modalities": [
+      "peptide_cyclic"
+    ],
+    "target_allowlist_ref": "schemas/pnt/v1/human_target_allowlist.json@1.0.0"
+  },
+  "provenance": {
+    "source": "CycPeptMPDB experimental PAMPA cyclic-peptide cohort (n=800; n_test=485 zero-leakage) + RDKit 3D ETKDGv3/MMFF94s",
+    "url_or_path": "benchmarks/option_b/datasets/cycpeptmpdb_pampa_v1.jsonl",
+    "version": "1.0.0",
+    "sha256": "343ce67cb83903fe4e7eef2fba3a2efabc9c1ee07714bc86e65130ab5978a883",
+    "date": "2026-12-27T12:35:00Z"
+  },
+  "evidence_type": "predicted",
+  "payload": {
+    "schema_version": "craftbio-b1-chameleonic-macrocycle-benchmark/1.0",
+    "generated_at": "2026-12-27T12:35:00Z",
+    "synthetic_pilot": false,
+    "clean_room_statement": "100% clean-room implementation from Rezai et al. (2006 JACS), Leung et al. (2012 JMC), and open-source RDKit ETKDGv3 (`useMacrocycleTorsions=True`) + MMFF94s. Zero proprietary Schrödinger Prime-MCS code.",
+    "zero_leakage_split_parity": {
+      "n_calibration": 315,
+      "n_held_out_test": 485,
+      "zero_leakage_verified": true,
+      "split_sha256": "f676a3806005992d6eb83fe9a542ce40505da19e470946f17e782728499b5cd6",
+      "matches_option_b_split_exact": true
+    },
+    "before_vs_after_held_out_test": {
+      "option_b_1d_baseline": {
+        "roc_auc": 0.5985,
+        "pr_auc": 0.6832,
+        "ece_10bin": 0.1464,
+        "brier": 0.256,
+        "spearman_rho": 0.178,
+        "mae_log_papp": 0.9668
+      },
+      "chameleonic_imhb_dielectric_v2": {
+        "roc_auc": 0.5378,
+        "roc_auc_ci95": [
+          0.4878,
+          0.5962
+        ],
+        "pr_auc": 0.5957,
+        "ece_10bin": 0.2019,
+        "brier": 0.2835,
+        "conformal_90_coverage_pct": 78.35,
+        "spearman_rho": 0.1216,
+        "spearman_ci95": [
+          0.0263,
+          0.2204
+        ],
+        "mae_log_papp": 1.0697,
+        "rmse_log_papp": 1.3269
+      },
+      "delta_roc_auc": -0.0607,
+      "delta_spearman_rho": -0.0564,
+      "delta_mae_log_papp": 0.1029,
+      "honest_empirical_status": "uncalibrated_no_improvement_over_1d_baseline"
+    },
+    "rdkit_3d_etkdgv3_mmff94s_ensemble_panel": [
+      {
+        "record_id": "CYCPEPT-0002",
+        "smiles": "N1[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N2CCC[C@@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 166.51,
+        "imhb_at_lowest_energy": 2,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 4.972,
+        "observed_pampa_log_papp": -6.2
+      },
+      {
+        "record_id": "CYCPEPT-0003",
+        "smiles": "N1[C@@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N2CCC[C@@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 172.87,
+        "imhb_at_lowest_energy": 2,
+        "max_imhb_in_ensemble": 2,
+        "min_imhb_in_ensemble": 1,
+        "chameleonic_imhb_span": 1,
+        "mean_radius_of_gyration_a": 4.859,
+        "observed_pampa_log_papp": -7.2
+      },
+      {
+        "record_id": "CYCPEPT-0004",
+        "smiles": "N1[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 167.96,
+        "imhb_at_lowest_energy": 2,
+        "max_imhb_in_ensemble": 2,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 2,
+        "mean_radius_of_gyration_a": 4.916,
+        "observed_pampa_log_papp": -7.3
+      },
+      {
+        "record_id": "CYCPEPT-0005",
+        "smiles": "N1[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 165.12,
+        "imhb_at_lowest_energy": 3,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 4.906,
+        "observed_pampa_log_papp": -7.3
+      },
+      {
+        "record_id": "CYCPEPT-0006",
+        "smiles": "N1[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N2CCC[C@@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 160.04,
+        "imhb_at_lowest_energy": 0,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 4.938,
+        "observed_pampa_log_papp": -7.3
+      },
+      {
+        "record_id": "CYCPEPT-0007",
+        "smiles": "N1[C@@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N[C@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)N[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 166.27,
+        "imhb_at_lowest_energy": 1,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 4.965,
+        "observed_pampa_log_papp": -8.1
+      },
+      {
+        "record_id": "CYCPEPT-0080",
+        "smiles": "N1[C@@H](CC(C)C)C(=O)N(C)[C@H](CC(C)C)C(=O)N(C)[C@@H](CC(C)C)C(=O)N[C@@H](CC(C)C)C(=O)N2CCC[C@H]2C(=O)N(C)[C@@H](Cc1ccc(O)cc1)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 218.76,
+        "imhb_at_lowest_energy": 0,
+        "max_imhb_in_ensemble": 2,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 2,
+        "mean_radius_of_gyration_a": 5.014,
+        "observed_pampa_log_papp": -5.52
+      },
+      {
+        "record_id": "CYCPEPT-0108",
+        "smiles": "N1(C)[C@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N(C)[C@@H](C)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 86.18,
+        "imhb_at_lowest_energy": 1,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 3.828,
+        "observed_pampa_log_papp": -8.3
+      },
+      {
+        "record_id": "CYCPEPT-0109",
+        "smiles": "N1(C)[C@@H](C)C(=O)N[C@H](C)C(=O)N[C@H](C)C(=O)N[C@H](C)C(=O)N[C@H](C)C(=O)N(C)[C@H](C)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 85.52,
+        "imhb_at_lowest_energy": 3,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 3.827,
+        "observed_pampa_log_papp": -8.2
+      },
+      {
+        "record_id": "CYCPEPT-0110",
+        "smiles": "N1(C)[C@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N(C)[C@@H](C)C(=O)N[C@@H](C)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 85.84,
+        "imhb_at_lowest_energy": 3,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 3.893,
+        "observed_pampa_log_papp": -8.2
+      },
+      {
+        "record_id": "CYCPEPT-0111",
+        "smiles": "N1(C)[C@@H](C)C(=O)N[C@H](C)C(=O)N[C@H](C)C(=O)N[C@H](C)C(=O)N(C)[C@H](C)C(=O)N[C@H](C)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 83.85,
+        "imhb_at_lowest_energy": 3,
+        "max_imhb_in_ensemble": 3,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 3,
+        "mean_radius_of_gyration_a": 3.91,
+        "observed_pampa_log_papp": -8.3
+      },
+      {
+        "record_id": "CYCPEPT-0112",
+        "smiles": "N1(C)[C@H](C)C(=O)N(C)[C@@H](C)C(=O)N[C@@H](C)C(=O)N(C)[C@@H](C)C(=O)N(C)[C@@H](C)C(=O)N[C@@H](C)C1(=O)",
+        "n_conformers_3d": 16,
+        "lowest_mmff94s_energy_kcal_mol": 113.73,
+        "imhb_at_lowest_energy": 2,
+        "max_imhb_in_ensemble": 2,
+        "min_imhb_in_ensemble": 0,
+        "chameleonic_imhb_span": 2,
+        "mean_radius_of_gyration_a": 3.874,
+        "observed_pampa_log_papp": -7.0
+      }
+    ]
+  },
+  "uncertainty": {
+    "level": "moderate",
+    "summary": "Zero-leakage held-out CycPeptMPDB test (n_test=485): ROC AUC 0.5985 -> 0.5378 (-0.0607), Spearman rho 0.178 -> 0.1216 (-0.0564), status=uncalibrated_no_improvement_over_1d_baseline; 3D RDKit ETKDGv3+MMFF94s macrocycle ensembles audited on 12 real cyclic peptides.",
+    "applicability_domain_status": "in_domain"
+  },
+  "calibration_status": "uncalibrated_pending_wp02",
+  "disclaimers": [
+    "DISCLAIMER (NOT LEGAL, REGULATORY, OR INVESTMENT ADVICE): This WP-09 artifact is an in silico technical program-decision descriptor citing public regulatory guidelines, public patent records, and public clinical/scientific literature. It does NOT constitute legal advice, a formal patent attorney freedom-to-operate (FTO) or patentability opinion, binding regulatory advice from FDA/EMA/ICH, nor investment advice. No regulatory submission, commercial purchase, synthesis, or wet-lab execution is authorized or performed. Independent qualified patent counsel, regulatory affairs specialists, and experimental validation (Gate G7) are mandatory prior to any clinical, IP, or capital commitment.",
+    "Clean-room cyclic-peptide chameleonic permeability benchmark (`synthetic_pilot=False`): experimental PAMPA/Caco-2 assays remain mandatory in Gate G7."
+  ],
+  "guardrails": {
+    "in_silico_only": true,
+    "descriptor_only": true,
+    "purchasing_enabled": false,
+    "shipping_enabled": false,
+    "wet_execution_enabled": false,
+    "regulatory_submission_enabled": false,
+    "somatic_only": true,
+    "compliance_gate_verified": true
+  },
+  "synthetic_pilot": false,
+  "content_sha256": "8798bb231358ba89d0e95f12e4685483478ab37e3ed9d860640d87ed9bf70882"
+}
