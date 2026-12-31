@@ -445,6 +445,10 @@ fn main() -> ExitCode {
         print_usage();
         return ExitCode::SUCCESS;
     }
+    if matches!(cmd, "--version" | "-V" | "version") {
+        println!("craftbio-pnt {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
     match cmd {
         "validate" => cmd_validate(&args[2..]),
         "ledger" => {

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from craftbio_delivery.registry import VectorGovernanceError
 from craftbio_discover.scope import ScopeGuardError
+from craftbio_orchestrator import __version__
 from craftbio_orchestrator.active_learning import run_synthetic_oracle_convergence_test
 from craftbio_orchestrator.continuous_bench import (
     ingest_g7_measurements_and_reevaluate,
@@ -218,8 +219,9 @@ def _cmd_mcp(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="craftbio-campaign",
-        description="WP-10 DBTL Campaign Orchestrator, ModelRegistry, VOI Active Learning & Read-Only MCP CLI.",
+        description="CraftBio DBTL Campaign Orchestrator, ModelRegistry, VOI Active Learning & Read-Only MCP CLI.",
     )
+    parser.add_argument("--version", action="version", version=f"craftbio-campaign {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_rp = sub.add_parser("run-pilot", help="Execute end-to-end 5-pilot DBTL campaign (G0-G10)")
